@@ -33,6 +33,10 @@ const page = await renderDocument({
 const response = htmlResponse(Stock, { props });
 ```
 
+Try the [standalone inventory application](examples/inventory/README.md) for a
+complete native search, form validation and POST/redirect/GET flow without
+client JavaScript or a framework.
+
 Use `await` when a component may become async. A rejected child rejects
 the containing render. When status depends on successful rendering, await
 the string before constructing the Response. A stream can fail after headers

@@ -719,3 +719,86 @@ user-provided data. Confirm the basic workflow with JavaScript disabled
 and on a verified runtime. Assess package exports, docs and desired
 server/browser boundary against that concrete consumer before deciding
 on further primitives. No default client runtime or framework expansion.
+
+## Standalone consumer checkpoint (pending independent review)
+
+Base: `6b4df78f4208c568e3739dbc8f9995567dce726b`, 0.1.0-alpha.4.
+The concrete question is whether the package is a useful standalone
+renderer in a small real application, rather than merely passing rendering
+fixtures.
+
+### Decision and evidence
+
+- **Use ordinary application code at the HTTP boundary.** The
+  [workshop inventory example](../../examples/inventory/README.md) owns
+  its Fetch-style routing, validation and temporary request state. A small
+  built-in Node HTTP adapter binds only to loopback. Its GET search, native
+  POST quantity/note validation and 303 receipt flow need no routing,
+  form-state, client-runtime, compiler or framework addition to the renderer.
+  The same handler executes on Bun and Deno. No lume-js or other dependency
+  is installed in the packed consumer.
+- **Choose buffered rendering when the status is meaningful.** The
+  application awaits `renderDocument` before constructing its Response.
+  Server validation returns a 422 page with the same form component,
+  error summary links and field descriptions. Success redirects to a GET
+  receipt, so refresh doesn't submit again. Escaped search and note values
+  are element children or known prop values. The real browser receives
+  no script under its script-free CSP; CSS is served locally.
+  There is no demonstrated progressive-rendering benefit for this consumer.
+  Do not add a form API, client state or a second streaming renderer.
+- **Treat the example honestly as a local synthetic demo.** The request
+  is recorded in an in-memory map, not an actual reservation. There is
+  no authentication, CSRF protection, database or production input-resource
+  enforcement. The application cannot be inferred safe for public
+  deployment from these fixture tests. Forms remain ordinary HTML.
+- **No core changes were necessary.** The application validates that the
+  existing primitives are enough. Keep the test and the developer journey
+  reproducible rather than expanding the public API for a non-existent
+  problem.
+
+### Verification
+
+`node scripts/check-inventory.mjs <playwright-core path> <chromium path or
+firefox> [bun path] [deno path]` uses a clean offline npm pack consumer and
+asserts only lume-ssr is installed. `- -` runs the HTTP assertions without
+browser tooling. No tooling becomes a runtime dependency.
+
+- Node 18.20.8, 20.20.2, 22.24.0 and 24.24.0, Bun 1.5.0 and Deno 2.9.10:
+  actual packed app handler verifies search and text/attribute escaping,
+  quantity/item/duplicate-field/length validation, 422, 415, 413, 404,
+  405, POST 303, receipt GET refresh and non-existent receipt. The four
+  Node engines additionally exercise the actual loopback HTTP adapter
+  with real GET, POST without automatic redirect and receipt retrieval.
+  Bun/Deno execute the Fetch handler directly; their native server
+  behavior is separately covered by check-portability.
+- Chromium 158.0.8127.0 and Firefox 153.0, each JavaScript disabled and
+  enabled, use the packed app's actual Node 24 HTTP server: keyboard
+  skip link and field-error link, native search and back, 422 preserving
+  values and labels, corrected request and 303/GET receipt, reload and
+  back navigation. Literal HTML-looking query/note text remains inert
+  and round-trips. No script, page error or off-origin network request.
+  The test verifies no horizontal overflow at 320px and 1024px, not a
+  full visual or assistive-technology audit. Playwright Core 1.62.1.
+- Strict unhandled-rejection core suites: 142/142 each across all four
+  tested Node versions. Clean package check and strict production/development
+  TypeScript 5.9.3/TSX pass. Existing native Bun/Deno portability runner
+  passes, with the already-documented deliberate disconnect warnings.
+  No core/stream/types edits and no new dependencies. Existing stream
+  fixture and benchmark evidence do not depend on this example.
+
+### Resume after independent review
+
+Version remains 0.1.0-alpha.4 pending review. Verify the exact
+packed consumer and actual browser workflow, particularly trust
+boundaries, field error associations, native redirect/back behavior,
+and script-free CSP. Address review findings before any unused
+pre-1.0 prerelease increment, and keep all work on the evolution branch.
+
+The preceding milestones plus this real consumer establish a credible
+HTML-first standalone prerelease foundation. Next assess public-package
+readiness as a new adopter (fresh setup, API documentation accuracy,
+security/trust boundaries, types and reproducible checks). Fix only
+concrete obstacles; do not widen renderer scope merely because it is
+possible. A published beta/stable release, package tags, managed edge
+claims, production stock system and full assistive-technology validation
+are outside this checkpoint.
