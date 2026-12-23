@@ -13,12 +13,13 @@ scratch=$(mktemp -d)
 npm pack --pack-destination "$scratch" --ignore-scripts
 cd "$scratch"
 cp "$root"/examples/selective-enhancement/* .
-cp "$root"/bench/adoption/{jar.mjs,htmx.mjs,tsconfig.jar.json,browser-check.mjs,package.json,package-lock.json} .
+cp "$root"/bench/adoption/{jar.mjs,htmx.mjs,tsconfig.jar.json,browser-check.mjs,review-probe.mjs,package.json,package-lock.json} .
 npm ci --ignore-scripts --no-audit --no-fund
 npx tsc -p tsconfig.json
 npx tsc -p tsconfig.jar.json
 npx playwright install chromium firefox
 node browser-check.mjs
+node review-probe.mjs > review-result.json
 ```
 
 The manifest expects the exact local prerelease tarball. Run in an empty
@@ -34,13 +35,14 @@ three private endpoints, unknown/duplicate fixture cookies, no script static
 page, no-JS native form, close before lazy module resolves, first-open and
 repeat filter, exact parsed server fragment vs browser-rendered DOM, text
 escaping, stable focus, overlapping requests, temporary failure/recovery,
-close/reopen, authorization failure clearing old display, and warm asset cache.
+close/reopen, authorization failure clearing old display, a rapid coalesced
+close/reopen with fixture identity change, and warm asset cache.
 Actual response-close events are recorded by the loopback server.
 
 ## Observed results · 2026-12-23
 
 The actual alpha.10 npm pack had SHA256
-`0289d483cf91c137976ecc0a10aaebebd3d63977e480e4cee4c467211ad32857`.
+`c6b8309b4ff65633236ed0565b3909da49f50c9340c529d3d6b69ccbb9f5d212`.
 The example source was copied from that installed package, not the working
 checkout. TypeScript 5.9.3 compiled the same view source for both Lume-SSR and
 JAR, and Playwright 1.66.1 verified the browser-served compiled module bytes
@@ -49,17 +51,17 @@ and **Firefox 162.0.1** passed all five mode workflows, native no-JS fallback,
 the close-before-import probe and the private authority checks. The service
 worker, browser extensions and real accounts are absent from this fixture.
 
-All five unopened carts requested only the same 1,132-byte native loader
-(398 B Brotli content, browser-reported 698 B transfer) and no data. The static
+All five unopened carts requested only the same 2,073-byte native loader
+(715 B Brotli content, browser-reported 1,015 B transfer) and no data. The static
 route had no scripts. Actual cold first-open totals, including that loader:
 
 | Implementation | JS assets | Decoded JS bytes | Brotli JS body bytes | Browser transferSize |
 |---|---:|---:|---:|---:|
-| Native fragment | 3 | 4,903 | 1,624 | 2,524 |
-| Native JSON DOM | 3 | 5,231 | 1,740 | 2,640 |
-| Lume shared TSX | 11 | 27,662 | 8,849 | 12,149 |
-| JAR shared TSX 4.0.1 | 19 | 38,176 | 12,956 | 18,656 |
-| HTMX 2.0.11 | 3 | 174,775 | 33,092 | 33,992 |
+| Native fragment | 3 | 5,844 | 1,941 | 2,841 |
+| Native JSON DOM | 3 | 6,172 | 2,057 | 2,957 |
+| Lume shared TSX | 11 | 28,603 | 9,166 | 12,466 |
+| JAR shared TSX 4.0.1 | 19 | 39,117 | 13,273 | 18,973 |
+| HTMX 2.0.11 | 3 | 175,716 | 33,409 | 34,309 |
 
 The native ESM JS figures use exact installed **unminified** files, including
 HTMX's unminified ESM distribution; no optimized library/bundler ranking
@@ -85,6 +87,30 @@ request. The adapter cancelled its timer in that event. Results did not
 leave old private rows visible after close or a 401. These observations are
 narrower than saying application promises or production backend work
 are always cancelled.
+
+## Independent lifecycle review
+
+The first alpha.10 example listened only for the disclosure's toggle event.
+In both browsers a programmatic same-task close/reopen coalesced that event,
+leaving the previous fictional session's rows until the new fetch. The
+application loader now observes the boolean open-attribute transitions:
+the prior preview is cleared by its mutation-observer checkpoint, before
+rendering, not synchronously during the application's own JavaScript task.
+A pagehide flag guards queued mutation/import work until pageshow. The ten
+full mode/browser workflows were rerun with this corrected loader; its
+extra 941 decoded / 317 Brotli bytes are included in the table above.
+The outcome did not change the relative costs.
+
+The additional [review probe](review-probe.mjs) and [actual result](review-result.json)
+verify the native Lume case with an intentionally ignored fetch abort (sequence
+check rejects the slow superseded result), malformed JSON rejection, failed
+dynamic-import native form fallback, private HEAD and duplicate-cookie checks,
+and synthetic pagehide/pageshow including a queued open transition while
+suspended. The same-task DOM can still contain old fictional rows; the
+mutation checkpoint has zero rows in both browsers before the new result.
+Synthetic lifecycle events are not proof of real BFCache behavior. The
+fixture does not detect another tab changing identity while the disclosure
+stays open; real apps must explicitly invalidate that state.
 
 ## Decision
 

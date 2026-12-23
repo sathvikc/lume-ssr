@@ -1623,6 +1623,11 @@ The core and all six entry points are byte-identical to alpha.9.
   The neutral cached shell never represents unknown personal data as an empty
   cart. A small external loader imports the implementation only on first
   open; closing before the import resolves does not start cart data work.
+  Independent review found native toggle events can coalesce a same-task
+  close/reopen. The corrected loader observes open-attribute transitions,
+  clears obsolete previews at the mutation checkpoint before rendering
+  (not synchronously in the same task) and guards queued mutation/import
+  work during pagehide.
   The same typed JSX source renders a complete server cart, a fragment, and
   a JSON-fed browser view. JSX needs its ordinary syntax transform, not a
   framework compiler.
@@ -1637,11 +1642,11 @@ The core and all six entry points are byte-identical to alpha.9.
   authentication or production security implementation.
 - Compare the same working flow, not feature counts. The [comparison](../../bench/adoption/README.md)
   includes native DOM after JSON, native HTML fragment fetch, JAR 4.0.1 and
-  HTMX 2.0.11. In both browsers the unopened carts requested only one 398 B
+  HTMX 2.0.11. In both browsers the unopened carts requested only one 715 B
   Brotli loader and no data. Cold first-open JS totals (includes the loader,
-  unminified native ESM): native fragment 1,624 B/3 requests, native JSON DOM
-  1,740 B/3, Lume shared TSX 8,849 B/11, JAR shared TSX 12,956 B/19,
-  HTMX ESM 33,092 B/3. Warm document revisits loaded all JS from the browser
+  unminified native ESM): native fragment 1,941 B/3 requests, native JSON DOM
+  2,057 B/3, Lume shared TSX 9,166 B/11, JAR shared TSX 13,273 B/19,
+  HTMX ESM 33,409 B/3. Warm document revisits loaded all JS from the browser
   cache (no JS network asset requests), but each open fetched private data.
   The two tiny data payloads were 206/83 B JSON vs 213/88 B HTML uncompressed
   for initial/filtered rows. These loopback measurements are not minified
@@ -1662,9 +1667,9 @@ The core and all six entry points are byte-identical to alpha.9.
 
 The version is an unused pre-1.0 prerelease; npm registry returned only
 0.0.0 and historical 1.0.0 with latest at 1.0.0. No tag or publication.
-Actual npm 11.21.3 pack on Node 24.24.0: 40 files, 48,447 compressed /
-145,356 unpacked bytes, SHA256
-`0289d483cf91c137976ecc0a10aaebebd3d63977e480e4cee4c467211ad32857`.
+Actual npm 11.21.3 pack on Node 24.24.0: 40 files, 48,991 compressed /
+146,881 unpacked bytes, SHA256
+`c6b8309b4ff65633236ed0565b3909da49f50c9340c529d3d6b69ccbb9f5d212`.
 The extra bytes are guides and runnable source, not a new runtime/client
 dependency. All 37,035 runtime source bytes and all declaration files and
 exports match alpha.9. No runtime or peer dependencies.
@@ -1674,12 +1679,21 @@ exports match alpha.9. No runtime or peer dependencies.
   JS-disabled form, close-before-import, escaped text and attributes,
   exact server/browser compiled-template hashes in the two shared JSX modes
   and matching parsed DOM in all modes, stable
-  focus outside the replaced region, repeated filters and private authority
-  checks. All ten browser-mode workflows observed a server disconnect when the browser
+  focus outside the replaced region, repeated filters, rapid coalesced
+  close/reopen after a fictional identity change and private authority checks.
+  All ten browser-mode workflows observed a server disconnect when the browser
   closed a deliberately delayed request. Browser Resource Timing samples
   and source for the exact consumer are in bench/adoption. No claims about
   arbitrary client state, managed caching, latency rankings or real accounts.
-- Node 18.20.8, 20.20.2, 22.24.0 and 24.24.0 each passed 158/158 strict tests.
+- Independent review reran all five modes in both browsers after the local
+  loader correction (raw results and additional targeted probes under
+  bench/adoption). The intentionally ignored-abort stale-result check, narrow
+  JSON validation, private HEAD authority, failed import native fallback and
+  synthetic pagehide/pageshow including queued mutations all passed. This is
+  not production authentication, an account-change detector or actual BFCache
+  verification.
+- The initial alpha.10 runtime (unchanged in the loader correction) passed 158/158
+  strict tests on Node 18.20.8, 20.20.2, 22.24.0 and 24.24.0.
   The updated pack verifier succeeded: install only lume-ssr, all six typed
   entry points, strict NodeNext/Bundler classic/automatic production/dev
   compilation, stream consumers on all four Nodes, earlier bundled examples
@@ -1688,7 +1702,9 @@ exports match alpha.9. No runtime or peer dependencies.
   ESM, native TSX, Fetch/Streams and native HTTP fixtures. Deno emitted its
   previously documented legacy request signal warning and cancellation
   message during deliberate disconnects. Do not infer managed-edge or
-  browser support beyond these tests.
+  browser support beyond these tests. The corrected pack was independently
+  installed and checked again on Node 24, including all six typed entries,
+  the bundled HTTP/stream examples and strict TSX compiler modes.
 
 **Next meaningful question:** whether a large or slowly produced server
 fragment can stream in order with bounded buffering, backpressure and native

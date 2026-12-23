@@ -73,7 +73,7 @@ async function counters(page){
     });
 }
 const expected={all:['Tea & coffee <seasonal> × 2','Protective gloves × 1','<img src=x onerror=alert(1)> × 1'],
-    tea:['Tea & coffee <seasonal> × 2'],gloves:['Protective gloves × 1'],empty:[]};
+    tea:['Tea & coffee <seasonal> × 2'],gloves:['Protective gloves × 1'],b:['Cleaning paper × 3','Filter <fine> × 1'],empty:[]};
 async function status(page,message='Cart up to date.'){
     await page.waitForFunction(value=>document.querySelector('#cart-status').textContent===value,message,{timeout:10000});
 }
@@ -121,6 +121,20 @@ async function scenario(browser,mode){
         t=performance.now();await search(page,'gloves');await status(page);await rows(page,expected.gloves);
         const filterMs=elapsed(t),afterFilter=await counters(page);
         assert.equal(await page.evaluate(()=>document.activeElement.id),'q');
+        // Native toggle events may coalesce a rapid programmatic close/open. Simulate an identity
+        // change, clear the old preview by the mutation-observer checkpoint, and revalidate.
+        await search(page,'');await status(page);await rows(page,expected.all);
+        for(const [session,next] of [['b',expected.b],['a',expected.all]]){
+            await context.addCookies([{name:'demo_cart',value:session,url:origin}]);
+            assert.equal(await page.evaluate(async()=>{
+                const disclosure=document.querySelector('#cart');
+                disclosure.open=false;disclosure.open=true;
+                await Promise.resolve();
+                return document.querySelectorAll('#cart-results li').length;
+            }),0);
+            await status(page);await rows(page,next);
+        }
+        const rapidCloseReopen=true;
         const slow=page.waitForRequest(r=>r.url().includes('q=slow'));
         await search(page,'slow');await slow;await search(page,'tea');await status(page);await rows(page,expected.tea);
         await page.waitForTimeout(750);await rows(page,expected.tea);
@@ -153,7 +167,7 @@ async function scenario(browser,mode){
         assert.ok(requests(warmStart).length>=1);assert.deepEqual(errors,[]);assert.deepEqual(dialogs,[]);
         assert.deepEqual(await page.evaluate(()=>window.violations),[]);
         return {initial,cold,afterFilter,warmInitial,warm,sharedModuleSHA256,coldOpenMs,filterMs,warmOpenMs,closeEvents,
-            warmNetworkAssetRequests:previous(warmStart).filter(e=>e.kind==='asset').length,passed:true};
+            warmNetworkAssetRequests:previous(warmStart).filter(e=>e.kind==='asset').length,rapidCloseReopen,passed:true};
     }finally{await context.close();}
 }
 async function noJs(browser){

@@ -1,0 +1,44 @@
+{
+  "node": "v24.24.0",
+  "packSHA256": "c6b8309b4ff65633236ed0565b3909da49f50c9340c529d3d6b69ccbb9f5d212",
+  "browsers": {
+    "chromium": {
+      "version": "158.0.8127.0",
+      "ignoredAbortLatestWins": true,
+      "malformedJsonRejected": true,
+      "rapidCloseReopen": {
+        "sameTask": [
+          "Tea & coffee <seasonal> × 2",
+          "Protective gloves × 1",
+          "<img src=x onerror=alert(1)> × 1"
+        ],
+        "afterMutationCheckpoint": []
+      },
+      "eventualNewAuthority": true,
+      "suspendedMutationStartsNoData": true,
+      "syntheticLifecycle": true,
+      "failedImportNativeFallback": true
+    },
+    "firefox": {
+      "version": "162.0.1",
+      "ignoredAbortLatestWins": true,
+      "malformedJsonRejected": true,
+      "rapidCloseReopen": {
+        "sameTask": [
+          "Tea & coffee <seasonal> × 2",
+          "Protective gloves × 1",
+          "<img src=x onerror=alert(1)> × 1"
+        ],
+        "afterMutationCheckpoint": []
+      },
+      "eventualNewAuthority": true,
+      "suspendedMutationStartsNoData": true,
+      "syntheticLifecycle": true,
+      "failedImportNativeFallback": true
+    }
+  },
+  "authority": {
+    "cookieIndependentFallbackMode": true,
+    "threePrivateHeadAndDuplicateRejected": true
+  }
+}

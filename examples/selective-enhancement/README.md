@@ -1,7 +1,7 @@
 # A cart with optional client enhancement
 
 Render one typed JSX function on the server and, when useful, in the browser.
-An unopened cart loads only a small native event listener. It does not fetch
+An unopened cart loads only a small external loader. It does not fetch
 cart data or load the JSX renderer. Without JavaScript, the same disclosure,
 links and GET form still work.
 
@@ -39,9 +39,13 @@ syntax transformation.
   compiled function renders full server results, server HTML fragments, and
   browser results after JSON. The browser does not receive the server's data
   store or fixture selection logic.
-- **loader.mjs** watches the native details toggle. It starts a dynamic import
-  only at first open and checks whether the region is still open when the
-  import resolves. Closing before a slow import finishes does not fetch data.
+- **loader.mjs** observes the native details element's open-attribute
+  transitions. A toggle event can coalesce a programmatic close/reopen within
+  the same task; mutation records preserve the transition and clear old preview
+  markup at the microtask checkpoint before rendering (not synchronously
+  within the same JavaScript task). Import starts only at first open; a
+  revision and pagehide guard prevent stale import completions from starting
+  cart data work. Reopening fetches current data.
 - **controller.mjs** owns this application's network and display lifecycle.
   It aborts superseded requests, checks a local revision before writing, clears
   private preview markup on close or an authorization failure, and retains
@@ -87,7 +91,9 @@ general focus-preserving DOM reconciliation.
 The shell can be cached because it contains no private data. Private responses
 must still be authorized on every request; a cookie and no-store are not an
 authentication or authorization system. The demo's synthetic selector cookies
-are not suitable for production. Clear obsolete display state, never put
+are not suitable for production. The demo does not detect an account/session change in another tab while the
+preview remains open; real apps must invalidate or clear the display when
+identity changes. Clear obsolete display state, never put
 session secrets in serialized props or shared caches, validate input, and
 protect real mutations from CSRF. Use HTTPS and appropriate session
 management. The loopback HTTP example has no mutations and no real accounts.

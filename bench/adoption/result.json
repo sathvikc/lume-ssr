@@ -2,7 +2,7 @@
   "node": "v24.24.0",
   "baseline": "ada362bd1fa54a833d03319b54811627f8b2d1e7",
   "packageVersion": "0.1.0-alpha.10",
-  "packSHA256": "0289d483cf91c137976ecc0a10aaebebd3d63977e480e4cee4c467211ad32857",
+  "packSHA256": "c6b8309b4ff65633236ed0565b3909da49f50c9340c529d3d6b69ccbb9f5d212",
   "peers": {
     "jsx-async-runtime": "4.0.1",
     "htmx.org": "2.0.11"
@@ -18,26 +18,26 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
-              "transfer": 698
+              "encoded": 715,
+              "decoded": 2073,
+              "transfer": 1015
             }
           },
           "cold": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/lume.mjs",
@@ -110,18 +110,18 @@
             ],
             "totals": {
               "count": 11,
-              "encoded": 8849,
-              "decoded": 27662,
-              "transfer": 12149
+              "encoded": 9166,
+              "decoded": 28603,
+              "transfer": 12466
             }
           },
           "afterFilter": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/lume.mjs",
@@ -200,25 +200,25 @@
             ],
             "totals": {
               "count": 11,
-              "encoded": 8849,
-              "decoded": 27662,
-              "transfer": 12149
+              "encoded": 9166,
+              "decoded": 28603,
+              "transfer": 12466
             }
           },
           "warmInitial": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
+              "encoded": 715,
+              "decoded": 2073,
               "transfer": 0
             }
           },
@@ -226,8 +226,8 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               },
               {
@@ -301,20 +301,21 @@
             ],
             "totals": {
               "count": 11,
-              "encoded": 8849,
-              "decoded": 27662,
+              "encoded": 9166,
+              "decoded": 28603,
               "transfer": 0
             }
           },
           "sharedModuleSHA256": "8a4d04ba669c9e76797cb929bf568d925ae579c38abedbb2ed53ae588b824bba",
-          "coldOpenMs": 114.9,
-          "filterMs": 91.1,
-          "warmOpenMs": 136.8,
+          "coldOpenMs": 113,
+          "filterMs": 96.7,
+          "warmOpenMs": 189.3,
           "closeEvents": [
             "request",
             "disconnect"
           ],
           "warmNetworkAssetRequests": 0,
+          "rapidCloseReopen": true,
           "passed": true
         },
         "json": {
@@ -322,26 +323,26 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
-              "transfer": 698
+              "encoded": 715,
+              "decoded": 2073,
+              "transfer": 1015
             }
           },
           "cold": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/json-dom.mjs",
@@ -366,18 +367,18 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 1740,
-              "decoded": 5231,
-              "transfer": 2640
+              "encoded": 2057,
+              "decoded": 6172,
+              "transfer": 2957
             }
           },
           "afterFilter": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/json-dom.mjs",
@@ -408,25 +409,25 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 1740,
-              "decoded": 5231,
-              "transfer": 2640
+              "encoded": 2057,
+              "decoded": 6172,
+              "transfer": 2957
             }
           },
           "warmInitial": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
+              "encoded": 715,
+              "decoded": 2073,
               "transfer": 0
             }
           },
@@ -434,8 +435,8 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               },
               {
@@ -461,20 +462,21 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 1740,
-              "decoded": 5231,
+              "encoded": 2057,
+              "decoded": 6172,
               "transfer": 0
             }
           },
           "sharedModuleSHA256": null,
-          "coldOpenMs": 120.1,
-          "filterMs": 90.1,
-          "warmOpenMs": 133.7,
+          "coldOpenMs": 97.7,
+          "filterMs": 93.9,
+          "warmOpenMs": 110.9,
           "closeEvents": [
             "request",
             "disconnect"
           ],
           "warmNetworkAssetRequests": 0,
+          "rapidCloseReopen": true,
           "passed": true
         },
         "fragment": {
@@ -482,26 +484,26 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
-              "transfer": 698
+              "encoded": 715,
+              "decoded": 2073,
+              "transfer": 1015
             }
           },
           "cold": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/fragment.mjs",
@@ -526,18 +528,18 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 1624,
-              "decoded": 4903,
-              "transfer": 2524
+              "encoded": 1941,
+              "decoded": 5844,
+              "transfer": 2841
             }
           },
           "afterFilter": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/fragment.mjs",
@@ -568,25 +570,25 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 1624,
-              "decoded": 4903,
-              "transfer": 2524
+              "encoded": 1941,
+              "decoded": 5844,
+              "transfer": 2841
             }
           },
           "warmInitial": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
+              "encoded": 715,
+              "decoded": 2073,
               "transfer": 0
             }
           },
@@ -594,8 +596,8 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               },
               {
@@ -621,20 +623,21 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 1624,
-              "decoded": 4903,
+              "encoded": 1941,
+              "decoded": 5844,
               "transfer": 0
             }
           },
           "sharedModuleSHA256": null,
-          "coldOpenMs": 110.4,
-          "filterMs": 103.6,
-          "warmOpenMs": 106.1,
+          "coldOpenMs": 85.8,
+          "filterMs": 77.8,
+          "warmOpenMs": 112.5,
           "closeEvents": [
             "request",
             "disconnect"
           ],
           "warmNetworkAssetRequests": 0,
+          "rapidCloseReopen": true,
           "passed": true
         },
         "jar": {
@@ -642,26 +645,26 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
-              "transfer": 698
+              "encoded": 715,
+              "decoded": 2073,
+              "transfer": 1015
             }
           },
           "cold": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/jar.mjs",
@@ -676,16 +679,22 @@
                 "transfer": 458
               },
               {
+                "path": "/assets/jar-view.js",
+                "encoded": 322,
+                "decoded": 603,
+                "transfer": 622
+              },
+              {
                 "path": "/assets/controller.mjs",
                 "encoded": 962,
                 "decoded": 3125,
                 "transfer": 1262
               },
               {
-                "path": "/assets/jar-view.js",
-                "encoded": 322,
-                "decoded": 603,
-                "transfer": 622
+                "path": "/assets/jar/jsx-runtime.js",
+                "encoded": 131,
+                "decoded": 205,
+                "transfer": 431
               },
               {
                 "path": "/assets/jar/jsx/jsx.types.js",
@@ -706,28 +715,22 @@
                 "transfer": 1298
               },
               {
-                "path": "/assets/jar/render/escape-entities.js",
-                "encoded": 1145,
-                "decoded": 3085,
-                "transfer": 1445
-              },
-              {
                 "path": "/assets/jar/render/jsx-to-string.js",
                 "encoded": 521,
                 "decoded": 1350,
                 "transfer": 821
               },
               {
+                "path": "/assets/jar/render/escape-entities.js",
+                "encoded": 1145,
+                "decoded": 3085,
+                "transfer": 1445
+              },
+              {
                 "path": "/assets/jar/render/jsx-to-stream.js",
                 "encoded": 641,
                 "decoded": 1922,
                 "transfer": 941
-              },
-              {
-                "path": "/assets/jar/jsx-runtime.js",
-                "encoded": 131,
-                "decoded": 205,
-                "transfer": 431
               },
               {
                 "path": "/assets/jar/utils/handle-rejection.js",
@@ -782,18 +785,18 @@
             ],
             "totals": {
               "count": 19,
-              "encoded": 12956,
-              "decoded": 38176,
-              "transfer": 18656
+              "encoded": 13273,
+              "decoded": 39117,
+              "transfer": 18973
             }
           },
           "afterFilter": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/jar.mjs",
@@ -808,16 +811,22 @@
                 "transfer": 458
               },
               {
+                "path": "/assets/jar-view.js",
+                "encoded": 322,
+                "decoded": 603,
+                "transfer": 622
+              },
+              {
                 "path": "/assets/controller.mjs",
                 "encoded": 962,
                 "decoded": 3125,
                 "transfer": 1262
               },
               {
-                "path": "/assets/jar-view.js",
-                "encoded": 322,
-                "decoded": 603,
-                "transfer": 622
+                "path": "/assets/jar/jsx-runtime.js",
+                "encoded": 131,
+                "decoded": 205,
+                "transfer": 431
               },
               {
                 "path": "/assets/jar/jsx/jsx.types.js",
@@ -838,28 +847,22 @@
                 "transfer": 1298
               },
               {
-                "path": "/assets/jar/render/escape-entities.js",
-                "encoded": 1145,
-                "decoded": 3085,
-                "transfer": 1445
-              },
-              {
                 "path": "/assets/jar/render/jsx-to-string.js",
                 "encoded": 521,
                 "decoded": 1350,
                 "transfer": 821
               },
               {
+                "path": "/assets/jar/render/escape-entities.js",
+                "encoded": 1145,
+                "decoded": 3085,
+                "transfer": 1445
+              },
+              {
                 "path": "/assets/jar/render/jsx-to-stream.js",
                 "encoded": 641,
                 "decoded": 1922,
                 "transfer": 941
-              },
-              {
-                "path": "/assets/jar/jsx-runtime.js",
-                "encoded": 131,
-                "decoded": 205,
-                "transfer": 431
               },
               {
                 "path": "/assets/jar/utils/handle-rejection.js",
@@ -920,25 +923,25 @@
             ],
             "totals": {
               "count": 19,
-              "encoded": 12956,
-              "decoded": 38176,
-              "transfer": 18656
+              "encoded": 13273,
+              "decoded": 39117,
+              "transfer": 18973
             }
           },
           "warmInitial": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
+              "encoded": 715,
+              "decoded": 2073,
               "transfer": 0
             }
           },
@@ -946,8 +949,8 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               },
               {
@@ -1069,20 +1072,21 @@
             ],
             "totals": {
               "count": 19,
-              "encoded": 12956,
-              "decoded": 38176,
+              "encoded": 13273,
+              "decoded": 39117,
               "transfer": 0
             }
           },
           "sharedModuleSHA256": "4e825b0af92888682db1a8d05293f1b3404b9d818cbd5a323594edbbfdd872af",
-          "coldOpenMs": 162.5,
-          "filterMs": 82.2,
-          "warmOpenMs": 125,
+          "coldOpenMs": 161.6,
+          "filterMs": 101.3,
+          "warmOpenMs": 108.1,
           "closeEvents": [
             "request",
             "disconnect"
           ],
           "warmNetworkAssetRequests": 0,
+          "rapidCloseReopen": true,
           "passed": true
         },
         "htmx": {
@@ -1090,26 +1094,26 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
-              "transfer": 698
+              "encoded": 715,
+              "decoded": 2073,
+              "transfer": 1015
             }
           },
           "cold": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/htmx.mjs",
@@ -1134,18 +1138,18 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 33092,
-              "decoded": 174775,
-              "transfer": 33992
+              "encoded": 33409,
+              "decoded": 175716,
+              "transfer": 34309
             }
           },
           "afterFilter": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/htmx.mjs",
@@ -1176,25 +1180,25 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 33092,
-              "decoded": 174775,
-              "transfer": 33992
+              "encoded": 33409,
+              "decoded": 175716,
+              "transfer": 34309
             }
           },
           "warmInitial": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
+              "encoded": 715,
+              "decoded": 2073,
               "transfer": 0
             }
           },
@@ -1202,8 +1206,8 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               },
               {
@@ -1229,20 +1233,21 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 33092,
-              "decoded": 174775,
+              "encoded": 33409,
+              "decoded": 175716,
               "transfer": 0
             }
           },
           "sharedModuleSHA256": null,
-          "coldOpenMs": 318.7,
-          "filterMs": 82.7,
-          "warmOpenMs": 137,
+          "coldOpenMs": 321.5,
+          "filterMs": 83.7,
+          "warmOpenMs": 131.4,
           "closeEvents": [
             "request",
             "disconnect"
           ],
           "warmNetworkAssetRequests": 0,
+          "rapidCloseReopen": true,
           "passed": true
         }
       }
@@ -1257,26 +1262,26 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
-              "transfer": 698
+              "encoded": 715,
+              "decoded": 2073,
+              "transfer": 1015
             }
           },
           "cold": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/lume.mjs",
@@ -1303,6 +1308,12 @@
                 "transfer": 1262
               },
               {
+                "path": "/assets/lume/jsx-runtime.js",
+                "encoded": 395,
+                "decoded": 809,
+                "transfer": 695
+              },
+              {
                 "path": "/assets/lume/core/registration.js",
                 "encoded": 194,
                 "decoded": 418,
@@ -1319,12 +1330,6 @@
                 "encoded": 794,
                 "decoded": 2227,
                 "transfer": 1094
-              },
-              {
-                "path": "/assets/lume/jsx-runtime.js",
-                "encoded": 395,
-                "decoded": 809,
-                "transfer": 695
               },
               {
                 "path": "/assets/lume/core/jsx.js",
@@ -1349,18 +1354,18 @@
             ],
             "totals": {
               "count": 11,
-              "encoded": 8849,
-              "decoded": 27662,
-              "transfer": 12149
+              "encoded": 9166,
+              "decoded": 28603,
+              "transfer": 12466
             }
           },
           "afterFilter": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/lume.mjs",
@@ -1387,6 +1392,12 @@
                 "transfer": 1262
               },
               {
+                "path": "/assets/lume/jsx-runtime.js",
+                "encoded": 395,
+                "decoded": 809,
+                "transfer": 695
+              },
+              {
                 "path": "/assets/lume/core/registration.js",
                 "encoded": 194,
                 "decoded": 418,
@@ -1403,12 +1414,6 @@
                 "encoded": 794,
                 "decoded": 2227,
                 "transfer": 1094
-              },
-              {
-                "path": "/assets/lume/jsx-runtime.js",
-                "encoded": 395,
-                "decoded": 809,
-                "transfer": 695
               },
               {
                 "path": "/assets/lume/core/jsx.js",
@@ -1439,25 +1444,25 @@
             ],
             "totals": {
               "count": 11,
-              "encoded": 8849,
-              "decoded": 27662,
-              "transfer": 12149
+              "encoded": 9166,
+              "decoded": 28603,
+              "transfer": 12466
             }
           },
           "warmInitial": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
+              "encoded": 715,
+              "decoded": 2073,
               "transfer": 0
             }
           },
@@ -1465,8 +1470,8 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               },
               {
@@ -1476,27 +1481,21 @@
                 "transfer": 0
               },
               {
-                "path": "/assets/lume-view.js",
-                "encoded": 301,
-                "decoded": 594,
-                "transfer": 0
-              },
-              {
                 "path": "/assets/lume/core/render.js",
                 "encoded": 1039,
                 "decoded": 3522,
                 "transfer": 0
               },
               {
-                "path": "/assets/controller.mjs",
-                "encoded": 962,
-                "decoded": 3125,
+                "path": "/assets/lume-view.js",
+                "encoded": 301,
+                "decoded": 594,
                 "transfer": 0
               },
               {
-                "path": "/assets/lume/jsx-runtime.js",
-                "encoded": 395,
-                "decoded": 809,
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
                 "transfer": 0
               },
               {
@@ -1515,6 +1514,12 @@
                 "path": "/assets/lume/core/async.js",
                 "encoded": 794,
                 "decoded": 2227,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/jsx-runtime.js",
+                "encoded": 395,
+                "decoded": 809,
                 "transfer": 0
               },
               {
@@ -1540,20 +1545,21 @@
             ],
             "totals": {
               "count": 11,
-              "encoded": 8849,
-              "decoded": 27662,
+              "encoded": 9166,
+              "decoded": 28603,
               "transfer": 0
             }
           },
           "sharedModuleSHA256": "8a4d04ba669c9e76797cb929bf568d925ae579c38abedbb2ed53ae588b824bba",
-          "coldOpenMs": 184.3,
-          "filterMs": 112.6,
-          "warmOpenMs": 138.3,
+          "coldOpenMs": 162.2,
+          "filterMs": 108.3,
+          "warmOpenMs": 167.7,
           "closeEvents": [
             "request",
             "disconnect"
           ],
           "warmNetworkAssetRequests": 0,
+          "rapidCloseReopen": true,
           "passed": true
         },
         "json": {
@@ -1561,26 +1567,26 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
-              "transfer": 698
+              "encoded": 715,
+              "decoded": 2073,
+              "transfer": 1015
             }
           },
           "cold": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/json-dom.mjs",
@@ -1605,18 +1611,18 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 1740,
-              "decoded": 5231,
-              "transfer": 2640
+              "encoded": 2057,
+              "decoded": 6172,
+              "transfer": 2957
             }
           },
           "afterFilter": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/json-dom.mjs",
@@ -1647,25 +1653,25 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 1740,
-              "decoded": 5231,
-              "transfer": 2640
+              "encoded": 2057,
+              "decoded": 6172,
+              "transfer": 2957
             }
           },
           "warmInitial": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
+              "encoded": 715,
+              "decoded": 2073,
               "transfer": 0
             }
           },
@@ -1673,8 +1679,8 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               },
               {
@@ -1700,20 +1706,21 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 1740,
-              "decoded": 5231,
+              "encoded": 2057,
+              "decoded": 6172,
               "transfer": 0
             }
           },
           "sharedModuleSHA256": null,
-          "coldOpenMs": 204.1,
-          "filterMs": 96.5,
-          "warmOpenMs": 118.1,
+          "coldOpenMs": 113.3,
+          "filterMs": 102.5,
+          "warmOpenMs": 121.9,
           "closeEvents": [
             "request",
             "disconnect"
           ],
           "warmNetworkAssetRequests": 0,
+          "rapidCloseReopen": true,
           "passed": true
         },
         "fragment": {
@@ -1721,26 +1728,26 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
-              "transfer": 698
+              "encoded": 715,
+              "decoded": 2073,
+              "transfer": 1015
             }
           },
           "cold": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/fragment.mjs",
@@ -1765,18 +1772,18 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 1624,
-              "decoded": 4903,
-              "transfer": 2524
+              "encoded": 1941,
+              "decoded": 5844,
+              "transfer": 2841
             }
           },
           "afterFilter": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/fragment.mjs",
@@ -1807,25 +1814,25 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 1624,
-              "decoded": 4903,
-              "transfer": 2524
+              "encoded": 1941,
+              "decoded": 5844,
+              "transfer": 2841
             }
           },
           "warmInitial": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
+              "encoded": 715,
+              "decoded": 2073,
               "transfer": 0
             }
           },
@@ -1833,8 +1840,8 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               },
               {
@@ -1860,20 +1867,21 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 1624,
-              "decoded": 4903,
+              "encoded": 1941,
+              "decoded": 5844,
               "transfer": 0
             }
           },
           "sharedModuleSHA256": null,
-          "coldOpenMs": 138.9,
-          "filterMs": 99.5,
-          "warmOpenMs": 144.7,
+          "coldOpenMs": 122.5,
+          "filterMs": 102.2,
+          "warmOpenMs": 132.1,
           "closeEvents": [
             "request",
             "disconnect"
           ],
           "warmNetworkAssetRequests": 0,
+          "rapidCloseReopen": true,
           "passed": true
         },
         "jar": {
@@ -1881,26 +1889,26 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
-              "transfer": 698
+              "encoded": 715,
+              "decoded": 2073,
+              "transfer": 1015
             }
           },
           "cold": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/jar.mjs",
@@ -1939,10 +1947,10 @@
                 "transfer": 733
               },
               {
-                "path": "/assets/jar/render/jsx-to-stream.js",
-                "encoded": 641,
-                "decoded": 1922,
-                "transfer": 941
+                "path": "/assets/jar/jsx/jsx-runtime.js",
+                "encoded": 998,
+                "decoded": 2822,
+                "transfer": 1298
               },
               {
                 "path": "/assets/jar/render/escape-entities.js",
@@ -1951,10 +1959,10 @@
                 "transfer": 1445
               },
               {
-                "path": "/assets/jar/jsx/jsx-runtime.js",
-                "encoded": 998,
-                "decoded": 2822,
-                "transfer": 1298
+                "path": "/assets/jar/render/jsx-to-stream.js",
+                "encoded": 641,
+                "decoded": 1922,
+                "transfer": 941
               },
               {
                 "path": "/assets/jar/render/jsx-to-string.js",
@@ -1967,6 +1975,12 @@
                 "encoded": 131,
                 "decoded": 205,
                 "transfer": 431
+              },
+              {
+                "path": "/assets/jar/utils/handle-rejection.js",
+                "encoded": 1024,
+                "decoded": 2902,
+                "transfer": 1324
               },
               {
                 "path": "/assets/jar/utils/is-promise.js",
@@ -1985,12 +1999,6 @@
                 "encoded": 3434,
                 "decoded": 12416,
                 "transfer": 3734
-              },
-              {
-                "path": "/assets/jar/utils/handle-rejection.js",
-                "encoded": 1024,
-                "decoded": 2902,
-                "transfer": 1324
               },
               {
                 "path": "/assets/jar/utils/create-name-validator.js",
@@ -2021,18 +2029,18 @@
             ],
             "totals": {
               "count": 19,
-              "encoded": 12956,
-              "decoded": 38176,
-              "transfer": 18656
+              "encoded": 13273,
+              "decoded": 39117,
+              "transfer": 18973
             }
           },
           "afterFilter": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/jar.mjs",
@@ -2071,10 +2079,10 @@
                 "transfer": 733
               },
               {
-                "path": "/assets/jar/render/jsx-to-stream.js",
-                "encoded": 641,
-                "decoded": 1922,
-                "transfer": 941
+                "path": "/assets/jar/jsx/jsx-runtime.js",
+                "encoded": 998,
+                "decoded": 2822,
+                "transfer": 1298
               },
               {
                 "path": "/assets/jar/render/escape-entities.js",
@@ -2083,10 +2091,10 @@
                 "transfer": 1445
               },
               {
-                "path": "/assets/jar/jsx/jsx-runtime.js",
-                "encoded": 998,
-                "decoded": 2822,
-                "transfer": 1298
+                "path": "/assets/jar/render/jsx-to-stream.js",
+                "encoded": 641,
+                "decoded": 1922,
+                "transfer": 941
               },
               {
                 "path": "/assets/jar/render/jsx-to-string.js",
@@ -2099,6 +2107,12 @@
                 "encoded": 131,
                 "decoded": 205,
                 "transfer": 431
+              },
+              {
+                "path": "/assets/jar/utils/handle-rejection.js",
+                "encoded": 1024,
+                "decoded": 2902,
+                "transfer": 1324
               },
               {
                 "path": "/assets/jar/utils/is-promise.js",
@@ -2117,12 +2131,6 @@
                 "encoded": 3434,
                 "decoded": 12416,
                 "transfer": 3734
-              },
-              {
-                "path": "/assets/jar/utils/handle-rejection.js",
-                "encoded": 1024,
-                "decoded": 2902,
-                "transfer": 1324
               },
               {
                 "path": "/assets/jar/utils/create-name-validator.js",
@@ -2159,25 +2167,25 @@
             ],
             "totals": {
               "count": 19,
-              "encoded": 12956,
-              "decoded": 38176,
-              "transfer": 18656
+              "encoded": 13273,
+              "decoded": 39117,
+              "transfer": 18973
             }
           },
           "warmInitial": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
+              "encoded": 715,
+              "decoded": 2073,
               "transfer": 0
             }
           },
@@ -2185,8 +2193,8 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               },
               {
@@ -2308,20 +2316,21 @@
             ],
             "totals": {
               "count": 19,
-              "encoded": 12956,
-              "decoded": 38176,
+              "encoded": 13273,
+              "decoded": 39117,
               "transfer": 0
             }
           },
           "sharedModuleSHA256": "4e825b0af92888682db1a8d05293f1b3404b9d818cbd5a323594edbbfdd872af",
-          "coldOpenMs": 153.7,
-          "filterMs": 94.5,
-          "warmOpenMs": 167.1,
+          "coldOpenMs": 145.2,
+          "filterMs": 104.5,
+          "warmOpenMs": 186.1,
           "closeEvents": [
             "request",
             "disconnect"
           ],
           "warmNetworkAssetRequests": 0,
+          "rapidCloseReopen": true,
           "passed": true
         },
         "htmx": {
@@ -2329,26 +2338,26 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
-              "transfer": 698
+              "encoded": 715,
+              "decoded": 2073,
+              "transfer": 1015
             }
           },
           "cold": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/htmx.mjs",
@@ -2373,18 +2382,18 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 33092,
-              "decoded": 174775,
-              "transfer": 33992
+              "encoded": 33409,
+              "decoded": 175716,
+              "transfer": 34309
             }
           },
           "afterFilter": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
-                "transfer": 698
+                "encoded": 715,
+                "decoded": 2073,
+                "transfer": 1015
               },
               {
                 "path": "/assets/htmx.mjs",
@@ -2415,25 +2424,25 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 33092,
-              "decoded": 174775,
-              "transfer": 33992
+              "encoded": 33409,
+              "decoded": 175716,
+              "transfer": 34309
             }
           },
           "warmInitial": {
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               }
             ],
             "data": [],
             "totals": {
               "count": 1,
-              "encoded": 398,
-              "decoded": 1132,
+              "encoded": 715,
+              "decoded": 2073,
               "transfer": 0
             }
           },
@@ -2441,8 +2450,8 @@
             "entries": [
               {
                 "path": "/assets/loader.mjs",
-                "encoded": 398,
-                "decoded": 1132,
+                "encoded": 715,
+                "decoded": 2073,
                 "transfer": 0
               },
               {
@@ -2468,20 +2477,21 @@
             ],
             "totals": {
               "count": 3,
-              "encoded": 33092,
-              "decoded": 174775,
+              "encoded": 33409,
+              "decoded": 175716,
               "transfer": 0
             }
           },
           "sharedModuleSHA256": null,
-          "coldOpenMs": 138,
-          "filterMs": 98.5,
-          "warmOpenMs": 156.9,
+          "coldOpenMs": 136.9,
+          "filterMs": 121.1,
+          "warmOpenMs": 250.2,
           "closeEvents": [
             "request",
             "disconnect"
           ],
           "warmNetworkAssetRequests": 0,
+          "rapidCloseReopen": true,
           "passed": true
         }
       }
