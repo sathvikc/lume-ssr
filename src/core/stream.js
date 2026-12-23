@@ -44,7 +44,7 @@ export function Suspense({ fallback = '', children = [], onError } = {}) {
 
     // Observe failure now, even if the shell is still waiting or throws.
     // Defer the user's error handler until the shell has been sent.
-    const result = content.then(html => ({ html }), error => ({ error }));
+    const result = content.then(success, failure);
     const fallbackHtml = renderChildren([fallback]);
     if (fallbackHtml instanceof Promise) {
         // Invalid work cannot be sent. The synchronous contract error wins.
@@ -53,20 +53,20 @@ export function Suspense({ fallback = '', children = [], onError } = {}) {
     }
 
     const id = activeBoundaries.length;
-    activeBoundaries.push({ id, result, onError, children: markers(fallbackHtml) });
+    activeBoundaries.push({ id, result, onError, fallbackLength: fallbackHtml.length });
     return new SafeString(
         `<div data-lume-boundary="${id}" style="display:contents">${fallbackHtml}</div>`
     );
 }
 
-// Only send a result once the output containing its marker has been sent.
-// These names and this exact markup are reserved for one stream per document.
-function markers(html) {
-    const ids = [];
-    for (const match of html.matchAll(/<div data-lume-boundary="([0-9]+)" style="display:contents">/g)) {
-        ids.push(Number(match[1]));
-    }
-    return ids;
+// Module-level handlers avoid retaining the render scope (including onError
+// and signal) through an application promise that may never settle.
+function success(html) {
+    return { html };
+}
+
+function failure(error) {
+    return { error };
 }
 
 const SWAP_SCRIPT =
@@ -183,24 +183,35 @@ function streamOutput(root, boundaries, signal) {
         subscribe(promise, item.subscription);
     }
 
-    function activate(ids) {
-        for (const id of ids) {
+    // Scan emitted HTML once for our exact reserved markers. Only visible
+    // boundaries count toward completion. Track direct fallback descendants
+    // by string offsets so a nested chain needs one record per marker.
+    function activate(html, owner) {
+        if (!boundaries.length) return;
+        const stack = [];
+        for (const match of html.matchAll(/<div data-lume-boundary="([0-9]+)" style="display:contents">/g)) {
+            const id = Number(match[1]);
             const item = boundaries[id];
-            if (!item?.result) continue;
+            if (!item) continue;
+            boundaries[id] = null;
+            while (stack.length && stack.at(-1).end <= match.index) stack.pop();
+            const parent = stack.at(-1) ?? owner;
+            if (parent !== shell) parent.children.push(item);
+            item.children = [];
+            item.end = match.index + match[0].length + item.fallbackLength;
+            stack.push(item);
             watch(item, item.result);
             item.result = null;
         }
     }
 
-    // Replacing a fallback also removes any live markers inside it, including
-    // descendants introduced by an earlier replacement of a fallback child.
-    function discard(ids) {
-        for (const id of ids) {
-            const item = boundaries[id];
-            if (!item?.subscription) continue;
-            boundaries[id] = null;
+    // Replacement also retires any markers installed by earlier swaps
+    // inside this fallback. Avoid recursion for deep fallback chains.
+    function discard(children) {
+        while (children.length) {
+            const item = children.pop();
             detach(item);
-            discard(item.children);
+            for (const child of item.children) children.push(child);
         }
     }
 
@@ -220,18 +231,14 @@ function streamOutput(root, boundaries, signal) {
                     html = renderChildren([onError(result.error)]);
                     if (html instanceof Promise) {
                         // Don't block ready siblings behind an async replacement.
-                        if (controller) watch(item, html.then(html => ({ html })));
+                        if (controller) watch(item, html.then(success));
                         else observeUnused(html);
                         continue;
                     }
                     if (!controller) return; // A handler can abort synchronously.
                 }
-                const ids = boundaries.length ? markers(html) : [];
-                if (item !== shell) {
-                    discard(item.children);
-                    item.children = ids;
-                }
-                activate(ids);
+                if (item !== shell) discard(item.children);
+                activate(html, item);
                 demand = false;
                 controller.enqueue(encoder.encode(item === shell
                     ? html + (pending.size ? SWAP_SCRIPT : '')
@@ -251,7 +258,7 @@ function streamOutput(root, boundaries, signal) {
         start(output) {
             controller = output;
             try {
-                watch(shell, Promise.resolve(renderToString(root)).then(html => ({ html })));
+                watch(shell, Promise.resolve(renderToString(root)).then(success));
                 root = null;
                 if (signal?.aborted) abort();
                 else signal?.addEventListener('abort', abort, { once: true });
@@ -261,7 +268,9 @@ function streamOutput(root, boundaries, signal) {
         },
         pull() {
             demand = true;
-            flush();
+            // read() can synchronously pull during another component's
+            // registration window. A recovery belongs to neither window.
+            evaluate(null, flush);
         },
         cancel: stop
     }, { highWaterMark: 0 });

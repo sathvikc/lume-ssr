@@ -456,3 +456,39 @@ test('discarded boundaries do not add scripts or keep a sync page open', () => o
     discarded.reject('unused');
     assert.deepEqual(chunks, ['<p>ok</p>']);
 }));
+
+test('reading A synchronously inside B cannot register A recovery on B', async () => {
+    const a = renderToStream(() => h(Suspense, {
+        onError: () => h(Suspense, { fallback: 'A wait' }, Promise.resolve('A done'))
+    }, Promise.reject('A'))).getReader();
+    await a.read();
+    await turn();
+    let recovery;
+    const b = renderToStream(() => {
+        recovery = readText(a);
+        return h(Suspense, { fallback: 'B wait' }, Promise.resolve('B done'));
+    }).getReader();
+    assert.match(await recovery, />A done<\/template>/);
+    assert.ok((await a.read()).done);
+    assert.match(await readText(b), /data-lume-boundary="0".*>B wait<\/div>/);
+    assert.match(await readText(b), />B done<\/template>/);
+    assert.ok((await b.read()).done);
+});
+
+test('retiring nested fallbacks leaves adjacent markers live', () => observeStream(async () => {
+    const abandoned = deferred(), adjacent = deferred();
+    const reader = renderToStream(() => {
+        let fallback = 'wait';
+        for (let i = 0; i < 800; i++) fallback = h(Suspense, { fallback }, abandoned.promise);
+        return [
+            h(Suspense, { fallback: ['🪴', fallback] }, Promise.resolve('replaced')),
+            h(Suspense, { fallback: 'adjacent' }, adjacent.promise)
+        ];
+    }).getReader();
+    assert.match(await readText(reader), /adjacent/);
+    assert.match(await readText(reader), /replaced/);
+    abandoned.reject('unused');
+    adjacent.resolve('still live');
+    assert.match(await readText(reader), /still live/);
+    await reader.closed;
+}));
