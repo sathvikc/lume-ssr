@@ -55,8 +55,9 @@ The Markdown conversion uses
 HTML is disabled. The sanitizer prefixes heading IDs with `user-content-`
 to avoid collisions with DOM names; the build rewrites fragment links to
 these IDs. It accepts local Markdown filenames and known assets, plus
-explicit HTTP(S) or mail links. It rejects broken local links, missing
-anchors, unsafe schemes, protocol-relative URLs, and external images.
+absolute HTTP(S) URLs with a lowercase scheme and a host (such as `https://example.com/`) or mail links. It rejects broken local links, missing
+anchors, unsafe schemes, ambiguous URLs such as `https:example.com`,
+protocol-relative URLs, and external images.
 External links are not fetched or checked for availability. The example
 assumes the CSS, SVG, manifest and template code are trusted; it is not a
 sandbox for uploaded assets, plugins or arbitrary untrusted code.

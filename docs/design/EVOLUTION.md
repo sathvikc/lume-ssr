@@ -1968,3 +1968,9 @@ escaping. No comparative performance claim is made. Stop expanding SSR
 until the next adopter need appears. Lume Docs can use this recipe as a
 starting point, not as its entire design or a new SSR API. No tag or
 publication.
+
+Independent review caught ambiguous HTTP links such as `https:example.invalid`
+that browsers can resolve relative to an HTTPS page. Require a full HTTP(S)
+URL with authority, parse it without a base, and verify malformed and
+entity-encoded cases. This is a recipe link-validation correction, not a
+renderer defect or an observed XSS exploit.

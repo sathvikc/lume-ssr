@@ -31,6 +31,14 @@ for (const invalid of [
     '[unsafe](javascript:alert%281%29)',
     '[unsafe](data:text/html;base64,AAAA)',
     '[unsafe](//evil.example.invalid/)',
+    '[ambiguous](https:example.invalid)',
+    '[ambiguous](http:example.invalid)',
+    '[ambiguous](https:/example.invalid)',
+    '[ambiguous](https:///example.invalid)',
+    '[ambiguous](https:%2f%2fexample.invalid)',
+    '[entity encoded](https&#58;example.invalid)',
+    '[invalid host](https://%2fexample.invalid)',
+    '[missing host](https://?q=1)',
     '![remote](https://evil.example.invalid/pixel.png)',
     '[bad encoding](guide%2fsetup.md)'
 ]) {
@@ -38,6 +46,12 @@ for (const invalid of [
         source === '/index.md' ? invalid : read(source)
     }), /Broken or unsafe URL/, invalid);
 }
+const external = await prepareSite({ read: async source => source === '/index.md'
+    ? '[external](https://example.invalid/path?q=1#section) [mail](mailto:person@example.invalid)'
+    : '## Safe' });
+assert.match(external[0].html, /href="https:\/\/example.invalid\/path\?q=1#section"/);
+assert.match(external[0].html, /href="mailto:person@example.invalid"/);
+
 await assert.rejects(prepareSite({ base: '/project/../bad' }), /Base must/);
 
 const injected = await prepareSite({ read: async source => source === '/index.md'

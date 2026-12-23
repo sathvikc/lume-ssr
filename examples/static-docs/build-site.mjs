@@ -48,12 +48,19 @@ export async function prepareSite({ base = '/', read = source => readFile(here +
         // The sanitizer removes unsafe URL attributes; a missing URL is
         // an authoring error here. Do not silently publish a broken link.
         if (typeof value !== 'string' || !value || /[\\\u0000-\u0020]/.test(value) || value.startsWith('//')) fail();
-        let url;
-        try { url = new URL(value, origin + page.source); } catch { fail(); }
+        // A scheme alone is not an absolute HTTP URL: browsers resolve
+        // https:foo against an HTTPS page. Require an explicit authority.
         if (/^[a-z][a-z\d+.-]*:/i.test(value)) {
-            if (!image && ['https:', 'http:', 'mailto:'].includes(url.protocol)) return value;
+            if (image) fail();
+            let absolute;
+            try { absolute = new URL(value); } catch { fail(); }
+            if (/^https?:\/\/[^/?#]/i.test(value) &&
+                ['https:', 'http:'].includes(absolute.protocol) && absolute.hostname) return absolute.href;
+            if (absolute.protocol === 'mailto:') return absolute.href;
             fail();
         }
+        let url;
+        try { url = new URL(value, origin + page.source); } catch { fail(); }
         if (url.origin !== origin || url.search || /%2f|%5c/i.test(url.pathname)) fail();
         let source, fragment;
         try {
