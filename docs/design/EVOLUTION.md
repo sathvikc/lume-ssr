@@ -212,22 +212,169 @@ historical release. Install a local tarball for this work.
   rejection probes on this tarball passed on all four versions with zero
   unhandled rejections. No Deno, Bun or edge runtime was exercised.
 
+## Stream lifecycle milestone · 2026-12-23
+
+Started at verified remote `ae927ef1d97a59555fbb9b94051a2372eda76582`.
+Its 112 tests passed on Node 24. All six new cases in **c09cd98** failed
+against that source. They counted controller calls even when the stream
+would reject the write. The source wrote after cancel, ran abandoned error
+handlers, queued all 65 chunks without reads, let a nested buffered function
+register in the outer stream and sent a child whose parent had failed.
+
+### Decisions and tradeoffs
+
+1. **Demand controls output.** The previous async start callback wrote
+   through backpressure. The [Streams pull algorithm](https://streams.spec.whatwg.org/#readable-stream-default-controller-should-call-pull)
+   permits a pull for a pending read at a zero high water mark. **78eed04**
+   records demand in pull and satisfies it with at most one UTF-8 chunk.
+   No polling or Promise.race loop over pending tasks. A positive high water
+   mark would prefetch replacements and run error handlers before the next
+   read. A simple desiredSize check at zero would miss actual read requests.
+   Recovery and logging now wait for demand. Consume or cancel the body.
+2. **Keep eager evaluation.** Collect results once, in settlement order for
+   active siblings. Observe rejection immediately, including behind a blocked
+   shell. Each activation subscribes once. If a recovery returns a promise,
+   keep the read available to ready siblings. Serializing recoveries would let
+   one unresolved handler stall the rest. One read started 100 of 100 ready
+   async recoveries in a probe. Bound application concurrency separately.
+   Ready strings and dormant registrations, even unused ones, can remain
+   until termination. Output size and application memory have no fixed cap.
+   Switching to lazy components would change the composition model.
+3. **Separate consumer cancellation from request abort.** Follow the
+   [underlying source contract](https://streams.spec.whatwg.org/#underlying-source-api)
+   and [DOM signal reason](https://dom.spec.whatwg.org/#interface-abortsignal).
+   Reader or unlocked body cancellation closes quietly. Abort errors reads
+   with the supplied reason, including null. An already aborted request
+   skips calling the function. A new optional third options argument and
+   htmlResponse init.signal keep request control out of user props. Passing
+   the same signal to application work remains explicit. Fetch accepts a
+   [stream body](https://fetch.spec.whatwg.org/#concept-bodyinit-extract).
+   If Response construction throws, cancel that unused stream. Releasing a
+   lock alone can leave a pull outstanding. A server must forward disconnects.
+4. **One terminal cleanup path.** On cancel, abort, failure or completion,
+   detach subscriptions, release results and remove the signal listener.
+   Preserve synchronous component throws and reject the stream for root
+   rejection or failed recovery. An unhandled boundary failure still logs
+   and leaves the visible fallback. A new HTTP status after flush is impossible.
+5. **Gate nested swaps on emitted markers.** A completed child previously
+   traveled before its marker and could go unused or keep the stream open
+   forever after parent failure. Track the exact reserved marker in emitted
+   strings. A hidden descendant never becomes active. Retire descendants
+   when replacing a live fallback. This changes nested wire order and removes
+   the browser retry loop. The previous browser test explicitly waited for
+   the child chunk before releasing the parent. Release application tasks
+   independently. Scanning serialized output costs a pass on progressive
+   output but preserves eager strings without a tree or a second renderer.
+   This private wire convention relies on literal string matching. Keep each marker
+   intact, unique and in a valid context. Reserve its names in trusted markup.
+6. **Isolate synchronous registration.** Reuse the existing stack discipline,
+   clearing it around a nested buffered function and reentrant pulls. No
+   request locals, global plugin mutation or Node async context. Props and
+   closures carry request data. An already evaluated JSX value can register
+   before the buffered call. Pass a function to own that evaluation.
+
+### Independent review
+
+One Astra High reviewer challenged **78eed04** in a separate scratch copy.
+Both issues below reproduced on the working copy. **d5457b5** fixes them.
+
+- Reading A synchronously inside B let A's onError register a new marker
+  on B. B started at 1 and A's replacement was a stuck fallback. Clear the
+  registration window for pull even though ordinary promise reactions run
+  after the synchronous stack. See the reentrant read in test/stream.test.js.
+- Never-settling application promises retained signals and handler captures
+  after cancellation through inline mapping closures. Use module-level
+  mappers and detachable subscriptions. The optional V8 probe in
+  scripts/check-retention.mjs kept the application promise rooted. After ten
+  forced collections the original retained the root signal, recovery signal
+  and handler data. The fix released all three on all four Node versions.
+  GC observations are diagnostics, not a guarantee about collection timing.
+- The review also identified quadratic storage of fallback descendants.
+  Repeatedly wrap a pending boundary in a new fallback 800 times, then read
+  the shell before consuming its ready outer replacement. Node 24 heap growth after
+  forced GC fell from about 3,916 to 873 KiB on this machine. Record direct
+  children by matching offsets against generated fallback lengths in a
+  single scan, then retire them iteratively. A regression test checks that a
+  neighboring boundary still completes, including a non-BMP character.
+
+### Verified milestone · 0.1.0-alpha.2
+
+The lifecycle and isolation contract is the reason for this increment.
+The registry still listed only 0.0.0 and 1.0.0 before versioning. Keep this
+prerelease unpublished and untagged. Acceptance requires all of the following.
+
+- `node --unhandled-rejections=strict --test` passed **128/128 each**, no
+  skips, on 18.20.8, 20.20.2, 22.24.0 and 24.22.3. Require no late writes,
+  abandoned recovery, logs or unhandled rejections on the controlled
+  cancellation paths. Check nested, concurrent and reentrant renders,
+  active sibling ordering, failed ancestors and listener cleanup.
+- [Slow-reader probe](../../bench/README.md#slow-reader) on the baseline
+  attempted 257 writes totaling 16,811,477 bytes before any read. With
+  **8fd3523** the four engines all recorded zero writes before demand,
+  1 (15,733 bytes) after the shell and 9 (540,557 bytes) after eight more
+  reads. This counts source writes. Clients and intermediaries can buffer.
+- Run `node scripts/check-stream.mjs /path/to/playwright-core/index.mjs /path/to/chromium`.
+  Playwright Core 1.56.1 and Chromium 156.0.8078.79 parsed a loopback HTTP
+  response while tasks were pending. Saw live fallbacks, correct swaps in
+  both completion orders, parent recovery without waiting for an unreachable
+  child and a page disconnect forwarded to reader.cancel(). No proxy, other
+  browser or non-Node server runtime was tested.
+- The same check reproduced visible fallback with two inert templates under
+  disabled scripts or [CSP](https://www.w3.org/TR/CSP3/#directive-script-src)
+  script-src 'none'. With a div inside tbody, HTML
+  [foster parenting](https://html.spec.whatwg.org/multipage/parsing.html#foster-parent)
+  moved the marker before the table and the final row appeared outside it.
+  These are characterized limitations. Use fully resolved output today.
+- On Node 24, strict declarations with TypeScript 5.9.3, legacy async checks,
+  example build and standalone example passed. Run
+  `node scripts/check-package.mjs /path/to/tsc /path/to/node18 /path/to/node20 /path/to/node22`
+  on Node 24. The offline consumer installed only lume-ssr. All six exports,
+  cancellation, escaping, signal propagation and isolation passed on each
+  engine. Strict production and development TSX ran on Node 24. The tarball
+  contained 17 files, 14,861 bytes packed and 45,973 unpacked.
+- Preserve immediate SafeString rendering and equivalent 17,757-byte
+  benchmark output. **9c634ed** passes arguments directly to the scoped
+  evaluator. The earlier closure forced V8 to allocate a function context
+  even for a SafeString. Check with Node 24 `--print-bytecode
+  --print-bytecode-filter=renderToString`. Five million repeated calls on a
+  prebuilt element warmed to roughly 3–6 ns per call in separate processes
+  for both the baseline and final code, down from 11–14 ns for the closure.
+- The final five-renderer production check passed at 6,650 Lume pages/s.
+  Ten paired samples against ae927ef measured 6,732 vs 6,038.5 median
+  pages/s. With versions reversed, baseline vs final was 6,418.5 vs 6,085.5.
+  Investigated with the same bench/index.js page, 5,000 interleaved warmups,
+  50 alternating pairs of 500 pages, summing wall and process.cpuUsage time.
+  Baseline vs final was 6,374 vs 6,903 pages/s (CPU 6,343 vs 6,823).
+  Reversing import and warmup order yielded 6,678 vs 6,169 (CPU 6,596 vs
+  6,151). The direction flipped with order. The page builder and element
+  hot path are unchanged. These results leave some uncertainty about
+  throughput on dedicated hardware. No speed claim.
+
 ### Resume here
 
-Fetch the existing `evolution/standalone-ssr` head and verify its SHA and
-clean status. Keep follow-up checkpoints on this branch. No PRs, tags,
-publication or deployment. Recheck the registry before a new milestone.
-Update this log and CHANGELOG only for verified work.
+Fetch the existing `evolution/standalone-ssr` head, verify its SHA, history
+and clean status. Keep all work on this branch. No PRs, tags, publication or
+deployment. Recheck the registry before another 0.x prerelease. Require a
+verified consumer milestone for each increment.
 
-1. **Cancellation and request isolation.** Start in test/stream.test.js with
-   controlled promises. Cancel a reader before shell, after shell and during
-   a rejected boundary. Release each pending task and assert no late enqueue,
-   logging for abandoned work or unhandled rejection. Interleave two streams
-   plus a nested render and prove markers, props and errors stay local.
-   The current eager stream has no cancellation hook or backpressure policy.
-2. **Progressive rendering constraints.** Test disabled scripts, strict CSP,
-   failed parents, marker collisions and restricted HTML contexts with parsed
-   DOM fixtures. Compare fully buffered behavior and nonce support before
-   changing the public API. Keep request values out of global plugins.
-3. **Runtime parity.** Run the packed example and Fetch response assertions
-   on a non-Node runtime. Keep development tools outside the runtime package.
+1. **Make the inventory page reliable under real HTML and script policies.**
+   Start with the HTTP fixtures in scripts/check-stream.mjs and the packed
+   inventory example. Compare the current buffered function path against
+   progressive output in ordinary flow and tbody, tr, select and SVG. Exercise
+   disabled JS, strict CSP, duplicate or colliding markers and a failed parent.
+   Inspect live and final DOM, visible data and leftover templates. Confirm
+   that a user can stream the rest of a page while buffering a restricted
+   subtree. Document when to choose each path. Only consider an alternative
+   marker or a request-scoped nonce if the consumer demonstrates a gap.
+   Test correct and wrong nonces on every generated script in concurrent
+   requests if proposing nonce support. Never use global request state.
+2. **Definition of done.** The supported paths put escaped inventory rows in
+   the correct parent and order, resolve without stuck fallbacks or stray
+   templates and require no scripts on the default path. Explicitly direct
+   unsupported cases to a tested buffered recipe. Keep the four Node suites,
+   retention and pressure probes, live browser cases, clean tarball ESM and
+   TSX, strict declarations, examples, benchmark parity and independent review
+   green. Record evidence and any compatibility change here and in CHANGELOG.
+3. **Then test runtime portability.** Run the packed consumer on a non-Node
+   runtime including body cancellation, abort reasons and error recovery
+   under a slow reader. Keep runtime dependencies at zero.

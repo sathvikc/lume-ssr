@@ -84,6 +84,12 @@ Opting into out-of-order `Suspense` adds inline scripts and a temporary
 contexts like table rows, or when content must appear without JavaScript.
 Element plugins are global and cannot add nonces to generated swap scripts.
 
+Pass a request signal as `htmlResponse(Page, { props, signal: req.signal })`
+or `renderToStream(Page, props, { signal: req.signal })`. Abort errors the
+body. Cancelling a reader stops output quietly. Pass a signal separately to
+fetches or other cancellable work. Reads limit output buffering, while
+components still start eagerly. See [stream lifecycle](docs/api-reference.md#stream-lifecycle).
+
 - [API reference](docs/api-reference.md) and [security boundaries](SECURITY.md)
 - [Element plugins and server integrations](docs/extending.md)
 - [Optional client behavior](docs/client-hydration.md)

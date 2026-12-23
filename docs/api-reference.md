@@ -88,7 +88,7 @@ same applies to `renderToStream` and `htmlResponse`. Use
 - `props`: Props object (optional, used when `component` is a function).
 - **Returns**: `string` (if sync) or `Promise<string>` (if async) — just `await` it.
 
-## `renderToStream(component, props)`
+## `renderToStream(component, props?, options?)`
 
 Renders to a web-standard `ReadableStream<Uint8Array>` — works with
 `new Response(stream)` (Workers, Deno, Bun) and `Readable.fromWeb(stream)`
@@ -126,17 +126,58 @@ script).
   `await`, they resolve in place. The shell waits for all work outside boundaries.
 - Inline swap scripts bypass element plugins. A temporary div must be valid
   in its parent. Under strict CSP or inside rows, prefer `renderToString`.
-  Reader cancellation does not stop application work.
 - Reserve `data-lume-boundary`, `data-lume-chunk` and `window.$lume`
-  for the renderer. Use one progressive stream per document. A nested chunk
-  that arrives early waits in an inert template until its marker appears.
-  If the parent fails, an unused template may remain in the document.
+  for the renderer. Use one progressive stream per document. Insert each
+  marker once, unchanged. A nested result waits until its marker is sent.
+  A failed parent can therefore finish without waiting for hidden children.
+  Swapping a fallback also retires any boundaries still active inside it.
+- To buffer a subtree inside a stream, call `renderToString(() => <Panel />)`.
+  An already evaluated `<Panel />` may have registered on the outer stream.
+  Remember that the returned string is serialized HTML.
+
+### Stream lifecycle
+
+`options.signal` accepts an AbortSignal. The same option goes directly on
+`htmlResponse` init. The renderer never adds props to the component.
+
+```js
+export function handle(req) {
+    const { signal } = req;
+    return htmlResponse(Stock, { signal, props: { signal } });
+}
+
+async function Stock({ signal }) {
+    const response = await fetch('https://example.org/stock', { signal });
+    return h('p', null, await response.text());
+}
+```
+
+- **Start and failure.** The component function runs immediately. A synchronous
+  throw there still throws to the caller. A rejected root or a throwing or
+  rejected boundary recovery errors the body. Already sent headers and bytes
+  cannot be recalled. Buffer first if HTTP status depends on success.
+- **Stop.** A pre-aborted signal skips the component function. Abort errors
+  outstanding and future reads with `signal.reason`. Use `await reader.cancel()`
+  to close quietly, or `await response.body.cancel()` on an unlocked body.
+  Releasing a lock leaves the stream live. Arrange for your server adapter
+  to forward disconnects. Reader cancellation cannot abort a caller's signal.
+  Already started promises, components and async handlers can keep running.
+- **Demand.** Read to completion or cancel. The source waits for a read before
+  encoding each chunk, invoking recovery or logging a visible boundary error.
+  One read can start several async recoveries so a slow one cannot block
+  siblings. Eager component work and resolved strings can still take space
+  proportional to the whole render. There is no byte or concurrency limit.
+  Adapters, tees and clients may buffer further.
+- **Isolation.** Pass request data as props or closures. Register stateless
+  plugins at startup. Nested streams start their own marker sequence. Calling
+  the buffered renderer with a function suspends registration for that call.
 
 ## `htmlResponse(component, init?)`
 
 Renders into a web-standard `Response` with `text/html; charset=utf-8`
 headers — one line on Workers, Deno, Bun, Hono. Streams Suspense boundaries
-automatically. `init` accepts everything `ResponseInit` does, plus `props`.
+automatically. `init` accepts everything `ResponseInit` does, plus `props`
+and [`signal`](#stream-lifecycle).
 
 ```javascript
 export default {

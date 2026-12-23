@@ -32,3 +32,22 @@ NODE_ENV=production node bench/index.js --compare "$base/src/index.js"
 This runs both versions in one process, alternating order across ten pairs.
 Each sample uses 500 warmups and 4,000 measured pages. The output check
 runs on each sample.
+
+## Slow reader
+
+Compare attempted writes and cumulative UTF-8 bytes with the first prerelease.
+Use the same runtime for both commands.
+
+```sh
+base=$(mktemp -d)
+git archive ae927ef src package.json | tar -x -C "$base"
+node bench/stream.mjs "$base/src/index.js"
+node bench/stream.mjs
+```
+
+All 256 eager results are ready before the first read. Each contains an index
+and 64 KiB of text. The script yields a turn between reads and cancels after
+the ninth. Expect 0, 1 and 9 writes on the demand-driven implementation.
+This measures the stream controller boundary. Application memory, retained
+strings and transport buffering are separate. For a V8-only cleanup probe,
+run `node --expose-gc scripts/check-retention.mjs`.

@@ -1,5 +1,26 @@
 # Changelog
 
+## 0.1.0-alpha.2 · 2026-12-23 · unpublished
+
+- Encode one chunk per pull. Cancel a reader or unlocked Response body to
+  abandon pending output and suppress later boundary recovery and logging.
+  Add optional `renderToStream(Page, props, { signal })` and
+  `htmlResponse(Page, { props, signal })`. Abort errors reads with its reason.
+- Isolate nested buffered functions, streams and reentrant reads. Release
+  signal listeners and pending output on completion, failure or cancellation.
+- Send nested swaps after their markers, skipping unreachable results and
+  retiring replaced fallback descendants. Siblings still stream independently.
+
+### Compatibility
+
+- Drain or cancel each body. Recovery and logging now wait for reader demand.
+  Previously a nested template could arrive before its marker. Consumers
+  must allow the parent to finish independently of that child chunk.
+- Eager work can continue after cancellation. Give cancellable operations
+  their own signal. Progressive swaps still require inline scripts and a
+  valid location for a div. See [stream lifecycle](docs/api-reference.md#stream-lifecycle)
+  and [decisions and checks](docs/design/EVOLUTION.md).
+
 ## 0.1.0-alpha.1 · 2026-12-23 · unpublished
 
 First standalone prerelease checkpoint from main at f21c1e9. The historical
