@@ -1,3 +1,4 @@
+import { isThenable, joinAsync } from './async.js';
 import { formatAttributes, isSelfClosing, escapeHtml, SafeString } from './utils.js';
 import { registeredPlugins, applyElementPlugins } from './plugins.js';
 
@@ -23,11 +24,10 @@ function formatChild(child) {
         return '';
     }
     if (Array.isArray(child)) {
-        let out = '';
-        for (let i = 0; i < child.length; i++) {
-            out += formatChild(child[i]);
-        }
-        return out;
+        return renderChildren(child);
+    }
+    if (isThenable(child)) {
+        return Promise.resolve(child).then(formatChild);
     }
     return escapeHtml(String(child));
 }
@@ -41,19 +41,11 @@ function formatChild(child) {
 export function renderChildren(children) {
     let out = '';
     for (let i = 0; i < children.length; i++) {
-        const c = children[i];
-        if (c instanceof Promise) {
-            // Switch to the async path for the remaining children
-            const done = out;
-            return Promise.all(children.slice(i)).then(resolved => {
-                let rest = done;
-                for (let j = 0; j < resolved.length; j++) {
-                    rest += formatChild(resolved[j]);
-                }
-                return rest;
-            });
+        const part = formatChild(children[i]);
+        if (typeof part !== 'string') {
+            return joinAsync(children, i, part, formatChild).then(rest => out + rest);
         }
-        out += formatChild(c);
+        out += part;
     }
     return out;
 }
@@ -67,9 +59,7 @@ export function renderChildren(children) {
  * @returns {SafeString|Promise<SafeString>} HTML string wrapped in SafeString
  */
 export function h(type, props, ...children) {
-    // Flatten only when an array child exists (e.g. items.map). Flattening is
-    // load-bearing for async: it hoists nested Promises to the top level
-    // where renderChildren can await them.
+    // Components and plugins receive flat children even before rendering.
     let flattenedChildren = children;
     for (let i = 0; i < flattenedChildren.length; i++) {
         if (Array.isArray(flattenedChildren[i])) {
@@ -97,7 +87,7 @@ export function h(type, props, ...children) {
             flattenedChildren = result.children;
         }
 
-        if (!VALID_TAG_NAME.test(type)) {
+        if (typeof type !== 'string' || !VALID_TAG_NAME.test(type)) {
             throw new Error(`Invalid tag name: ${JSON.stringify(type)}`);
         }
 
@@ -133,11 +123,7 @@ export function h(type, props, ...children) {
  * @returns {SafeString|Promise<SafeString>}
  */
 export function Fragment({ children } = {}) {
-    const list = (Array.isArray(children) ? children : [children])
-        .flat(Infinity)
-        .filter(c => c !== null && c !== undefined && c !== false && c !== true);
-
-    const content = renderChildren(list);
+    const content = renderChildren(Array.isArray(children) ? children : [children]);
     if (content instanceof Promise) {
         return content.then(c => new SafeString(c));
     }

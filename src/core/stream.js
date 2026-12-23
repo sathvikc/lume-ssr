@@ -38,18 +38,23 @@ export function Suspense({ fallback = '', children = [], onError } = {}) {
             c => new SafeString(c),
             err => {
                 if (!onError) throw err;
-                return Promise.resolve(renderToString(onError(err))).then(c => new SafeString(c));
+                return Promise.resolve(renderChildren([onError(err)])).then(c => new SafeString(c));
             }
         );
     }
 
+    // Observe failure now, even if the shell is still waiting or throws.
+    // Defer the user's error handler until the shell has been sent.
+    const result = content.then(html => ({ html }), error => ({ error }));
     const fallbackHtml = renderChildren([fallback]);
     if (fallbackHtml instanceof Promise) {
+        // Invalid work cannot be sent. The synchronous contract error wins.
+        fallbackHtml.catch(() => {});
         throw new Error('Suspense fallback must be synchronous');
     }
 
     const id = activeBoundaries.length;
-    activeBoundaries.push({ id, content, onError });
+    activeBoundaries.push({ id, result, onError });
     return new SafeString(
         `<div data-lume-boundary="${id}" style="display:contents">${fallbackHtml}</div>`
     );
@@ -63,23 +68,6 @@ const SWAP_SCRIPT =
     `p=document.querySelector('[data-lume-boundary="'+i+'"]');` +
     `if(t&&p)p.replaceWith(t.content);if(t)t.remove();};</script>`;
 
-/**
- * Render a component to a web-standard ReadableStream of UTF-8 bytes.
- * Works with `new Response(stream)` (Workers, Deno, Bun) and
- * `Readable.fromWeb(stream)` (Node).
- *
- * Pass a component FUNCTION (not an evaluated element) so Suspense
- * boundaries can register with this render:
- *
- *   const stream = renderToStream(() => <Page />);
- *
- * The shell (everything outside Suspense) is flushed first; each boundary's
- * content follows as it resolves.
- *
- * @param {function|any} component - Component function (or pre-rendered element)
- * @param {object} [props]
- * @returns {ReadableStream<Uint8Array>}
- */
 /**
  * Render a component into a web-standard Response with text/html headers.
  * One line on any web-standard server (Workers, Deno, Bun, Hono, ...):
@@ -101,6 +89,23 @@ export function htmlResponse(component, init = {}) {
     return new Response(renderToStream(component, props), { ...responseInit, headers });
 }
 
+/**
+ * Render a component to a web-standard ReadableStream of UTF-8 bytes.
+ * Works with `new Response(stream)` (Workers, Deno, Bun) and
+ * `Readable.fromWeb(stream)` (Node).
+ *
+ * Pass a component FUNCTION (not an evaluated element) so Suspense
+ * boundaries can register with this render:
+ *
+ *   const stream = renderToStream(() => <Page />);
+ *
+ * The shell (everything outside Suspense) is flushed first; each boundary's
+ * content follows as it resolves.
+ *
+ * @param {function|any} component - Component function (or pre-rendered element)
+ * @param {object} [props]
+ * @returns {ReadableStream<Uint8Array>}
+ */
 export function renderToStream(component, props = {}) {
     const boundaries = [];
     const prev = activeBoundaries;
@@ -126,16 +131,16 @@ export function renderToStream(component, props = {}) {
 
                 controller.enqueue(encoder.encode(shell + SWAP_SCRIPT));
 
-                await Promise.all(boundaries.map(async ({ id, content, onError }) => {
-                    let html;
-                    try {
-                        html = await content;
-                    } catch (err) {
+                await Promise.all(boundaries.map(async ({ id, result, onError }) => {
+                    const settled = await result;
+                    let html = settled.html;
+                    if (Object.hasOwn(settled, 'error')) {
+                        const err = settled.error;
                         if (!onError) {
                             console.error('[lume-ssr] Suspense boundary failed; fallback left in place:', err);
                             return;
                         }
-                        html = await renderToString(onError(err));
+                        html = await renderChildren([onError(err)]);
                     }
                     controller.enqueue(encoder.encode(
                         `<template data-lume-chunk="${id}">${html}</template><script>$lume(${id})</script>`

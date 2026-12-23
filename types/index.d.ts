@@ -3,6 +3,7 @@
  */
 
 export class SafeString {
+    private readonly str: string;
     constructor(str: string);
     toString(): string;
 }
@@ -72,8 +73,9 @@ export function Fragment(props?: { children?: Child | Child[] }): Element;
 /** Render a list of children; Promise when any child is async. */
 export function renderChildren(children: Child[]): string | Promise<string>;
 
+/** Plain strings here are trusted HTML. Put data inside h() or Fragment. */
 export function renderToString(component: string | SafeString): string;
-export function renderToString(component: Promise<unknown>): Promise<string>;
+export function renderToString(component: PromiseLike<unknown>): Promise<string>;
 export function renderToString<P>(
     component: Component<P>,
     props?: P
@@ -83,23 +85,34 @@ export function renderToString(
     props?: Record<string, unknown>
 ): string | Promise<string>;
 
+type Markup = string | SafeString;
+type MarkupInput = Markup | PromiseLike<Markup>;
+
+/** Callback strings are trusted HTML. Empty lists always return a string. */
+export function renderArray<T>(items: T[], renderFn: (item: T) => Markup): string;
 export function renderArray<T>(
     items: T[],
-    renderFn: (item: T) => string | SafeString
-): string;
+    renderFn: (item: T) => MarkupInput
+): string | Promise<string>;
 
-/**
- * Serialize state into a `<script type="application/json">` tag for
- * client-side hydration (pairs with lume-js `hydrateState()`).
- */
+/** Serialize JSON into a non-executable script element. */
 export function serializeState(state: unknown, options?: { id?: string }): SafeString;
 
-export function renderDocument(options?: {
-    head?: string | SafeString;
-    body?: string | SafeString;
-    scripts?: string | SafeString;
+interface DocumentOptions<T> {
+    head?: T;
+    body?: T;
+    scripts?: T;
     lang?: string;
-}): string;
+}
+
+/** Slot strings are trusted HTML. Only lang is attribute-escaped. */
+export function renderDocument(options?: DocumentOptions<Markup>): string;
+export function renderDocument(options: DocumentOptions<MarkupInput> & (
+    { head: PromiseLike<Markup> } |
+    { body: PromiseLike<Markup> } |
+    { scripts: PromiseLike<Markup> }
+)): Promise<string>;
+export function renderDocument(options?: DocumentOptions<MarkupInput>): string | Promise<string>;
 
 /** Mark a string as trusted HTML so it bypasses escaping. */
 export function raw(str: string | SafeString): SafeString;
@@ -156,7 +169,7 @@ export function htmlResponse<P>(
     init?: ResponseInit & { props?: P }
 ): Response;
 
-export function escapeHtml(str: string): string;
+export function escapeHtml(str: string | SafeString): string;
 export function escapeHtml<T>(str: T): T;
 export function formatAttributes(props: Record<string, unknown>): string;
 export function formatStyle(styleObj: Record<string, string | number>): string;

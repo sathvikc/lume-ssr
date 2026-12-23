@@ -118,3 +118,34 @@ test('escaping still applies to streamed content', async () => {
     assert.ok(chunks[1].includes('&lt;script&gt;'));
     assert.ok(!chunks[1].includes('<script>alert(1)'));
 });
+
+test('Suspense error replacements use child escaping in both modes', async () => {
+    const page = () => h(Suspense, {
+        onError: async () => ['<note>', Promise.resolve(h('b', null, 'retry'))]
+    }, Promise.reject(new Error('unavailable')));
+    const expected = '&lt;note&gt;<b>retry</b>';
+    assert.equal(await renderToString(page), expected);
+    const chunks = await collect(renderToStream(page));
+    assert.ok(chunks[1].includes(`>${expected}</template>`));
+});
+
+test('a rejected nested boundary is observed while the shell is pending', async () => {
+    let finish;
+    const shell = new Promise(resolve => { finish = resolve; });
+    const stream = renderToStream(() => h('main', null, shell,
+        h(Suspense, { fallback: 'pending', onError: err => err.message },
+            Promise.resolve([Promise.reject(new Error('<offline>'))]))
+    ));
+    await new Promise(resolve => setImmediate(resolve));
+    finish('ready');
+    const chunks = await collect(stream);
+    assert.match(chunks[0], /ready.*pending/);
+    assert.match(chunks[1], /&lt;offline&gt;/);
+});
+
+test('invalid asynchronous fallbacks do not orphan rejected work', async () => {
+    assert.throws(() => renderToStream(() => h(Suspense, {
+        fallback: Promise.reject(new Error('bad fallback'))
+    }, Promise.reject(new Error('bad content')))), /fallback must be synchronous/);
+    await new Promise(resolve => setImmediate(resolve));
+});

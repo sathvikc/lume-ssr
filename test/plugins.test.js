@@ -102,3 +102,27 @@ test('htmlResponse honors status, custom headers and props', async () => {
     assert.equal(res.headers.get('x-test'), '1');
     assert.equal(await res.text(), '<h1>Lume</h1>');
 });
+
+test('plugin replacements use recursive escaping for style and children', async () => {
+    const result = withPlugin({
+        name: 'replacement',
+        element: () => ({
+            props: { style: { 'a"b': 'c' } },
+            children: [[Promise.resolve([Promise.resolve('<x>')])]]
+        })
+    }, () => h('span', null));
+    assert.equal(await renderToString(result), '<span style="a&quot;b: c">&lt;x&gt;</span>');
+});
+
+test('htmlResponse preserves the root contract and needs no script for async children', async () => {
+    assert.equal(await htmlResponse('<i>ok</i>').text(), '<i>ok</i>');
+    const response = htmlResponse(() => h('p', null, Promise.resolve([Promise.resolve('<ok>')])));
+    assert.equal(await response.text(), '<p>&lt;ok&gt;</p>');
+});
+
+test('plugin replacements must supply string tag names before validation', () => {
+    assert.throws(() => withPlugin({
+        name: 'object',
+        element: () => ({ tag: new String('i') })
+    }, () => h('b')), /Invalid tag name/);
+});

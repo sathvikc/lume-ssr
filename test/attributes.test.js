@@ -117,3 +117,10 @@ test('escapeHtml passes SafeString through unescaped', () => {
 test('escapeHtml returns non-strings unchanged', () => {
     assert.equal(escapeHtml(42), 42);
 });
+
+test('style keys and values stay inside the quoted attribute', () => {
+    const style = { 'x" data-note="a&<b>': '"&', color: 'red' };
+    const css = 'x&quot; data-note=&quot;a&amp;&lt;b&gt;: &quot;&amp;; color: red';
+    assert.equal(formatStyle(style), css);
+    assert.equal(html(h('i', { style })), `<i style="${css}"></i>`);
+});

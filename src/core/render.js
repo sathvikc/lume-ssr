@@ -1,110 +1,97 @@
 import { SafeString, escapeHtml } from './utils.js';
+import { isThenable, joinAsync } from './async.js';
 
 /**
- * Render a component to HTML string
- *
- * @param {function|string|SafeString|Promise|Array} component - Component or JSX element
- * @param {object} props - Props to pass (if component is function)
- * @returns {string|Promise<string>} HTML string (Promise if the tree contains async components)
+ * Render a component or already serialized HTML. Use h or Fragment for text.
+ * @param {function|string|SafeString|Promise|Array} component
+ * @param {object} [props]
+ * @returns {string|Promise<string>}
  */
 export function renderToString(component, props = {}) {
-  // If component is a function, call it with props
-  if (typeof component === 'function') {
-    const result = component(props);
-    // Handle async components
-    if (result instanceof Promise) {
-      return result.then(r => renderToString(r));
+    if (typeof component === 'function') {
+        return renderToString(component(props));
     }
-    return renderToString(result);
-  }
-
-  // If component is a Promise (result of async JSX Component), await it
-  if (component instanceof Promise) {
-    return component.then(c => renderToString(c));
-  }
-
-  // Arrays of rendered elements (e.g. items.map(...)) join in order
-  if (Array.isArray(component)) {
-    const rendered = component.map(c => renderToString(c));
-    if (rendered.some(r => r instanceof Promise)) {
-      return Promise.all(rendered).then(r => r.join(''));
+    if (component instanceof SafeString) {
+        return component.toString();
     }
-    return rendered.join('');
-  }
-
-  // If component is SafeString, return string
-  if (component instanceof SafeString) {
-    return component.toString();
-  }
-
-  // If component is already a string (rendered JSX), return it
-  if (typeof component === 'string') {
-    return component;
-  }
-
-  // Handle other types
-  return String(component);
+    if (isThenable(component)) {
+        return Promise.resolve(component).then(renderToString);
+    }
+    if (Array.isArray(component)) {
+        return renderArray(component, renderToString);
+    }
+    return String(component);
 }
 
 /**
- * Render an array of components (useful for lists)
- * @param {Array} items - Array of items to render
- * @param {function} renderFn - Function to render each item
- * @returns {string} Joined HTML string
+ * Join trusted HTML results in input order. Empty lists return '' immediately.
+ * @param {Array} items
+ * @param {function} renderFn
+ * @returns {string|Promise<string>}
  */
 export function renderArray(items, renderFn) {
-  if (!Array.isArray(items)) {
-    return '';
-  }
-  return items.map(item => {
-    const result = renderFn(item);
-    return result instanceof SafeString ? result.toString() : String(result);
-  }).join('');
+    if (!Array.isArray(items)) {
+        return '';
+    }
+    let out = '';
+    for (let i = 0, length = items.length; i < length; i++) {
+        if (!(i in items)) continue;
+        const result = renderFn(items[i]);
+        if (isThenable(result)) {
+            return joinAsync(items, i, result, renderFn).then(rest => out + rest);
+        }
+        out += String(result);
+    }
+    return out;
 }
 
 /**
- * Serialize state into a JSON script tag for client-side hydration.
- * Safe against </script> breakout: `<` is escaped inside the JSON payload.
- * Pairs with lume-js `hydrateState()`, but works with any client code that
- * reads `JSON.parse(document.getElementById(id).textContent)`.
- *
+ * Serialize state into a JSON script tag. Read its textContent with JSON.parse.
  * @param {any} state - JSON-serializable state
  * @param {object} [options]
- * @param {string} [options.id='__lume_state__'] - id of the script tag
- * @returns {SafeString} `<script type="application/json" id="...">...</script>`
+ * @param {string} [options.id='__lume_state__']
+ * @returns {SafeString}
  */
 export function serializeState(state, { id = '__lume_state__' } = {}) {
-  const json = JSON.stringify(state === undefined ? null : state)
-    .replace(/</g, '\\u003c')
-    .replace(/\u2028/g, '\\u2028')
-    .replace(/\u2029/g, '\\u2029');
-  return new SafeString(`<script type="application/json" id="${escapeHtml(id)}">${json}</script>`);
+    const serialized = JSON.stringify(state === undefined ? null : state);
+    if (serialized === undefined) {
+        throw new TypeError('serializeState requires a JSON-serializable value');
+    }
+    const json = serialized
+        .replace(/</g, '\\u003c')
+        .replace(/\u2028/g, '\\u2028')
+        .replace(/\u2029/g, '\\u2029');
+    return new SafeString(`<script type="application/json" id="${escapeHtml(String(id))}">${json}</script>`);
 }
 
 /**
- * Create a full HTML document
- * @param {object} options
- * @param {string|SafeString} options.head - Content for <head>
- * @param {string|SafeString} options.body - Content for <body>
- * @param {string} options.scripts - Scripts to include
- * @param {string} options.lang - Language attribute (default: 'en')
- * @returns {string} Full HTML document
+ * Create a document from trusted HTML slots. Only lang is attribute-escaped.
+ * @param {object} [options]
+ * @param {string|SafeString|Promise} [options.head]
+ * @param {string|SafeString|Promise} [options.body]
+ * @param {string|SafeString|Promise} [options.scripts]
+ * @param {string} [options.lang='en']
+ * @returns {string|Promise<string>}
  */
 export function renderDocument({ head = '', body = '', scripts = '', lang = 'en' } = {}) {
-  const headStr = head instanceof SafeString ? head.toString() : head;
-  const bodyStr = body instanceof SafeString ? body.toString() : body;
-  const scriptsStr = scripts instanceof SafeString ? scripts.toString() : scripts;
+    const slots = [head, body, scripts];
+    if (slots.some(isThenable)) {
+        return Promise.all(slots).then(parts => documentHtml(lang, parts));
+    }
+    return documentHtml(lang, slots);
+}
 
-  return `<!DOCTYPE html>
+function documentHtml(lang, [head, body, scripts]) {
+    return `<!DOCTYPE html>
 <html lang="${escapeHtml(String(lang))}">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    ${headStr}
+    ${head}
   </head>
   <body>
-    ${bodyStr}
-    ${scriptsStr}
+    ${body}
+    ${scripts}
   </body>
 </html>`;
 }

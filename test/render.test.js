@@ -98,3 +98,82 @@ test('serializeState escapes U+2028/U+2029 line separators', () => {
 test('serializeState handles undefined state', () => {
     assert.ok(String(serializeState(undefined)).includes('>null</script>'));
 });
+
+test('serializeState stringifies non-string IDs before attribute escaping', () => {
+    for (const id of [['a" data-note="b'], raw('a" data-note="b')]) {
+        assert.equal(String(serializeState({}, { id })),
+            '<script type="application/json" id="a&quot; data-note=&quot;b">{}</script>');
+    }
+});
+
+test('serializeState identifies missing JSON and preserves native JSON errors', () => {
+    for (const state of [() => {}, Symbol(), { toJSON: () => undefined }]) {
+        assert.throws(() => serializeState(state), { name: 'TypeError', message: /serializeState.*JSON/ });
+    }
+    assert.throws(() => serializeState(1n), TypeError);
+    const circular = {};
+    circular.self = circular;
+    assert.throws(() => serializeState(circular), TypeError);
+});
+
+test('root HTML stays trusted while children escape even after awaiting', async () => {
+    const markup = '<i>&amp;</i>';
+    assert.equal(renderToString(markup), markup);
+    assert.equal(await renderToString([() => markup, Promise.resolve([markup])]), markup.repeat(2));
+    assert.equal(await renderToString(h('p', null, Promise.resolve(markup))),
+        '<p>&lt;i&gt;&amp;amp;&lt;/i&gt;</p>');
+});
+
+test('renderArray preserves order, trusted HTML, sync output and single calls', async () => {
+    const calls = [];
+    let finish;
+    const first = new Promise(resolve => { finish = resolve; });
+    const result = renderArray([1, 2, 3], n => {
+        calls.push(n);
+        if (n === 1) return first;
+        if (n === 2) return h('i', null, '<two>');
+        return Promise.resolve('<br>');
+    });
+    assert.ok(result instanceof Promise);
+    assert.deepEqual(calls, [1, 2, 3]);
+    finish('<b>one</b>');
+    assert.equal(await result, '<b>one</b><i>&lt;two&gt;</i><br>');
+    assert.equal(renderArray([], async () => 'unused'), '');
+    assert.equal(renderArray([1], () => '<i>'), '<i>');
+});
+
+test('renderDocument awaits all trusted slots without changing the shell', async () => {
+    const head = h('title', null, 'a & b');
+    const body = '<p>ok</p>';
+    const scripts = serializeState({ ok: true });
+    const lang = 'a"b';
+    const sync = renderDocument({ head, body, scripts, lang });
+    assert.equal(typeof sync, 'string');
+    const doc = renderDocument({
+        head: Promise.resolve(head),
+        body: Promise.resolve(body),
+        scripts: Promise.resolve(scripts),
+        lang
+    });
+    assert.ok(doc instanceof Promise);
+    assert.equal(await doc, sync);
+});
+
+test('async helpers propagate original rejections', async () => {
+    const reason = new Error('unavailable');
+    const fail = async () => { throw reason; };
+    await assert.rejects(renderArray([1], fail), err => err === reason);
+    for (const slot of ['head', 'body', 'scripts']) {
+        await assert.rejects(renderDocument({ [slot]: fail() }), err => err === reason);
+    }
+});
+
+test('renderArray converts throws after asynchronous work to rejections', async () => {
+    const reason = new Error('later callback');
+    const list = renderArray([1, 2], n => {
+        if (n === 1) return Promise.resolve('a');
+        throw reason;
+    });
+    await assert.rejects(list, err => err === reason);
+    assert.throws(() => renderArray([1], () => { throw reason; }), err => err === reason);
+});

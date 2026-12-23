@@ -87,7 +87,7 @@ export function formatStyle(styleObj) {
     }
     return Object.entries(styleObj)
         .map(([key, value]) => {
-            const kebabKey = camelToKebab(key);
+            const kebabKey = escapeHtml(camelToKebab(key));
             const escapedValue = escapeHtml(String(value));
             return `${kebabKey}: ${escapedValue}`;
         })

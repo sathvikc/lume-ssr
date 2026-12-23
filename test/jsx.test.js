@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { h, Fragment, SafeString, renderToString } from '../src/index.js';
+import { h, Fragment, SafeString, renderToString, renderChildren } from '../src/index.js';
 
 const html = (el) => String(el);
 
@@ -125,4 +125,27 @@ test('deeply nested async components bubble up', async () => {
     const Outer = () => h('section', null, h('div', null, h(Inner, null)));
     const out = await renderToString(h(Outer, null));
     assert.equal(out, '<section><div><i>deep</i></div></section>');
+});
+
+test('promises can reveal nested arrays of async children at any depth', async () => {
+    const late = Promise.resolve(['<x>', [Promise.resolve([0, null, false, h('i'), Promise.resolve('&')])]]);
+    const children = ['start', [late], 'end'];
+    const expected = 'start&lt;x&gt;0<i></i>&amp;end';
+    assert.equal(await renderChildren(children), expected);
+    assert.equal(await renderToString(Fragment({ children })), expected);
+    assert.equal(await renderToString(h('p', null, children)), `<p>${expected}</p>`);
+    assert.equal(renderChildren([['<', [false, 0]]]), '&lt;0');
+});
+
+test('a nested rejection propagates without waiting for an earlier sibling', async () => {
+    const pending = new Promise(() => {});
+    const reason = new Error('failed');
+    const nested = Promise.resolve([Promise.reject(reason)]);
+    await assert.rejects(renderChildren([pending, nested]), err => err === reason);
+});
+
+test('thenable children and roots preserve their respective text contracts', async () => {
+    const child = { then(resolve) { resolve('<i>'); } };
+    assert.equal(await renderToString(h('p', null, child)), '<p>&lt;i&gt;</p>');
+    assert.equal(await renderToString(child), '<i>');
 });
