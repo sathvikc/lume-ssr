@@ -1,5 +1,5 @@
 import {
-    h, htmlResponse, renderArray, renderDocument, renderToString, serializeState,
+    h, htmlResponse, renderToStream, renderArray, renderDocument, renderToString, serializeState,
     type SafeString, type Child, type Component, type Element
 } from 'lume-ssr';
 
@@ -46,3 +46,14 @@ if (await renderToString(annotated) !== '<p>OK</p>' ||
     await childText(like) !== '<ok>' || plain !== 'plain') {
     throw new Error('Invalid annotated component or promise-like child');
 }
+
+const request = new AbortController();
+const stream = renderToStream(Label, { label: 'reading' }, { signal: request.signal });
+if (await new Response(stream).text() !== '<p>reading</p>') throw new Error('Stream options');
+const response = htmlResponse(Label, { props: { label: 'unread' }, signal: request.signal });
+request.abort('gone');
+if (await response.text().then(() => false, reason => reason === 'gone') !== true) {
+    throw new Error('Response signal');
+}
+// @ts-expect-error Signals must implement AbortSignal.
+if (false) renderToStream(Label, { label: 'invalid' }, { signal: 'invalid' });

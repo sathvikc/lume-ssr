@@ -120,11 +120,13 @@ export function raw(str: string | SafeString): SafeString;
 
 /**
  * Render to a web-standard ReadableStream of UTF-8 bytes. Pass a component
- * function so Suspense boundaries stream out of order; the shell flushes first.
+ * function to register boundaries. The shell arrives first. Abort errors
+ * the output with signal.reason. Pass a signal to application work separately.
  */
 export function renderToStream<P>(
     component: Component<P> | unknown,
-    props?: P
+    props?: P,
+    options?: { signal?: AbortSignal }
 ): ReadableStream<Uint8Array>;
 
 /**
@@ -167,7 +169,7 @@ export function unuse(name: string): void;
  */
 export function htmlResponse<P>(
     component: Component<P> | unknown,
-    init?: ResponseInit & { props?: P }
+    init?: ResponseInit & { props?: P; signal?: AbortSignal }
 ): Response;
 
 export function escapeHtml(str: string | SafeString): string;

@@ -19,6 +19,10 @@ try {
     assert.match(html, /Tea &amp; coffee/);
     assert.match(html, /&lt;Seasonal&gt;/);
     assert.doesNotMatch(html, /<script|\[object Promise\]/);
+    copyFileSync('scripts/consumer/stream.mjs', join(cwd, 'stream.mjs'));
+    for (const node of [process.execPath, ...process.argv.slice(3)]) {
+        run(node, ['--unhandled-rejections=strict', 'stream.mjs']);
+    }
     copyFileSync('scripts/consumer/page.tsx', join(cwd, 'page.tsx'));
     for (const jsx of ['react-jsx', 'react-jsxdev']) {
         run(process.argv[2] || 'tsc', ['--strict', '--module', 'NodeNext', '--target', 'ES2022',

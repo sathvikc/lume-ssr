@@ -1,3 +1,4 @@
+import { activeBoundaries, evaluate } from './registration.js';
 import { SafeString, escapeHtml } from './utils.js';
 import { isThenable, joinAsync, observeUnused } from './async.js';
 
@@ -8,11 +9,15 @@ import { isThenable, joinAsync, observeUnused } from './async.js';
  * @returns {string|Promise<string>}
  */
 export function renderToString(component, props = {}) {
-    if (typeof component === 'function') {
-        return renderToString(component(props));
-    }
     if (component instanceof SafeString) {
         return component.toString();
+    }
+    // A buffered render called inside a streaming component owns no markers.
+    if (activeBoundaries !== null) {
+        return evaluate(null, () => renderToString(component, props));
+    }
+    if (typeof component === 'function') {
+        return renderToString(component(props));
     }
     if (isThenable(component)) {
         return Promise.resolve(component).then(renderToString);

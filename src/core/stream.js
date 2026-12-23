@@ -2,11 +2,7 @@ import { observeUnused } from './async.js';
 import { SafeString } from './utils.js';
 import { renderChildren } from './jsx.js';
 import { renderToString } from './render.js';
-
-// Suspense boundaries register here during the synchronous JSX evaluation
-// started by renderToStream. JSX evaluation never yields to the event loop,
-// so concurrent renders cannot interleave registrations.
-let activeBoundaries = null;
+import { activeBoundaries, evaluate } from './registration.js';
 
 /**
  * Suspense - streams a fallback immediately and swaps in async content when
@@ -57,25 +53,27 @@ export function Suspense({ fallback = '', children = [], onError } = {}) {
     }
 
     const id = activeBoundaries.length;
-    activeBoundaries.push({ id, result, onError });
+    activeBoundaries.push({ id, result, onError, children: markers(fallbackHtml) });
     return new SafeString(
         `<div data-lume-boundary="${id}" style="display:contents">${fallbackHtml}</div>`
     );
 }
 
-// Injected once, before the first boundary chunk. Replaces a boundary's
-// fallback with the streamed <template> content. A nested chunk can arrive
-// before its marker. Keep the inert template until an ancestor installs its
-// marker, then retry only boundaries exposed by that insertion.
+// Only send a result once the output containing its marker has been sent.
+// These names and this exact markup are reserved for one stream per document.
+function markers(html) {
+    const ids = [];
+    for (const match of html.matchAll(/<div data-lume-boundary="([0-9]+)" style="display:contents">/g)) {
+        ids.push(Number(match[1]));
+    }
+    return ids;
+}
+
 const SWAP_SCRIPT =
-    `<script>window.$lume=window.$lume||function swap(i){` +
+    `<script>window.$lume=window.$lume||function(i){` +
     `var t=document.querySelector('template[data-lume-chunk="'+i+'"]'),` +
     `p=document.querySelector('[data-lume-boundary="'+i+'"]');` +
-    `if(!t||!p)return;` +
-    `var children=t.content.querySelectorAll('[data-lume-boundary]');` +
-    `p.replaceWith(t.content);t.remove();` +
-    `for(var child of children){var id=child.dataset.lumeBoundary;` +
-    `if(/^[0-9]+$/.test(id))swap(id);}};</script>`;
+    `if(t&&p){p.replaceWith(t.content);t.remove();}};</script>`;
 
 /**
  * Render a component into a web-standard Response with text/html headers.
@@ -86,16 +84,23 @@ const SWAP_SCRIPT =
  * Streams Suspense boundaries automatically; sync trees arrive as one chunk.
  *
  * @param {function|any} component - Component function (or pre-rendered element)
- * @param {object} [init] - ResponseInit, plus optional `props` for the component
+ * @param {object} [init] - ResponseInit, plus optional `props` and `signal`
  * @returns {Response}
  */
 export function htmlResponse(component, init = {}) {
-    const { props, ...responseInit } = init;
+    const { props, signal, ...responseInit } = init;
     const headers = new Headers(responseInit.headers);
     if (!headers.has('content-type')) {
         headers.set('content-type', 'text/html; charset=utf-8');
     }
-    return new Response(renderToStream(component, props), { ...responseInit, headers });
+    const body = renderToStream(component, props, { signal });
+    try {
+        return new Response(body, { ...responseInit, headers });
+    } catch (error) {
+        // Invalid status, etc. No consumer will ever take ownership.
+        body.cancel().catch(() => {});
+        throw error;
+    }
 }
 
 /**
@@ -113,53 +118,151 @@ export function htmlResponse(component, init = {}) {
  *
  * @param {function|any} component - Component function (or pre-rendered element)
  * @param {object} [props]
+ * @param {{signal?: AbortSignal}} [options] - Abort the output with signal.reason
  * @returns {ReadableStream<Uint8Array>}
  */
-export function renderToStream(component, props = {}) {
+export function renderToStream(component, props = {}, { signal } = {}) {
+    if (signal?.aborted) {
+        observeUnused(component);
+        return new ReadableStream({ start(controller) { controller.error(signal.reason); } });
+    }
     const boundaries = [];
-    const prev = activeBoundaries;
-    activeBoundaries = boundaries;
-    let root;
-    try {
-        root = typeof component === 'function' ? component(props) : component;
-    } finally {
-        activeBoundaries = prev;
+    const root = typeof component === 'function' ? evaluate(boundaries, component, props) : component;
+    return streamOutput(root, boundaries, signal);
+}
+
+// A never-settling application promise must not retain the source after
+// cancellation. Its callbacks close over only a detachable subscription.
+function subscribe(promise, subscription) {
+    promise.then(
+        result => subscription.ready?.(result),
+        error => subscription.fail?.(error)
+    );
+}
+
+function streamOutput(root, boundaries, signal) {
+    const encoder = new TextEncoder();
+    const shell = {};
+    const pending = new Set();
+    const ready = new Map();
+    let controller;
+    let demand = false;
+
+    function detach(item) {
+        pending.delete(item);
+        ready.delete(item);
+        item.subscription.ready = item.subscription.fail = null;
     }
 
-    const encoder = new TextEncoder();
+    function stop() {
+        signal?.removeEventListener('abort', abort);
+        for (const item of pending) detach(item);
+        boundaries.length = 0;
+        controller = null;
+    }
+
+    function fail(error) {
+        if (!controller) return;
+        controller.error(error);
+        stop();
+    }
+
+    function abort() {
+        fail(signal.reason);
+    }
+
+    function watch(item, promise) {
+        pending.add(item);
+        item.subscription = {
+            ready(result) {
+                ready.set(item, result);
+                flush();
+            },
+            fail
+        };
+        subscribe(promise, item.subscription);
+    }
+
+    function activate(ids) {
+        for (const id of ids) {
+            const item = boundaries[id];
+            if (!item?.result) continue;
+            watch(item, item.result);
+            item.result = null;
+        }
+    }
+
+    // Replacing a fallback also removes any live markers inside it, including
+    // descendants introduced by an earlier replacement of a fallback child.
+    function discard(ids) {
+        for (const id of ids) {
+            const item = boundaries[id];
+            if (!item?.subscription) continue;
+            boundaries[id] = null;
+            detach(item);
+            discard(item.children);
+        }
+    }
+
+    function flush() {
+        if (!controller || !demand) return;
+        try {
+            for (const [item, result] of ready) {
+                detach(item);
+                const { id, onError } = item;
+                item.onError = null;
+                let { html } = result;
+                if (Object.hasOwn(result, 'error')) {
+                    if (!onError) {
+                        console.error('[lume-ssr] Suspense boundary failed; fallback left in place:', result.error);
+                        continue;
+                    }
+                    html = renderChildren([onError(result.error)]);
+                    if (html instanceof Promise) {
+                        // Don't block ready siblings behind an async replacement.
+                        if (controller) watch(item, html.then(html => ({ html })));
+                        else observeUnused(html);
+                        continue;
+                    }
+                    if (!controller) return; // A handler can abort synchronously.
+                }
+                const ids = boundaries.length ? markers(html) : [];
+                if (item !== shell) {
+                    discard(item.children);
+                    item.children = ids;
+                }
+                activate(ids);
+                demand = false;
+                controller.enqueue(encoder.encode(item === shell
+                    ? html + (pending.size ? SWAP_SCRIPT : '')
+                    : `<template data-lume-chunk="${id}">${html}</template><script>$lume(${id})</script>`));
+                break;
+            }
+            if (controller && !pending.size) {
+                controller.close();
+                stop();
+            }
+        } catch (error) {
+            fail(error);
+        }
+    }
 
     return new ReadableStream({
-        async start(controller) {
+        start(output) {
+            controller = output;
             try {
-                const shell = await renderToString(root);
-                if (boundaries.length === 0) {
-                    controller.enqueue(encoder.encode(shell));
-                    controller.close();
-                    return;
-                }
-
-                controller.enqueue(encoder.encode(shell + SWAP_SCRIPT));
-
-                await Promise.all(boundaries.map(async ({ id, result, onError }) => {
-                    const settled = await result;
-                    let html = settled.html;
-                    if (Object.hasOwn(settled, 'error')) {
-                        const err = settled.error;
-                        if (!onError) {
-                            console.error('[lume-ssr] Suspense boundary failed; fallback left in place:', err);
-                            return;
-                        }
-                        html = await renderChildren([onError(err)]);
-                    }
-                    controller.enqueue(encoder.encode(
-                        `<template data-lume-chunk="${id}">${html}</template><script>$lume(${id})</script>`
-                    ));
-                }));
-
-                controller.close();
-            } catch (err) {
-                controller.error(err);
+                watch(shell, Promise.resolve(renderToString(root)).then(html => ({ html })));
+                root = null;
+                if (signal?.aborted) abort();
+                else signal?.addEventListener('abort', abort, { once: true });
+            } catch (error) {
+                fail(error);
             }
-        }
-    });
+        },
+        pull() {
+            demand = true;
+            flush();
+        },
+        cancel: stop
+    }, { highWaterMark: 0 });
 }

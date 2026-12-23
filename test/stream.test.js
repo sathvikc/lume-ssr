@@ -1,3 +1,4 @@
+import { getEventListeners } from 'node:events';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { h, htmlResponse, renderToString, renderToStream, Suspense, use } from '../src/index.js';
@@ -324,4 +325,134 @@ test('failed parent never streams unreachable children or waits for them', () =>
     assert.match(next, />failed<\/template>/);
     assert.ok(closed);
     assert.equal(events.writes, 2);
+}));
+
+test('AbortSignal skips a pre-aborted component and preserves the reason on body reads', () =>
+    observeStream(async events => {
+        const reason = new Error('gone');
+        const signal = AbortSignal.abort(reason);
+        const response = htmlResponse(() => assert.fail('component started'), { signal });
+        await assert.rejects(response.text(), error => error === reason);
+        await assert.rejects(renderToStream(Promise.reject('unused'), {}, { signal }).getReader().read(),
+            error => error === reason);
+        assert.equal(events.writes, 0);
+    }));
+
+test('aborting a pending shell or boundary errors reads and releases the signal', () =>
+    observeStream(async events => {
+        for (const shell of [true, false]) {
+            const abort = new AbortController();
+            const task = deferred();
+            const reader = htmlResponse(() => shell ? task.promise : h(Suspense, {}, task.promise),
+                { signal: abort.signal }).body.getReader();
+            if (!shell) await reader.read();
+            const read = reader.read();
+            const reason = { shell };
+            abort.abort(reason);
+            await assert.rejects(read, error => error === reason);
+            await assert.rejects(reader.closed, error => error === reason);
+            task.reject('abandoned');
+            await turn();
+        }
+        assert.equal(events.writes, 1);
+    }));
+
+test('synchronous abort during evaluation or recovery wins over late work', () =>
+    observeStream(async events => {
+        const abort = new AbortController();
+        const { signal } = abort;
+        const response = htmlResponse(() => {
+            abort.abort('stopped');
+            return Promise.reject('abandoned');
+        }, { signal });
+        await assert.rejects(response.text(), reason => reason === 'stopped');
+
+        const other = new AbortController();
+        const reader = renderToStream(() => h(Suspense, {
+            onError() {
+                other.abort(null);
+                return Promise.reject('unused');
+            }
+        }, Promise.reject('bad')), {}, { signal: other.signal }).getReader();
+        await reader.read();
+        await assert.rejects(reader.read(), reason => reason === null);
+        assert.equal(events.writes, 1);
+    }));
+
+test('terminal paths detach listeners, including response construction failure', async () => {
+    const { signal } = new AbortController();
+    const listeners = () => getEventListeners(signal, 'abort').length;
+    const stream = renderToStream('ok', {}, { signal });
+    assert.equal(listeners(), 1);
+    await stream.cancel();
+    assert.equal(listeners(), 0);
+    assert.equal(await htmlResponse('ok', { signal }).text(), 'ok');
+    assert.equal(listeners(), 0);
+    await assert.rejects(htmlResponse(() => Promise.reject(new Error('root')), { signal }).text(), /root/);
+    assert.equal(listeners(), 0);
+    assert.throws(() => htmlResponse('unused', { status: 204, signal }), TypeError);
+    assert.equal(listeners(), 0);
+});
+
+test('root and recovery failures abandon sibling work and error the body', () =>
+    observeStream(async events => {
+        for (const mode of ['root', 'throw', 'reject']) {
+            const failure = new Error(mode);
+            const abandoned = deferred();
+            const reader = renderToStream(() => [
+                h(Suspense, {}, abandoned.promise),
+                mode === 'root' ? Promise.reject(failure) : h(Suspense, {
+                    onError() {
+                        if (mode === 'throw') throw failure;
+                        return Promise.reject(failure);
+                    }
+                }, Promise.reject('bad'))
+            ]).getReader();
+            if (mode !== 'root') await reader.read();
+            await assert.rejects(reader.read(), error => error === failure);
+            abandoned.reject('abandoned');
+            await turn();
+        }
+        assert.equal(events.writes, 2);
+    }));
+
+test('independent siblings can satisfy concurrent reads during pending recovery', async () => {
+    const replacement = deferred(), started = deferred(), sibling = deferred();
+    const reader = renderToStream(() => [
+        h(Suspense, { onError() { started.resolve(); return replacement.promise; } }, Promise.reject('bad')),
+        h(Suspense, {}, sibling.promise)
+    ]).getReader();
+    const reads = [readText(reader), readText(reader), readText(reader), reader.read()];
+    await started.promise;
+    sibling.resolve('independent');
+    assert.match(await reads[0], /window\.\$lume/);
+    assert.match(await reads[1], /independent/);
+    replacement.resolve('recovered');
+    assert.match(await reads[2], /recovered/);
+    assert.ok((await reads[3]).done);
+});
+
+test('replacing a live fallback retires its pending descendants', () => observeStream(async events => {
+    const nested = deferred(), parent = deferred();
+    const reader = renderToStream(() => h(Suspense, {
+        fallback: h(Suspense, { fallback: 'wait' },
+            h(Suspense, {}, nested.promise), Promise.resolve('ready'))
+    }, parent.promise)).getReader();
+    assert.match(await readText(reader), /wait/);
+    assert.match(await readText(reader), /ready/);
+    parent.resolve('done');
+    assert.match(await readText(reader), />done</);
+    await reader.closed;
+    nested.reject('unused');
+    assert.equal(events.writes, 3);
+}));
+
+test('discarded boundaries do not add scripts or keep a sync page open', () => observeStream(async () => {
+    const discarded = deferred();
+    const chunks = await collect(renderToStream(() => {
+        h(Suspense, {}, discarded.promise);
+        return h('p', {}, 'ok');
+    }));
+    discarded.reject('unused');
+    assert.deepEqual(chunks, ['<p>ok</p>']);
 }));

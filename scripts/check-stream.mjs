@@ -1,41 +1,93 @@
-// Optional browser check. Pass a Playwright Core ESM entry and Chromium path.
+// Run against a loopback HTTP stream. Pass Playwright Core ESM and Chromium paths.
 import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { createServer } from 'node:http';
 import { h, renderToStream, Suspense } from 'lume-ssr';
 
 const { chromium } = await import(process.argv[2] || 'playwright-core');
 const browser = await chromium.launch({
     executablePath: process.argv[3], headless: true, chromiumSandbox: true
 });
-try {
-    for (const first of ['child', 'parent']) {
-        let finish;
-        const pending = new Promise(resolve => { finish = resolve; });
-        const child = first === 'child' ? Promise.resolve('done') : pending;
-        const parent = first === 'parent' ? Promise.resolve('done') : pending;
+
+function deferred() {
+    let resolve, reject;
+    const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
+    return { promise, resolve, reject };
+}
+
+let serve;
+const server = createServer((req, res) => {
+    if (req.url !== '/') return res.writeHead(404).end();
+    serve(res).catch(error => res.destroy(error));
+});
+server.listen(0, '127.0.0.1');
+await once(server, 'listening');
+const url = 'http://127.0.0.1:' + server.address().port;
+
+async function check(mode) {
+    const parent = deferred(), child = deferred();
+    const page = await browser.newPage({ javaScriptEnabled: mode !== 'disabled' });
+    page.setDefaultTimeout(5000);
+    const errors = [], chunks = [];
+    page.on('pageerror', error => errors.push(error.message));
+    serve = async res => {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        if (mode === 'csp') res.setHeader('Content-Security-Policy', "script-src 'none'");
         const stream = renderToStream(() => h('main', null,
-            h(Suspense, { fallback: 'parent' },
-                h('section', null, h(Suspense, { fallback: 'child' }, child), '/', parent))
+            h(Suspense, { fallback: 'parent', onError: () => 'recovered' },
+                h('section', null, h(Suspense, { fallback: 'child' }, child.promise), '/', parent.promise))
         ));
-
-        const chunks = [];
-        for await (const chunk of stream) {
-            chunks.push(new TextDecoder().decode(chunk));
-            if (chunks.length === 2) finish('done');
+        const reader = stream.getReader();
+        res.on('close', () => reader.cancel());
+        while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            chunks.push(new TextDecoder().decode(value));
+            res.write(value);
         }
-        assert.equal(chunks.length, 3);
-        assert.ok(chunks[1].includes(`data-lume-chunk="${first === 'child' ? 0 : 1}"`));
+        res.end();
+    };
 
-        // Parse scripts and templates in wire order in a fresh document.
-        const page = await browser.newPage();
-        const errors = [];
-        page.on('pageerror', error => errors.push(error.message));
-        await page.setContent(chunks.join(''));
+    try {
+        await page.goto(url, { waitUntil: 'commit' });
+        const main = page.locator('main');
+        assert.equal(await main.textContent(), 'parent');
+        assert.equal(chunks.length, 1);
+        if (mode === 'child-first') child.resolve('done');
+        if (mode === 'failed') parent.reject('parent');
+        else parent.resolve('done');
+        if (mode === 'parent-first') {
+            assert.equal(await page.locator('section').textContent(), 'child/done');
+            assert.equal(chunks.length, 2);
+        }
+        if (mode !== 'failed') child.resolve('done');
+        await page.waitForLoadState('load');
+        assert.match(chunks[1], /data-lume-chunk="1"/);
+        if (mode === 'failed') {
+            assert.equal(await main.textContent(), 'recovered');
+            assert.equal(chunks.length, 2);
+            child.reject('unused');
+        } else {
+            assert.equal(chunks.length, 3);
+            assert.match(chunks[2], /data-lume-chunk="0"/);
+            if (mode === 'csp' || mode === 'disabled') {
+                assert.equal(await main.textContent(), 'parent');
+                assert.equal(await page.locator('template[data-lume-chunk]').count(), 2);
+            } else {
+                assert.equal(await main.innerHTML(), '<section>done/done</section>');
+                assert.equal(await page.locator('template[data-lume-chunk]').count(), 0);
+            }
+        }
         assert.deepEqual(errors, []);
-        assert.equal(await page.locator('main').innerHTML(), '<section>done/done</section>');
-        assert.equal(await page.locator('template[data-lume-chunk]').count(), 0);
+        console.log(browser.version(), mode, 'passed');
+    } finally {
         await page.close();
-        console.log(browser.version(), first + ' first passed');
     }
+}
+
+try {
+    for (const mode of ['child-first', 'parent-first', 'failed', 'csp', 'disabled']) await check(mode);
 } finally {
+    server.close();
     await browser.close();
 }
