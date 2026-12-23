@@ -93,8 +93,9 @@ React-17 automatic transform (`jsx`/`jsxs`/`Fragment`) delegating to `h` —
   interleave), flushes the shell + an inline swap script, then streams each boundary as
   `<template data-lume-chunk=N>` + `$lume(N)` swap call as its promise resolves —
   out-of-order streaming with no client runtime beyond that script.
-- **`htmlResponse`** — `new Response(renderToStream(...))` with `text/html` — one line on
-  Workers/Deno/Bun/Hono.
+- **`htmlResponse`** — `new Response(renderToStream(...))` with `text/html` for
+  Fetch-compatible handlers. Verified on Node, Deno and Bun; managed edge
+  runtimes are untested. See [runtime portability](portability.md).
 
 ### `src/core/plugins.js` + `src/core/a11y.js`
 `use({name, element(tag, props, children)})` hooks run per HTML element before

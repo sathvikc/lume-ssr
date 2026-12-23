@@ -4,7 +4,7 @@ lume-ssr returns strings, `ReadableStream<Uint8Array>` and Fetch `Response`
 objects. The package does not import Node APIs or depend on a server adapter.
 Use ordinary JavaScript with `h()`, or configure the automatic JSX runtime.
 
-The prerelease tarball was tested on Linux x64 with Node 18/20/22/24,
+The 0.1.0-alpha.4 prerelease tarball was tested on Linux x64 with Node 18/20/22/24,
 Bun 1.5.0 and Deno 2.9.10. The Bun and Deno checks execute the same installed
 package (including all six public export paths) and both use a real local
 HTTP server. This is version-specific evidence, not a claim that every
@@ -40,10 +40,14 @@ Forward the request signal as above to stop rendering after a disconnect.
 Pass the same signal to your own cancellable application work; the renderer
 does not cancel arbitrary promises. Deno 2.9 has
 [legacy request abort behavior](https://docs.deno.com/runtime/reference/deno_serve_legacy_abort/):
-the default may also abort the signal when a response finishes successfully.
-Do not use that signal alone to distinguish success from disconnect.
-Use the server's completion information, or the documented
-`--unstable-no-legacy-abort` option on supported Deno versions.
+the default also aborted the request signal after successful responses in
+our Deno 2.9.10 tests. For a disconnect-specific signal, use the documented
+`--unstable-no-legacy-abort` option on supported versions: with this option,
+successful responses left the signal un-aborted and deliberate disconnects
+aborted it. Deno documents `info.completed` for completion tracking, but in
+our local test it resolved both after a successful response and after a
+deliberately disconnected incomplete response. Do not treat its resolution
+alone as proof that the client received the entire body.
 
 See [Bun's HTTP server reference](https://bun.com/docs/runtime/http/server)
 and [Deno's HTTP server guide](https://docs.deno.com/runtime/fundamentals/http_server/)

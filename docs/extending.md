@@ -6,7 +6,7 @@ There are three places to extend rendering.
 | --- | --- | --- |
 | Elements | `use()` plugins | Image defaults, class prefixing, asset rewriting, lint rules |
 | Components | plain functions | layouts, providers, routers, design systems |
-| Output | strings + web streams | any server, any runtime, any cache |
+| Output | strings + web streams | compatible server/runtime, any cache |
 
 Because every layer is a standard JavaScript value (object, function, string,
 `ReadableStream`), additions land as new plugins or helper functions — not

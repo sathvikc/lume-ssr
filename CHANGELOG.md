@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.1.0-alpha.4 · 2026-12-23 · unpublished
+
+- Verify the standalone packed package on Bun 1.5.0 and Deno 2.9.10,
+  including all six exports, automatic native TSX, direct Fetch and Streams,
+  and concurrent native HTTP rendering with controlled cancellation.
+- Add a reproducible offline packed-consumer check and native server
+  integration guide. No runtime behavior or dependency changes.
+- Document Deno's legacy request-abort behavior and measured disconnect-only
+  option; do not claim verification on managed edge hosts.
+  See [runtime portability](docs/portability.md) and the
+  [independent review](docs/design/EVOLUTION.md#independent-review-and-alpha4-handoff).
+
 ## 0.1.0-alpha.3 · 2026-12-23 · unpublished
 
 - Add `progressive: false` to `renderToStream` and `htmlResponse`

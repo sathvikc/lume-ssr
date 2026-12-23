@@ -80,7 +80,8 @@ const SWAP_SCRIPT =
 
 /**
  * Render a component into a web-standard Response with text/html headers.
- * One line on any web-standard server (Workers, Deno, Bun, Hono, ...):
+ * Use with a Fetch-compatible handler (tested on Node, Deno and Bun;
+ * managed edge runtimes not tested):
  *
  *   export default { fetch: (req) => htmlResponse(() => <Page url={req.url} />) };
  *
@@ -109,8 +110,9 @@ export function htmlResponse(component, init = {}) {
 
 /**
  * Render a component to a web-standard ReadableStream of UTF-8 bytes.
- * Works with `new Response(stream)` (Workers, Deno, Bun) and
- * `Readable.fromWeb(stream)` (Node).
+ * Use with `new Response(stream)` (tested on Node, Deno and Bun) or
+ * `Readable.fromWeb(stream)` (Node). Other Fetch-compatible runtimes
+ * including managed edge hosts have not been verified.
  *
  * Pass a component FUNCTION (not an evaluated element) so Suspense
  * boundaries can register with this render:

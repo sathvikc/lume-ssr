@@ -659,3 +659,63 @@ that serves a realistic server-rendered page and native form/navigation
 without lume-js or mandatory client JS. Prefer documented examples and
 tests that prove the simple path; do not add a router, framework, client
 runtime or speculative features.
+
+## Independent review and alpha4 handoff
+
+The independent portability reviewer checked the exact checkpoint
+`a4b709ec2d4219a8de65f8617e56143e5b44330e`. Both actual Bun 1.5.0 and
+Deno 2.9.10 passed the offline packed checker, including native ESM/TSX
+and HTTP. The reviewer also verified Deno's non-legacy abort option, the
+strict TypeScript packed check, 142/142 tests on all four Node versions,
+retention and slow-reader probes.
+
+One host-contract qualification was reproduced on Deno 2.9.10 in three
+trials each with legacy and non-legacy abort behavior, using an actual
+packed Lume HTTP handler:
+
+| Observation | Default Deno 2.9.10 | `--unstable-no-legacy-abort` |
+| --- | --- | --- |
+| Successful response: request.signal aborted | Yes | No |
+| Deliberately disconnected incomplete Suspense response: request.signal aborted | Yes | Yes |
+| `info.completed` resolved on successful response | Yes | Yes |
+| `info.completed` resolved on deliberately disconnected response | Yes | Yes |
+| Registered progressive onError called after disconnect and late rejection | 0 | 0 |
+
+Deno's host printed AbortError for the intentional disconnect. The
+[documented abort option](https://docs.deno.com/runtime/reference/deno_serve_legacy_abort/)
+is the appropriate tested way to obtain disconnect-specific signals on
+this version; the completion promise alone did not distinguish the
+successful and incomplete deliveries in this probe. This is a
+documentation clarification, not a Lume runtime regression. Qualify
+the portability guide accordingly and describe Fetch-compatible server
+integration without claiming tests on Workers, Hono or other managed
+edge hosts. Only JSDoc comments changed in src/core/stream.js.
+
+The registry was rechecked before versioning: it still contained only
+0.0.0 and 1.0.0. `0.1.0-alpha.4` was unused. This is a meaningful
+pre-1.0 milestone because previously unverified runtime portability now
+has reproducible package and server evidence. Package and lock metadata
+are advanced together, and CHANGELOG records the scope. No runtime
+behavior change, dependency, publication or tag.
+
+After the review qualifications and version bump, re-ran the actual
+offline `lume-ssr-0.1.0-alpha.4.tgz` package and portability checkers:
+Bun 1.5.0 and Deno 2.9.10 passed ESM, native TSX production/development,
+all six exports, direct controlled streams and native HTTP. Deno's
+native typecheck passed; TypeScript 5.9.3 packed consumer checks passed.
+All 142 tests passed again independently with strict unhandled rejections
+on Node 18.20.8, 20.20.2, 22.24.0 and 24.24.0. Cancellation retention
+and pressure probes still passed on each version (0 writes unread,
+1 shell/15,796 bytes, 9 writes/540,620 bytes after eight more reads).
+The browser code is unchanged; alpha.3's prior browser evidence remains
+the latest browser run. No managed edge service was exercised.
+
+### Next: product readiness
+
+Demonstrate and validate a small but realistic standalone application
+using the packed package with ordinary server navigation and native
+HTML form submission, accessible validation/error states and escaped
+user-provided data. Confirm the basic workflow with JavaScript disabled
+and on a verified runtime. Assess package exports, docs and desired
+server/browser boundary against that concrete consumer before deciding
+on further primitives. No default client runtime or framework expansion.
