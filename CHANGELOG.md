@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.1.0-alpha.10 · 2026-12-23 · unpublished
+
+- Bundle a typed shared-cart example with a native form and optional
+  first-open enhancement. It compares shared JSX, DOM updates and
+  server-rendered fragments without requiring lume-js.
+- Include a separate reproducible comparison against jsx-async-runtime
+  and HTMX. Document cache, trust, focus, request and lifecycle limits.
+- No runtime, public exports, type declarations or dependencies changed.
+
 ## 0.1.0-alpha.9 · 2026-12-23 · unpublished
 
 - Support automatic JSX that imports `createElement` from the package

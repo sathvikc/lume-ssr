@@ -1,8 +1,14 @@
-# Client-Side Hydration
+# Optional client behavior
 
 Lume-SSR renders HTML without requiring client JavaScript. If a page needs
 interactivity, attach behavior using native DOM APIs or a compatible client
 library. lume-js is optional.
+
+The [selective enhancement example](../examples/selective-enhancement/README.md)
+uses one typed JSX display function on the server and in a browser loaded only
+when a native disclosure first opens. Its request lifecycle and update region
+are application code, not hydration or a new rendering API. For server-owned
+views, fetching the HTML fragment is often simpler.
 
 ## Passing state from server to client
 

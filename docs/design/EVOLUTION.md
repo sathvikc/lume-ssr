@@ -1607,3 +1607,93 @@ record change after b1035e4. No publication or tag.
   while application work needs its own signal. No managed edge service,
   dedicated performance host, production security assessment or full
   accessibility audit was part of this decision.
+
+## Alpha10 decision · 2026-12-23
+
+The [competitive research](https://github.com/sathvikc/lume-ssr/tree/6e369fd78bba81849b907679eaf488cce59cb7ad/docs/research/competitive-roadmap)
+demonstrated an eager shared server/browser template, but left the first-open
+experience, repeat filters, cache authority and alternative implementations
+unproven. The new [selective enhancement example](../../examples/selective-enhancement/README.md)
+addresses that adoption gap while keeping the renderer independent of lume-js.
+The core and all six entry points are byte-identical to alpha.9.
+
+### Decisions
+
+- Use native details and a GET form, with one stable display-only region.
+  The neutral cached shell never represents unknown personal data as an empty
+  cart. A small external loader imports the implementation only on first
+  open; closing before the import resolves does not start cart data work.
+  The same typed JSX source renders a complete server cart, a fragment, and
+  a JSON-fed browser view. JSX needs its ordinary syntax transform, not a
+  framework compiler.
+- Keep the request lifecycle with the app. The local revision check protects
+  against a response from an obsolete open/filter, abort superseded requests,
+  clear private preview markup on close or authorization failure, retain
+  the display on a temporary failure, and revalidate on reopen. The
+  synthetic server keeps fixture selection private and cancels its
+  explicit delay on observed connection close. Its public cacheable shell
+  is cookie-independent; all personal data endpoints and complete cart
+  pages are private/no-store and vary by Cookie. The demo is not an
+  authentication or production security implementation.
+- Compare the same working flow, not feature counts. The [comparison](../../bench/adoption/README.md)
+  includes native DOM after JSON, native HTML fragment fetch, JAR 4.0.1 and
+  HTMX 2.0.11. In both browsers the unopened carts requested only one 398 B
+  Brotli loader and no data. Cold first-open JS totals (includes the loader,
+  unminified native ESM): native fragment 1,624 B/3 requests, native JSON DOM
+  1,740 B/3, Lume shared TSX 8,849 B/11, JAR shared TSX 12,956 B/19,
+  HTMX ESM 33,092 B/3. Warm document revisits loaded all JS from the browser
+  cache (no JS network asset requests), but each open fetched private data.
+  The two tiny data payloads were 206/83 B JSON vs 213/88 B HTML uncompressed
+  for initial/filtered rows. These loopback measurements are not minified
+  bundle rankings, deployed throughput or proof of framework superiority.
+- A trusted HTML fragment was the smallest browser delivery with a single
+  template. Prefer that if the server already owns markup. Shared TSX is
+  valuable when an existing JSON endpoint cannot change and the developer
+  wants editor/type support and one template; native DOM also remains
+  smaller and avoids an HTML sink. JAR can solve the same reuse problem.
+  HTMX is reasonable for apps already using it. Do not introduce a generic
+  islands registry, hydration, routing, signals or a duplicate fragment
+  runtime to imitate these competitors. The evidence warrants a packaged
+  recipe and honest guide, not a new API. Insertion of trusted markup,
+  authorization, preservation of arbitrary descendants, Trusted Types,
+  BFCache and production accessibility retain their explicit boundaries.
+
+### Verified alpha.10
+
+The version is an unused pre-1.0 prerelease; npm registry returned only
+0.0.0 and historical 1.0.0 with latest at 1.0.0. No tag or publication.
+Actual npm 11.21.3 pack on Node 24.24.0: 40 files, 48,447 compressed /
+145,356 unpacked bytes, SHA256
+`0289d483cf91c137976ecc0a10aaebebd3d63977e480e4cee4c467211ad32857`.
+The extra bytes are guides and runnable source, not a new runtime/client
+dependency. All 37,035 runtime source bytes and all declaration files and
+exports match alpha.9. No runtime or peer dependencies.
+
+- Both Chromium 158.0.8127.0 and Firefox 162.0.1 exercised the installed
+  alpha.10 example, with five comparative workflows per browser, native
+  JS-disabled form, close-before-import, escaped text and attributes,
+  exact server/browser compiled-template hashes in the two shared JSX modes
+  and matching parsed DOM in all modes, stable
+  focus outside the replaced region, repeated filters and private authority
+  checks. All ten browser-mode workflows observed a server disconnect when the browser
+  closed a deliberately delayed request. Browser Resource Timing samples
+  and source for the exact consumer are in bench/adoption. No claims about
+  arbitrary client state, managed caching, latency rankings or real accounts.
+- Node 18.20.8, 20.20.2, 22.24.0 and 24.24.0 each passed 158/158 strict tests.
+  The updated pack verifier succeeded: install only lume-ssr, all six typed
+  entry points, strict NodeNext/Bundler classic/automatic production/dev
+  compilation, stream consumers on all four Nodes, earlier bundled examples
+  and the new installed cart demo. Actual packed cart HTTP also passed
+  separately on Node 18/20/22. Bun 1.5.0 and Deno 2.9.10 passed existing
+  ESM, native TSX, Fetch/Streams and native HTTP fixtures. Deno emitted its
+  previously documented legacy request signal warning and cancellation
+  message during deliberate disconnects. Do not infer managed-edge or
+  browser support beyond these tests.
+
+**Next meaningful question:** whether a large or slowly produced server
+fragment can stream in order with bounded buffering, backpressure and native
+no-JS HTML without a new client runtime. Compare existing Web Streams recipes
+and JAR's async iterable path using an actual finite inventory workload;
+only add a primitive if measurable application value and composition justify
+it. A feature-count driven islands implementation has no demonstrated value
+from this cart experiment.

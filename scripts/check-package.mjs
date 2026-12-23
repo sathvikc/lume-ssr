@@ -1,6 +1,6 @@
 // Run from the repository root. Supply a tsc binary path if it is not on PATH.
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -17,6 +17,8 @@ try {
         'docs/api-reference.md', 'docs/extending.md', 'docs/client-hydration.md',
         'docs/portability.md', 'examples/inventory/README.md',
         'examples/standalone.mjs', 'examples/inventory/app.mjs', 'examples/inventory/server.mjs'];
+    const adoption = ["README.md", "view.tsx", "tsconfig.json", "loader.mjs", "controller.mjs", "lume.mjs", "json-dom.mjs", "fragment.mjs", "fixtures.mjs", "server.mjs"];
+    docs.push(...adoption.map(file => 'examples/selective-enhancement/' + file));
     for (const path of docs) assert.ok(paths.has(path), 'Missing packaged resource: ' + path);
     assert.ok([...paths].every(path => path.startsWith('src/') || path.startsWith('types/') ||
         docs.includes(path) || path === 'package.json' || path === 'LICENSE'),
@@ -60,6 +62,26 @@ try {
     } finally {
         server.closeAllConnections();
         await new Promise((resolve, reject) => server.close(error => error ? reject(error) : resolve()));
+    }
+    const adoptionDir = join(cwd, 'cart-demo');
+    mkdirSync(adoptionDir);
+    for (const file of adoption) copyFileSync(join(cwd, packageRoot,
+        'examples/selective-enhancement', file), join(adoptionDir, file));
+    run(process.argv[2] || 'tsc', ['-p', 'cart-demo/tsconfig.json']);
+    const { startDemo } = await import(pathToFileURL(join(adoptionDir, 'server.mjs')).href);
+    const demo = await startDemo();
+    try {
+        const shell = await fetch(demo.origin);
+        assert.match(shell.headers.get('cache-control'), /public/);
+        assert.match(await shell.text(), /View the cart/);
+        assert.doesNotMatch(await (await fetch(demo.origin + '/static')).text(), /<script/);
+        const cart = await fetch(demo.origin + '/cart?q=gloves', { headers: { cookie: 'demo_cart=a' } });
+        assert.equal(cart.status, 200);
+        assert.match(cart.headers.get('cache-control'), /private, no-store/);
+        assert.match(await cart.text(), /Protective gloves/);
+        assert.equal((await fetch(demo.origin + '/api/cart')).status, 401);
+    } finally {
+        await demo.close();
     }
     copyFileSync('examples/standalone.mjs', join(cwd, 'standalone.mjs'));
     const html = execFileSync(process.execPath, ['standalone.mjs'], { cwd, encoding: 'utf8' });

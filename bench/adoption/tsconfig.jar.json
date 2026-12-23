@@ -1,0 +1,11 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext",
+    "target": "ES2022",
+    "jsx": "react-jsx",
+    "jsxImportSource": "jsx-async-runtime",
+    "strict": true,
+    "outDir": "build/jar"
+  },
+  "include": ["view.tsx"]
+}

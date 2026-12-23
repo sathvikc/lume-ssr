@@ -1,0 +1,2496 @@
+{
+  "node": "v24.24.0",
+  "baseline": "ada362bd1fa54a833d03319b54811627f8b2d1e7",
+  "packageVersion": "0.1.0-alpha.10",
+  "packSHA256": "0289d483cf91c137976ecc0a10aaebebd3d63977e480e4cee4c467211ad32857",
+  "peers": {
+    "jsx-async-runtime": "4.0.1",
+    "htmx.org": "2.0.11"
+  },
+  "browsers": {
+    "chromium": {
+      "version": "158.0.8127.0",
+      "noJs": true,
+      "closeBeforeImport": true,
+      "modes": {
+        "lume": {
+          "initial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 698
+            }
+          },
+          "cold": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/lume.mjs",
+                "encoded": 257,
+                "decoded": 602,
+                "transfer": 557
+              },
+              {
+                "path": "/assets/lume/core/render.js",
+                "encoded": 1039,
+                "decoded": 3522,
+                "transfer": 1339
+              },
+              {
+                "path": "/assets/lume-view.js",
+                "encoded": 301,
+                "decoded": 594,
+                "transfer": 601
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              },
+              {
+                "path": "/assets/lume/core/registration.js",
+                "encoded": 194,
+                "decoded": 418,
+                "transfer": 494
+              },
+              {
+                "path": "/assets/lume/core/utils.js",
+                "encoded": 1878,
+                "decoded": 6477,
+                "transfer": 2178
+              },
+              {
+                "path": "/assets/lume/core/async.js",
+                "encoded": 794,
+                "decoded": 2227,
+                "transfer": 1094
+              },
+              {
+                "path": "/assets/lume/jsx-runtime.js",
+                "encoded": 395,
+                "decoded": 809,
+                "transfer": 695
+              },
+              {
+                "path": "/assets/lume/core/jsx.js",
+                "encoded": 1745,
+                "decoded": 6258,
+                "transfer": 2045
+              },
+              {
+                "path": "/assets/lume/core/plugins.js",
+                "encoded": 886,
+                "decoded": 2498,
+                "transfer": 1186
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              }
+            ],
+            "totals": {
+              "count": 11,
+              "encoded": 8849,
+              "decoded": 27662,
+              "transfer": 12149
+            }
+          },
+          "afterFilter": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/lume.mjs",
+                "encoded": 257,
+                "decoded": 602,
+                "transfer": 557
+              },
+              {
+                "path": "/assets/lume/core/render.js",
+                "encoded": 1039,
+                "decoded": 3522,
+                "transfer": 1339
+              },
+              {
+                "path": "/assets/lume-view.js",
+                "encoded": 301,
+                "decoded": 594,
+                "transfer": 601
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              },
+              {
+                "path": "/assets/lume/core/registration.js",
+                "encoded": 194,
+                "decoded": 418,
+                "transfer": 494
+              },
+              {
+                "path": "/assets/lume/core/utils.js",
+                "encoded": 1878,
+                "decoded": 6477,
+                "transfer": 2178
+              },
+              {
+                "path": "/assets/lume/core/async.js",
+                "encoded": 794,
+                "decoded": 2227,
+                "transfer": 1094
+              },
+              {
+                "path": "/assets/lume/jsx-runtime.js",
+                "encoded": 395,
+                "decoded": 809,
+                "transfer": 695
+              },
+              {
+                "path": "/assets/lume/core/jsx.js",
+                "encoded": 1745,
+                "decoded": 6258,
+                "transfer": 2045
+              },
+              {
+                "path": "/assets/lume/core/plugins.js",
+                "encoded": 886,
+                "decoded": 2498,
+                "transfer": 1186
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              },
+              {
+                "path": "/api/cart",
+                "encoded": 83,
+                "decoded": 83,
+                "transfer": 383
+              }
+            ],
+            "totals": {
+              "count": 11,
+              "encoded": 8849,
+              "decoded": 27662,
+              "transfer": 12149
+            }
+          },
+          "warmInitial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 0
+            }
+          },
+          "warm": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume.mjs",
+                "encoded": 257,
+                "decoded": 602,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/core/render.js",
+                "encoded": 1039,
+                "decoded": 3522,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume-view.js",
+                "encoded": 301,
+                "decoded": 594,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/core/registration.js",
+                "encoded": 194,
+                "decoded": 418,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/core/utils.js",
+                "encoded": 1878,
+                "decoded": 6477,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/core/async.js",
+                "encoded": 794,
+                "decoded": 2227,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/jsx-runtime.js",
+                "encoded": 395,
+                "decoded": 809,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/core/jsx.js",
+                "encoded": 1745,
+                "decoded": 6258,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/core/plugins.js",
+                "encoded": 886,
+                "decoded": 2498,
+                "transfer": 0
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              }
+            ],
+            "totals": {
+              "count": 11,
+              "encoded": 8849,
+              "decoded": 27662,
+              "transfer": 0
+            }
+          },
+          "sharedModuleSHA256": "8a4d04ba669c9e76797cb929bf568d925ae579c38abedbb2ed53ae588b824bba",
+          "coldOpenMs": 114.9,
+          "filterMs": 91.1,
+          "warmOpenMs": 136.8,
+          "closeEvents": [
+            "request",
+            "disconnect"
+          ],
+          "warmNetworkAssetRequests": 0,
+          "passed": true
+        },
+        "json": {
+          "initial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 698
+            }
+          },
+          "cold": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/json-dom.mjs",
+                "encoded": 380,
+                "decoded": 974,
+                "transfer": 680
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 1740,
+              "decoded": 5231,
+              "transfer": 2640
+            }
+          },
+          "afterFilter": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/json-dom.mjs",
+                "encoded": 380,
+                "decoded": 974,
+                "transfer": 680
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              },
+              {
+                "path": "/api/cart",
+                "encoded": 83,
+                "decoded": 83,
+                "transfer": 383
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 1740,
+              "decoded": 5231,
+              "transfer": 2640
+            }
+          },
+          "warmInitial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 0
+            }
+          },
+          "warm": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/json-dom.mjs",
+                "encoded": 380,
+                "decoded": 974,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 0
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 1740,
+              "decoded": 5231,
+              "transfer": 0
+            }
+          },
+          "sharedModuleSHA256": null,
+          "coldOpenMs": 120.1,
+          "filterMs": 90.1,
+          "warmOpenMs": 133.7,
+          "closeEvents": [
+            "request",
+            "disconnect"
+          ],
+          "warmNetworkAssetRequests": 0,
+          "passed": true
+        },
+        "fragment": {
+          "initial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 698
+            }
+          },
+          "cold": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/fragment.mjs",
+                "encoded": 264,
+                "decoded": 646,
+                "transfer": 564
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              }
+            ],
+            "data": [
+              {
+                "path": "/fragment/cart",
+                "encoded": 213,
+                "decoded": 213,
+                "transfer": 513
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 1624,
+              "decoded": 4903,
+              "transfer": 2524
+            }
+          },
+          "afterFilter": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/fragment.mjs",
+                "encoded": 264,
+                "decoded": 646,
+                "transfer": 564
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              }
+            ],
+            "data": [
+              {
+                "path": "/fragment/cart",
+                "encoded": 213,
+                "decoded": 213,
+                "transfer": 513
+              },
+              {
+                "path": "/fragment/cart",
+                "encoded": 88,
+                "decoded": 88,
+                "transfer": 388
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 1624,
+              "decoded": 4903,
+              "transfer": 2524
+            }
+          },
+          "warmInitial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 0
+            }
+          },
+          "warm": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/fragment.mjs",
+                "encoded": 264,
+                "decoded": 646,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 0
+              }
+            ],
+            "data": [
+              {
+                "path": "/fragment/cart",
+                "encoded": 213,
+                "decoded": 213,
+                "transfer": 513
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 1624,
+              "decoded": 4903,
+              "transfer": 0
+            }
+          },
+          "sharedModuleSHA256": null,
+          "coldOpenMs": 110.4,
+          "filterMs": 103.6,
+          "warmOpenMs": 106.1,
+          "closeEvents": [
+            "request",
+            "disconnect"
+          ],
+          "warmNetworkAssetRequests": 0,
+          "passed": true
+        },
+        "jar": {
+          "initial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 698
+            }
+          },
+          "cold": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/jar.mjs",
+                "encoded": 196,
+                "decoded": 432,
+                "transfer": 496
+              },
+              {
+                "path": "/assets/jar/index.js",
+                "encoded": 158,
+                "decoded": 332,
+                "transfer": 458
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              },
+              {
+                "path": "/assets/jar-view.js",
+                "encoded": 322,
+                "decoded": 603,
+                "transfer": 622
+              },
+              {
+                "path": "/assets/jar/jsx/jsx.types.js",
+                "encoded": 15,
+                "decoded": 11,
+                "transfer": 315
+              },
+              {
+                "path": "/assets/jar/jsx/is-jsx-node.js",
+                "encoded": 433,
+                "decoded": 911,
+                "transfer": 733
+              },
+              {
+                "path": "/assets/jar/jsx/jsx-runtime.js",
+                "encoded": 998,
+                "decoded": 2822,
+                "transfer": 1298
+              },
+              {
+                "path": "/assets/jar/render/escape-entities.js",
+                "encoded": 1145,
+                "decoded": 3085,
+                "transfer": 1445
+              },
+              {
+                "path": "/assets/jar/render/jsx-to-string.js",
+                "encoded": 521,
+                "decoded": 1350,
+                "transfer": 821
+              },
+              {
+                "path": "/assets/jar/render/jsx-to-stream.js",
+                "encoded": 641,
+                "decoded": 1922,
+                "transfer": 941
+              },
+              {
+                "path": "/assets/jar/jsx-runtime.js",
+                "encoded": 131,
+                "decoded": 205,
+                "transfer": 431
+              },
+              {
+                "path": "/assets/jar/utils/handle-rejection.js",
+                "encoded": 1024,
+                "decoded": 2902,
+                "transfer": 1324
+              },
+              {
+                "path": "/assets/jar/utils/is-promise.js",
+                "encoded": 158,
+                "decoded": 299,
+                "transfer": 458
+              },
+              {
+                "path": "/assets/jar/utils/writer.js",
+                "encoded": 581,
+                "decoded": 1684,
+                "transfer": 881
+              },
+              {
+                "path": "/assets/jar/render/render-element.js",
+                "encoded": 3434,
+                "decoded": 12416,
+                "transfer": 3734
+              },
+              {
+                "path": "/assets/jar/utils/create-name-validator.js",
+                "encoded": 285,
+                "decoded": 715,
+                "transfer": 585
+              },
+              {
+                "path": "/assets/jar/utils/to-text.js",
+                "encoded": 331,
+                "decoded": 782,
+                "transfer": 631
+              },
+              {
+                "path": "/assets/jar/render/attributes-to-string.js",
+                "encoded": 1223,
+                "decoded": 3448,
+                "transfer": 1523
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              }
+            ],
+            "totals": {
+              "count": 19,
+              "encoded": 12956,
+              "decoded": 38176,
+              "transfer": 18656
+            }
+          },
+          "afterFilter": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/jar.mjs",
+                "encoded": 196,
+                "decoded": 432,
+                "transfer": 496
+              },
+              {
+                "path": "/assets/jar/index.js",
+                "encoded": 158,
+                "decoded": 332,
+                "transfer": 458
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              },
+              {
+                "path": "/assets/jar-view.js",
+                "encoded": 322,
+                "decoded": 603,
+                "transfer": 622
+              },
+              {
+                "path": "/assets/jar/jsx/jsx.types.js",
+                "encoded": 15,
+                "decoded": 11,
+                "transfer": 315
+              },
+              {
+                "path": "/assets/jar/jsx/is-jsx-node.js",
+                "encoded": 433,
+                "decoded": 911,
+                "transfer": 733
+              },
+              {
+                "path": "/assets/jar/jsx/jsx-runtime.js",
+                "encoded": 998,
+                "decoded": 2822,
+                "transfer": 1298
+              },
+              {
+                "path": "/assets/jar/render/escape-entities.js",
+                "encoded": 1145,
+                "decoded": 3085,
+                "transfer": 1445
+              },
+              {
+                "path": "/assets/jar/render/jsx-to-string.js",
+                "encoded": 521,
+                "decoded": 1350,
+                "transfer": 821
+              },
+              {
+                "path": "/assets/jar/render/jsx-to-stream.js",
+                "encoded": 641,
+                "decoded": 1922,
+                "transfer": 941
+              },
+              {
+                "path": "/assets/jar/jsx-runtime.js",
+                "encoded": 131,
+                "decoded": 205,
+                "transfer": 431
+              },
+              {
+                "path": "/assets/jar/utils/handle-rejection.js",
+                "encoded": 1024,
+                "decoded": 2902,
+                "transfer": 1324
+              },
+              {
+                "path": "/assets/jar/utils/is-promise.js",
+                "encoded": 158,
+                "decoded": 299,
+                "transfer": 458
+              },
+              {
+                "path": "/assets/jar/utils/writer.js",
+                "encoded": 581,
+                "decoded": 1684,
+                "transfer": 881
+              },
+              {
+                "path": "/assets/jar/render/render-element.js",
+                "encoded": 3434,
+                "decoded": 12416,
+                "transfer": 3734
+              },
+              {
+                "path": "/assets/jar/utils/create-name-validator.js",
+                "encoded": 285,
+                "decoded": 715,
+                "transfer": 585
+              },
+              {
+                "path": "/assets/jar/utils/to-text.js",
+                "encoded": 331,
+                "decoded": 782,
+                "transfer": 631
+              },
+              {
+                "path": "/assets/jar/render/attributes-to-string.js",
+                "encoded": 1223,
+                "decoded": 3448,
+                "transfer": 1523
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              },
+              {
+                "path": "/api/cart",
+                "encoded": 83,
+                "decoded": 83,
+                "transfer": 383
+              }
+            ],
+            "totals": {
+              "count": 19,
+              "encoded": 12956,
+              "decoded": 38176,
+              "transfer": 18656
+            }
+          },
+          "warmInitial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 0
+            }
+          },
+          "warm": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar.mjs",
+                "encoded": 196,
+                "decoded": 432,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/index.js",
+                "encoded": 158,
+                "decoded": 332,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar-view.js",
+                "encoded": 322,
+                "decoded": 603,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/jsx/jsx.types.js",
+                "encoded": 15,
+                "decoded": 11,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/jsx/is-jsx-node.js",
+                "encoded": 433,
+                "decoded": 911,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/jsx/jsx-runtime.js",
+                "encoded": 998,
+                "decoded": 2822,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/render/escape-entities.js",
+                "encoded": 1145,
+                "decoded": 3085,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/render/jsx-to-stream.js",
+                "encoded": 641,
+                "decoded": 1922,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/render/jsx-to-string.js",
+                "encoded": 521,
+                "decoded": 1350,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/jsx-runtime.js",
+                "encoded": 131,
+                "decoded": 205,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/utils/handle-rejection.js",
+                "encoded": 1024,
+                "decoded": 2902,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/utils/is-promise.js",
+                "encoded": 158,
+                "decoded": 299,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/utils/writer.js",
+                "encoded": 581,
+                "decoded": 1684,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/render/render-element.js",
+                "encoded": 3434,
+                "decoded": 12416,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/utils/create-name-validator.js",
+                "encoded": 285,
+                "decoded": 715,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/utils/to-text.js",
+                "encoded": 331,
+                "decoded": 782,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/render/attributes-to-string.js",
+                "encoded": 1223,
+                "decoded": 3448,
+                "transfer": 0
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              }
+            ],
+            "totals": {
+              "count": 19,
+              "encoded": 12956,
+              "decoded": 38176,
+              "transfer": 0
+            }
+          },
+          "sharedModuleSHA256": "4e825b0af92888682db1a8d05293f1b3404b9d818cbd5a323594edbbfdd872af",
+          "coldOpenMs": 162.5,
+          "filterMs": 82.2,
+          "warmOpenMs": 125,
+          "closeEvents": [
+            "request",
+            "disconnect"
+          ],
+          "warmNetworkAssetRequests": 0,
+          "passed": true
+        },
+        "htmx": {
+          "initial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 698
+            }
+          },
+          "cold": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/htmx.mjs",
+                "encoded": 664,
+                "decoded": 2261,
+                "transfer": 964
+              },
+              {
+                "path": "/assets/vendor/htmx.esm.js",
+                "encoded": 32030,
+                "decoded": 171382,
+                "transfer": 32330
+              }
+            ],
+            "data": [
+              {
+                "path": "/fragment/cart",
+                "encoded": 213,
+                "decoded": 213,
+                "transfer": 513
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 33092,
+              "decoded": 174775,
+              "transfer": 33992
+            }
+          },
+          "afterFilter": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/htmx.mjs",
+                "encoded": 664,
+                "decoded": 2261,
+                "transfer": 964
+              },
+              {
+                "path": "/assets/vendor/htmx.esm.js",
+                "encoded": 32030,
+                "decoded": 171382,
+                "transfer": 32330
+              }
+            ],
+            "data": [
+              {
+                "path": "/fragment/cart",
+                "encoded": 213,
+                "decoded": 213,
+                "transfer": 513
+              },
+              {
+                "path": "/fragment/cart",
+                "encoded": 88,
+                "decoded": 88,
+                "transfer": 388
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 33092,
+              "decoded": 174775,
+              "transfer": 33992
+            }
+          },
+          "warmInitial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 0
+            }
+          },
+          "warm": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/htmx.mjs",
+                "encoded": 664,
+                "decoded": 2261,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/vendor/htmx.esm.js",
+                "encoded": 32030,
+                "decoded": 171382,
+                "transfer": 0
+              }
+            ],
+            "data": [
+              {
+                "path": "/fragment/cart",
+                "encoded": 213,
+                "decoded": 213,
+                "transfer": 513
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 33092,
+              "decoded": 174775,
+              "transfer": 0
+            }
+          },
+          "sharedModuleSHA256": null,
+          "coldOpenMs": 318.7,
+          "filterMs": 82.7,
+          "warmOpenMs": 137,
+          "closeEvents": [
+            "request",
+            "disconnect"
+          ],
+          "warmNetworkAssetRequests": 0,
+          "passed": true
+        }
+      }
+    },
+    "firefox": {
+      "version": "162.0.1",
+      "noJs": true,
+      "closeBeforeImport": true,
+      "modes": {
+        "lume": {
+          "initial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 698
+            }
+          },
+          "cold": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/lume.mjs",
+                "encoded": 257,
+                "decoded": 602,
+                "transfer": 557
+              },
+              {
+                "path": "/assets/lume/core/render.js",
+                "encoded": 1039,
+                "decoded": 3522,
+                "transfer": 1339
+              },
+              {
+                "path": "/assets/lume-view.js",
+                "encoded": 301,
+                "decoded": 594,
+                "transfer": 601
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              },
+              {
+                "path": "/assets/lume/core/registration.js",
+                "encoded": 194,
+                "decoded": 418,
+                "transfer": 494
+              },
+              {
+                "path": "/assets/lume/core/utils.js",
+                "encoded": 1878,
+                "decoded": 6477,
+                "transfer": 2178
+              },
+              {
+                "path": "/assets/lume/core/async.js",
+                "encoded": 794,
+                "decoded": 2227,
+                "transfer": 1094
+              },
+              {
+                "path": "/assets/lume/jsx-runtime.js",
+                "encoded": 395,
+                "decoded": 809,
+                "transfer": 695
+              },
+              {
+                "path": "/assets/lume/core/jsx.js",
+                "encoded": 1745,
+                "decoded": 6258,
+                "transfer": 2045
+              },
+              {
+                "path": "/assets/lume/core/plugins.js",
+                "encoded": 886,
+                "decoded": 2498,
+                "transfer": 1186
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              }
+            ],
+            "totals": {
+              "count": 11,
+              "encoded": 8849,
+              "decoded": 27662,
+              "transfer": 12149
+            }
+          },
+          "afterFilter": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/lume.mjs",
+                "encoded": 257,
+                "decoded": 602,
+                "transfer": 557
+              },
+              {
+                "path": "/assets/lume/core/render.js",
+                "encoded": 1039,
+                "decoded": 3522,
+                "transfer": 1339
+              },
+              {
+                "path": "/assets/lume-view.js",
+                "encoded": 301,
+                "decoded": 594,
+                "transfer": 601
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              },
+              {
+                "path": "/assets/lume/core/registration.js",
+                "encoded": 194,
+                "decoded": 418,
+                "transfer": 494
+              },
+              {
+                "path": "/assets/lume/core/utils.js",
+                "encoded": 1878,
+                "decoded": 6477,
+                "transfer": 2178
+              },
+              {
+                "path": "/assets/lume/core/async.js",
+                "encoded": 794,
+                "decoded": 2227,
+                "transfer": 1094
+              },
+              {
+                "path": "/assets/lume/jsx-runtime.js",
+                "encoded": 395,
+                "decoded": 809,
+                "transfer": 695
+              },
+              {
+                "path": "/assets/lume/core/jsx.js",
+                "encoded": 1745,
+                "decoded": 6258,
+                "transfer": 2045
+              },
+              {
+                "path": "/assets/lume/core/plugins.js",
+                "encoded": 886,
+                "decoded": 2498,
+                "transfer": 1186
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              },
+              {
+                "path": "/api/cart",
+                "encoded": 83,
+                "decoded": 83,
+                "transfer": 383
+              }
+            ],
+            "totals": {
+              "count": 11,
+              "encoded": 8849,
+              "decoded": 27662,
+              "transfer": 12149
+            }
+          },
+          "warmInitial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 0
+            }
+          },
+          "warm": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume.mjs",
+                "encoded": 257,
+                "decoded": 602,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume-view.js",
+                "encoded": 301,
+                "decoded": 594,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/core/render.js",
+                "encoded": 1039,
+                "decoded": 3522,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/jsx-runtime.js",
+                "encoded": 395,
+                "decoded": 809,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/core/registration.js",
+                "encoded": 194,
+                "decoded": 418,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/core/utils.js",
+                "encoded": 1878,
+                "decoded": 6477,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/core/async.js",
+                "encoded": 794,
+                "decoded": 2227,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/core/jsx.js",
+                "encoded": 1745,
+                "decoded": 6258,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/lume/core/plugins.js",
+                "encoded": 886,
+                "decoded": 2498,
+                "transfer": 0
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              }
+            ],
+            "totals": {
+              "count": 11,
+              "encoded": 8849,
+              "decoded": 27662,
+              "transfer": 0
+            }
+          },
+          "sharedModuleSHA256": "8a4d04ba669c9e76797cb929bf568d925ae579c38abedbb2ed53ae588b824bba",
+          "coldOpenMs": 184.3,
+          "filterMs": 112.6,
+          "warmOpenMs": 138.3,
+          "closeEvents": [
+            "request",
+            "disconnect"
+          ],
+          "warmNetworkAssetRequests": 0,
+          "passed": true
+        },
+        "json": {
+          "initial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 698
+            }
+          },
+          "cold": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/json-dom.mjs",
+                "encoded": 380,
+                "decoded": 974,
+                "transfer": 680
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 1740,
+              "decoded": 5231,
+              "transfer": 2640
+            }
+          },
+          "afterFilter": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/json-dom.mjs",
+                "encoded": 380,
+                "decoded": 974,
+                "transfer": 680
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              },
+              {
+                "path": "/api/cart",
+                "encoded": 83,
+                "decoded": 83,
+                "transfer": 383
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 1740,
+              "decoded": 5231,
+              "transfer": 2640
+            }
+          },
+          "warmInitial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 0
+            }
+          },
+          "warm": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/json-dom.mjs",
+                "encoded": 380,
+                "decoded": 974,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 0
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 1740,
+              "decoded": 5231,
+              "transfer": 0
+            }
+          },
+          "sharedModuleSHA256": null,
+          "coldOpenMs": 204.1,
+          "filterMs": 96.5,
+          "warmOpenMs": 118.1,
+          "closeEvents": [
+            "request",
+            "disconnect"
+          ],
+          "warmNetworkAssetRequests": 0,
+          "passed": true
+        },
+        "fragment": {
+          "initial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 698
+            }
+          },
+          "cold": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/fragment.mjs",
+                "encoded": 264,
+                "decoded": 646,
+                "transfer": 564
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              }
+            ],
+            "data": [
+              {
+                "path": "/fragment/cart",
+                "encoded": 213,
+                "decoded": 213,
+                "transfer": 513
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 1624,
+              "decoded": 4903,
+              "transfer": 2524
+            }
+          },
+          "afterFilter": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/fragment.mjs",
+                "encoded": 264,
+                "decoded": 646,
+                "transfer": 564
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              }
+            ],
+            "data": [
+              {
+                "path": "/fragment/cart",
+                "encoded": 213,
+                "decoded": 213,
+                "transfer": 513
+              },
+              {
+                "path": "/fragment/cart",
+                "encoded": 88,
+                "decoded": 88,
+                "transfer": 388
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 1624,
+              "decoded": 4903,
+              "transfer": 2524
+            }
+          },
+          "warmInitial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 0
+            }
+          },
+          "warm": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/fragment.mjs",
+                "encoded": 264,
+                "decoded": 646,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 0
+              }
+            ],
+            "data": [
+              {
+                "path": "/fragment/cart",
+                "encoded": 213,
+                "decoded": 213,
+                "transfer": 513
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 1624,
+              "decoded": 4903,
+              "transfer": 0
+            }
+          },
+          "sharedModuleSHA256": null,
+          "coldOpenMs": 138.9,
+          "filterMs": 99.5,
+          "warmOpenMs": 144.7,
+          "closeEvents": [
+            "request",
+            "disconnect"
+          ],
+          "warmNetworkAssetRequests": 0,
+          "passed": true
+        },
+        "jar": {
+          "initial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 698
+            }
+          },
+          "cold": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/jar.mjs",
+                "encoded": 196,
+                "decoded": 432,
+                "transfer": 496
+              },
+              {
+                "path": "/assets/jar/index.js",
+                "encoded": 158,
+                "decoded": 332,
+                "transfer": 458
+              },
+              {
+                "path": "/assets/jar-view.js",
+                "encoded": 322,
+                "decoded": 603,
+                "transfer": 622
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              },
+              {
+                "path": "/assets/jar/jsx/jsx.types.js",
+                "encoded": 15,
+                "decoded": 11,
+                "transfer": 315
+              },
+              {
+                "path": "/assets/jar/jsx/is-jsx-node.js",
+                "encoded": 433,
+                "decoded": 911,
+                "transfer": 733
+              },
+              {
+                "path": "/assets/jar/render/jsx-to-stream.js",
+                "encoded": 641,
+                "decoded": 1922,
+                "transfer": 941
+              },
+              {
+                "path": "/assets/jar/render/escape-entities.js",
+                "encoded": 1145,
+                "decoded": 3085,
+                "transfer": 1445
+              },
+              {
+                "path": "/assets/jar/jsx/jsx-runtime.js",
+                "encoded": 998,
+                "decoded": 2822,
+                "transfer": 1298
+              },
+              {
+                "path": "/assets/jar/render/jsx-to-string.js",
+                "encoded": 521,
+                "decoded": 1350,
+                "transfer": 821
+              },
+              {
+                "path": "/assets/jar/jsx-runtime.js",
+                "encoded": 131,
+                "decoded": 205,
+                "transfer": 431
+              },
+              {
+                "path": "/assets/jar/utils/is-promise.js",
+                "encoded": 158,
+                "decoded": 299,
+                "transfer": 458
+              },
+              {
+                "path": "/assets/jar/utils/writer.js",
+                "encoded": 581,
+                "decoded": 1684,
+                "transfer": 881
+              },
+              {
+                "path": "/assets/jar/render/render-element.js",
+                "encoded": 3434,
+                "decoded": 12416,
+                "transfer": 3734
+              },
+              {
+                "path": "/assets/jar/utils/handle-rejection.js",
+                "encoded": 1024,
+                "decoded": 2902,
+                "transfer": 1324
+              },
+              {
+                "path": "/assets/jar/utils/create-name-validator.js",
+                "encoded": 285,
+                "decoded": 715,
+                "transfer": 585
+              },
+              {
+                "path": "/assets/jar/utils/to-text.js",
+                "encoded": 331,
+                "decoded": 782,
+                "transfer": 631
+              },
+              {
+                "path": "/assets/jar/render/attributes-to-string.js",
+                "encoded": 1223,
+                "decoded": 3448,
+                "transfer": 1523
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              }
+            ],
+            "totals": {
+              "count": 19,
+              "encoded": 12956,
+              "decoded": 38176,
+              "transfer": 18656
+            }
+          },
+          "afterFilter": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/jar.mjs",
+                "encoded": 196,
+                "decoded": 432,
+                "transfer": 496
+              },
+              {
+                "path": "/assets/jar/index.js",
+                "encoded": 158,
+                "decoded": 332,
+                "transfer": 458
+              },
+              {
+                "path": "/assets/jar-view.js",
+                "encoded": 322,
+                "decoded": 603,
+                "transfer": 622
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 1262
+              },
+              {
+                "path": "/assets/jar/jsx/jsx.types.js",
+                "encoded": 15,
+                "decoded": 11,
+                "transfer": 315
+              },
+              {
+                "path": "/assets/jar/jsx/is-jsx-node.js",
+                "encoded": 433,
+                "decoded": 911,
+                "transfer": 733
+              },
+              {
+                "path": "/assets/jar/render/jsx-to-stream.js",
+                "encoded": 641,
+                "decoded": 1922,
+                "transfer": 941
+              },
+              {
+                "path": "/assets/jar/render/escape-entities.js",
+                "encoded": 1145,
+                "decoded": 3085,
+                "transfer": 1445
+              },
+              {
+                "path": "/assets/jar/jsx/jsx-runtime.js",
+                "encoded": 998,
+                "decoded": 2822,
+                "transfer": 1298
+              },
+              {
+                "path": "/assets/jar/render/jsx-to-string.js",
+                "encoded": 521,
+                "decoded": 1350,
+                "transfer": 821
+              },
+              {
+                "path": "/assets/jar/jsx-runtime.js",
+                "encoded": 131,
+                "decoded": 205,
+                "transfer": 431
+              },
+              {
+                "path": "/assets/jar/utils/is-promise.js",
+                "encoded": 158,
+                "decoded": 299,
+                "transfer": 458
+              },
+              {
+                "path": "/assets/jar/utils/writer.js",
+                "encoded": 581,
+                "decoded": 1684,
+                "transfer": 881
+              },
+              {
+                "path": "/assets/jar/render/render-element.js",
+                "encoded": 3434,
+                "decoded": 12416,
+                "transfer": 3734
+              },
+              {
+                "path": "/assets/jar/utils/handle-rejection.js",
+                "encoded": 1024,
+                "decoded": 2902,
+                "transfer": 1324
+              },
+              {
+                "path": "/assets/jar/utils/create-name-validator.js",
+                "encoded": 285,
+                "decoded": 715,
+                "transfer": 585
+              },
+              {
+                "path": "/assets/jar/utils/to-text.js",
+                "encoded": 331,
+                "decoded": 782,
+                "transfer": 631
+              },
+              {
+                "path": "/assets/jar/render/attributes-to-string.js",
+                "encoded": 1223,
+                "decoded": 3448,
+                "transfer": 1523
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              },
+              {
+                "path": "/api/cart",
+                "encoded": 83,
+                "decoded": 83,
+                "transfer": 383
+              }
+            ],
+            "totals": {
+              "count": 19,
+              "encoded": 12956,
+              "decoded": 38176,
+              "transfer": 18656
+            }
+          },
+          "warmInitial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 0
+            }
+          },
+          "warm": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar.mjs",
+                "encoded": 196,
+                "decoded": 432,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/index.js",
+                "encoded": 158,
+                "decoded": 332,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar-view.js",
+                "encoded": 322,
+                "decoded": 603,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/controller.mjs",
+                "encoded": 962,
+                "decoded": 3125,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/jsx/jsx.types.js",
+                "encoded": 15,
+                "decoded": 11,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/jsx/is-jsx-node.js",
+                "encoded": 433,
+                "decoded": 911,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/jsx/jsx-runtime.js",
+                "encoded": 998,
+                "decoded": 2822,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/render/escape-entities.js",
+                "encoded": 1145,
+                "decoded": 3085,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/render/jsx-to-stream.js",
+                "encoded": 641,
+                "decoded": 1922,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/render/jsx-to-string.js",
+                "encoded": 521,
+                "decoded": 1350,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/jsx-runtime.js",
+                "encoded": 131,
+                "decoded": 205,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/utils/handle-rejection.js",
+                "encoded": 1024,
+                "decoded": 2902,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/utils/is-promise.js",
+                "encoded": 158,
+                "decoded": 299,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/utils/writer.js",
+                "encoded": 581,
+                "decoded": 1684,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/render/render-element.js",
+                "encoded": 3434,
+                "decoded": 12416,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/utils/create-name-validator.js",
+                "encoded": 285,
+                "decoded": 715,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/utils/to-text.js",
+                "encoded": 331,
+                "decoded": 782,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/jar/render/attributes-to-string.js",
+                "encoded": 1223,
+                "decoded": 3448,
+                "transfer": 0
+              }
+            ],
+            "data": [
+              {
+                "path": "/api/cart",
+                "encoded": 206,
+                "decoded": 206,
+                "transfer": 506
+              }
+            ],
+            "totals": {
+              "count": 19,
+              "encoded": 12956,
+              "decoded": 38176,
+              "transfer": 0
+            }
+          },
+          "sharedModuleSHA256": "4e825b0af92888682db1a8d05293f1b3404b9d818cbd5a323594edbbfdd872af",
+          "coldOpenMs": 153.7,
+          "filterMs": 94.5,
+          "warmOpenMs": 167.1,
+          "closeEvents": [
+            "request",
+            "disconnect"
+          ],
+          "warmNetworkAssetRequests": 0,
+          "passed": true
+        },
+        "htmx": {
+          "initial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 698
+            }
+          },
+          "cold": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/htmx.mjs",
+                "encoded": 664,
+                "decoded": 2261,
+                "transfer": 964
+              },
+              {
+                "path": "/assets/vendor/htmx.esm.js",
+                "encoded": 32030,
+                "decoded": 171382,
+                "transfer": 32330
+              }
+            ],
+            "data": [
+              {
+                "path": "/fragment/cart",
+                "encoded": 213,
+                "decoded": 213,
+                "transfer": 513
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 33092,
+              "decoded": 174775,
+              "transfer": 33992
+            }
+          },
+          "afterFilter": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 698
+              },
+              {
+                "path": "/assets/htmx.mjs",
+                "encoded": 664,
+                "decoded": 2261,
+                "transfer": 964
+              },
+              {
+                "path": "/assets/vendor/htmx.esm.js",
+                "encoded": 32030,
+                "decoded": 171382,
+                "transfer": 32330
+              }
+            ],
+            "data": [
+              {
+                "path": "/fragment/cart",
+                "encoded": 213,
+                "decoded": 213,
+                "transfer": 513
+              },
+              {
+                "path": "/fragment/cart",
+                "encoded": 88,
+                "decoded": 88,
+                "transfer": 388
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 33092,
+              "decoded": 174775,
+              "transfer": 33992
+            }
+          },
+          "warmInitial": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              }
+            ],
+            "data": [],
+            "totals": {
+              "count": 1,
+              "encoded": 398,
+              "decoded": 1132,
+              "transfer": 0
+            }
+          },
+          "warm": {
+            "entries": [
+              {
+                "path": "/assets/loader.mjs",
+                "encoded": 398,
+                "decoded": 1132,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/htmx.mjs",
+                "encoded": 664,
+                "decoded": 2261,
+                "transfer": 0
+              },
+              {
+                "path": "/assets/vendor/htmx.esm.js",
+                "encoded": 32030,
+                "decoded": 171382,
+                "transfer": 0
+              }
+            ],
+            "data": [
+              {
+                "path": "/fragment/cart",
+                "encoded": 213,
+                "decoded": 213,
+                "transfer": 513
+              }
+            ],
+            "totals": {
+              "count": 3,
+              "encoded": 33092,
+              "decoded": 174775,
+              "transfer": 0
+            }
+          },
+          "sharedModuleSHA256": null,
+          "coldOpenMs": 138,
+          "filterMs": 98.5,
+          "warmOpenMs": 156.9,
+          "closeEvents": [
+            "request",
+            "disconnect"
+          ],
+          "warmNetworkAssetRequests": 0,
+          "passed": true
+        }
+      }
+    }
+  },
+  "authority": {
+    "shellIdentical": true,
+    "privateEndpoints": 3,
+    "unknownAndDuplicateRejected": true,
+    "staticNoScripts": true
+  }
+}

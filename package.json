@@ -1,6 +1,6 @@
 {
   "name": "lume-ssr",
-  "version": "0.1.0-alpha.9",
+  "version": "0.1.0-alpha.10",
   "description": "Render HTML strings and Fetch responses from JavaScript or typed JSX with no runtime dependencies.",
   "type": "module",
   "main": "src/index.js",
@@ -46,7 +46,17 @@
     "examples/standalone.mjs",
     "examples/inventory/README.md",
     "examples/inventory/app.mjs",
-    "examples/inventory/server.mjs"
+    "examples/inventory/server.mjs",
+    "examples/selective-enhancement/README.md",
+    "examples/selective-enhancement/view.tsx",
+    "examples/selective-enhancement/tsconfig.json",
+    "examples/selective-enhancement/loader.mjs",
+    "examples/selective-enhancement/controller.mjs",
+    "examples/selective-enhancement/lume.mjs",
+    "examples/selective-enhancement/json-dom.mjs",
+    "examples/selective-enhancement/fragment.mjs",
+    "examples/selective-enhancement/fixtures.mjs",
+    "examples/selective-enhancement/server.mjs"
   ],
   "engines": {
     "node": ">=18"
