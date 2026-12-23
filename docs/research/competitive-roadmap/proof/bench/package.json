@@ -1,0 +1,1 @@
+{"name":"lume-peer-bench","private":true,"type":"module","dependencies":{"@kitajs/html":"5.0.3","esbuild":"0.28.2","hono":"5.0.5","jsx-async-runtime":"4.0.1","lume-ssr":"file:lume-ssr-0.1.0-alpha.9.tgz","preact":"11.3.0","preact-render-to-string":"6.8.4","react":"19.3.1","react-dom":"19.3.1"}}

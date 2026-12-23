@@ -1,0 +1,168 @@
+{
+  "packages": {
+    "lume-ssr": {
+      "version": "0.1.0-alpha.9",
+      "installed": {
+        "sum": 120305,
+        "files": 30
+      },
+      "dependencies": {},
+      "peers": {},
+      "optionalPeers": {},
+      "engines": {
+        "node": ">=18"
+      }
+    },
+    "@kitajs/html": {
+      "version": "5.0.3",
+      "installed": {
+        "sum": 317012,
+        "files": 65
+      },
+      "dependencies": {
+        "csstype": "3.2.4"
+      },
+      "peers": {},
+      "optionalPeers": {},
+      "engines": {
+        "node": ">=20.13"
+      }
+    },
+    "hono": {
+      "version": "5.0.5",
+      "installed": {
+        "sum": 717942,
+        "files": 318
+      },
+      "dependencies": {},
+      "peers": {},
+      "optionalPeers": {},
+      "engines": {
+        "node": ">=22.12.0"
+      }
+    },
+    "jsx-async-runtime": {
+      "version": "4.0.1",
+      "installed": {
+        "sum": 158607,
+        "files": 38
+      },
+      "dependencies": {},
+      "peers": {},
+      "optionalPeers": {},
+      "engines": {}
+    },
+    "preact": {
+      "version": "11.3.0",
+      "installed": {
+        "sum": 633719,
+        "files": 91
+      },
+      "dependencies": {},
+      "peers": {
+        "preact-render-to-string": ">=6.7.0"
+      },
+      "optionalPeers": {
+        "preact-render-to-string": {
+          "optional": true
+        }
+      },
+      "engines": {}
+    },
+    "preact-render-to-string": {
+      "version": "6.8.4",
+      "installed": {
+        "sum": 1185246,
+        "files": 57
+      },
+      "dependencies": {},
+      "peers": {
+        "preact": ">=10 || >= 11.0.0-0"
+      },
+      "optionalPeers": {},
+      "engines": {}
+    },
+    "react": {
+      "version": "19.3.1",
+      "installed": {
+        "sum": 178663,
+        "files": 27
+      },
+      "dependencies": {},
+      "peers": {},
+      "optionalPeers": {},
+      "engines": {
+        "node": ">=0.10.0"
+      }
+    },
+    "react-dom": {
+      "version": "19.3.1",
+      "installed": {
+        "sum": 8067632,
+        "files": 43
+      },
+      "dependencies": {
+        "scheduler": "^0.28.0"
+      },
+      "peers": {
+        "react": "^19.3.1"
+      },
+      "optionalPeers": {},
+      "engines": {}
+    },
+    "scheduler": {
+      "version": "0.28.0",
+      "installed": {
+        "sum": 82659,
+        "files": 15
+      },
+      "dependencies": {},
+      "peers": {},
+      "optionalPeers": {},
+      "engines": {}
+    },
+    "csstype": {
+      "version": "3.2.4",
+      "installed": {
+        "sum": 1346277,
+        "files": 5
+      },
+      "dependencies": {},
+      "peers": {},
+      "optionalPeers": {},
+      "engines": {}
+    }
+  },
+  "serverBundle": {
+    "Lume": {
+      "raw": 5170,
+      "gzip": 2212,
+      "brotli": 2007
+    },
+    "Kita": {
+      "raw": 7586,
+      "gzip": 2835,
+      "brotli": 2551
+    },
+    "JAR": {
+      "raw": 5450,
+      "gzip": 2263,
+      "brotli": 2055
+    },
+    "Hono": {
+      "raw": 12803,
+      "gzip": 5560,
+      "brotli": 5037
+    },
+    "Preact": {
+      "raw": 20382,
+      "gzip": 8523,
+      "brotli": 7790
+    },
+    "React": {
+      "raw": 234801,
+      "gzip": 70393,
+      "brotli": 39858
+    }
+  }
+}
