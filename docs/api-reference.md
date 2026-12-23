@@ -90,10 +90,10 @@ same applies to `renderToStream` and `htmlResponse`. Use
 
 ## `renderToStream(component, props?, options?)`
 
-Renders to a web-standard `ReadableStream<Uint8Array>` — works with
-`new Response(stream)` (Workers, Deno, Bun) and `Readable.fromWeb(stream)`
-(Node). Pass a component **function** so `Suspense` boundaries can register
-with the render:
+Renders to a web-standard `ReadableStream<Uint8Array>`. Consume it with
+`new Response(stream)` on tested Fetch runtimes (Node, Deno, Bun), or
+`Readable.fromWeb(stream)` on Node. See [runtime portability](portability.md).
+Pass a component **function** so `Suspense` boundaries can register with the render:
 
 ```javascript
 import { renderToStream, Suspense } from 'lume-ssr';
@@ -242,7 +242,8 @@ async function Stock({ signal }) {
 ## `htmlResponse(component, init?)`
 
 Renders into a web-standard `Response` with `text/html; charset=utf-8`
-headers — one line on Workers, Deno, Bun, Hono. Streams Suspense boundaries
+headers for Fetch-based handlers. Tested directly on Node, Deno and Bun; see
+[runtime portability](portability.md). Streams Suspense boundaries
 by default. `init` accepts everything `ResponseInit` does, plus `props`,
 [`signal`](#stream-lifecycle), [`progressive` and `nonce`](#stream-policy).
 

@@ -1,0 +1,94 @@
+# Runtime portability
+
+lume-ssr returns strings, `ReadableStream<Uint8Array>` and Fetch `Response`
+objects. The package does not import Node APIs or depend on a server adapter.
+Use ordinary JavaScript with `h()`, or configure the automatic JSX runtime.
+
+The prerelease tarball was tested on Linux x64 with Node 18/20/22/24,
+Bun 1.5.0 and Deno 2.9.10. The Bun and Deno checks execute the same installed
+package (including all six public export paths) and both use a real local
+HTTP server. This is version-specific evidence, not a claim that every
+runtime, edge host, older version or network adapter has been tested.
+
+## Native Fetch servers
+
+The same request handler works with both servers:
+
+```js
+import { h, htmlResponse } from 'lume-ssr';
+
+const Page = ({ path }) => h('p', null, path);
+const fetchPage = req => htmlResponse(Page, {
+    props: { path: new URL(req.url).pathname },
+    signal: req.signal
+});
+```
+
+Choose the server startup for your runtime:
+
+```js
+// Bun
+Bun.serve({ port: 8000, fetch: fetchPage });
+```
+
+```js
+// Deno
+Deno.serve({ port: 8000 }, fetchPage);
+```
+
+Forward the request signal as above to stop rendering after a disconnect.
+Pass the same signal to your own cancellable application work; the renderer
+does not cancel arbitrary promises. Deno 2.9 has
+[legacy request abort behavior](https://docs.deno.com/runtime/reference/deno_serve_legacy_abort/):
+the default may also abort the signal when a response finishes successfully.
+Do not use that signal alone to distinguish success from disconnect.
+Use the server's completion information, or the documented
+`--unstable-no-legacy-abort` option on supported Deno versions.
+
+See [Bun's HTTP server reference](https://bun.com/docs/runtime/http/server)
+and [Deno's HTTP server guide](https://docs.deno.com/runtime/fundamentals/http_server/)
+for the server lifecycle and permissions. No server process or deployment is
+required just to render an HTML string.
+
+## Test a local prerelease
+
+Run `npm pack` from the checkout, then install the generated tarball in a
+separate consumer with npm. Bun can execute that installed ESM directly.
+Use `deno run --node-modules-dir=manual` to consume the installed package in
+Deno. This avoids relying on Deno's resolution of an unpublished local
+tarball; see its [local package guidance](https://docs.deno.com/examples/local_unpublished_packages_tutorial/).
+For a local server, Deno also needs permission to listen on the selected host
+and port.
+
+For TSX, set `jsx: "react-jsx"` and `jsxImportSource: "lume-ssr"` in
+`tsconfig.json` (Bun) or `deno.json` compiler options. The development
+`react-jsxdev` runtime is included too. Bun transpiles TSX; use TypeScript
+separately for strict checking. Deno provides `deno check`.
+See the [Bun JSX guide](https://bun.com/docs/runtime/jsx) and
+[Deno JSX reference](https://docs.deno.com/runtime/reference/jsx/).
+
+## Reproduce the checks
+
+From the checkout with Node, npm, Bun and Deno installed:
+
+```sh
+node scripts/check-package.mjs /path/to/tsc
+node scripts/check-portability.mjs /path/to/bun /path/to/deno
+```
+
+The second command accepts `-` in place of either executable to skip that
+runtime. It packs the local checkout, installs only lume-ssr offline in a
+temporary consumer, checks escaped inventory output, all six export paths,
+both native JSX transforms, and controlled stream cases. Deno also checks
+the TypeScript fixture. The HTTP fixture binds an ephemeral port on loopback
+only and shuts down afterwards. It exercises status, headers, buffered
+recovery, progressive shells before promise settlement, concurrent request
+isolation, nonces, a controlled disconnect and late failed application work.
+Direct stream cases check demand, abort reason identity and silent reader
+cancellation independently of HTTP buffering. On Deno 2.9.10, the intentional
+disconnect can print a host AbortError even when all assertions pass.
+
+The existing browser fixture checks the actual progressive DOM behavior.
+The native-runtime HTTP test checks bytes and server lifecycle, not DOM
+swaps or CSP execution in new browsers. Cloudflare Workers and other managed
+edge services are not exercised by this check.

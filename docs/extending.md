@@ -97,16 +97,17 @@ function route(url) {
 Anyone can publish `lume-router`, `lume-markdown`, `lume-islands` as plain
 packages of functions — no core changes, no version coupling.
 
-## 3. Any server, any runtime
+## 3. Server integration
 
-The output is a string or a web-standard `ReadableStream`, so every server
-already speaks it.
+The output is a string or a web-standard `ReadableStream`. Integrate with
+servers that consume either form. See [runtime portability](portability.md)
+for the tested runtime versions and native Bun and Deno server examples.
 
 ```javascript
-// Web-standard servers (Cloudflare Workers, Deno, Bun, Hono...)
+// Fetch-handler shape; wire it to your server
 import { htmlResponse } from 'lume-ssr';
 export default {
-  fetch: (req) => htmlResponse(Page, { props: { url: req.url } })
+  fetch: (req) => htmlResponse(Page, { props: { url: req.url }, signal: req.signal })
 };
 
 // Express / Fastify / raw Node (strings)

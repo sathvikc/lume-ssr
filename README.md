@@ -7,7 +7,9 @@ runtime or peer dependencies and ordinary rendering sends no browser code.
 
 ## Try this branch
 
-Use Node 18+ and ESM. This is a prerelease line. The registry's historical
+Use Node 18+ and ESM. The same packed package has been verified on Bun 1.5.0
+and Deno 2.9.10; see [runtime portability](docs/portability.md).
+This is a prerelease line. The registry's historical
 `latest` is different. From this checkout, run `node examples/standalone.mjs`
 directly or use `npm pack` and install the resulting local tarball in your app.
 
@@ -105,6 +107,7 @@ while components and buffered recovery still start eagerly. See [stream lifecycl
 - [API reference](docs/api-reference.md) and [security boundaries](SECURITY.md)
 - [Element plugins and server integrations](docs/extending.md)
 - [Optional client behavior](docs/client-hydration.md)
+- [Runtime portability and native Fetch servers](docs/portability.md)
 - [Runnable ESM example](examples/standalone.mjs) and [TSX package check](scripts/consumer/page.tsx)
 - [Design decisions and verification](docs/design/EVOLUTION.md)
 - [Benchmarks](bench/README.md) and [contributing](CONTRIBUTING.md)

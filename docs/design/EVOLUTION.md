@@ -567,3 +567,95 @@ requirement. Review independently before another 0.x prerelease. Browser
 support for direct restricted or inert positions remains intentionally
 limited to the documented buffered alternative; don't implement a second
 renderer if there is no concrete consumer gap.
+
+## Native-runtime portability checkpoint · 2026-12-23
+
+Started from the independently reviewed alpha.3 tip
+`fce13bf9f8f46611db4ca45dfc7104aa9561be36`. This checkpoint retains
+**0.1.0-alpha.3** pending independent review. The renderer and package
+metadata are unchanged; the deliverable is repeatable platform evidence.
+
+### Decisions
+
+- Execute the same installed npm tarball in real runtimes, not a Node
+  compatibility mock, a workspace symlink or a registry install of the
+  historical stable version. The isolated installer leaves only lume-ssr
+  in node_modules. A shared fixture uses standard Fetch/Streams and identical
+  inputs; only the native server startup/shutdown differs.
+- Verify a slow direct reader separately from HTTP delivery. The renderer
+  limits controller writes based on demand, not transport or application
+  memory. HTTP runtimes may coalesce chunks. The native server fixture waits
+  for both response shells before settling either application promise,
+  then resolves in reverse order, checks isolation/escaping/nonces, and
+  verifies cancellation through an actual client disconnect. No claim
+  about exact network chunk boundaries or browser DOM execution follows.
+- Keep request cancellation in standard AbortSignal and user-owned work.
+  No core change is needed for Deno's version-specific legacy abort
+  behavior; both its default and documented opt-in fixed behavior passed.
+  In the default mode Deno warns that successful completion can also abort
+  the signal. The intentional disconnect produces host AbortError logs
+  from Deno's fetch/serve internals, not a late Lume recovery; the assertion
+  checks the request signal before rejecting the abandoned work and checks
+  zero registered recovery calls thereafter.
+- Native JSX/TSX is optional authoring syntax, not a new dependency.
+  Bun's native production and development transform executed the existing
+  TSX consumer; Deno checked and executed both. TypeScript remains an
+  independent strict check for Bun/Node. Deno's npm-local tarball limitation
+  is handled by an ordinary npm offline install and manual node_modules
+  resolution, not by changing package exports.
+
+Primary references: [Bun HTTP server](https://bun.com/docs/runtime/http/server),
+[Bun JSX](https://bun.com/docs/runtime/jsx),
+[Deno HTTP server](https://docs.deno.com/runtime/fundamentals/http_server/),
+[Deno request abort behavior](https://docs.deno.com/runtime/reference/deno_serve_legacy_abort/),
+[Deno JSX](https://docs.deno.com/runtime/reference/jsx/) and
+[Deno local unpublished packages](https://docs.deno.com/examples/local_unpublished_packages_tutorial/).
+
+### Verification
+
+On Linux x86_64, downloaded pinned official binary packages from npm into
+isolated scratch: `@oven/bun-linux-x64@1.5.0` and
+`@deno/linux-x64-glibc@2.9.10`. Executables reported Bun 1.5.0 and Deno
+2.9.10 (V8 15.8.62.23-rusty, TypeScript 6.0.3). Node/npm pack installed
+`lume-ssr-0.1.0-alpha.3.tgz` offline, with one package and no runtime
+dependencies. New `node scripts/check-portability.mjs /path/to/bun /path/to/deno`
+executes the standalone escaped inventory, all six public exports, existing
+packed stream fixture, native TSX (production and development, with Deno
+typecheck), and new `scripts/consumer/portability.mjs`. Both passed. Use
+`-` to skip a missing runtime. No browser, edge-host or public server
+deployment is made by this check.
+
+The additional direct stream assertions verified default and custom response
+headers/status, nested async children, identical abort object reason, zero
+writes while unread, one write for the shell and one after the next read,
+demand-gated recovery, and quiet cancellation of a pending read plus no late
+output/recovery. Both native HTTP servers (`Bun.serve`, `Deno.serve`) verified
+status and header propagation, CSP script-free buffered async recovery,
+concurrent progressive shells with distinct nonces, reverse completion
+and escaped output, and disconnect forwarded through the request signal.
+Repeated the full native HTTP fixture three additional times on each
+runtime and once on Deno with `--unstable-no-legacy-abort`; all passed.
+No proven runtime discrepancy required modifying `src/`.
+
+Node regression: **142/142** independently passed on 18.20.8, 20.20.2,
+22.24.0 and 24.24.0, with strict unhandled rejections. Retention probe and
+slow-reader source-write probe passed on all four (0 writes unread,
+1 shell/15,796 bytes, 9 writes/540,620 bytes after eight more reads).
+The previous clean-package checker with TypeScript 5.9.3 passed all four
+Node engines and strict production/development TSX. Browser code is
+unchanged from alpha.3; its previous 18 HTTP scenarios per Chromium and
+Firefox are not a fresh browser run in this checkpoint.
+
+### Resume after review
+
+Review the added fixtures and docs and independently run the exact packed
+consumer on both native engines. If accepted, consider this a verified
+portability milestone, increment only to an unused 0.x prerelease after
+checking the registry, and record a changelog entry with no runtime behavior
+changes. No tags or publication. Cloudflare Workers and actual managed
+edge hosts remain unverified; do not turn a web-standards design goal into
+a test claim. Next, assess coherent product readiness with a clean consumer
+that serves a realistic server-rendered page and native form/navigation
+without lume-js or mandatory client JS. Prefer documented examples and
+tests that prove the simple path; do not add a router, framework, client
+runtime or speculative features.
