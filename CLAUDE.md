@@ -41,7 +41,7 @@ npm run build:examples   # static-build examples into dist/
 
 ## The 5 Immutable Laws (docs/ai/AGENT_CONTEXT.md — never break)
 
-1. NO client runtime — output is pure HTML strings (the Suspense swap script is the one deliberate, ~200-byte exception; keep it that way).
+1. NO client runtime — output is pure HTML strings (the Suspense swap script is the one deliberate exception; keep it that way).
 2. NO Node.js specifics in `src/core/` — universal only (web `ReadableStream`, not Node streams).
 3. NO virtual DOM. 4. NO proprietary syntax — standard JSX. 5. Pure function components.
 

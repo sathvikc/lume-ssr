@@ -127,6 +127,10 @@ script).
 - Inline swap scripts bypass element plugins. A temporary div must be valid
   in its parent. Under strict CSP or inside rows, prefer `renderToString`.
   Reader cancellation does not stop application work.
+- Reserve `data-lume-boundary`, `data-lume-chunk` and `window.$lume`
+  for the renderer. Use one progressive stream per document. A nested chunk
+  that arrives early waits in an inert template until its marker appears.
+  If the parent fails, an unused template may remain in the document.
 
 ## `htmlResponse(component, init?)`
 

@@ -64,12 +64,18 @@ export function Suspense({ fallback = '', children = [], onError } = {}) {
 }
 
 // Injected once, before the first boundary chunk. Replaces a boundary's
-// fallback with the streamed <template> content.
+// fallback with the streamed <template> content. A nested chunk can arrive
+// before its marker. Keep the inert template until an ancestor installs its
+// marker, then retry only boundaries exposed by that insertion.
 const SWAP_SCRIPT =
-    `<script>window.$lume=window.$lume||function(i){` +
+    `<script>window.$lume=window.$lume||function swap(i){` +
     `var t=document.querySelector('template[data-lume-chunk="'+i+'"]'),` +
     `p=document.querySelector('[data-lume-boundary="'+i+'"]');` +
-    `if(t&&p)p.replaceWith(t.content);if(t)t.remove();};</script>`;
+    `if(!t||!p)return;` +
+    `var children=t.content.querySelectorAll('[data-lume-boundary]');` +
+    `p.replaceWith(t.content);t.remove();` +
+    `for(var child of children){var id=child.dataset.lumeBoundary;` +
+    `if(/^[0-9]+$/.test(id))swap(id);}};</script>`;
 
 /**
  * Render a component into a web-standard Response with text/html headers.

@@ -87,7 +87,7 @@ React-17 automatic transform (`jsx`/`jsxs`/`Fragment`) delegating to `h` —
   replacement markup; otherwise the fallback stays and the error is logged.
 - **`renderToStream`** — evaluates the component function while a module-level boundary
   registry is active (JSX evaluation is fully synchronous, so concurrent renders can't
-  interleave), flushes the shell + a ~200-byte swap script, then streams each boundary as
+  interleave), flushes the shell + an inline swap script, then streams each boundary as
   `<template data-lume-chunk=N>` + `$lume(N)` swap call as its promise resolves —
   out-of-order streaming with no client runtime beyond that script.
 - **`htmlResponse`** — `new Response(renderToStream(...))` with `text/html` — one line on
