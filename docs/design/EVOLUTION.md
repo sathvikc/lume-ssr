@@ -1,0 +1,127 @@
+# Standalone SSR direction
+
+## What should work
+
+A backend developer has a request handler and a list of records. They want to
+reuse one typed row component for a partial and a full page. Adding an async
+lookup to one cell should preserve escaping, row order and the caller's choice
+of HTML string or Fetch Response. The page should work with JavaScript off.
+Plain ESM with `h` must run directly. JSX and TSX are alternate syntax and
+need a transform.
+
+Keep eager HTML composition, explicit trust, no runtime or peer dependencies
+and no browser code on the default path. Measure success with that consumer,
+including its failure cases. The paired-client goals in [Vision](VISION.md)
+are optional integrations. This supersedes the old adoption goals and any
+stable release plans in historical design notes. No router, data framework,
+VDOM, hydration protocol, client state package or proprietary compiler.
+
+## Starting point verified 2026-12-23
+
+The only working line is `evolution/standalone-ssr`, starting at main
+`f21c1e9c78f56a40b7be3fa3aba61c9f83633a10`. Compare trees with
+`git rev-parse <ref>^{tree}` and `git diff --name-status <old> f21c1e9`.
+
+| Remote branch | Tip at review | Difference from main |
+| --- | --- | --- |
+| next-changes | f55294b0784a5d3fae8b55fe0c6e41ba79990ff4 | All 62 blobs match, tree 3255d8ebe53d6681a778e400f14169d39f880858 |
+| claude/lume-ssr-review-xcapiq | dddcc4081f3a0def12bac56e0c2042841c409725 | 55 match, earlier formatting in AGENTS, CONTRIBUTING, SECURITY and VISION. Main adds CLAUDE, docs/ARCHITECTURE and the PR template |
+
+Both diverged after 9c29170 (peer dependency removed). Neither has unique
+runtime work to merge. The old branch warning in CLAUDE is stale. The first
+render functions (43f83c3, ac4cad8, c652e64) predate the test suite.
+5c7492b added validation, state, automatic JSX and types. 428ca1d added
+streaming and warnings. dc78a09 added plugins and Response. 80dc7de optimized
+the hot path and enabled escaping for the Kita comparison.
+
+Tag v1.0.0 points to a18c122 on a different line. `npm view lume-ssr versions
+dist-tags --json` returned 0.0.0 and 1.0.0 (latest). Main's version field
+does not identify the registry contents. Only **0.x prereleases** here, starting
+with the unused 0.1.0-alpha.1 after verification. Keep package and lock in
+sync, write a changelog per reviewed milestone. No publishing or tagging.
+The sole workflow tests main pushes and PRs, so verify locally on this branch.
+
+### Baseline from the checkout
+
+- 92/92 tests on each of Node 18.20.8, 20.20.2, 22.24.0 and 24.22.3.
+  Example build, three legacy async checks and TypeScript 5.9.3 strict
+  declarations passed on Node 24.
+- Installed a local `npm pack` tarball into an empty directory. Quoted style
+  keys and a coerced array state ID both emitted an extra inert `data-note`
+  attribute. Top-level function state failed reading `replace` on undefined.
+  A Promise resolving to an array of Promises under `h`, an async list
+  callback and a promised body each emitted `[object Promise]`.
+- Root strings passed through `renderToString` and `htmlResponse`, while
+  element children escaped. See trust decisions below.
+- Linux x64, Node 24.22.3, `npm ci --prefix bench`, three fresh
+  `NODE_ENV=production node bench/index.js` processes, 200 warmups and 1,000
+  measured pages each. Lume rendered 17,757 bytes at 5,194 / 3,828 / 4,943
+  pages/s. Medians for the same synchronous 100-row workload were Kita 7,104,
+  Lume 4,943, Preact 3,480, React 3,234 and Hono 2,440. Shared CPU noise is
+  large. Output encodings differ, byte counts alone do not prove equivalence.
+  This measures neither streaming latency nor application performance.
+
+## Alternatives checked 2026-12-23
+
+- [Preact](https://preactjs.com/guide/v10/server-side-rendering/) separates
+  synchronous and asynchronous string APIs. [React](https://react.dev/reference/react-dom/server/renderToString)
+  returns fallbacks when a subtree suspends. Its [Web Stream API](https://react.dev/reference/react-dom/server/renderToReadableStream)
+  offers nonce and abort options. Keep one awaitable string API and require
+  explicit opt-in for script-assisted progressive output.
+- [Hono JSX](https://hono.dev/docs/guides/jsx) already supports async
+  components and streaming. The useful distinction here is a standalone ESM
+  renderer that can reuse the same eager values in a file generator and an
+  existing server, including a synchronous fast path.
+- [Kita](https://github.com/kitajs/html) also builds strings directly.
+  The locked 4.2.13 README calls for explicit `safe` on untrusted content.
+  Keep automatic child escaping and enable `safe` for equivalent data in
+  the comparison. No speed target justifies relaxing escaping.
+- [OWASP's context guidance](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)
+  separates quoted HTML encoding from CSS, URL and script policy. Valid names
+  alone cannot make arbitrary props safe.
+
+## Decision log · 2026-12-23
+
+1. **Keep trusted output boundaries explicit in docs.** Root HTML strings
+   (including components, arrays and streams), list callback markup and
+   document slots are already serialized HTML. Globally escaping them would
+   corrupt previously rendered output, break scripts/test-async.jsx and
+   contradict test/render.test.js and SECURITY. Keep that behavior across
+   promises. Use element or Fragment children for data, including Suspense
+   error replacements typed as Child. Returning markup as plain error text
+   will require switching to an element. Never infer trust from HTML syntax.
+2. **Fix quoted attribute contexts at their source.** Encode style names as
+   well as values, stringify state IDs before escaping, and reject missing
+   JSON with a useful TypeError. A CSS allowlist would drop legitimate
+   extensions while failing to validate values. Preserve undefined as null
+   and native JSON errors. Cover in test/attributes.test.js and test/render.test.js.
+3. **Resolve recursively at the existing composition points.** Eager
+   flattening cannot see a future array. Re-enter child formatting after
+   resolution, observe siblings promptly, preserve order, propagate errors.
+   Keep decision 3 in DESIGN_DECISIONS. Extend previously unsupported async
+   helper inputs with overloads, retaining sync results. Avoid a second async
+   renderer or blanket async functions. Test JSX, helpers, plugins and streams.
+4. **Defer expansion of streaming and plugins.** The inline swap scripts
+   bypass element hooks and strict CSP can block them. The div marker is
+   invalid e.g. [inside tbody](https://html.spec.whatwg.org/multipage/tables.html#the-tbody-element).
+   Global plugins suit static transforms only. A mutable global nonce or
+   request context can leak across requests. Use props and fully resolved
+   HTML now. Preserve the synchronous registration window from decision 7.
+
+## Ranked work and acceptance criteria
+
+1. Serialization and async composition as above. Run the four Node suites,
+   examples, strict types and clean tarball JS and TSX consumers without
+   lume-js. Check exact output, including rejection, nested arrays and
+   script-free Response. Repeat production benchmarks, investigate slowdowns
+   with paired runs. Record independent review and fixes before versioning.
+2. Stream lifecycle first. Reproduce early boundary rejection behind a slow
+   shell, cancellation before/after shell, nested and concurrent renders with
+   controlled promises. Require zero unhandled rejections, late enqueues or
+   request cross-talk. Verify fallback behavior, CSP and marker placement in
+   a browser before promising more contexts. Prefer a buffered path where
+   progressive output is unsuitable. Assess backpressure separately from
+   cancellation of application work.
+3. Validate portability with the same packed fixtures on a non-Node runtime.
+   Check type ergonomics and HTML parsing cases against real consumer needs.
+   Add scoped extensions only for a demonstrated case props cannot solve.
