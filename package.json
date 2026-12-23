@@ -1,6 +1,6 @@
 {
   "name": "lume-ssr",
-  "version": "0.1.0-alpha.12",
+  "version": "0.1.0",
   "description": "Render HTML strings and Fetch responses from JavaScript or typed JSX with no runtime dependencies.",
   "type": "module",
   "main": "src/index.js",
@@ -82,7 +82,6 @@
     "server-side-rendering",
     "infrastructure",
     "web-standards",
-    "zero-overhead",
     "html-generation",
     "lume"
   ],

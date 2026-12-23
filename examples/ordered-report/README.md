@@ -7,7 +7,7 @@ the app asks its cursor for the next row.
 
 ## Try it
 
-Start with the clean ESM consumer in the package [README](../../README.md#install-and-try).
+Start with the JavaScript project in the package [README](../../README.md#install-and-try).
 The installed package contains the example. Copy and run it:
 
 ~~~sh
@@ -16,8 +16,7 @@ node report-demo/server.mjs
 ~~~
 
 Open the printed loopback URL. This is fictional inventory, no database,
-accounts, JavaScript, bundler or lume-js. The fixture waits briefly before
-each row, so a browser can parse the opening table while rows arrive.
+accounts, JavaScript, bundler or lume-js. The sample waits briefly before each row. The browser can show the table header while rows arrive.
 
 - The default ordered route sends a header and one complete row at a time.
 - The buffered comparison is at /?mode=buffered.
@@ -31,7 +30,7 @@ client scripts and no-store. It bounds fixture parameters and records only
 the most recent 100 local runs. It does not implement real authorization,
 a database query interface, or a production server.
 
-## Choose the right rendering boundary
+## When to use this approach
 
 | Case | Choice |
 |---|---|
@@ -65,7 +64,7 @@ acquisition), its own acquisition logic must release any resources it took. The 
 Node adapter shown here.
 
 A high water mark of zero means the source does not open the cursor until
-a row is requested. The opening document is produced on the first pull;
+a row is requested. The stream sends the opening markup on the first read;
 each subsequent pull awaits at most one next() and emits one complete row
 or the tail. Reader cancellation calls return() once on the acquired
 iterator and aborts the application-owned internal signal. If cancellation
@@ -87,7 +86,7 @@ error response waits for cooperative cleanup. Use appropriate timeouts, bounded 
 for real data sources. Never wrap an eager unbounded collection producer and
 assume the renderer made it pull-driven.
 
-Source-layer pressure is not a TCP pacing guarantee. Node adapters, HTTP
+Waiting for a reader does not guarantee one row per network packet. Node adapters, HTTP
 compression, CDNs, browser networking and parsing can prefetch or buffer.
 Verify early delivery and actual resource cleanup in the intended deployment
 rather than infer them from a Web Stream unit test.

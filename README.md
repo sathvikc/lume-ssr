@@ -1,20 +1,12 @@
-# lume-ssr
+# Lume-SSR
 
-Render a fragment or a complete HTML page from plain JavaScript or typed JSX.
-Use the same function in a static build and a Fetch handler. Synchronous trees
-render immediately. Async children resolve in order. The package has no
-runtime or peer dependencies and ordinary rendering sends no browser code.
+Lume-SSR turns JavaScript functions into HTML. Use it to generate static pages, return HTML from a web server, or render part of a page.
+
+It works with plain JavaScript and JSX. The renderer has no runtime dependencies. Ordinary HTML rendering needs no browser JavaScript, and you do not need Lume.js.
 
 ## Install and try
 
-Use Node 18+ and ESM. The same packed package has been verified on Bun 1.5.0
-and Deno 2.9.10; see [runtime portability](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/portability.md).
-
-This development line uses pre-1.0 prereleases. Once a prerelease is
-published, install its exact version rather than assuming the registry's
-`latest` points to it. To try the current unpublished branch, run the ESM
-example in the checkout or pack and install it in a separate project
-(POSIX shell, from a clean directory):
+You need Node.js 18 or later. For the version on this branch, which is not yet published, install a local package:
 
 ```sh
 git clone --branch evolution/standalone-ssr --single-branch https://github.com/sathvikc/lume-ssr.git
@@ -28,55 +20,43 @@ npm pkg set type=module
 npm install --offline --ignore-scripts --no-audit --no-fund "../lume-ssr/$tarball"
 ```
 
-Put the following in `demo.mjs` in the consumer and run
-`node demo.mjs`. No build step or runtime dependency beyond lume-ssr is
-required.
+Save this as `demo.mjs` in the new project:
 
 ```js
-import { h, htmlResponse, renderDocument, renderToString } from 'lume-ssr';
+import { h, renderToString } from 'lume-ssr';
 
-const Stock = ({ items }) => h('ul', null,
-    items.map(async item => h('li', null, await item))
-);
+function Greeting({ name }) {
+    return h('p', null, 'Hello ', name);
+}
 
-const props = { items: ['Tea & coffee', Promise.resolve('<Seasonal>')] };
-const fragment = await renderToString(Stock, props);
-// <ul><li>Tea &amp; coffee</li><li>&lt;Seasonal&gt;</li></ul>
-
-const page = await renderDocument({
-    head: h('title', null, 'Stock'),
-    body: h(Stock, props)
-});
-
-// In a Fetch handler, return the fragment as a Response.
-const response = htmlResponse(Stock, { props });
-console.log(await response.text());
+console.log(await renderToString(Greeting, { name: 'A & B' }));
 ```
 
-Try the [standalone inventory application](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/inventory/README.md) for a
-complete native search, form validation and POST/redirect/GET flow without
-client JavaScript or a framework.
+Run `node demo.mjs`. It prints:
 
-For a finite asynchronous inventory cursor, the [ordered report example](examples/ordered-report/README.md)
-streams complete table rows as script-free HTML with application-owned
-request lifetime and demand-driven Web Streams.
+```html
+<p>Hello A &amp; B</p>
+```
 
-For a page that already has a JSON API, try the [typed shared cart example](examples/selective-enhancement/README.md).
-It loads an enhancement on first open, keeps a native form fallback, and
-compares reusing JSX in the browser with ordinary DOM or a server fragment.
+`h()` creates an HTML element or invokes a component. Text passed as children is escaped. Use `await` if the component might be asynchronous.
 
-Use `await` when a component may become async. A rejected rendered child rejects
-the containing render. When status depends on successful rendering, await
-the string before constructing the Response. A stream can fail after headers
-are sent.
+## Return a whole page
 
-## JSX and TypeScript
+```js
+import { h, renderDocument } from 'lume-ssr';
 
-JSX syntax needs a transform. In the ESM consumer, install TypeScript as a
-development tool (TypeScript 5.4 or newer; `npm install --save-dev typescript@5.9.3`, the tested
-compiler version) and put these options in `tsconfig.json`. This is optional;
-the plain JavaScript example above needs no compiler. The emitted code imports
-the included JSX runtime.
+const page = await renderDocument({
+    head: h('title', null, 'My shop'),
+    body: h('main', null, h('h1', null, 'My shop'))
+});
+console.log(page);
+```
+
+This produces a complete HTML document with a doctype, head and body. Write it to a file for a static site, or return it from your server. For a Fetch-based server such as Bun or Deno, `htmlResponse(Page, { props })` returns a standard `Response` for a component. See [server examples](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/portability.md).
+
+## Use JSX (optional)
+
+Install TypeScript as a development tool (`npm install --save-dev typescript@5.9.3`; TypeScript 5.4 or later is supported). Save these compiler options as `tsconfig.json`:
 
 ```json
 {
@@ -90,82 +70,45 @@ the included JSX runtime.
 }
 ```
 
+Save this as `page.tsx`:
+
 ```tsx
 import { renderToString } from 'lume-ssr';
 
 const Greeting = ({ name }: { name: string }) => <p>Hello {name}</p>;
-const html = await renderToString(<Greeting name="A & B" />);
-console.log(html);
+console.log(await renderToString(<Greeting name="A & B" />));
 ```
 
-Save this as `page.tsx`, run `npx tsc`, then `node page.js`.
+Run `npx tsc`, then `node page.js`. The output is the same as the plain JavaScript example.
 
-JSX types are scoped to the selected runtime or classic factory. For existing
-projects that used the global `JSX.Element` supplied by lume-ssr, switch to
-`import type { Element } from 'lume-ssr'`. See the JSX setup in the bundled API
-reference for classic JSX and projects using more than one JSX provider.
+## What you can build
 
-## Where text belongs
+- [Inventory app](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/inventory/README.md): search, submit a form, show validation errors and redirect to a receipt. No client JavaScript.
+- [Ordered report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-report/README.md): send a large table one complete row at a time using a web stream.
+- [Cart preview](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/selective-enhancement/README.md): load optional browser behavior when a user opens the cart, while keeping a working native form.
 
-**Pass data as element or Fragment children.** Strings there are escaped,
-including inside arrays and promises. For a text-only fragment, use
-`renderToString(h(Fragment, null, text))` with `Fragment` imported from
-`lume-ssr`. To compose markup inside another element, keep the element
-value. A final serialized string used as a child will be escaped again.
+Lume-SSR does not provide routing, data storage, authentication or a client-side UI runtime. Your application handles those jobs. You can add interactive behavior using ordinary DOM APIs or a library.
 
-**Root strings are trusted HTML.** This includes strings returned by root
-functions, root arrays, `htmlResponse`, `renderToStream`, `renderArray`
-callbacks and the `head`, `body`, `scripts` slots of `renderDocument`.
-The same rules apply after awaiting. Never send untrusted text directly to
-these positions, `raw` or `dangerouslySetInnerHTML`. Specify props yourself.
-HTML escaping cannot validate URLs, CSS, handlers, script contents or whole
-objects of user-selected attributes. Treat an iframe's `srcdoc` as trusted
-HTML. Browsers parse the decoded attribute as a separate document.
-Script and style bodies do not decode
-HTML character references; prefer external assets, or explicit `raw()` for
-audited static code only. Use `serializeState` for JSON data.
+## Rendering safely
 
-## Streaming and extensions
+Pass untrusted text as element children. To render a text-only fragment, use `h(Fragment, null, text)` with `Fragment` imported from the package.
 
-`htmlResponse` and `renderToStream` wait for the complete tree unless
-you register out-of-order `Suspense` boundaries. Progressive swaps add inline
-scripts and a temporary `div`. For a page that must work without JavaScript
-or uses restricted HTML contexts (table rows, select options, SVG or an
-authored inert `<template>`), pass the component function with
-`{ progressive: false }`:
+Root strings are treated as HTML, even after awaiting them. Do not put untrusted input in root strings, `raw()`, `dangerouslySetInnerHTML` or the document's string slots. Escaping attributes does not validate URLs, CSS, event handlers or an iframe's `srcdoc`. Use `serializeState()` for JSON embedded in a page. See the [security guide](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/SECURITY.md).
 
-```js
-const response = htmlResponse(Stock, { props, progressive: false });
-```
+For ordinary HTML, render the whole page before responding. If you use `Suspense` with `renderToStream` or `htmlResponse`, slow regions can arrive separately. This mode adds inline scripts and temporary HTML markers. Set `progressive: false` to disable swaps when the page must work without scripts or inside table, select or SVG markup. For a nonce-based Content Security Policy (CSP), pass the request's fresh nonce and matching header. A failed stream may already have sent headers; render to a string first if the status depends on success.
 
-The renderer then delivers fully resolved HTML in one chunk without generating
-swap scripts. For progressive HTML under a nonce-based CSP, pass the fresh
-request nonce as `{ nonce }` and set the matching CSP header on the response.
-Do not put per-request nonces in global plugins. See the
-[stream policy and mixed rendering recipes](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-reference.md#stream-policy).
+## Documentation
 
-Pass a request signal as `htmlResponse(Page, { props, signal: req.signal })`
-or `renderToStream(Page, props, { signal: req.signal })`. Abort errors the
-body. Cancelling a reader stops output quietly. Pass a signal separately to
-fetches or other cancellable application work, including buffered error
-recovery. Reads limit output buffering and registered progressive recovery,
-while components and buffered recovery still start eagerly. See [stream lifecycle](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-reference.md#stream-lifecycle).
+- [API reference](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-reference.md): rendering functions, JSX setup, escaping, streams and error handling.
+- [Plugins and server integrations](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/extending.md)
+- [Optional browser behavior](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/client-hydration.md)
+- [Runtime support and examples](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/portability.md)
+- [Design history](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md) and [benchmark methods](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/README.md)
 
-### Documentation and examples
+The links follow the development branch. Your installed package contains matching guides, examples, security notes and changelog.
 
-The online links below follow the current development branch, not the
-historical default branch or a frozen release. For the exact installed
-version, the package also includes the user guides in `docs/`,
-`SECURITY.md`, `CHANGELOG.md`, and the two runnable ESM examples in
-`examples/`. The source checkout contains the test runners, benchmarks and
-decision history.
+## Version status
 
-- [API reference](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-reference.md) and [security boundaries](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/SECURITY.md)
-- [Element plugins and server integrations](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/extending.md)
-- [Optional client behavior](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/client-hydration.md)
-- [Runtime portability and native Fetch servers](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/portability.md)
-- [Runnable ESM example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/standalone.mjs) and [TSX package check](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/scripts/consumer/page.tsx)
-- [Design decisions and verification](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md)
-- [Benchmarks](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/README.md) and [contributing](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/CONTRIBUTING.md)
+This branch uses ordinary 0.x development versions and has not been published. An older release exists on npm, so use the local package above rather than assuming npm's `latest` refers to this branch.
 
 MIT

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0 · 2026-12-23 · unpublished
+
+- Make the README, guides and examples easier to follow.
+- Consolidate coding instructions in AGENTS.md.
+- Use 0.x versions for reviewed development milestones; no renderer changes.
+
 ## 0.1.0-alpha.12 · 2026-12-23 · unpublished
 
 - Direct typed rendering and JSX factory calls reject missing required

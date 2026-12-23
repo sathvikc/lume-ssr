@@ -1,10 +1,9 @@
 # Runtime portability
 
-lume-ssr returns strings, `ReadableStream<Uint8Array>` and Fetch `Response`
-objects. The package does not import Node APIs or depend on a server adapter.
-Use ordinary JavaScript with `h()`, or configure the automatic JSX runtime.
+Lume-SSR returns HTML strings, web streams of bytes or Fetch responses. The package does not import Node APIs or depend on a server adapter.
+Use `h()` in plain JavaScript, or enable JSX in your compiler.
 
-The 0.1.0-alpha.4 prerelease tarball was tested on Linux x64 with Node 18/20/22/24,
+The earlier 0.1.0-alpha.4 package was tested on Linux x64 with Node 18/20/22/24,
 Bun 1.5.0 and Deno 2.9.10. The Bun and Deno checks execute the same installed
 package (including all six public export paths) and both use a real local
 HTTP server. This is version-specific evidence, not a claim that every
@@ -54,13 +53,12 @@ and [Deno's HTTP server guide](https://docs.deno.com/runtime/fundamentals/http_s
 for the server lifecycle and permissions. No server process or deployment is
 required just to render an HTML string.
 
-## Test a local prerelease
+## Try a local package
 
 Run `npm pack` from the checkout, then install the generated tarball in a
 separate consumer with npm. Bun can execute that installed ESM directly.
 Use `deno run --node-modules-dir=manual` to consume the installed package in
-Deno. This avoids relying on Deno's resolution of an unpublished local
-tarball; see its [local package guidance](https://docs.deno.com/examples/local_unpublished_packages_tutorial/).
+Deno. That lets Deno use the same installed package; see its [local package guidance](https://docs.deno.com/examples/local_unpublished_packages_tutorial/).
 For a local server, Deno also needs permission to listen on the selected host
 and port.
 
@@ -80,8 +78,7 @@ node scripts/check-package.mjs /path/to/tsc
 node scripts/check-portability.mjs /path/to/bun /path/to/deno
 ```
 
-The second command accepts `-` in place of either executable to skip that
-runtime. It packs the local checkout, installs only lume-ssr offline in a
+Use `-` instead of an executable to skip that runtime. It packs the local checkout, installs only lume-ssr offline in a
 temporary consumer, checks escaped inventory output, all six export paths,
 both native JSX transforms, and controlled stream cases. Deno also checks
 the TypeScript fixture. The HTTP fixture binds an ephemeral port on loopback

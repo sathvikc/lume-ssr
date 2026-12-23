@@ -1933,3 +1933,12 @@ dictionary-props fallback case. The independent mixed-provider check
 was run on the preceding stricter fallback declaration (before relaxing
 it for index signatures); the final dedicated package checks verify the
 relaxation and the required-key rejection together.
+
+
+## 0.1.0: documentation and versioning
+
+The maintainer chose ordinary 0.x milestones rather than alpha labels for the next development line. Keep the alpha.1–alpha.12 history intact. Use patches for small fixes and minor increments for significant new behavior or incompatible changes. See [SemVer](https://semver.org/#spec-item-4): major zero identifies initial development, not a guarantee of API stability. The old npm 1.0.0 release is separate history; 0.1.0 must not be mistaken for its successor in numeric version order. The maintainer decides npm tags and publication. Until then, install the local package.
+
+The README now starts with a working JavaScript example, a real output and a complete-page example. Other guides describe a task first, then constraints where they matter. Preserve the full security document and technical evidence; internal decisions and benchmark reports remain under their existing paths. Public docs should use ordinary words, concrete actions, short paragraphs and examples, following [Google's developer writing guide](https://developers.google.com/style/tone), [Microsoft's style guide](https://learn.microsoft.com/style-guide/top-10-tips-style-voice), and [GOV.UK plain-language guidance](https://service-manual.ons.gov.uk/content/writing-for-users/plain-language). Avoid unsupported adjectives, filler promises, unexplained jargon and repetitive contrasts rather than treating words as a reliable AI detector. AGENTS.md holds the shared project instructions; CLAUDE.md imports it.
+
+Next adopter check: use the renderer to generate a small documentation page with Markdown-rendered trusted fragments, reusable navigation, metadata and per-page links; verify a complete static output on a non-root URL. Prefer implementing this through existing h(), raw() and renderDocument() in a consumer. Extract a core improvement only if the trial demonstrates a real renderer defect or missing primitive. Lume Docs is the natural consumer.

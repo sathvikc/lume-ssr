@@ -1,10 +1,19 @@
-# API Reference
+# API reference
 
 Plain JavaScript can call `h` directly. See the [standalone example](../examples/standalone.mjs).
 JSX syntax requires a transform. See [trust boundaries](../SECURITY.md) before
 passing data to the renderer.
 
-## JSX Setup
+| Goal | Function |
+| --- | --- |
+| Create an element | `h()` |
+| Produce HTML for a file or response | `renderToString()` |
+| Build a full HTML page | `renderDocument()` |
+| Return a Fetch response | `htmlResponse()` |
+| Send slow sections separately | `renderToStream()` with `Suspense` |
+| Embed JSON for browser code | `serializeState()` |
+
+## JSX setup
 
 ### Automatic runtime (recommended)
 
@@ -88,14 +97,14 @@ fallback.
 
 ---
 
-The root ESM entry exports the public API below. For existing consumers,
+Import the functions below from `lume-ssr`. For existing consumers,
 `lume-ssr/jsx`, `lume-ssr/render` and `lume-ssr/utils` expose the corresponding
 helpers with type declarations. `lume-ssr/jsx-runtime` and
 `lume-ssr/jsx-dev-runtime` support the automatic JSX transforms.
 
 ## `h(type, props, ...children)`
 
-JSX pragma function.
+Create an HTML element or call a component.
 
 - `type`: HTML tag name (string) or component function.
 - `props`: Object containing attributes/props.
@@ -164,12 +173,11 @@ Render children without a wrapper. Pass data here for escaped text at the root.
 
 Join an array using child semantics. Strings escape, rendered elements pass
 through, and booleans, null and undefined disappear. Nested arrays and
-promises retain input order. Returns a string until async work is encountered,
-then a Promise of a string. A rejected child rejects the result.
+promises retain input order. Returns a string for synchronous children. If any child is asynchronous, it returns a promise. A rejected child rejects the result.
 
 ## `renderToString(component, props)`
 
-Renders a component to an HTML string. Plain strings are **trusted HTML**
+Convert a component or element to an HTML string. Plain strings are **trusted HTML**
 here, including array entries, resolved values and component results. The
 same applies to `renderToStream` and `htmlResponse`. Use
 `h(Fragment, null, text)` to render untrusted text.
@@ -191,18 +199,11 @@ const response = htmlResponse(Ticket, { props: { id: 42 } });
 // renderToString(Ticket) and h(Ticket, { id: '42' }) are type errors.
 ```
 
-The direct render helpers pass the props object unchanged (or `{}` when
-omitted); they do not create a children array. A component that requires
+The direct render helpers pass props unchanged (or `{}` when omitted). They do not create a children array. A component that requires
 children needs them in those props. In contrast, `h`, `createElement`
-and the JSX runtimes always supply a normalized children array. Direct
-factory calls reject a scalar-only children declaration; use an array
-contract such as `Child[]` and validate narrower element types or tuple
-lengths in the component. Direct factories cannot prove the number or
+and the JSX runtimes always supply a normalized children array. Direct factory calls require a children array type such as `Child[]`, not a scalar. Check narrower element types or tuple lengths inside the component. Direct factories cannot prove the number or
 content of children after flattening/filtering. JSX syntax retains its
-existing child checks and does not change that runtime contract. The
-compiler fallback `createElement` also rejects a required `key` prop
-because it removes the key before calling the component; use a normal
-named prop for required identifiers. An entire-parameter default containing required
+existing child checks and does not change that runtime contract. The compiler fallback `createElement` removes the key before calling the component. Use a normal named prop for required identifiers; a required `key` prop is not accepted. An entire-parameter default containing required
 fields is not a substitute for passing those fields: the renderer passes
 an empty object rather than undefined.
 
@@ -219,7 +220,7 @@ required by these declarations; the runtime does not require TypeScript.
 
 ## `renderToStream(component, props?, options?)`
 
-Renders to a web-standard `ReadableStream<Uint8Array>`. Consume it with
+Return a web stream of HTML bytes (`ReadableStream<Uint8Array>`). Consume it with
 `new Response(stream)` on tested Fetch runtimes (Node, Deno, Bun), or
 `Readable.fromWeb(stream)` on Node. See [runtime portability](portability.md).
 Pass a component **function** so `Suspense` boundaries can register with the render.
@@ -257,9 +258,7 @@ own work on disconnect, also give it an application signal.
 
 ## `Suspense`
 
-Streams a fallback immediately; the resolved content follows as it becomes
-ready (out-of-order streaming, no client runtime beyond a tiny inline swap
-script).
+Show temporary content while a slow component loads. In progressive streaming, the browser receives the fallback first, then an inline script replaces it with the finished HTML.
 
 ```jsx
 <Suspense fallback={<p>Loading…</p>} onError={(err) => <p>Failed</p>}>
@@ -287,14 +286,13 @@ script).
   finish without waiting for hidden children. Swapping a fallback retires
   boundaries still active inside it.
 - To buffer a subtree inside a stream, pass a function to `renderToString`;
-  already evaluated markup may have registered on the outer stream. The
+  markup you evaluated earlier may have registered on the outer stream. The
   result is trusted serialized HTML, not an element. The recipe below keeps
   the explicit trust boundary when using it as a child.
 
 ### Stream policy
 
-Buffered rendering and progressive Suspense are not an ordered async-iterator
-API. For a finite cursor whose rows should arrive in order without script
+Neither buffered rendering nor progressive Suspense automatically streams rows from an async iterator in order. For a finite cursor whose rows should arrive in order without script
 swaps, see the [ordered report recipe](../examples/ordered-report/README.md).
 It composes renderToString per row with a pull-controlled Web Stream and
 explicit application cancellation.
@@ -381,11 +379,11 @@ async function Stock({ signal }) {
   to forward disconnects. Reader cancellation cannot abort a caller's signal.
   Already started promises, components and async handlers can keep running.
 - **Demand.** Read to completion or cancel. The source waits for a read before
-  encoding each chunk, invoking a **registered progressive** boundary's
+  encoding each chunk, invoking a registered progressive boundary's
   recovery or logging its visible error. One read can start several async
   recoveries so a slow one cannot block siblings. A Suspense outside that
   registration window, including a root buffered stream or a nested
-  `renderToString` call, follows the ordinary application promise path:
+  `renderToString` call, follows the normal promise handling:
   its `onError` can start before a read or after cancellation or abort.
   Pass an application signal and check it in the handler when recovery
   work must stop; the renderer only controls its own output and registered
@@ -398,7 +396,7 @@ async function Stock({ signal }) {
 
 ## `htmlResponse(component, init?)`
 
-Renders into a web-standard `Response` with `text/html; charset=utf-8`
+Return a Fetch `Response` with `text/html; charset=utf-8`
 headers for Fetch-based handlers. Tested directly on Node, Deno and Bun; see
 [runtime portability](portability.md). Streams Suspense boundaries
 by default. `init` accepts everything `ResponseInit` does, plus `props`,
@@ -412,9 +410,8 @@ export default {
 
 ## `use(plugin)` / `unuse(name)`
 
-Register an element plugin — inspect or transform every HTML element at
-render time. Returns an unregister function. See
-[docs/extending.md](extending.md) for the full contract and recipes.
+Register a plugin to inspect or change HTML elements during rendering. Returns an unregister function. See
+[plugins and integrations](extending.md) for the full contract and recipes.
 
 ```javascript
 use({
@@ -430,7 +427,7 @@ Pass request-specific values through component props.
 
 ## `enableA11yWarnings(handler?)` / `disableA11yWarnings()`
 
-Opt-in render-time accessibility checks (zero cost when disabled). Warns on:
+Enable optional accessibility warnings during rendering. Checks include:
 `<img>` without `alt`, `<iframe>` without `title`, `<html>` without `lang`,
 `<a>` without `href`, positive `tabindex`, and click handlers on
 non-interactive `<div>`/`<span>`.
@@ -454,8 +451,7 @@ A final string passed as a child escapes again.
 
 ## `serializeState(state, options)`
 
-Serializes state into a `<script type="application/json">` tag for client-side
-hydration. Escapes `<` inside the JSON payload, so values containing
+Embed data as JSON in a page using a `<script type="application/json">` tag. Escapes `<` inside the JSON payload, so values containing
 `</script>` cannot break out of the tag.
 
 ```javascript
@@ -475,7 +471,7 @@ const state = JSON.parse(document.getElementById('__lume_state__').textContent);
 
 ## `renderDocument(options)`
 
-Creates a full HTML document structure with doctype, charset and viewport meta tags.
+Create a complete HTML document with a doctype, charset and viewport meta tags.
 
 - `options`: Object with `head`, `body`, `scripts`, `lang`.
 - `lang` is escaped. `head`, `body` and `scripts` accept trusted HTML strings,
@@ -494,15 +490,15 @@ Marks a string as trusted HTML so it bypasses escaping. Only use with HTML you
 control — never with user input.
 
 ```javascript
-<div>{raw(markdownHtml)}</div>
+h('div', null, raw('<strong>Fixed markup</strong>'))
 ```
 
 `dangerouslySetInnerHTML={{ __html: ... }}` is also supported for familiarity.
 
 ## `escapeHtml(str)`
 
-Escapes `&`, `<`, `>`, `"`, `'`. `SafeString` values pass through unescaped.
+Escapes `&`, `<`, `>`, `"`, `'`. `SafeString` values pass through unescaped. Non-string values are returned unchanged.
 
 ## `SafeString`
 
-Wrapper class marking a string as already-rendered HTML.
+A wrapper for HTML that is already rendered or explicitly trusted.

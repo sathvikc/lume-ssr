@@ -1,42 +1,37 @@
-# Optional client behavior
+# Add browser behavior
 
-Lume-SSR renders HTML without requiring client JavaScript. If a page needs
-interactivity, attach behavior using native DOM APIs or a compatible client
-library. lume-js is optional.
+Lume-SSR builds HTML. It does not attach event listeners or update the browser's DOM for you. Start with native links and forms; add JavaScript only when the interaction needs it.
 
-The [selective enhancement example](../examples/selective-enhancement/README.md)
-uses one typed JSX display function on the server and in a browser loaded only
-when a native disclosure first opens. Its request lifecycle and update region
-are application code, not hydration or a new rendering API. For server-owned
-views, fetching the HTML fragment is often simpler.
+The [cart example](../examples/selective-enhancement/README.md) compares three ways to add a preview: fetch an HTML fragment, build DOM nodes from JSON, or reuse a JSX component. If your server already returns HTML, the fragment approach is often simpler.
 
-## Passing state from server to client
+## Pass data to the browser
 
-Use `serializeState()` to embed state safely. It emits a `<script type="application/json">` tag and escapes `<` inside the payload, so user data containing `</script>` cannot break out of the tag:
+Use `serializeState()` to embed JSON in an HTML page:
 
-```javascript
-// Server
-import { renderToString, serializeState } from 'lume-ssr';
+```js
+import { h, renderDocument, serializeState } from 'lume-ssr';
 
-const html = await renderToString(<App />);
-res.send(`<!DOCTYPE html>
-  ${html}
-  ${serializeState(state)}
-  <script type="module" src="/client.js"></script>
-`);
+const page = await renderDocument({
+    body: h('p', { id: 'count' }, 'Count: 1'),
+    scripts: serializeState({ count: 1 }) +
+        '<script type="module" src="/client.js"></script>'
+});
+console.log(page);
 ```
 
-> ⚠️ Avoid the common `window.__STATE__ = ${JSON.stringify(state)}` pattern inside a
-> `<script>` tag — if any state value contains `</script>`, it becomes an XSS hole.
-> `serializeState()` encodes that JSON for this HTML context. All data sent
-> to the browser is visible to the client; never include server secrets.
+The helper escapes `<` inside JSON, including text such as `</script>`. Avoid placing ordinary `JSON.stringify` output in a script tag. Do not send secrets to the browser: users can read all serialized state.
 
-## Using Lume.js
+In the browser, read the JSON with:
 
-Hydrate on the client:
+```js
+const initial = JSON.parse(document.getElementById('__lume_state__').textContent);
+```
 
-```javascript
-// Client
+## Use Lume.js (optional)
+
+If you already use Lume.js, supply markup with matching `data-*` bindings and attach your store to the existing elements. This is not a virtual DOM or a built-in hydration mechanism.
+
+```js
 import { state, bindDom } from 'lume-js';
 
 const initial = JSON.parse(document.getElementById('__lume_state__').textContent);
@@ -44,13 +39,9 @@ const store = state(initial);
 bindDom(document.body, store);
 ```
 
-lume-js binds existing `data-*` attributes rather than reconciling a client
-VDOM tree. Your markup and binding names still need to match the client-side
-behavior.
+## Use Alpine.js (optional)
 
-## Using Alpine.js
-
-Embed Alpine.js directives directly in your JSX:
+Lume-SSR preserves supported directive names. With Alpine.js loaded, this JSX describes a simple counter:
 
 ```jsx
 const Counter = () => (
@@ -61,14 +52,14 @@ const Counter = () => (
 );
 ```
 
-Include the Alpine.js script in your HTML head.
+Choose the client library separately and keep executable attributes under your application's control.
 
-## Using Vanilla JS
+## Use ordinary JavaScript
 
-Add event listeners to the DOM elements:
+For a button rendered with `id="my-button"`, attach the behavior in your external browser module:
 
-```javascript
+```js
 document.getElementById('my-button').addEventListener('click', () => {
-  // ...
+    // Update the page here.
 });
 ```

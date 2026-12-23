@@ -1,6 +1,6 @@
-# AGENTS.md — Guide for AI Coding Agents
+# AGENTS.md
 
-This file is the entry point for any AI agent (Claude, Copilot, Cursor, ...) working on this repository. Deeper context lives in `docs/ai/` and `docs/design/`.
+Work on `evolution/standalone-ssr`. Read `docs/design/EVOLUTION.md` for the current branch decisions. Use 0.x minor and patch versions for reviewed milestones; tagging and publishing remain with the maintainer. Never write to main, open a PR, or deploy unless asked.
 
 ## What this project is
 
@@ -18,6 +18,7 @@ Read before making design changes:
 ```bash
 npm test                 # node:test suite (no dependencies needed for core)
 npm run build:examples   # build all examples to dist/
+npm run dev:examples     # example Express server
 node bench/index.js      # benchmark vs react/preact/kitajs/hono (cd bench && npm i first)
 ```
 
@@ -42,17 +43,17 @@ docs/                     User docs + design docs + AI context
 
 ## Hard rules (violations break the project's promises)
 
-1. **Never weaken the security model.** No API, option, flag, or plugin capability that disables escaping or bypasses tag/attribute-name validation. The only raw-HTML escape hatches are `raw()` and `dangerouslySetInnerHTML` — explicit and local. See `SECURITY.md`.
+1. **Never weaken the security model.** No API, option, flag, or plugin capability that disables escaping or bypasses tag/attribute-name validation. Keep the documented trust boundary: root strings are trusted HTML; element children escape by default, except explicit `raw()` and `dangerouslySetInnerHTML`. See `SECURITY.md`.
 2. **Zero runtime dependencies.** `src/` must import nothing from
    node_modules. Dev/bench dependencies are fine in their own scopes.
 3. **`src/core/` stays universal.** No `fs`, `path`, `process`, no DOM APIs. Web standards only (`ReadableStream`, `TextEncoder`, `Response` are OK — they exist in Node 18+, Deno, Bun, and Workers).
-4. **No VDOM, no classes, no hooks.** Components are pure functions
+4. **No required browser runtime or virtual DOM, no class components, no lifecycle hooks, no proprietary syntax.** Components are pure functions
    `(props) => SafeString | Promise<SafeString>`.
 5. **Every behavior change needs a test.** Security fixes need a regression
    test that reproduces the original hole.
 6. **Types ship by hand.** If you change a public signature in `src/`, update `types/*.d.ts` and verify with `tsc --noEmit --strict types/*.d.ts`.
 7. **Don't regress the benchmark.** Run `node bench/index.js` after touching the hot path (`jsx.js`, `utils.js`). The plugin fast path must stay one property access per element when no plugins are registered.
-8. **New capabilities arrive as plugins or new helpers, not as changes to existing signatures.** That is the stability promise in `docs/extending.md`.
+8. **New capabilities arrive as plugins or new helpers, not as casual changes to existing signatures.** See `docs/extending.md`.
 
 ## Things to be careful about (known sharp edges)
 
@@ -60,6 +61,8 @@ docs/                     User docs + design docs + AI context
   async ones — deliberate (see DESIGN_DECISIONS #3). Don't "fix" it.
 - Suspense boundaries register during the synchronous JSX evaluation started by `renderToStream(fn)`. Suspense inside an async component body (after the first `await`) degrades to pass-through — that's by design.
 - `escapeHtml` returns non-strings unchanged; callers stringify first.
+- Stream functions must receive an unevaluated component function to register Suspense. Fallbacks must be synchronous. Use resolved rendering where swap scripts or markers are unsuitable.
+- Void tags discard their children. Inline event attributes require application-controlled strings; booleans and non-strings never render as event code. ARIA and enumerated booleans render explicit values.
 - Plugins are process-global. Never make rendering depend on per-request
   plugin registration.
 - Attribute names allow `@` and `:` (Alpine/Vue shorthands). Any widening of `VALID_ATTR_NAME` or `VALID_TAG_NAME` must prove the added characters cannot terminate an attribute or tag (no whitespace, quotes, `=`, `>`, `/`).
@@ -70,3 +73,5 @@ docs/                     User docs + design docs + AI context
 - Comments explain constraints the code can't show — not what the next line does.
 - Write docs in the existing voice: direct, honest, no marketing fluff.
   Claims about performance or security must be backed by `bench/` or `test/`.
+- Use standard JSX and HTML. The only generated executable browser code is the optional Suspense swap script; generated swap scripts bypass plugins. A11y warnings are opt-in. See the API guide.
+- Update docs and test a packed consumer when changing public behavior. Avoid vague promises, redundant sections and claims that are not supported by tests.

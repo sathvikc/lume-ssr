@@ -1,8 +1,6 @@
-# A standalone HTML-first app
+# Inventory app without browser JavaScript
 
-This fictional workshop inventory demonstrates a complete browser workflow:
-read/search stock, choose a supply, submit a native form, correct a rejected
-quantity, and get a receipt. It uses only the renderer and web primitives.
+Search fictional workshop stock, choose an item, submit a form and get a receipt. If a quantity is invalid, the server returns the form with an explanation.
 Nothing in the browser depends on JavaScript, a JSX build, lume-js or a
 framework. Search and form submission use ordinary navigation.
 
@@ -35,7 +33,7 @@ check demonstrates an HTTP error response, not an ingress resource limit.
 
 ## Try the actual packaged renderer
 
-From the repository root, use a clean directory and the local prerelease,
+From the repository root, use a clean directory and the local package,
 not the registry's historical latest version:
 
 ```sh
@@ -55,7 +53,7 @@ that listens only on loopback. Bun or Deno can instead host the same handler
 using their native server APIs, as described in
 [Runtime portability](../../docs/portability.md).
 
-## Patterns worth carrying over
+## How the app works
 
 - The application owns routing, validation and state. It decides the HTTP
   status before rendering and returns a fully buffered HTML document.

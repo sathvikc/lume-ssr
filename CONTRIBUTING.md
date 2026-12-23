@@ -1,12 +1,10 @@
 # Contributing to Lume-SSR
 
-Thanks for your interest! This project has a deliberately small surface and a strong philosophy — please read this page before opening a PR; it will save us both time.
+Before contributing, read the project guidelines and run the tests.
 
-## The one-question filter
+## Scope
 
-> Does this change keep the core a **small, secure, universal JSX→HTML primitive** — or does it grow the core toward being a framework?
-
-Lume-SSR grows through its extension points (`docs/extending.md`), not its core. Routers, markdown pipelines, island helpers, integrations: build them as plain packages on top — we'll happily link them from the README.
+Keep the renderer focused on HTML. Put routing, Markdown pipelines and optional browser enhancements in application code, plugins or separate packages. See [plugins and server integrations](docs/extending.md).
 
 ## What we welcome
 
@@ -17,17 +15,14 @@ Lume-SSR grows through its extension points (`docs/extending.md`), not its core.
 - New element plugins as *examples/recipes* in docs
 - Recipes for servers/runtimes we haven't documented
 
-## What will be declined
+## Keep out of the core
 
-- **Anything that weakens the security model** — no options that disable
-  escaping, no ambient raw-HTML modes, no validation bypasses. This is
-  non-negotiable; see `SECURITY.md` for the full list.
+- Options that disable escaping, global raw-HTML modes or validation bypasses. See [security](SECURITY.md).
 - Runtime dependencies in `src/`
 - Routers, data-fetching layers, caching layers, CSS-in-JS in core
 - Node/DOM-specific APIs in `src/core/` (web standards only)
 - VDOM, class components, lifecycle hooks, proprietary template syntax
-- Breaking changes to existing exports (new capabilities arrive as new
-  plugins or new helpers — that's the stability promise)
+- Unnecessary changes to existing exports. Prefer adding helpers or plugins.
 
 ## Workflow
 
@@ -42,8 +37,8 @@ Before submitting:
 
 1. Tests pass (`npm test`) and new behavior is covered by new tests.
 2. If you changed a public signature, update `types/*.d.ts` and check with `npx tsc --noEmit --strict types/*.d.ts`.
-3. Security-relevant change? Include the attack as a test.
-4. Keep commits focused; explain *why* in the message body.
+3. For a security fix, add a test that reproduces the issue.
+4. Keep commits focused; explain why in the message body.
 
 ## Code style
 

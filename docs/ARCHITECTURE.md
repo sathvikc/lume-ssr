@@ -5,7 +5,7 @@ See [the standalone plan](design/EVOLUTION.md) for the current scope and verific
 ## Problem it solves
 
 Render JavaScript or JSX to HTML on the server or at build time with
-zero runtime or peer dependencies. Plain and buffered output require no
+no runtime or peer dependencies. Ordinary and buffered output require no
 browser JavaScript. Optional out-of-order Suspense swaps use inline scripts.
 
 ## System diagram
@@ -17,7 +17,7 @@ browser JavaScript. Optional out-of-order Suspense swaps use inline scripts.
         ┌─────────────────────────────────────────────────────────┐
         │ src/core/jsx.js  h(type, props, ...children)            │
         │   • flatten inputs for components and plugins only      │
-        │   • element plugins hook (registeredPlugins.length ⇒ 0-cost when unused)
+        │   • element plugins hook (skip hooks when none are registered)
         │   • tag-name validation  • dangerouslySetInnerHTML      │
         │   • renderChildren: sync fast path, switches to         │
         │     Promise.all mid-list when it meets an async child   │
@@ -26,7 +26,7 @@ browser JavaScript. Optional out-of-order Suspense swaps use inline scripts.
    ┌──────────────────────────────┐   ┌────────────────────────────────────┐
    │ src/core/render.js           │   │ src/core/stream.js                 │
    │  renderToString (fn/element/ │   │  Suspense: registers boundary,     │
-   │   array/promise → honest     │   │   streams fallback now             │
+   │   array/promise →            │   │   streams fallback now             │
    │   string|Promise<string>)    │   │  renderToStream: shell first, then │
    │  renderDocument (lang        │   │   <template>+swap per boundary as  │
    │   escaped; head/body/scripts │   │   each promise resolves            │
@@ -47,8 +47,7 @@ browser JavaScript. Optional out-of-order Suspense swaps use inline scripts.
   switch; SafeStrings pass through; non-strings return unchanged (all render call sites
   now `String()` first).
 - **`formatAttributes`** — attribute-**name** validation
-  (`/^[a-zA-Z:@][a-zA-Z0-9:._@-]*$/`, bounded 1000-entry cache — kills the
-  spread-props injection vector while keeping Alpine/Vue shorthands working); string
+  (`/^[a-zA-Z:@][a-zA-Z0-9:._@-]*$/`, bounded 1000-entry cache; rejects invalid names while allowing Alpine/Vue shorthands); string
   fast-path; `className/htmlFor` mapping; ARIA + enumerated attrs (`draggable`,
   `spellcheck`, `contenteditable`) render literal `"true"/"false"`; other booleans use
   presence shorthand (never for `on*`); style objects via `formatStyle` (keys and values escaped);
@@ -62,7 +61,7 @@ browser JavaScript. Optional out-of-order Suspense swaps use inline scripts.
   tag name (throws on invalid), handles `dangerouslySetInnerHTML`, void tags, and builds
   `SafeString` (or `Promise<SafeString>` when children are async).
 - `renderChildren()` renders synchronously until it meets a Promise, then switches to
-  `Promise.all` for the remainder — sync trees never allocate promises.
+  `Promise.all` for the remainder — synchronous trees do not need promises.
 - `formatChild()` escapes strings and `String(object)`s, passes SafeStrings, renders
   numbers, drops null/undefined/booleans (enables `{cond && <X/>}`).
 
@@ -76,9 +75,9 @@ For an explicit key after a spread, compilers can instead import
   strings are trusted markup. Return type is `string | Promise<string>`.
 - `renderDocument` — HTML5 shell; `lang` escaped; `head/body/scripts` are trusted-HTML
   parameters by design.
-- `serializeState(state, {id})` — the lume-js hydration handshake:
+- `serializeState(state, {id})` — embeds JSON for a browser client:
   `<script type="application/json">` with `<`, U+2028, U+2029 escaped in the payload and
-  the id attribute escaped; pairs with lume-js `hydrateState()`.
+  the id attribute escaped; read it with JSON.parse and textContent, with or without Lume.js.
 - `renderArray` joins trusted callback markup in order. It and `renderDocument`
   return strings when fully synchronous and promises otherwise.
 - `async.js` joins remaining siblings concurrently. A resolved child is
@@ -117,12 +116,12 @@ plugins, a11y, jsx-runtime. CI (`.github/workflows/ci.yml`) runs the suite on No
 
 ## Dependency rationale
 
-**Runtime: zero** (the Suspense swap script is inline, not a dependency). Dev-only:
+**Runtime: no dependencies** (the Suspense swap script is inline, not a dependency). Dev-only:
 `tsx`, `esbuild`, `express`, `vite`, `@types/node` — used exclusively by examples/scripts.
 
 ## Extension points
 
-1. **Element plugins** (`use`) — the sanctioned hook into rendering.
+1. **Element plugins** (`use`) — inspect or change rendered elements.
 2. **`raw()` / SafeString** — participate in the trust model.
-3. **`serializeState`** — hydration handshake for lume-js or any client reader.
-4. **`htmlResponse` / `renderToStream`** — drop-in for any web-standard server.
+3. **`serializeState`** — embed JSON for a browser client.
+4. **`htmlResponse` / `renderToStream`** — connect to a server that accepts Fetch responses or web streams.

@@ -11,7 +11,7 @@ library.
 
 ## Try the example
 
-Start with the clean ESM consumer from the package [README](../../README.md#install-and-try).
+Start with the JavaScript project from the package [README](../../README.md#install-and-try).
 Copy the example's source from the installed package into that consumer:
 
 ```sh
@@ -46,7 +46,7 @@ syntax transformation.
   within the same JavaScript task). Import starts only at first open; a
   revision and pagehide guard prevent stale import completions from starting
   cart data work. Reopening fetches current data.
-- **controller.mjs** owns this application's network and display lifecycle.
+- **controller.mjs** owns this application's network and display request handling.
   It aborts superseded requests, checks a local revision before writing, clears
   private preview markup on close or an authorization failure, and retains
   the previous display on a temporary network or server failure. Reopening
@@ -56,8 +56,7 @@ syntax transformation.
 - **server.mjs** owns fixture selection, filtering, route and cache policy.
   The neutral public shell is identical for both sample sessions; it never
   labels unknown cart contents “empty.” Data responses and complete personalized
-  pages are private/no-store. The fixtures are a demonstration of authority
-  boundaries, **not authentication**.
+  pages are private/no-store. The sample data does not implement authentication.
 
 The sample uses three local alternatives. Select one from the links:
 
@@ -72,7 +71,7 @@ client rendering just to use Lume-SSR in the browser. Use a richer interactive
 runtime for deeply stateful controls, editors and composition that need
 fine-grained DOM ownership.
 
-## Trust, caching and lifecycle
+## Security, caching and request handling
 
 The HTML adapters assign only output from a fixed local JSX component with
 narrow validated JSON props, or from an explicit same-origin server fragment.
