@@ -58,6 +58,7 @@ This document tracks the critical architectural decisions made for Lume-SSR and 
 - **Decision:** `renderToStream(fn)` evaluates JSX synchronously, flushes the shell with fallbacks, then streams each boundary's content as it resolves (template + tiny inline swap script). `Suspense` is transparent inside `renderToString`.
 - **Reasoning:** The eager string model means a root promise resolves only when everything resolves; boundaries are the only way to flush early without a VDOM. Web streams work in Node 18+, Deno, Bun, and Workers — one API, every runtime.
 - **Constraint:** Boundaries register during synchronous evaluation (single-threaded, no interleaving). Suspense after an `await` inside an async component degrades gracefully to pass-through.
+- **Refinement (Dec 23, 2026):** `progressive: false` disables boundary registration for a component function and retains the stream lifecycle. Progressive mode supports an optional per-response CSP nonce. Buffer restricted HTML contexts and use a valid outer flow boundary for mixed output. See the progressive policy checkpoint in [EVOLUTION.md](EVOLUTION.md) for browser evidence and tradeoffs.
 
 ## 8. Element Plugins as THE Extension Point
 **Date:** June 13, 2026

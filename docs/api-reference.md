@@ -125,15 +125,72 @@ script).
 - Boundaries register only during synchronous root evaluation. After an
   `await`, they resolve in place. The shell waits for all work outside boundaries.
 - Inline swap scripts bypass element plugins. A temporary div must be valid
-  in its parent. Under strict CSP or inside rows, prefer `renderToString`.
+  in its parent; do not use it directly inside a table, row, select or SVG.
+  Use the buffered path for restricted HTML positions or a script-free page.
 - Reserve `data-lume-boundary`, `data-lume-chunk` and `window.$lume`
   for the renderer. Use one progressive stream per document. Insert each
-  marker once, unchanged. A nested result waits until its marker is sent.
-  A failed parent can therefore finish without waiting for hidden children.
-  Swapping a fallback also retires any boundaries still active inside it.
-- To buffer a subtree inside a stream, call `renderToString(() => <Panel />)`.
-  An already evaluated `<Panel />` may have registered on the outer stream.
-  Remember that the returned string is serialized HTML.
+  marker once, unchanged; reusing the same emitted boundary errors the body.
+  A nested result waits until its marker is sent. A failed parent can therefore
+  finish without waiting for hidden children. Swapping a fallback retires
+  boundaries still active inside it.
+- To buffer a subtree inside a stream, pass a function to `renderToString`;
+  already evaluated markup may have registered on the outer stream. The
+  result is trusted serialized HTML, not an element. The recipe below keeps
+  the explicit trust boundary when using it as a child.
+
+### Stream policy
+
+`renderToStream(Page, props, { progressive: false })` (or
+`htmlResponse(Page, { props, progressive: false })`) disables progressive
+boundary registration for the component function. Suspense becomes
+transparent; the output is one fully resolved chunk, with no renderer-generated
+scripts or markers. User-authored HTML and scripts remain as authored. A
+rejected boundary without a recovery rejects the buffered body rather than
+leaving a fallback. To decide the HTTP status before sending headers, await
+`renderToString` first.
+
+Use this path for `script-src 'none'`, disabled JavaScript, or when the
+temporary div would be misplaced or removed by the HTML parser (including
+table rows, select options and SVG). A browser may move or drop invalid
+markers even if scripts are allowed.
+
+For a mixed page, buffer a restricted subtree and suspend its *whole* valid
+flow container. The conversion to `raw` below only trusts HTML produced by
+the escaping renderer, never an input string:
+
+```js
+import { h, raw, renderToString, htmlResponse, Suspense } from 'lume-ssr';
+
+function Inventory({ items }) {
+    const table = Promise.resolve(renderToString(() =>
+        h('table', null, h('tbody', null,
+            items.map(async item => h('tr', null, h('td', null, await item)))
+        ))
+    )).then(raw);
+    return h('main', null,
+        h('h1', null, 'Inventory'),
+        h(Suspense, { fallback: h('p', null, 'Loading inventory') }, table)
+    );
+}
+
+const response = htmlResponse(Inventory, { props: { items: ['A&B', Promise.resolve('<Seasonal>')] } });
+```
+
+The heading and valid fallback arrive first; the entire table follows with
+its rows already resolved. Use buffered rendering for the complete page
+when scripts cannot execute.
+
+For a nonce-based CSP, pass the fresh server-generated nonce directly:
+`htmlResponse(Page, { props, nonce, headers: { 'content-security-policy':
+"script-src 'nonce-" + nonce + "'" } })`. Every generated swap script gets
+the escaped nonce attribute. Generate a new unpredictable CSP nonce for each
+response and choose matching policy headers; the renderer neither creates a
+nonce nor changes CSP. Never derive the nonce or header from untrusted input.
+Pass the same request nonce to any of your own scripts separately. A missing
+or wrong nonce still leaves fallbacks under nonce-restricted CSP. A nonce
+does not authorize scripts under `script-src 'none'` or make restricted
+HTML contexts valid. If styles are also prohibited, the temporary div's
+inline display style may be blocked; use buffering when its layout matters.
 
 ### Stream lifecycle
 
@@ -176,8 +233,8 @@ async function Stock({ signal }) {
 
 Renders into a web-standard `Response` with `text/html; charset=utf-8`
 headers — one line on Workers, Deno, Bun, Hono. Streams Suspense boundaries
-automatically. `init` accepts everything `ResponseInit` does, plus `props`
-and [`signal`](#stream-lifecycle).
+by default. `init` accepts everything `ResponseInit` does, plus `props`,
+[`signal`](#stream-lifecycle), [`progressive` and `nonce`](#stream-policy).
 
 ```javascript
 export default {

@@ -78,11 +78,21 @@ objects of user-selected attributes. Use `serializeState` for JSON data.
 
 ## Streaming and extensions
 
-`htmlResponse` and `renderToStream` wait for the complete tree by default.
-Opting into out-of-order `Suspense` adds inline scripts and a temporary
-`div`. Use fully resolved rendering under strict CSP, in restricted HTML
-contexts like table rows, or when content must appear without JavaScript.
-Element plugins are global and cannot add nonces to generated swap scripts.
+`htmlResponse` and `renderToStream` wait for the complete tree unless
+you register out-of-order `Suspense` boundaries. Progressive swaps add inline
+scripts and a temporary `div`. For a page that must work without JavaScript
+or uses restricted HTML contexts (table rows, select options, SVG), pass the
+component function with `{ progressive: false }`:
+
+```js
+const response = htmlResponse(Stock, { props, progressive: false });
+```
+
+The renderer then delivers fully resolved HTML in one chunk without generating
+swap scripts. For progressive HTML under a nonce-based CSP, pass the fresh
+request nonce as `{ nonce }` and set the matching CSP header on the response.
+Do not put per-request nonces in global plugins. See the
+[stream policy and mixed rendering recipes](docs/api-reference.md#stream-policy).
 
 Pass a request signal as `htmlResponse(Page, { props, signal: req.signal })`
 or `renderToStream(Page, props, { signal: req.signal })`. Abort errors the

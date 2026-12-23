@@ -46,7 +46,18 @@ These are red lines for maintainers, contributors, and AI agents alike:
 - `raw()` and `dangerouslySetInnerHTML` are trust declarations — Lume-SSR cannot protect you from HTML you explicitly mark as trusted. Sanitize untrusted HTML (e.g. rendered Markdown from users) with a dedicated sanitizer before wrapping it.
 - String event-handler attributes (`onclick="..."`) are escaped against attribute breakout, but the *JavaScript inside them* is your responsibility. Never interpolate user input into them; prefer the data-attribute delegation pattern.
 - Streamed Suspense content is inserted via `<template>` elements; content containing a literal `</template>` sequence inside raw (trusted) HTML could terminate the chunk early. Escaped content is unaffected.
-- Stream swaps use inline script tags outside element plugins. Use fully resolved rendering with strict CSP or when a temporary div is invalid. Never keep a request nonce in global plugin state.
+- Stream swaps use inline script tags outside element plugins. Supply a fresh,
+  server-generated CSP nonce per response via the `nonce` option; the renderer
+  escapes it in every generated script attribute. The server controls CSP
+  headers and validates any policy inputs. Never keep a request nonce in
+  global plugin state. Use `progressive: false` under script-src 'none', when
+  JavaScript must be optional, or when a temporary div is invalid.
+- Reserved stream markers and the swap function are an internal protocol,
+  not a security boundary. Do not create matching reserved attributes in
+  application markup, mutate boundary markers, reuse an emitted boundary,
+  or combine multiple progressive streams in one document. The swap uses
+  its immediately preceding template and only a unique matching destination;
+  duplicates recognized by the renderer reject the body.
 
 ## Reporting a vulnerability
 

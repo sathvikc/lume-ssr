@@ -1,7 +1,7 @@
 import { getEventListeners } from 'node:events';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { h, htmlResponse, renderToString, renderToStream, Suspense, use } from '../src/index.js';
+import { h, htmlResponse, renderToString, renderToStream, raw, Suspense, use } from '../src/index.js';
 
 async function collect(stream) {
     const decoder = new TextDecoder();
@@ -491,4 +491,127 @@ test('retiring nested fallbacks leaves adjacent markers live', () => observeStre
     adjacent.resolve('still live');
     assert.match(await readText(reader), /still live/);
     await reader.closed;
+}));
+
+test('buffered stream and htmlResponse resolve all Suspense without swap scripts', async () => {
+    const page = ({ item }) => h('table', null, h('tbody', null,
+        h(Suspense, { fallback: 'waiting' },
+            h('tr', null, h('td', null, item)))));
+    const expected = '<table><tbody><tr><td>A&amp;B</td></tr></tbody></table>';
+    const value = deferred();
+    const reader = renderToStream(page, { item: value.promise }, { progressive: false }).getReader();
+    let settled = false;
+    const read = readText(reader).then(result => { settled = true; return result; });
+    await turn();
+    assert.equal(settled, false);
+    value.resolve('A&B');
+    assert.equal(await read, expected);
+    assert.ok((await reader.read()).done);
+    const response = htmlResponse(page, {
+        props: { item: Promise.resolve('A&B') },
+        progressive: false, nonce: 'unused', status: 201,
+        headers: { 'content-security-policy': "script-src 'none'" }
+    });
+    assert.equal(response.status, 201);
+    assert.equal(response.headers.get('content-security-policy'), "script-src 'none'");
+    assert.equal(await response.text(), expected);
+});
+
+test('buffered boundaries propagate failure or render escaped recovery instead of fallbacks', async () => {
+    const page = () => h(Suspense, { fallback: 'hidden' }, Promise.reject(new Error('offline')));
+    await assert.rejects(collect(renderToStream(page, {}, { progressive: false })), /offline/);
+    const recovered = () => h(Suspense, {
+        fallback: 'hidden', onError: () => h('p', null, '<retry>')
+    }, Promise.reject('offline'));
+    assert.deepEqual(await collect(renderToStream(recovered, {}, { progressive: false })),
+        ['<p>&lt;retry&gt;</p>']);
+});
+
+test('buffered option retains cancellation and rejection handling', () => observeStream(async events => {
+    const late = deferred();
+    const signal = new AbortController();
+    const reader = renderToStream(() => h(Suspense, { fallback: 'wait' }, late.promise),
+        {}, { progressive: false, signal: signal.signal }).getReader();
+    const read = reader.read();
+    await reader.cancel('disconnect');
+    assert.ok((await read).done);
+    assert.equal(getEventListeners(signal.signal, 'abort').length, 0);
+    late.reject('unused work');
+    await turn();
+    assert.equal(events.writes, 0);
+
+    const failed = deferred();
+    const controller = new AbortController();
+    const second = renderToStream(() => h(Suspense, {}, failed.promise),
+        {}, { progressive: false, signal: controller.signal }).getReader();
+    const pending = second.read();
+    controller.abort('aborted');
+    await assert.rejects(pending, reason => reason === 'aborted');
+    failed.reject('unused');
+    await turn();
+    assert.equal(events.writes, 0);
+}));
+
+test('stream options validate before evaluating application code', () => observeStream(async () => {
+    const page = () => { throw new Error('must not run'); };
+    assert.throws(() => renderToStream(page, {}, { progressive: 'false' }), /must be a boolean/);
+    assert.throws(() => renderToStream(page, {}, { nonce: 123 }), /nonce must be a string/);
+    assert.throws(() => renderToStream(Promise.reject('unused'), {}, { nonce: 123 }), /nonce must be a string/);
+}));
+
+test('nonces are encoded on every swap script and isolated to each concurrent response', async () => {
+    const a = deferred(), b = deferred();
+    const component = ({ late }) => h(Suspense, { fallback: 'wait' }, late);
+    const first = htmlResponse(component, { props: { late: a.promise }, nonce: 'first' }).body.getReader();
+    const second = renderToStream(component, { late: b.promise }, { nonce: 'second" & inert' }).getReader();
+    assert.match(await readText(first), /<script nonce="first">window/);
+    assert.match(await readText(second), /<script nonce="second&quot; &amp; inert">window/);
+    b.resolve('B');
+    a.resolve('A');
+    assert.match(await readText(second), /<script nonce="second&quot; &amp; inert">\$lume/);
+    assert.match(await readText(first), /<script nonce="first">\$lume/);
+    assert.ok((await first.read()).done);
+    assert.ok((await second.read()).done);
+});
+
+test('duplicating the same emitted boundary rejects before writing the shell', () => observeStream(async events => {
+    const pending = deferred();
+    const reader = renderToStream(() => {
+        const boundary = h(Suspense, { fallback: 'wait' }, pending.promise);
+        return [boundary, boundary];
+    }).getReader();
+    await assert.rejects(reader.read(), /only once per stream/);
+    pending.reject('unused');
+    await turn();
+    assert.equal(events.writes, 0);
+}));
+
+test('a restricted subtree can buffer independently inside an outer progressive region', async () => {
+    const item = deferred();
+    const reader = renderToStream(() => h('main', null,
+        h('h1', null, 'Inventory'),
+        h(Suspense, { fallback: 'loading rows' }, Promise.resolve(renderToString(() =>
+            h('table', null, h('tbody', null, h(Suspense, { fallback: 'never emitted' },
+                h('tr', null, h('td', null, item.promise))))))).then(raw))
+    )).getReader();
+    const shell = await readText(reader);
+    assert.match(shell, /Inventory.*loading rows/);
+    assert.doesNotMatch(shell, /never emitted|<tbody>/);
+    item.resolve('A&B');
+    assert.match(await readText(reader), /<table><tbody><tr><td>A&amp;B<\/td><\/tr><\/tbody><\/table>/);
+    assert.ok((await reader.read()).done);
+});
+
+test('a duplicate emitted by a later replacement rejects before writing that chunk', () => observeStream(async events => {
+    const child = deferred(), parent = deferred();
+    const reader = renderToStream(() => {
+        const boundary = h(Suspense, { fallback: 'child wait' }, child.promise);
+        return [boundary, h(Suspense, { fallback: 'parent wait' },
+            parent.promise.then(() => boundary))];
+    }).getReader();
+    assert.match(await readText(reader), /child wait.*parent wait/);
+    parent.resolve();
+    await assert.rejects(reader.read(), /only once per stream/);
+    child.reject('unused');
+    assert.equal(events.writes, 1);
 }));

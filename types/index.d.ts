@@ -122,11 +122,13 @@ export function raw(str: string | SafeString): SafeString;
  * Render to a web-standard ReadableStream of UTF-8 bytes. Pass a component
  * function to register boundaries. The shell arrives first. Abort errors
  * the output with signal.reason. Pass a signal to application work separately.
+ * Set progressive to false for fully buffered output. nonce is applied to
+ * the renderer-generated swap scripts; CSP headers are the caller's job.
  */
 export function renderToStream<P>(
     component: Component<P> | unknown,
     props?: P,
-    options?: { signal?: AbortSignal }
+    options?: { signal?: AbortSignal; progressive?: boolean; nonce?: string }
 ): ReadableStream<Uint8Array>;
 
 /**
@@ -169,7 +171,7 @@ export function unuse(name: string): void;
  */
 export function htmlResponse<P>(
     component: Component<P> | unknown,
-    init?: ResponseInit & { props?: P; signal?: AbortSignal }
+    init?: ResponseInit & { props?: P; signal?: AbortSignal; progressive?: boolean; nonce?: string }
 ): Response;
 
 export function escapeHtml(str: string | SafeString): string;

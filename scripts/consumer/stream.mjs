@@ -11,16 +11,20 @@ let release, reject;
 const task = new Promise(resolve => { release = resolve; });
 const abandoned = new Promise((_, no) => { reject = no; });
 const page = ({ label, work }) => h('main', {}, h(Suspense, { fallback: label }, work));
-const a = renderToStream(page, { label: 'first', work: task }).getReader();
+const a = renderToStream(page, { label: 'first', work: task }, { nonce: 'firstNonce' }).getReader();
 const b = htmlResponse(page, { props: { label: 'second', work: abandoned } }).body.getReader();
-assert.match(await read(a), /data-lume-boundary="0".*>first<\/div>/);
+const shell = await read(a);
+assert.match(shell, /data-lume-boundary="0".*>first<\/div>/);
+assert.match(shell, /<script nonce="firstNonce">window/);
 assert.match(await read(b), /data-lume-boundary="0".*>second<\/div>/);
 const next = b.read();
 await b.cancel();
 reject(new Error('abandoned'));
 assert.ok((await next).done);
 release('<done>');
-assert.match(await read(a), /data-lume-chunk="0">&lt;done&gt;<\/template>/);
+const chunk = await read(a);
+assert.match(chunk, /data-lume-chunk="0">&lt;done&gt;<\/template>/);
+assert.match(chunk, /<script nonce="firstNonce">\$lume/);
 assert.ok((await a.read()).done);
 
 const controller = new AbortController();
@@ -28,3 +32,10 @@ const response = htmlResponse(() => new Promise(() => {}), { signal: controller.
 const body = response.text();
 controller.abort('gone');
 await assert.rejects(body, error => error === 'gone');
+
+const buffered = htmlResponse(page, {
+    props: { label: 'unseen', work: Promise.resolve('<done>') },
+    progressive: false,
+    headers: { 'content-security-policy': "script-src 'none'" }
+});
+assert.equal(await buffered.text(), '<main>&lt;done&gt;</main>');

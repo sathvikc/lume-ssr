@@ -378,3 +378,122 @@ verified consumer milestone for each increment.
 3. **Then test runtime portability.** Run the packed consumer on a non-Node
    runtime including body cancellation, abort reasons and error recovery
    under a slow reader. Keep runtime dependencies at zero.
+
+## Progressive policy checkpoint · 2026-12-23 (not a new version yet)
+
+Based on the saved live-browser fixture commit
+`2a409c9014729cbf28e310bc47540ca8e453c5c6`. The working branch still
+declares **0.1.0-alpha.2** until independent review accepts this checkpoint.
+No publication or tag. Baseline 128/128 on Node 24.24.0; Chromium reproduced
+the saved direct-context parser misplacements, marker collision, duplicated
+boundary and escaped buffered string.
+
+### Decisions and evidence
+
+1. **Expose an explicit, script-free buffered policy.** Pass
+   `progressive: false` on `renderToStream` or `htmlResponse` with a
+   component function. It evaluates with registration disabled and uses
+   the same demand-driven output/cancellation path as a root promise.
+   This is preferable to a second renderer or guessing a parent's HTML
+   context in the eager string model. With a buffered boundary, an
+   unrecovered rejection rejects the body; a recovery renders escaped
+   children. It does not strip user-authored scripts. Await before building
+   the Response if status depends on rendering success.
+2. **Keep out-of-order swaps for ordinary flow content.** Do not pretend
+   a generic div or a context-free replacement template can be rendered
+   directly inside tbody, tr, select or SVG. The two engines moved table
+   and SVG content outside its intended parent; both happened to resolve
+   select in these builds. That does not establish portable select support.
+   The live fixture verifies escaped names, order, parent and SVG namespace
+   under CSP script-src 'none' and disabled JavaScript with buffering.
+   A page can still stream its heading and fallback: wrap the whole
+   restricted subtree in an outer valid-flow Suspense with
+   `Promise.resolve(renderToString(() => subtree())).then(raw)`. The
+   conversion only trusts rendered HTML, not user input. Both browser
+   engines resolve every nested inventory row with no extra marker,
+   stale fallback or template. No new composition API or context-specific
+   marker syntax needed for this supported consumer.
+3. **Support an optional, per-render CSP nonce.** The
+   [CSP inline check](https://www.w3.org/TR/CSP3/#directive-script-src)
+   permits nonce-matched scripts, but does not authorize them under
+   script-src 'none'. A fresh unpredictable server nonce must be supplied
+   by the caller together with matching response headers. All generated
+   scripts get the same attribute-escaped nonce; no automatic CSP policy,
+   nonce generation or global request state. The real HTTP fixture runs
+   two requests concurrently with different valid nonces plus a third
+   wrong-nonce request under default-src 'none'; style-src 'none'; script-src
+   'nonce-…'. Every generated script's nonce is checked. Valid requests
+   swap correctly and clean up templates; the wrong nonce leaves both
+   documented fallbacks and inert templates. A separate inert quote test
+   checks that the value cannot become an extra attribute. Use buffering
+   when JavaScript is unavailable. A nonce does not authorize inline styles.
+4. **Fail safely around reserved markers instead of replacing arbitrary
+   markup.** Scope each swap to the script's immediately preceding matching
+   chunk template ([HTML currentScript](https://html.spec.whatwg.org/multipage/dom.html#dom-document-currentscript))
+   and a unique matching div destination. An unrelated aside and an
+   unrelated pre-existing template with deliberately colliding IDs stay
+   untouched. When two divs share a reserved destination id, leave them
+   unchanged and remove the generated chunk rather than guess. The initial
+   stricter client selector used the generated style value; Firefox removes
+   that value under style-src 'none', while Chromium keeps it. Requiring it
+   prevented valid nonce swaps. Use only the unique reserved div id in the
+   DOM, while detecting repeated exact server-emitted markers across shell
+   and replacements and rejecting the body before emitting that chunk.
+   This is defensive behavior, not supported collision markup or a security
+   boundary. Reserve these attributes and the swap function; use each
+   rendered boundary once, unmodified, and one progressive stream per
+   document. Raw markup is still explicitly trusted.
+5. **Keep the existing API direction.** Both policy fields are optional
+   and typed; prior call signatures and normal rendering remain unchanged.
+   The extra marker identity set exists only for progressive rendering
+   and clears on terminal cleanup. No runtime dependencies or new
+   client runtime; only the already opt-in swap script changed.
+
+### Tests completed on this checkpoint
+
+- `node --unhandled-rejections=strict --test`: **136/136** on each
+  Node 18.20.8, 20.20.2, 22.24.0 and 24.24.0. The eight new cases cover
+  buffered output and error recovery, abort/cancel, policy validation,
+  concurrent nonce encoding, duplicate shell and replacement markers, and
+  mixed async composition. All previous tests still pass.
+- `node --expose-gc scripts/check-retention.mjs` verified released
+  references on all four engines. `node bench/stream.mjs` on each measured
+  zero writes before demand, one (15,796 bytes) after shell, nine (540,620
+  bytes) after eight more reads. This is source write instrumentation,
+  not total application memory. The larger shell is the revised swap script.
+- `scripts/check-package.mjs` with TypeScript 5.9.3 and all four Node paths
+  passed: isolated offline local tarball, only lume-ssr installed, six
+  export paths, ESM and strict production/development TSX, buffered response,
+  nonce, cancellation and isolation. Strict declarations also pass.
+- `scripts/check-stream.mjs`: live HTTP Chromium 158.0.8127.0 (pinned
+  scratch Chromium 158.0.1 binary) and Playwright Firefox 153.0. Both passed
+  all 16 fixture scenarios: marker/chunk isolation, ambiguous reserved
+  destination, mixed and direct inventory, buffered CSP and disabled JS,
+  nonce attribute encoding and three concurrent policy cases, nested orders,
+  failure, disconnect and nested CSP/disabled restrictions. Direct context
+  and blocked-script fixtures characterize unsupported behavior, not successful
+  swaps. The browsers and test tooling were isolated in scratch; no package
+  dependency was added.
+- Legacy async fixture and all seven example builds pass using
+  `node --import tsx` (the environment blocks the CLI's optional IPC
+  socket); standalone ESM prints escaped inventory HTML. Production
+  `node bench/index.js` retained the equivalent 17,757-byte page-output
+  assertion and measured Lume at 5,640 pages/s once. This noisy single run
+  does not establish a performance claim. The element hot path is unchanged.
+
+### Resume after this checkpoint
+
+Independently review the actual diff and clean-package/browser fixtures.
+Confirm both correct/wrong nonce cases, script-free default path, style
+policy behavior, escaped nonce attribute, markup collision/duplicate handling,
+and no regressions to cancellation/retention or slow-reader pressure. If
+accepted, record review feedback, fix any issues and only then advance to the
+next unused prerelease (verify registry, consistent package/lock/changelog);
+do not publish or tag.
+
+Then validate non-Node portability with the same packed consumer in Bun or
+Deno and Fetch response cancellation, abort reason, slow reader, async
+recovery and per-request isolation. Test real supported paths only. Consider
+broader progressive HTML contexts later if a concrete consumer needs them
+beyond the verified mixed/subtree recipe. No VDOM, router, build tool or
+lume-js dependency.

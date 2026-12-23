@@ -1,5 +1,5 @@
 import {
-    h, htmlResponse, renderToStream, renderArray, renderDocument, renderToString, serializeState,
+    h, htmlResponse, renderToStream, Suspense, renderArray, renderDocument, renderToString, serializeState,
     type SafeString, type Child, type Component, type Element
 } from 'lume-ssr';
 
@@ -57,3 +57,18 @@ if (await response.text().then(() => false, reason => reason === 'gone') !== tru
 }
 // @ts-expect-error Signals must implement AbortSignal.
 if (false) renderToStream(Label, { label: 'invalid' }, { signal: 'invalid' });
+
+const bufferedResponse = htmlResponse(
+    () => <Suspense fallback="loading"><Item label="A&B" /></Suspense>,
+    { progressive: false, nonce: 'unused' }
+);
+if (await bufferedResponse.text() !== '<li>A&amp;B</li>') throw new Error('Buffered response');
+const nonceResponse = htmlResponse(
+    () => <Suspense fallback="loading"><Item label="A&B" /></Suspense>,
+    { nonce: 'test' }
+);
+if (!(await nonceResponse.text()).includes('<script nonce="test">')) throw new Error('Nonce option');
+// @ts-expect-error The progressive policy must be a boolean.
+if (false) htmlResponse(Label, { progressive: 'false' });
+// @ts-expect-error A nonce is a string.
+if (false) renderToStream(Label, {}, { nonce: 123 });

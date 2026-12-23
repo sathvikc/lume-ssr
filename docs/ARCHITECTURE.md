@@ -83,8 +83,10 @@ React-17 automatic transform (`jsx`/`jsxs`/`Fragment`) delegating to `h` —
 ### `src/core/stream.js`
 - **`Suspense`** — during a `renderToStream` pass, async children register a boundary and
   a synchronous fallback renders in place (`<div data-lume-boundary=N style="display:contents">`).
-  Outside streaming it's a transparent async pass-through. `onError(err)` may return
-  replacement markup; otherwise the fallback stays and the error is logged.
+  The explicit buffered policy disables registration; the subtree resolves as ordinary HTML.
+  Outside progressive rendering it's a transparent async pass-through. `onError(err)`
+  may recover with markup; otherwise progressive rendering leaves the fallback
+  and logs, while buffered rendering rejects.
 - **`renderToStream`** — evaluates the component function while a module-level boundary
   registry is active (JSX evaluation is fully synchronous, so concurrent renders can't
   interleave), flushes the shell + an inline swap script, then streams each boundary as

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { createServer } from 'node:http';
-import { h, renderToStream, renderToString, Suspense } from 'lume-ssr';
+import { h, raw, renderToStream, renderToString, Suspense } from 'lume-ssr';
 
 const { chromium, firefox } = await import(process.argv[2] || 'playwright-core');
 const browser = process.argv[3] === 'firefox' ? await firefox.launch() :
@@ -24,16 +24,19 @@ server.listen(0, '127.0.0.1');
 await once(server, 'listening');
 const url = 'http://127.0.0.1:' + server.address().port;
 
-async function visit(mode, render, inspect) {
-    const page = await browser.newPage({ javaScriptEnabled: mode !== 'disabled' });
+async function visit(mode, render, inspect, {
+    progressive, nonce, csp = mode === 'csp' ? "script-src 'none'" : undefined,
+    javaScriptEnabled = mode !== 'disabled'
+} = {}) {
+    const page = await browser.newPage({ javaScriptEnabled });
     page.setDefaultTimeout(8000);
     const errors = [], chunks = [], cancelled = deferred();
     page.on('pageerror', error => errors.push(error.message));
     const path = '/' + mode;
     routes.set(path, async res => {
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
-        if (mode === 'csp') res.setHeader('Content-Security-Policy', "script-src 'none'");
-        const reader = renderToStream(render).getReader();
+        if (csp) res.setHeader('Content-Security-Policy', csp);
+        const reader = renderToStream(render, {}, { progressive, nonce }).getReader();
         res.on('close', () => reader.cancel().then(cancelled.resolve, cancelled.reject));
         // Commit the navigation even when the renderer is waiting for every row.
         res.write('<!doctype html><title>Inventory</title>');
@@ -138,8 +141,7 @@ async function verifyInventory(page, expected) {
 async function contexts(mode) {
     const first = deferred(), second = deferred();
     const tree = () => inventory(first.promise, second.promise);
-    const render = mode === 'direct' ? tree : () => renderToString(tree);
-    await visit(mode, render, async (page, chunks) => {
+    await visit(mode, tree, async (page, chunks) => {
         if (mode === 'direct') {
             await page.locator('svg').waitFor({ state: 'attached' });
             assert.equal(await page.locator('section > [data-lume-boundary]').count(), 3);
@@ -171,34 +173,125 @@ async function contexts(mode) {
         await verifyInventory(page, names);
         assert.equal(chunks.length, 1);
         assert.doesNotMatch(chunks[0], /<script|data-lume-/);
-    });
+    }, { progressive: mode === 'direct' });
     console.log(browser.version(), 'inventory', mode, 'passed');
 }
 
-// Unsupported inputs. Check the parsed outcome before recommending a recipe.
+// Reserved marker-like elements must not be mistaken for renderer-owned
+// destinations or chunks. These fixtures are deliberate collision probes.
 async function composition() {
     const task = deferred();
-    await visit('composition', () => {
-        const once = h(Suspense, { fallback: 'wait' }, task.promise);
-        return h('main', null,
-            h('aside', { 'data-lume-boundary': '0' }, 'unrelated'),
-            h('article', null, once, once),
-            h(Suspense, { fallback: 'loading' },
-                renderToString(() => h('section', null, task.promise))));
-    }, async page => {
-        assert.equal(await page.locator('article').textContent(), 'waitwait');
+    await visit('composition', () => h('main', null,
+        h('aside', { 'data-lume-boundary': '0' }, 'unrelated'),
+        h('template', { 'data-lume-chunk': '0' }, 'unrelated source'),
+        h('article', null, h(Suspense, { fallback: 'wait' }, task.promise)),
+        h(Suspense, { fallback: 'loading' },
+            Promise.resolve(renderToString(() => h('section', null, task.promise))).then(raw))
+    ), async page => {
+        assert.equal(await page.locator('article').textContent(), 'wait');
         task.resolve('A&B');
         await page.waitForLoadState('load');
-        assert.equal(await page.locator('aside').count(), 0);
-        assert.equal(await page.locator('article').textContent(), 'waitwait');
-        assert.equal(await page.locator('section').count(), 0);
-        assert.match(await page.locator('main').textContent(), /<section>A&amp;B<\/section>/);
+        assert.equal(await page.locator('aside').textContent(), 'unrelated');
+        assert.equal(await page.locator('article').textContent(), 'A&B');
+        assert.equal(await page.locator('section').textContent(), 'A&B');
+        assert.equal(await page.locator('template').count(), 1);
+        assert.equal(await page.locator('template').evaluate(el => el.content.textContent), 'unrelated source');
+        assert.equal(await page.locator('div[data-lume-boundary]').count(), 0);
     });
-    console.log(browser.version(), 'reproduced collision, duplicate and escaped markup');
+    console.log(browser.version(), 'scoped marker and chunk selection, buffered composition passed');
+}
+
+async function ambiguous() {
+    const task = deferred();
+    await visit('ambiguous', () => h('main', null,
+        h('div', { 'data-lume-boundary': '0' }, 'unrelated'),
+        h('article', null, h(Suspense, { fallback: 'wait' }, task.promise))
+    ), async page => {
+        assert.equal(await page.locator('article').textContent(), 'wait');
+        task.resolve('A&B');
+        await page.waitForLoadState('load');
+        // Reserved duplicate destination is invalid. Fail closed in the DOM:
+        // do not replace unrelated content or leave a generated chunk behind.
+        assert.equal(await page.locator('main > div').textContent(), 'unrelated');
+        assert.equal(await page.locator('article').textContent(), 'wait');
+        assert.equal(await page.locator('template').count(), 0);
+    });
+    console.log(browser.version(), 'ambiguous reserved destination left unchanged');
+}
+
+async function mixed() {
+    const first = deferred(), second = deferred();
+    await visit('mixed', () => h('main', null,
+        h('h1', null, 'Inventory'),
+        h(Suspense, { fallback: h('p', null, 'Loading inventory') },
+            Promise.resolve(renderToString(() => inventory(first.promise, second.promise))).then(raw))
+    ), async (page, chunks) => {
+        assert.equal(await page.locator('h1').textContent(), 'Inventory');
+        assert.equal(await page.locator('main p').textContent(), 'Loading inventory');
+        assert.equal(chunks.length, 1);
+        assert.equal(await page.locator('table,svg,select').count(), 0);
+        second.resolve(names[1]);
+        first.resolve(names[0]);
+        await page.waitForLoadState('load');
+        await verifyInventory(page, names);
+        assert.equal(chunks.length, 2);
+        assert.doesNotMatch(chunks[1], /<div data-lume-boundary=/);
+    });
+    console.log(browser.version(), 'mixed progressive outer and buffered restricted subtree passed');
+}
+
+async function nonceAttribute() {
+    const task = deferred();
+    const nonce = 'test" data-probe="inert';
+    await visit('nonce-attribute', () => h('main', null,
+        h(Suspense, { fallback: 'wait' }, task.promise)
+    ), async page => {
+        assert.equal(await page.locator('main').textContent(), 'wait');
+        task.resolve('done');
+        await page.waitForLoadState('load');
+        assert.equal(await page.locator('main').textContent(), 'done');
+        assert.deepEqual(await page.locator('script').evaluateAll(nodes => nodes.map(node => node.nonce)),
+            [nonce, nonce]);
+        assert.equal(await page.locator('script[data-probe]').count(), 0);
+    }, { nonce });
+    console.log(browser.version(), 'nonce attribute encoding passed');
+}
+
+async function noncePolicy(mode, allowed, supplied) {
+    const first = deferred(), second = deferred();
+    await visit(mode, () => h('main', null,
+        h(Suspense, { fallback: 'one' }, first.promise),
+        h(Suspense, { fallback: 'two' }, second.promise)
+    ), async (page, chunks) => {
+        assert.equal(await page.locator('main').textContent(), 'onetwo');
+        second.resolve('B');
+        first.resolve('A');
+        await page.waitForLoadState('load');
+        assert.equal(chunks.length, 3);
+        assert.deepEqual(await page.locator('script').evaluateAll(nodes => nodes.map(node => node.nonce)),
+            [supplied, supplied, supplied]);
+        for (const chunk of chunks) assert.match(chunk, new RegExp('<script nonce="' + supplied + '">'));
+        if (allowed === supplied) {
+            assert.equal(await page.locator('main').textContent(), 'AB');
+            assert.equal(await page.locator('template,[data-lume-boundary]').count(), 0);
+        } else {
+            assert.equal(await page.locator('main').textContent(), 'onetwo');
+            assert.equal(await page.locator('template[data-lume-chunk]').count(), 2);
+        }
+    }, { nonce: supplied, csp: "default-src 'none'; style-src 'none'; script-src 'nonce-" + allowed + "'" });
+    console.log(browser.version(), 'nonce policy', mode, 'passed');
 }
 
 try {
     await composition();
+    await ambiguous();
+    await mixed();
+    await nonceAttribute();
+    await Promise.all([
+        noncePolicy('nonce-a', 'nonceA', 'nonceA'),
+        noncePolicy('nonce-b', 'nonceB', 'nonceB'),
+        noncePolicy('nonce-blocked', 'allowed', 'wrong')
+    ]);
     for (const mode of ['direct', 'csp', 'disabled']) await contexts(mode);
     for (const mode of ['child-first', 'parent-first', 'failed', 'disconnect', 'csp', 'disabled']) await nested(mode);
 } finally {

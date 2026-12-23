@@ -1,5 +1,5 @@
 import { observeUnused } from './async.js';
-import { SafeString } from './utils.js';
+import { escapeHtml, SafeString } from './utils.js';
 import { renderChildren } from './jsx.js';
 import { renderToString } from './render.js';
 import { activeBoundaries, evaluate } from './registration.js';
@@ -70,10 +70,11 @@ function failure(error) {
 }
 
 const SWAP_SCRIPT =
-    `<script>window.$lume=window.$lume||function(i){` +
-    `var t=document.querySelector('template[data-lume-chunk="'+i+'"]'),` +
-    `p=document.querySelector('[data-lume-boundary="'+i+'"]');` +
-    `if(t&&p){p.replaceWith(t.content);t.remove();}};</script>`;
+    `window.$lume=window.$lume||function(i){` +
+    `var s=document.currentScript,t=s&&s.previousElementSibling,` +
+    `p=document.querySelectorAll('div[data-lume-boundary="'+i+'"]');` +
+    `if(t&&t.matches('template[data-lume-chunk="'+i+'"]')){` +
+    `if(p.length===1)p[0].replaceWith(t.content);t.remove();}};`;
 
 /**
  * Render a component into a web-standard Response with text/html headers.
@@ -81,19 +82,20 @@ const SWAP_SCRIPT =
  *
  *   export default { fetch: (req) => htmlResponse(() => <Page url={req.url} />) };
  *
- * Streams Suspense boundaries automatically; sync trees arrive as one chunk.
+ * Streams Suspense boundaries by default; set progressive: false to render
+ * fully resolved markup in one chunk without renderer-generated scripts.
  *
  * @param {function|any} component - Component function (or pre-rendered element)
- * @param {object} [init] - ResponseInit, plus optional `props` and `signal`
+ * @param {object} [init] - ResponseInit plus `props`, `signal`, `progressive`, `nonce`
  * @returns {Response}
  */
 export function htmlResponse(component, init = {}) {
-    const { props, signal, ...responseInit } = init;
+    const { props, signal, progressive, nonce, ...responseInit } = init;
     const headers = new Headers(responseInit.headers);
     if (!headers.has('content-type')) {
         headers.set('content-type', 'text/html; charset=utf-8');
     }
-    const body = renderToStream(component, props, { signal });
+    const body = renderToStream(component, props, { signal, progressive, nonce });
     try {
         return new Response(body, { ...responseInit, headers });
     } catch (error) {
@@ -118,17 +120,30 @@ export function htmlResponse(component, init = {}) {
  *
  * @param {function|any} component - Component function (or pre-rendered element)
  * @param {object} [props]
- * @param {{signal?: AbortSignal}} [options] - Abort the output with signal.reason
+ * @param {{signal?: AbortSignal, progressive?: boolean, nonce?: string}} [options]
+ *   Abort with signal.reason; disable progressive swaps or supply a CSP nonce
+ *   for every renderer-generated swap script. The caller supplies CSP headers.
  * @returns {ReadableStream<Uint8Array>}
  */
-export function renderToStream(component, props = {}, { signal } = {}) {
+export function renderToStream(component, props = {}, { signal, progressive = true, nonce } = {}) {
+    if (typeof progressive !== 'boolean') {
+        observeUnused(component);
+        throw new TypeError('Stream progressive option must be a boolean');
+    }
+    if (nonce !== undefined && typeof nonce !== 'string') {
+        observeUnused(component);
+        throw new TypeError('Stream nonce must be a string');
+    }
     if (signal?.aborted) {
         observeUnused(component);
         return new ReadableStream({ start(controller) { controller.error(signal.reason); } });
     }
     const boundaries = [];
-    const root = typeof component === 'function' ? evaluate(boundaries, component, props) : component;
-    return streamOutput(root, boundaries, signal);
+    const root = typeof component === 'function'
+        ? evaluate(progressive ? boundaries : null, component, props)
+        : component;
+    const scriptOpen = nonce === undefined ? '<script>' : `<script nonce="${escapeHtml(nonce)}">`;
+    return streamOutput(root, boundaries, signal, scriptOpen);
 }
 
 // A never-settling application promise must not retain the source after
@@ -140,11 +155,12 @@ function subscribe(promise, subscription) {
     );
 }
 
-function streamOutput(root, boundaries, signal) {
+function streamOutput(root, boundaries, signal, scriptOpen) {
     const encoder = new TextEncoder();
     const shell = {};
     const pending = new Set();
     const ready = new Map();
+    let emitted;
     let controller;
     let demand = false;
 
@@ -158,6 +174,7 @@ function streamOutput(root, boundaries, signal) {
         signal?.removeEventListener('abort', abort);
         for (const item of pending) detach(item);
         boundaries.length = 0;
+        emitted?.clear();
         controller = null;
     }
 
@@ -188,12 +205,17 @@ function streamOutput(root, boundaries, signal) {
     // by string offsets so a nested chain needs one record per marker.
     function activate(html, owner) {
         if (!boundaries.length) return;
+        emitted ??= new Set();
         const stack = [];
         for (const match of html.matchAll(/<div data-lume-boundary="([0-9]+)" style="display:contents">/g)) {
             const id = Number(match[1]);
+            if (emitted.has(id)) {
+                throw new TypeError('A Suspense boundary may be inserted only once per stream');
+            }
             const item = boundaries[id];
             if (!item) continue;
             boundaries[id] = null;
+            emitted.add(id);
             while (stack.length && stack.at(-1).end <= match.index) stack.pop();
             const parent = stack.at(-1) ?? owner;
             if (parent !== shell) parent.children.push(item);
@@ -241,8 +263,8 @@ function streamOutput(root, boundaries, signal) {
                 activate(html, item);
                 demand = false;
                 controller.enqueue(encoder.encode(item === shell
-                    ? html + (pending.size ? SWAP_SCRIPT : '')
-                    : `<template data-lume-chunk="${id}">${html}</template><script>$lume(${id})</script>`));
+                    ? html + (pending.size ? scriptOpen + SWAP_SCRIPT + '</script>' : '')
+                    : `<template data-lume-chunk="${id}">${html}</template>${scriptOpen}$lume(${id})</script>`));
                 break;
             }
             if (controller && !pending.size) {
