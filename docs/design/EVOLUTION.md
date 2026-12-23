@@ -1527,3 +1527,83 @@ The independent reviewer challenged checkpoint
   directly in the README and API trust guidance. Quoting the outer
   attribute leaves the browser free to parse its decoded value as HTML.
   The application owns that document. No serializer or policy change.
+
+## Alpha9 decision
+
+**Go for a serious standalone prerelease.** Stop this development run here.
+The remaining limits below do not justify another API or a stable release.
+The maintainer decides when to tag or publish.
+
+The same independent reviewer verified the corrections at
+`b1035e4b5dd90cae69512b88513eeddb776cfa6d` from another packed install.
+The original large-list case and rejection passed, as did 160,000-item
+mixed lists and 64 concurrent readers per engine on the four Node
+versions, Bun and Deno. They also exercised generic and union props,
+required children and narrower tuples with strict TypeScript, the
+script-free inventory flow and a Node pipeline failure *after* shell
+delivery. They found no remaining material blocker. Browser runs,
+benchmarks and final version metadata were checked separately by the lead.
+
+After review, `npm view lume-ssr versions dist-tags --json` still returned
+only 0.0.0 and historical 1.0.0 with latest pointing to 1.0.0. The new
+compiler binding, support for standard component children and correction
+to large lists justify the unused **0.1.0-alpha.9**. The package and both
+lockfile version fields match. Only those files, the changelog and this
+record change after b1035e4. No publication or tag.
+
+### Verification and limits
+
+- Node 18.20.8, 20.20.2, 22.24.0 and 24.22.3 each passed 158/158 with
+  `--unhandled-rejections=strict`. The prior unidentified Node 22 count
+  discrepancy did not recur here. Its cause remains unknown. Each runtime
+  passed the retention probe and recorded 0 writes unread, 1 write
+  (15,796 bytes) for the shell and 9 (540,620 bytes) after eight more reads.
+- npm 11.19.1 on Linux x64 packed 30 files, 40,334 bytes compressed /
+  120,305 unpacked, including 37,035 bytes of runtime source. The offline
+  install contained only lume-ssr. No runtime or peer dependencies. The
+  same toolchain packed the initial alpha.8 at 38,551 compressed bytes,
+  two bytes different from the prior report, with matching unpacked size.
+- Actual alpha.9 passed `scripts/check-package.mjs` with all six typed
+  exports, the two bundled examples, four Node stream consumers, and
+  strict TypeScript 5.9.3 production, development and classic JSX under
+  both NodeNext and Bundler. The declarations were byte-identical to
+  d3c4d7e, where the separate offline coexistence checker passed all 48
+  compilations across React 18/19, Preact and Hono. This permits separate
+  JSX providers in one project. Their node values are not interchangeable.
+- `scripts/check-portability.mjs` passed actual Bun 1.5.0 and Deno 2.9.10
+  ESM, native TSX, controlled streams and native HTTP. Deno again logged
+  its documented legacy signal warning and the intentional disconnect.
+  The installed Node guide handled success, synchronous throw, rejected
+  root and disconnect on all four Node versions. The 150,000-entry TSX
+  probe passed each engine. On Node 24, Bun and Deno an additional 96
+  simultaneous document renders each used distinct labels and nonces.
+  After shell reads the probe cancelled one quarter of the readers,
+  aborted another quarter and settled work in reverse order. The other
+  half delivered escaped data or recovered. No labels or nonces crossed
+  requests and abandoned streams ran no late recovery.
+- With Playwright Core 1.66.1, Chromium 156.0.8078.79 and Firefox
+  162.0.1 each passed the HTML parsing fixture, all 18 loopback stream
+  cases and the inventory search, validation and POST/303/GET flow
+  with JavaScript off and on. Running a copy of `scripts/check-stream.mjs`
+  inside the isolated consumer resolved the installed package. Both
+  engines also parsed complete buffered and progressive documents with
+  escaped text, a sandboxed static srcdoc and no remaining swap markers.
+- **Performance tradeoff.** The locked table benchmark uses `h` and
+  cannot measure the automatic runtime change. A separate Node 24 probe
+  used `jsx` for a table, tbody and 100 indexed data entries
+  rendered by a row function, and `jsxs` for a tr containing two cells.
+  Each row contained the text `<Item> & ` followed by its index in a
+  scoped th, and a numeric td. The output matched byte for byte (6,210
+  bytes). Ten alternating pairs with 300 warmups and 1,500 measured
+  pages yielded medians of 6,641 pages/s for alpha.8 and 5,616 for the
+  correction. In three subsequent 12-round comparisons with 400 warmups
+  and 2,400 pages, the corrected median was about 4–8% lower than alpha.8.
+  Individual samples varied widely on this shared host. Keep the array
+  path for correctness across engine limits. Budget for possible overhead
+  on array-heavy trees. These probes do not predict server throughput.
+- The existing trust contract still applies. Reserve root markup, raw HTML
+  and interpreted attributes for controlled content. Progressive delivery
+  needs scripts and valid marker positions. Cancellation controls output,
+  while application work needs its own signal. No managed edge service,
+  dedicated performance host, production security assessment or full
+  accessibility audit was part of this decision.

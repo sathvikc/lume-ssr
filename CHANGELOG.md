@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.1.0-alpha.9 · 2026-12-23 · unpublished
+
+- Support automatic JSX that imports `createElement` from the package
+  root for a key after a spread. Large mapped lists now pass through as
+  arrays without exceeding function argument limits.
+- Accept one JSX child for components typed with the standard `Child[]`
+  contract. Components still receive an array. Required props and narrower
+  child tuples remain checked.
+- Classic JSX and direct `h` calls now render an own `children` prop when
+  positional children are absent. Remove that prop if the element should
+  stay empty. Positional children win when both are supplied.
+- Handle render failures and disconnects in the [Node streaming example](docs/api-reference.md#node-http-streaming).
+  Clarify that iframe `srcdoc` needs trusted HTML.
+- See the [standalone review and verification](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md#alpha9-decision).
+
 ## 0.1.0-alpha.8 · 2026-12-23 · unpublished
 
 - Match HTML handler prefixes and boolean ARIA/enumerated attribute names
