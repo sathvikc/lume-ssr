@@ -125,3 +125,36 @@ The sole workflow tests main pushes and PRs, so verify locally on this branch.
 3. Validate portability with the same packed fixtures on a non-Node runtime.
    Check type ergonomics and HTML parsing cases against real consumer needs.
    Add scoped extensions only for a demonstrated case props cannot solve.
+
+## First implementation and checks · 2026-12-23
+
+Checkpoint a6434d3 records the plan. Renderer commit 1009e0f addresses
+items 1–3 in the decision log. Twelve of the first thirteen new tests failed
+on the base. The passing case pins the historical root/child distinction.
+Two additional tests exposed unhandled rejections from a suspended child
+behind a pending shell and from invalid async fallbacks. Observing boundary
+results immediately fixes those failures without changing the wire format
+or running user error handlers early. This narrow part of lifecycle work
+moved forward because nested rejections now propagate to the boundary.
+
+- Promise-like values are assimilated across realms. Lists start callbacks
+  once in order and join concurrently. Empty lists remain synchronous, so
+  an async callback alone cannot guarantee a Promise return type.
+- The old structural SafeString declaration matched arbitrary objects with
+  toString, including promises. A private field reflecting the existing
+  runtime value distinguishes trusted markup in overloads. Manually forged
+  lookalikes no longer type-check. The TSX fixture checks negative cases.
+- Keep plugin registration global and unchanged. Reject non-string plugin
+  tag replacements before validation to avoid inconsistent coercion.
+- 109/109 passed on each baseline Node version, strict declarations, legacy
+  async script and all example builds passed. Run
+  `node scripts/check-package.mjs /absolute/path/to/tsc` with TypeScript
+  5.9.3 to install the local tarball offline in a fresh project and run
+  plain ESM, production TSX and development TSX. Its only installed package
+  was lume-ssr. Run `node examples/standalone.mjs` to see the inventory page.
+- Same three-process benchmark as above with equivalent output now checked.
+  Lume 4,571 / 3,579 / 4,481 pages/s (17,757 bytes). Other medians were
+  Kita 6,759, Preact 2,609, React 2,510 and Hono 2,872. The apparent decline
+  warranted an alternating ten-pair check on the same workload, 500 warmups
+  and 4,000 measured pages per sample. Medians were 4,650 before and 4,769
+  after. No consistent direction across runs. See [commands](../../bench/README.md).

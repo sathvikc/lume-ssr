@@ -1,6 +1,6 @@
-# Lume-SSR Architecture (as of branch `claude/lume-ssr-review-xcapiq`)
+# Lume-SSR architecture
 
-Current-state documentation. Philosophy and rationale: `docs/design/CORE_PHILOSOPHY.md`, `docs/design/DESIGN_DECISIONS.md`, `docs/design/VISION.md`. Plugin guide: `docs/extending.md`. (`main` is 5 commits behind and lacks tests, streaming, the JSX runtime, types, plugins, and the security hardening described here.)
+See [the standalone plan](design/EVOLUTION.md) for the current scope and verification record.
 
 ## Problem it solves
 
@@ -31,7 +31,7 @@ Render standard JSX to HTML on the server or at build time with zero client runt
    │   are trusted-HTML params)   │   │   (web ReadableStream<Uint8Array>) │
    │  serializeState (hydration   │   │  htmlResponse: new Response(stream)│
    │   JSON, </script>-safe)      │   └────────────────────────────────────┘
-   │  renderArray (SYNC ONLY ⚠)   │
+   │  renderArray (sync or async)   │
    └──────────────────────────────┘
         plugins (src/core/plugins.js): use({name, element(tag,props,children)})
         a11y (src/core/a11y.js): opt-in warnings, implemented as a plugin
@@ -49,7 +49,7 @@ Render standard JSX to HTML on the server or at build time with zero client runt
   spread-props injection vector while keeping Alpine/Vue shorthands working); string
   fast-path; `className/htmlFor` mapping; ARIA + enumerated attrs (`draggable`,
   `spellcheck`, `contenteditable`) render literal `"true"/"false"`; other booleans use
-  presence shorthand (never for `on*`); style objects via `formatStyle` (values escaped);
+  presence shorthand (never for `on*`); style objects via `formatStyle` (keys and values escaped);
   `on*` string values render escaped, functions are dropped.
 
 ### `src/core/jsx.js`
@@ -69,14 +69,16 @@ React-17 automatic transform (`jsx`/`jsxs`/`Fragment`) delegating to `h` —
 
 ### `src/core/render.js`
 - `renderToString` — recursive over functions/elements/arrays/promises/SafeStrings;
-  return type is the *documented* union `string | Promise<string>`.
+  strings are trusted markup. Return type is `string | Promise<string>`.
 - `renderDocument` — HTML5 shell; `lang` escaped; `head/body/scripts` are trusted-HTML
   parameters by design.
 - `serializeState(state, {id})` — the lume-js hydration handshake:
   `<script type="application/json">` with `<`, U+2028, U+2029 escaped in the payload and
   the id attribute escaped; pairs with lume-js `hydrateState()`.
-- `renderArray` — legacy sync-only helper (⚠ async renderFn produces
-  `"[object Promise]"`; `renderToString(items.map(...))` is the async-safe path).
+- `renderArray` joins trusted callback markup in order. It and `renderDocument`
+  return strings when fully synchronous and promises otherwise.
+- `async.js` joins remaining siblings concurrently. A resolved child is
+  formatted again so a newly exposed array can contain more async children.
 
 ### `src/core/stream.js`
 - **`Suspense`** — during a `renderToStream` pass, async children register a boundary and
@@ -93,17 +95,17 @@ React-17 automatic transform (`jsx`/`jsxs`/`Fragment`) delegating to `h` —
 
 ### `src/core/plugins.js` + `src/core/a11y.js`
 `use({name, element(tag, props, children)})` hooks run per HTML element before
-validation/formatting and may replace tag/props/children (CSP nonce injection, URL
+validation/formatting and may replace tag/props/children (image defaults, URL
 rewriting, etc. — see docs/extending.md). Process-global by design. The opt-in a11y
 checker (`enableA11yWarnings()`) is itself a plugin: img-alt, iframe-title, html-lang,
 href-less anchors, positive tabindex, click-handlers-on-div warnings at render time.
 
 ## Testing & CI
 
-`test/` uses **`node:test`** — zero test-framework dependencies; 92 tests across jsx,
+`test/` uses **`node:test`** — zero test-framework dependencies; tests across jsx,
 attributes (the XSS regression suite), render, stream (incl. out-of-order timing),
 plugins, a11y, jsx-runtime. CI (`.github/workflows/ci.yml`) runs the suite on Node
-18/20/22 on push/PR.
+18/20/22 on main pushes and PRs.
 
 ## Dependency rationale
 

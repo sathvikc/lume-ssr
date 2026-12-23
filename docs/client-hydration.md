@@ -10,7 +10,7 @@ Use `serializeState()` to embed state safely. It emits a `<script type="applicat
 // Server
 import { renderToString, serializeState } from 'lume-ssr';
 
-const html = renderToString(<App />);
+const html = await renderToString(<App />);
 res.send(`<!DOCTYPE html>
   ${html}
   ${serializeState(state)}

@@ -1,143 +1,94 @@
-# Lume-SSR: Infrastructure for the Web
+# lume-ssr
 
-> **"The web is powerful. Frameworks are optional. Pick wisely."**
+Render a fragment or a complete HTML page from plain JavaScript or typed JSX.
+Use the same function in a static build and a Fetch handler. Synchronous trees
+render immediately. Async children resolve in order. The package has no
+runtime or peer dependencies and ordinary rendering sends no browser code.
 
-Lume-SSR is not a framework. It is a rendering primitive that returns control to you. 
+## Try this branch
 
-Most server-side solutions today (Next.js, Astro, Remix) are "walled gardens": they force you into their routing, their build steps, and their state management.
+Use Node 18+ and ESM. This is a prerelease line. The registry's historical
+`latest` is different. From this checkout, run `node examples/standalone.mjs`
+directly or use `npm pack` and install the resulting local tarball in your app.
 
-**Lume-SSR is a brick.** You use it to build your own house.
+```js
+import { h, htmlResponse, renderDocument, renderToString } from 'lume-ssr';
 
-It does exactly one thing: **It turns standard JSX into HTML strings.**
+const Stock = ({ items }) => h('ul', null,
+    items.map(async item => h('li', null, await item))
+);
 
-- **0 bytes** client-side runtime (by default).
-- **Standards-based** (just uses standard JSX).
-- **Agnostic** (Works with Express, Hono, Fastify, Cloudflare Workers, or static scripts).
+const props = { items: ['Tea & coffee', Promise.resolve('<Seasonal>')] };
+const fragment = await renderToString(Stock, props);
+// <ul><li>Tea &amp; coffee</li><li>&lt;Seasonal&gt;</li></ul>
 
-## The Philosophy
+const page = await renderDocument({
+    head: h('title', null, 'Stock'),
+    body: h(Stock, props)
+});
 
-We believe developers have forgotten how powerful the native web platform is. We often reach for 45KB frameworks to solve problems that standards already solve.
-
-- **Reactivity?** You might not need a VDOM.
-- **Routing?** The browser has a History API.
-- **Dates?** `Intl.DateTimeFormat` exists.
-
-Lume-SSR allows you to render your HTML on the server without buying into a massive client-side ecosystem. It respects the platform.
-
-## Features
-
-- 🏗 **Universal**: Runs in Node.js, Deno, Bun, Cloudflare Workers.
-- ⚡ **Fast**: On par with `preact-render-to-string`, ~6x faster than `react-dom/server` ([benchmarks](bench/README.md)).
-- 🌊 **Streaming**: `renderToStream` + `<Suspense>` flush the shell first and stream async content out of order — via a web-standard `ReadableStream`.
-- ♿ **Accessible**: Opt-in render-time a11y warnings (missing `alt`, missing `lang`, positive `tabindex`, …).
-- 🔒 **Secure by default**: Escaping everywhere, attribute-name injection protection, safe state serialization for hydration.
-- 🔌 **Extendable**: Element plugins (`use()`) transform any element at render time — CSP nonces, class prefixing, custom lint rules. Same plugin/handler philosophy as Lume-JS. See [docs/extending.md](docs/extending.md).
-- 🎯 **Focused**: No built-in router. No data fetching layer. No magic. Routers and integrations are plain functions built on top.
-- 🧩 **Modular**: Compiles JSX to clean HTML strings. Pair it with **[Lume-JS](https://github.com/sathvikc/lume-js)** for interactivity, or **htmx**, or **Alpine**, or **Vanilla JS**.
-
-## Installation
-
-```bash
-npm install lume-ssr
+// In a Fetch handler, return the fragment as a Response.
+const response = htmlResponse(Stock, { props });
 ```
 
-## Setup
+Use `await` when a component may become async. A rejected child rejects
+the containing render. When status depends on successful rendering, await
+the string before constructing the Response. A stream can fail after headers
+are sent.
 
-Point your build tool at the automatic JSX runtime — no pragma comments needed:
+## JSX and TypeScript
 
-```jsonc
-// tsconfig.json / jsconfig.json
+JSX syntax needs a transform. For TypeScript in an ESM project, use these
+compiler options. The emitted code imports the included JSX runtime.
+
+```json
 {
   "compilerOptions": {
+    "module": "NodeNext",
+    "target": "ES2022",
     "jsx": "react-jsx",
-    "jsxImportSource": "lume-ssr"
+    "jsxImportSource": "lume-ssr",
+    "strict": true
   }
 }
 ```
 
-TypeScript types ship with the package. The classic pragma
-(`/** @jsx h */`) also works.
-
-## Usage
-
-Lume-SSR is just a function.
-
-```javascript
+```tsx
 import { renderToString } from 'lume-ssr';
 
-const App = ({ name }) => (
-  <header>
-    <h1>Hello {name}</h1>
-    <p>Rendered on the server.</p>
-  </header>
-);
-
-const html = renderToString(<App name="Developer" />);
-// Output: "<header><h1>Hello Developer</h1><p>Rendered on the server.</p></header>"
+const Greeting = ({ name }: { name: string }) => <p>Hello {name}</p>;
+const html = await renderToString(<Greeting name="A & B" />);
 ```
 
-### With Express
+## Where text belongs
 
-```javascript
-import express from 'express';
-import { renderToString } from 'lume-ssr';
-import { App } from './App.jsx';
+**Pass data as element or Fragment children.** Strings there are escaped,
+including inside arrays and promises. For a text-only fragment, use
+`renderToString(h(Fragment, null, text))` with `Fragment` imported from
+`lume-ssr`. To compose markup inside another element, keep the element
+value. A final serialized string used as a child will be escaped again.
 
-const app = express();
+**Root strings are trusted HTML.** This includes strings returned by root
+functions, root arrays, `htmlResponse`, `renderToStream`, `renderArray`
+callbacks and the `head`, `body`, `scripts` slots of `renderDocument`.
+The same rules apply after awaiting. Never send untrusted text directly to
+these positions, `raw` or `dangerouslySetInnerHTML`. Specify props yourself.
+HTML escaping cannot validate URLs, CSS, handlers, script contents or whole
+objects of user-selected attributes. Use `serializeState` for JSON data.
 
-app.get('/', (req, res) => {
-  const html = renderToString(<App url={req.url} />);
-  res.send(`<!DOCTYPE html>${html}`);
-});
-```
+## Streaming and extensions
 
-### With client-side state (hydration)
+`htmlResponse` and `renderToStream` wait for the complete tree by default.
+Opting into out-of-order `Suspense` adds inline scripts and a temporary
+`div`. Use fully resolved rendering under strict CSP, in restricted HTML
+contexts like table rows, or when content must appear without JavaScript.
+Element plugins are global and cannot add nonces to generated swap scripts.
 
-Pass server state to any client library safely — `serializeState` escapes the
-payload so user data can't break out of the script tag:
-
-```javascript
-import { renderToString, serializeState } from 'lume-ssr';
-
-const html = renderToString(<App todos={todos} />);
-res.send(`<!DOCTYPE html>
-  ${html}
-  ${serializeState({ todos })}
-  <script type="module" src="/client.js"></script>
-`);
-```
-
-On the client, pair it with **[Lume-JS](https://github.com/sathvikc/lume-js)**
-(`hydrateState()` + `bindDom()`), htmx, Alpine, or vanilla JS.
-
-### With Static Site Generation (SSG)
-
-You don't need a heavy SSG framework. You just need a script.
-
-```javascript
-import fs from 'fs';
-import { renderToString } from 'lume-ssr';
-import { Page } from './Page.jsx';
-
-const html = renderToString(<Page />);
-fs.writeFileSync('dist/index.html', html);
-```
-
-## Documentation
-
-- [API Reference](docs/api-reference.md) — every export, with the security behavior spelled out
-- [Extending Lume-SSR](docs/extending.md) — plugins, composition, any-server output
-- [Client-Side Hydration](docs/client-hydration.md) — pairing with Lume-JS, Alpine, or vanilla JS
-- [Vision](docs/design/VISION.md) — what this is, who it's for, what it refuses to become
-- [Design Decisions](docs/design/DESIGN_DECISIONS.md) — why things are the way they are
-- [Security Policy](SECURITY.md) — the escaping model, its red lines, how to report issues
-- [Benchmarks](bench/README.md)
-
-## Contributing
-
-We welcome contributions that align with the philosophy: **Keep it simple. Use the platform.** See [CONTRIBUTING.md](CONTRIBUTING.md) — including the list of changes we will decline (anything that weakens the security model tops it). AI agents: start at [AGENTS.md](AGENTS.md).
-
-## License
+- [API reference](docs/api-reference.md) and [security boundaries](SECURITY.md)
+- [Element plugins and server integrations](docs/extending.md)
+- [Optional client behavior](docs/client-hydration.md)
+- [Runnable ESM example](examples/standalone.mjs) and [TSX package check](scripts/consumer/page.tsx)
+- [Design decisions and verification](docs/design/EVOLUTION.md)
+- [Benchmarks](bench/README.md) and [contributing](CONTRIBUTING.md)
 
 MIT
-

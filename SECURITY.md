@@ -1,17 +1,31 @@
 # Security Policy
 
-Lume-SSR turns JSX into HTML strings. For a library like this, **escaping is the entire security model** — so the model is small, explicit, and non-negotiable.
+## Trust boundaries
 
-## The model
+The renderer encodes text for ordinary HTML children and quoted attributes.
+Choose the right position for your data.
 
-1. **Escape by default.** All string children and attribute values are HTML-escaped (`&`, `<`, `>`, `"`, `'`). Numbers and other primitives are stringified, then escaped.
-2. **`SafeString` is the only trust marker.** Rendered output is wrapped in `SafeString` so composition doesn't double-escape. The only ways to mint a `SafeString` from raw text are `raw()` and `dangerouslySetInnerHTML={{ __html }}` — both explicit, local, and greppable in a codebase audit.
-3. **Names are validated, not just values.** Attribute names that could terminate the attribute or tag (whitespace, quotes, `=`, `>`, `/`) are dropped; invalid tag names throw. This closes injection via spread props (`<div {...userData} />`).
-4. **Plugins cannot bypass any of this.** Element plugins may replace tags, props, and children — the replacements go through the same validation and escaping as everything else.
-5. **State serialization is breakout-safe.** `serializeState()` escapes `<` (and U+2028/U+2029) inside the JSON payload, so values containing `</script>` cannot escape the script tag.
-6. **Zero runtime dependencies.** The supply-chain surface of `src/` is this
-   repository, nothing else.
-7. **No dynamic code.** No `eval`, no `new Function`, anywhere.
+| Position | Contract |
+| --- | --- |
+| Element or Fragment children, including nested arrays, promises and Suspense error replacements | Plain text is escaped. Rendered elements pass through. |
+| Root strings in renderToString, renderToStream and htmlResponse, including results from functions and arrays | Already serialized HTML. Never pass untrusted strings. |
+| renderArray callback results and renderDocument head, body and scripts | Trusted markup, including after awaiting. Use elements for dynamic data. |
+| Attribute values, style object names and values, document lang and state id | HTML-escaped. Applications must separately validate CSS, URLs and other interpreted values. |
+| serializeState JSON | Literal less-than signs and U+2028/U+2029 are escaped. Read with JSON.parse on textContent. |
+
+`raw()`, constructing `SafeString` directly and `dangerouslySetInnerHTML`
+explicitly trust markup. Keep those operations local and auditable. Never
+mutate a rendered value. `escapeHtml` passes SafeString through and leaves
+other non-string inputs unchanged. Attribute serialization stringifies first.
+
+Control tag and prop selection. Invalid tag names throw and unsafe attribute
+names are dropped, including after plugin transforms. **Do not spread arbitrary
+input as props.** Valid names can still select handlers, directives, srcdoc,
+dangerouslySetInnerHTML or URLs with unsafe schemes. HTML encoding does not
+make script or style bodies safe. Plugins are trusted code with the same
+access to raw markup APIs as components.
+
+The runtime has no external dependencies and uses no dynamic code.
 
 ## Changes we will not accept
 
@@ -32,8 +46,7 @@ These are red lines for maintainers, contributors, and AI agents alike:
 - `raw()` and `dangerouslySetInnerHTML` are trust declarations — Lume-SSR cannot protect you from HTML you explicitly mark as trusted. Sanitize untrusted HTML (e.g. rendered Markdown from users) with a dedicated sanitizer before wrapping it.
 - String event-handler attributes (`onclick="..."`) are escaped against attribute breakout, but the *JavaScript inside them* is your responsibility. Never interpolate user input into them; prefer the data-attribute delegation pattern.
 - Streamed Suspense content is inserted via `<template>` elements; content containing a literal `</template>` sequence inside raw (trusted) HTML could terminate the chunk early. Escaped content is unaffected.
-- `head`/`body`/`scripts` passed to `renderDocument()` are trusted by
-  contract (documented).
+- Stream swaps use inline script tags outside element plugins. Use fully resolved rendering with strict CSP or when a temporary div is invalid. Never keep a request nonce in global plugin state.
 
 ## Reporting a vulnerability
 

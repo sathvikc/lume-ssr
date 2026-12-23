@@ -1,5 +1,9 @@
 # API Reference
 
+Plain JavaScript can call `h` directly. See the [standalone example](../examples/standalone.mjs).
+JSX syntax requires a transform. See [trust boundaries](../SECURITY.md) before
+passing data to the renderer.
+
 ## JSX Setup
 
 ### Automatic runtime (recommended)
@@ -41,8 +45,9 @@ JSX pragma function.
 - `props`: Object containing attributes/props.
 - `children`: Child elements.
 
-Returns a `SafeString`, or a `Promise<SafeString>` when the subtree contains
-async components.
+HTML tags return a `SafeString`, or a `Promise<SafeString>` when async.
+Function components return their own result. Prefer returning elements so they
+compose the same way as roots and children.
 
 Security behavior:
 - String children and attribute values are HTML-escaped.
@@ -63,11 +68,21 @@ Attribute handling:
 
 ## `Fragment`
 
-Component to render children without a wrapper element. Supports async children.
+Render children without a wrapper. Pass data here for escaped text at the root.
+
+## `renderChildren(children)`
+
+Join an array using child semantics. Strings escape, rendered elements pass
+through, and booleans, null and undefined disappear. Nested arrays and
+promises retain input order. Returns a string until async work is encountered,
+then a Promise of a string. A rejected child rejects the result.
 
 ## `renderToString(component, props)`
 
-Renders a component to an HTML string.
+Renders a component to an HTML string. Plain strings are **trusted HTML**
+here, including array entries, resolved values and component results. The
+same applies to `renderToStream` and `htmlResponse`. Use
+`h(Fragment, null, text)` to render untrusted text.
 
 - `component`: Component function, JSX element, or array of elements.
 - `props`: Props object (optional, used when `component` is a function).
@@ -105,7 +120,13 @@ script).
   content renders in place.
 - Without `onError`, a failed boundary keeps its fallback and the error is
   logged.
-- The fallback must be synchronous.
+- The fallback must be synchronous. An `onError` result is rendered like a child.
+  Return an element for markup. Strings are escaped.
+- Boundaries register only during synchronous root evaluation. After an
+  `await`, they resolve in place. The shell waits for all work outside boundaries.
+- Inline swap scripts bypass element plugins. A temporary div must be valid
+  in its parent. Under strict CSP or inside rows, prefer `renderToString`.
+  Reader cancellation does not stop application work.
 
 ## `htmlResponse(component, init?)`
 
@@ -127,15 +148,15 @@ render time. Returns an unregister function. See
 
 ```javascript
 use({
-  name: 'csp-nonce',
+  name: 'images',
   element(tag, props) {
-    if (tag === 'script') return { props: { ...props, nonce } };
+    if (tag === 'img') return { props: { loading: 'lazy', ...props } };
   }
 });
 ```
 
-Replaced tags are still validated and replaced props still escaped — plugins
-cannot bypass the security model.
+Use trusted plugins only. They run globally before validation and escaping.
+Pass request-specific values through component props.
 
 ## `enableA11yWarnings(handler?)` / `disableA11yWarnings()`
 
@@ -151,7 +172,12 @@ if (process.env.NODE_ENV !== 'production') enableA11yWarnings();
 
 ## `renderArray(items, renderFn)`
 
-Renders an array of items and joins the result.
+Joins callback results in input order. Return a string of trusted HTML,
+a SafeString, or a promise of either. The result is synchronous for empty
+and fully synchronous arrays. Otherwise await it. A synchronous throw before
+the first async result propagates immediately. Later throws reject the result.
+To compose a list as children, prefer `items.map(item => <Row item={item} />)`.
+A final string passed as a child escapes again.
 
 - `items`: Array of data items.
 - `renderFn`: Function to render each item.
@@ -169,7 +195,9 @@ serializeState({ count: 1 });
 serializeState(data, { id: 'my-state' });
 ```
 
-Pairs with lume-js `hydrateState()`, or read it manually:
+Undefined state serializes to null. Top-level functions, symbols and values
+whose toJSON returns undefined throw a TypeError. Native JSON errors such as
+cyclic values propagate. Read the data using standard DOM APIs.
 
 ```javascript
 const state = JSON.parse(document.getElementById('__lume_state__').textContent);
@@ -180,7 +208,15 @@ const state = JSON.parse(document.getElementById('__lume_state__').textContent);
 Creates a full HTML document structure with doctype, charset and viewport meta tags.
 
 - `options`: Object with `head`, `body`, `scripts`, `lang`.
-- `lang` is escaped; `head`, `body` and `scripts` are inserted as-is (trusted).
+- `lang` is escaped. `head`, `body` and `scripts` accept trusted HTML strings,
+  SafeStrings and promises of either. The result is a string for synchronous
+  slots and a Promise of a string otherwise. A rejected slot rejects the document.
+
+## `formatAttributes(props)` and `formatStyle(style)`
+
+Return serialized attributes (including leading spaces) and serialized CSS for
+a quoted style attribute, respectively. Both style keys and values are
+HTML-encoded. Applications must control CSS and URL policy.
 
 ## `raw(str)`
 
