@@ -101,9 +101,28 @@ Attribute handling:
 - Boolean props render as bare attributes (`disabled`), except `aria-*` and the
   enumerated attributes `draggable` / `spellcheck` / `contenteditable`, which
   render explicit `"true"` / `"false"` values as the HTML spec requires.
-- Tag and attribute case is preserved (SVG `<feGaussianBlur>`, `viewBox` work).
-- Function-valued `on*` props are dropped (strings render as classic
-  `onclick="..."` attributes).
+- Tag and ordinary attribute case is preserved (SVG `<feGaussianBlur>`,
+  `viewBox` work). HTML event prefixes and boolean ARIA/enumerated
+  attribute names are recognized ASCII case-insensitively.
+- Non-string `on*` props are dropped regardless of ASCII letter case.
+  String values render as classic lowercase `onclick="..."` attributes;
+  their code must be application-controlled.
+
+### Text in special HTML elements
+
+For normal rendered children of HTML `textarea`, `pre` and `listing`, the
+renderer inserts a compensating LF if the rendered content starts with a
+literal CR or LF. The HTML parser ignores its first LF, and normalizes CR/CRLF
+to LF. This keeps ordinary leading line breaks in the parsed value.
+Explicit `dangerouslySetInnerHTML` and trusted whole-element markup retain
+byte-level control and are not compensated.
+
+String children of `script` and `style` are still HTML-escaped. The HTML
+parser does not decode character references inside these bodies, so escaped
+text need not be equivalent JavaScript or CSS. Use external scripts or styles,
+or `raw()` only around audited, fixed code you control (never interpolated
+input). Use `serializeState` for JSON data. The application must ensure that
+trusted raw-text code cannot close its enclosing element.
 
 ## `Fragment`
 

@@ -1,6 +1,6 @@
 /** @jsx h */
 /** @jsxFrag Fragment */
-import { h, Fragment, renderToString } from '../../src/index.js';
+import { h, Fragment, raw, renderToString } from '../../src/index.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -15,7 +15,7 @@ const Page = ({ title, content }) => (
             <meta charSet="UTF-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1.0" />
             <title>{title}</title>
-            <style>{`
+            <style>{raw(`
         body {
           max-width: 800px;
           margin: 0 auto;
@@ -44,7 +44,7 @@ const Page = ({ title, content }) => (
         .nav a:hover {
           text-decoration: underline;
         }
-      `}</style>
+      `)}</style>
         </head>
         <body>
             <nav className="nav">

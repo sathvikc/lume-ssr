@@ -1,0 +1,62 @@
+// A clean installed-package test using only a synthetic document and no network.
+import assert from 'node:assert/strict';
+import { h, Fragment, raw, renderToString, renderDocument, serializeState } from 'lume-ssr';
+
+const { chromium, firefox } = await import(process.argv[2] || 'playwright-core');
+const browser = process.argv[3] === 'firefox' ? await firefox.launch() :
+    await chromium.launch({ executablePath: process.argv[3] });
+const inert = '"><i data-inert>note</i>&</textarea></style></script></template>\u2028\u2029';
+const cases = ['onclick', 'onClick', 'OnClick', 'ONCLICK', 'oNClick'];
+const privateHandler = () => 'inert server-only marker';
+const head = await renderToString([
+    h('meta', { 'http-equiv': 'Content-Security-Policy',
+        content: "default-src 'none'; style-src 'unsafe-inline'; script-src 'none'" }),
+    h('style', null, '#escaped::before { content: "marker text"; }'),
+    h('style', null, raw('#trusted::before { content: "marker text"; }'))
+]);
+const body = h('main', null,
+    cases.map((name, index) => h('button', { id: 'fn-' + index, [name]: privateHandler })),
+    h('button', { id: 'trusted-event', OnClick: 'return false' }),
+    h('i', { id: 'mixed', SPELLCHECK: false, DRAGGABLE: true, 'Aria-hidden': false }),
+    h('svg', { id: 'vector', viewBox: '0 0 1 1' },
+        h('defs', null, h('filter', null, h('feGaussianBlur', { stdDeviation: 2 })))),
+    h('TEXTAREA', { id: 'textarea' }, ['\r\n', h(Fragment, null, Promise.resolve('\n' + inert))]),
+    h('pre', { id: 'pre' }, '\n\n' + inert),
+    h('listing', { id: 'listing' }, Promise.resolve('\r' + inert)),
+    h('textarea', { id: 'verbatim', dangerouslySetInnerHTML: { __html: '\ntrusted' } }),
+    raw('<pre id="raw">\ntrusted</pre>'),
+    h('div', { id: 'escaped', title: inert }, inert),
+    h('div', { id: 'trusted' }),
+    h('select', null, h('option', { id: 'option', value: inert }, inert))
+);
+try {
+    const page = await browser.newPage();
+    await page.route('**/*', route => route.abort());
+    await page.setContent(await renderDocument({ head, body, scripts: serializeState({ inert }) }));
+    for (let index = 0; index < cases.length; index++) {
+        assert.equal(await page.locator('#fn-' + index).getAttribute('onclick'), null);
+    }
+    assert.equal(await page.locator('#trusted-event').getAttribute('onclick'), 'return false');
+    assert.deepEqual(await page.locator('#mixed').evaluate(el => ({
+        spellcheck: el.spellcheck, draggable: el.draggable, ariaHidden: el.getAttribute('aria-hidden')
+    })), { spellcheck: false, draggable: true, ariaHidden: 'false' });
+    assert.equal(await page.locator('#vector').getAttribute('viewBox'), '0 0 1 1');
+    assert.equal(await page.locator('feGaussianBlur').getAttribute('stdDeviation'), '2');
+    assert.equal(await page.locator('#textarea').inputValue(), '\n\n' + inert);
+    assert.equal(await page.locator('#pre').textContent(), '\n\n' + inert);
+    assert.equal(await page.locator('#listing').textContent(), '\n' + inert);
+    assert.equal(await page.locator('#verbatim').inputValue(), 'trusted');
+    assert.equal(await page.locator('#raw').textContent(), 'trusted');
+    assert.equal(await page.locator('#escaped').textContent(), inert);
+    assert.equal(await page.locator('#escaped').getAttribute('title'), inert);
+    assert.equal(await page.locator('#option').textContent(), inert);
+    assert.equal(await page.locator('#option').getAttribute('value'), inert);
+    assert.equal(await page.locator('[data-inert]').count(), 0);
+    assert.deepEqual(JSON.parse(await page.locator('#__lume_state__').textContent()), { inert });
+    assert.equal(await page.locator('#escaped').evaluate(el => getComputedStyle(el, '::before').content), 'none');
+    assert.equal(await page.locator('#trusted').evaluate(el => getComputedStyle(el, '::before').content), '"marker text"');
+    await page.close();
+    console.log(browser.browserType().name(), browser.version(), 'passed parsed HTML and raw-text checks');
+} finally {
+    await browser.close();
+}

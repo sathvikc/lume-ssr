@@ -1,6 +1,6 @@
 /** @jsx h */
 /** @jsxFrag Fragment */
-import { h, Fragment } from '../../../src/index.js';
+import { h, Fragment, raw } from '../../../src/index.js';
 import { TodoItem } from './TodoItem.jsx';
 
 export const TodoList = ({ todos }) => {
@@ -64,7 +64,7 @@ export const TodoList = ({ todos }) => {
                 </div>
             )}
 
-            <style>{`
+            <style>{raw(`
         .todo-app {
           max-width: 600px;
           margin: 2rem auto;
@@ -240,7 +240,7 @@ export const TodoList = ({ todos }) => {
           font-size: 1.2rem;
           margin: 0;
         }
-      `}</style>
+      `)}</style>
         </div>
     );
 };

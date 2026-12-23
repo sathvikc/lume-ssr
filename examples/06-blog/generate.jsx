@@ -1,6 +1,6 @@
 /** @jsx h */
 /** @jsxFrag Fragment */
-import { h, Fragment, renderToString } from '../../src/index.js';
+import { h, Fragment, raw, renderToString } from '../../src/index.js';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Simple markdown parser (basic implementation)
+// Simple Markdown parser for trusted local posts only; not an HTML sanitizer.
 function parseMarkdown(content) {
   // Extract frontmatter
   const frontmatterRegex = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
@@ -67,7 +67,7 @@ const BlogLayout = ({ title, children }) => (
       <meta charSet="UTF-8" />
       <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <title>{title}</title>
-      <style>{`
+      <style>{raw(`
         body {
           max-width: 800px;
           margin: 0 auto;
@@ -152,7 +152,7 @@ const BlogLayout = ({ title, children }) => (
           background: none;
           padding: 0;
         }
-      `}</style>
+      `)}</style>
     </head>
     <body>
       <div className="header">

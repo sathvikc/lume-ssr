@@ -147,6 +147,9 @@ export function formatAttributes(props) {
         }
 
         const value = props[key];
+        // HTML attribute names are ASCII case-insensitive. Test only the
+        // handler prefix; other names (e.g. SVG viewBox) keep their case.
+        const event = (key.charCodeAt(0) | 32) === 111 && (key.charCodeAt(1) | 32) === 110;
 
         // Fast path: plain string values on safe names
         if (typeof value === 'string') {
@@ -154,7 +157,7 @@ export function formatAttributes(props) {
                 out += ` class="${escapeHtml(value)}"`;
             } else if (key === 'htmlFor') {
                 out += ` for="${escapeHtml(value)}"`;
-            } else if (key.charCodeAt(0) === 111 && key.charCodeAt(1) === 110) { // 'on*'
+            } else if (event) { // 'on*'
                 out += ` ${key.toLowerCase()}="${escapeHtml(value)}"`;
             } else {
                 out += ` ${key}="${escapeHtml(value)}"`;
@@ -167,9 +170,10 @@ export function formatAttributes(props) {
         // (a bare `aria-hidden` or `draggable` is invalid HTML).
         // Other booleans use the shorthand: present if true, omitted if false.
         if (typeof value === 'boolean') {
-            if (key.startsWith('aria-') || ENUMERATED_ATTRS.has(key)) {
+            const lower = key.toLowerCase();
+            if (lower.startsWith('aria-') || ENUMERATED_ATTRS.has(lower)) {
                 out += ` ${key}="${value}"`;
-            } else if (value && !(key.charCodeAt(0) === 111 && key.charCodeAt(1) === 110)) {
+            } else if (value && !event) {
                 out += ` ${key}`;
             }
             continue;
@@ -185,7 +189,7 @@ export function formatAttributes(props) {
         }
 
         // Event handlers: only string values render (functions don't serialize)
-        if (key.charCodeAt(0) === 111 && key.charCodeAt(1) === 110) { // 'on*'
+        if (event) { // 'on*'
             continue;
         }
 

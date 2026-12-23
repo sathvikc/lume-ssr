@@ -65,6 +65,13 @@ function flattenChildren(children) {
     return children;
 }
 
+// The HTML parser discards the first LF immediately after these start tags.
+// Do not inspect or flatten ordinary rendered content to find a line break.
+function preserveLeadingLF(content) {
+    const first = content.charCodeAt(0);
+    return first === 10 || first === 13 ? '\n' + content : content;
+}
+
 /**
  * JSX pragma function - converts JSX to HTML strings
  *
@@ -118,10 +125,13 @@ export function h(type, props, ...children) {
             }
 
             const content = renderChildren(children);
+            const length = type.length;
+            const preformatted = (length === 3 || length === 7 || length === 8) &&
+                /^(?:textarea|pre|listing)$/i.test(type);
             if (content instanceof Promise) {
-                return content.then(c => new SafeString(`<${type}${attrs}>${c}</${type}>`));
+                return content.then(c => new SafeString(`<${type}${attrs}>${preformatted ? preserveLeadingLF(c) : c}</${type}>`));
             }
-            return new SafeString(`<${type}${attrs}>${content}</${type}>`);
+            return new SafeString(`<${type}${attrs}>${preformatted ? preserveLeadingLF(content) : content}</${type}>`);
         }
 
         observeDiscardedPromises(children);

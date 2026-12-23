@@ -216,3 +216,32 @@ test('discarded cyclic arrays and repeated promises do not cause an endless obse
     assert.equal(String(h('br', null, cycle, promise, promise)), '<br />');
     await new Promise(done => setTimeout(done, 0));
 });
+
+test('ordinary preformatted HTML children keep their first newline through parsing', async () => {
+    for (const tag of ['textarea', 'pre', 'listing', 'TEXTAREA']) {
+        for (const text of ['\nfirst', '\n\nfirst', '\r\nfirst', '\rfirst']) {
+            const expected = '<' + tag + '>\n' + text + '</' + tag + '>';
+            const sync = h(tag, null, text);
+            assert.ok(sync instanceof SafeString);
+            assert.equal(html(sync), expected);
+            assert.equal(html(h(tag, null, [null, h(Fragment, null, text)])), expected);
+            assert.equal(await renderToString(h(tag, null, [false, Promise.resolve(text)])), expected);
+        }
+        assert.equal(html(h(tag, null, '')), '<' + tag + '></' + tag + '>');
+        assert.equal(html(h(tag, null, 'first\nsecond')), '<' + tag + '>first\nsecond</' + tag + '>');
+        assert.equal(html(h(tag, null, '\n<text>')), '<' + tag + '>\n\n&lt;text&gt;</' + tag + '>');
+    }
+    assert.equal(html(h('div', null, '\ntext')), '<div>\ntext</div>');
+});
+
+test('explicit trusted markup retains byte-level control of preformatted content', () => {
+    assert.equal(html(h('textarea', { dangerouslySetInnerHTML: { __html: '\ntrusted' } })),
+        '<textarea>\ntrusted</textarea>');
+    assert.equal(html(new SafeString('<pre>\ntrusted</pre>')), '<pre>\ntrusted</pre>');
+});
+
+test('script/style children are still escaped by default, not interpreted as trusted code', () => {
+    const text = '"<marker>&';
+    assert.equal(html(h('script', null, text)), '<script>&quot;&lt;marker&gt;&amp;</script>');
+    assert.equal(html(h('style', null, text)), '<style>&quot;&lt;marker&gt;&amp;</style>');
+});

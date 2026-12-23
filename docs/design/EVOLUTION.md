@@ -1237,3 +1237,116 @@ ESM, native TSX and HTTP checks passed, including the expected documented
 Deno disconnect warning. The runtime, examples and browser fixtures
 remain exactly as previously reviewed; no additional browser run or
 runtime behavior claim was needed for this metadata-only advance.
+
+## HTML parser and trust-boundary checkpoint (pending independent review)
+
+Base: `b83d8cd5f61b87df88c11533ba1cd5eaddf13a0f`, 0.1.0-alpha.7.
+A focused read-only final-gate probe used the exact installed tarball,
+parse5 8.0.0 and Chromium 158.0.8127.0 on synthetic inert local documents
+with network requests blocked. Ordinary quoted attribute values and
+text children (including textarea, title, option and progressive template
+text) and JSON state round-tripped HTML-looking text and literal closing
+tag markers without introducing elements or attributes. Root markup,
+`raw()`, explicit inner HTML, URL/CSS/handler/srcdoc policy and trusted
+plugins remain application-controlled. This is not a security certification.
+
+Three concrete HTML-facing gaps justified a narrow follow-up:
+
+1. **Apply existing handler/boolean policy regardless of ASCII case.**
+   In the exact base tarball, `onclick` and `onClick` omitted an inert
+   function prop, whereas `OnClick`, `ONCLICK` and `oNClick` put the
+   function's source in an attribute that the browser normalized to
+   `onclick`. This is surprising source exposure, not a request to allow
+   non-string handlers or a claim the inert function was executed. The
+   parser also interpreted uppercase `SPELLCHECK={false}`,
+   `DRAGGABLE={true}` and `Aria-hidden={false}` as true, false and absent,
+   respectively, instead of the lowercase equivalents. The
+   [HTML syntax rules](https://html.spec.whatwg.org/multipage/syntax.html)
+   make these names ASCII case-insensitive. Recognize the event prefix
+   and boolean ARIA/enumerated predicates case-insensitively, retaining
+   existing lowercase normalization only for string event handlers.
+   Preserve the other supplied spellings, including SVG `viewBox` and
+   `stdDeviation`; do not normalize all attribute names. String event
+   code still has to be trusted and its attribute value still escapes.
+2. **Keep ordinary leading line breaks in valid preformatted HTML.**
+   The [HTML parser](https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inbody)
+   intentionally ignores the first LF after a textarea, pre or listing
+   start tag. The exact baseline rendered a leading LF in a text child,
+   but it disappeared from Chromium's textarea value or pre/listing
+   text. For normal rendered children of these three named HTML elements,
+   match the tag first (ASCII case-insensitively), prepend a sentinel LF
+   when the serialized content starts with CR or LF, and let the parser
+   consume it. This works after synchronous or asynchronous child
+   composition, including arrays and fragments. Normal HTML parsing
+   still normalizes CR/CRLF to LF. The ordinary renderer does not inspect
+   other tags' content; their hot path is unchanged in semantics. Leave
+   explicitly supplied `dangerouslySetInnerHTML` and trusted whole-element
+   markup untouched: these are byte-level escape hatches, not value
+   serialization. The inventory demo trims submitted note fields itself;
+   do not change that application's validation policy.
+3. **Don't treat text escaping as a code encoder.** The browser's script
+   and style raw-text states don't decode HTML entities; a constant
+   style with a quoted `content` value emitted escaped quotes and
+   computed `none` instead of the intended text. The safe correction
+   is not to disable escaping in raw-text elements: use an external
+   stylesheet/script or `raw()` only for reviewed static code with no
+   input interpolation. For data, use `serializeState`. See the
+   [HTML raw-text rules](https://html.spec.whatwg.org/multipage/syntax.html)
+   and [script content restrictions](https://html.spec.whatwg.org/multipage/scripting.html).
+   Four old example styles and the two corresponding static/blog builder
+   literals are fixed reviewed constant CSS, with no interpolated values.
+   The blog Markdown example is trusted local content only, not a sanitizer;
+   clarify that at its parser. No new sanitization, runtime dependency,
+   public API or weakening of the existing trust model. The existing security
+   policy already warns against treating HTML escaping as code safety and
+   remains byte-identical; README and the API guide clarify raw-text parsing.
+
+### Verification
+
+The optional `node scripts/check-html.mjs /path/to/playwright-core/index.mjs /path/to/chromium`
+(or `firefox` instead of the executable) installs the exact local tarball
+in a clean isolated consumer. It verifies function source does not enter
+mixed-case event attributes, browser boolean/ARIA behavior, SVG names,
+CR/LF leading text in ordinary sync/async HTML children, explicit trusted
+text behavior, inert attribute/child/state values, and computed CSS in a
+script-free synthetic document with network requests blocked. No handler is
+executed. Core regression tests also pin ordinary/uppercase tags, multiple
+and absent leading line breaks, normalized event strings, null/boolean/object
+event values and raw-text escaping.
+
+- Current packed candidate: 30 files, 38,496 compressed / 115,176 unpacked
+  bytes. Runtime source bytes 36,266 vs 35,558 at alpha.7. Zero runtime and
+  peer dependencies; no fixture/tooling/decision history in the tarball.
+- The production benchmark preserved the equivalent 17,757-byte HTML output.
+  An intermediate implementation inspected every rendered string for a
+  leading newline and measured 5,491 before vs 4,507.5 after pages/s in ten
+  alternating pairs. Restricting inspection to preformatted tags avoids
+  unnecessarily flattening ropes on the normal path. The final ten
+  alternating pairs measured 4,428 before vs 4,435.5 after pages/s (Node
+  24.24.0, shared host); performance is noisy and these checks establish
+  output parity, not a speed claim.
+- Final exact candidate passed **154/154** with strict unhandled rejections
+  on each Node 18.20.8, 20.20.2, 22.24.0 and 24.24.0. Cancellation retention
+  and slow-reader pressure passed each (0 writes unread, 1 shell/15,796
+  bytes, 9 writes/540,620 bytes after eight more reads).
+- Offline clean pack ESM, all six typed exports, strict TypeScript 5.9.3
+  NodeNext/Bundler production/development/classic JSX and Node stream
+  consumers passed. Actual installed Bun 1.5.0 and Deno 2.9.10 ESM/TSX and
+  native HTTP/stream checks passed, with the documented deliberate Deno
+  disconnect warning. Actual packed inventory Fetch and Node HTTP passed.
+- Actual packed HTML parsing passed in Chromium 158.0.8127.0 and Firefox
+  153.0. Both browsers also passed all 18 existing real loopback HTTP
+  stream scenarios and packed inventory GET/form navigation with JavaScript
+  enabled and disabled. The browser scripts are local test tooling.
+- All seven legacy example builds (via `node --import tsx scripts/build.jsx`)
+  and the separate static/blog generators passed. Verified generated
+  static CSS preserves literal `'Segoe UI'` rather than entity text.
+  The new fixture independently checks the computed raw-text style contrast.
+
+Independently review this exact checkpoint before advancing the unused
+pre-1.0 prerelease metadata. No version increment, tag or publication yet.
+Then return to the overall product/readiness gate; do not invent features
+to exhaust usage. Browser newline compensation applies only to the ordinary
+HTML serialization path for these three tags, not an XML parser, arbitrary
+trusted markup or every browser parsing normalization. Keep the documented
+application-owned trust and cancellation boundaries.

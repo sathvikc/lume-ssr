@@ -133,3 +133,24 @@ test('style objects preserve case-sensitive custom properties and still escape n
     assert.equal(formatStyle({ '--Key" data-note="a&<b>': '"&' }),
         '--Key&quot; data-note=&quot;a&amp;&lt;b&gt;: &quot;&amp;');
 });
+
+test('HTML event prefixes are case-insensitive; only trusted strings render', () => {
+    const privateHandler = () => 'server-only inert marker';
+    for (const name of ['onclick', 'onClick', 'OnClick', 'ONCLICK', 'oNClick']) {
+        for (const value of [privateHandler, true, false, 42, { toString: () => 'inert' }, null]) {
+            assert.equal(html(h('button', { [name]: value })), '<button></button>');
+        }
+        assert.equal(html(h('button', { [name]: 'return "inert & text"' })),
+            '<button onclick="return &quot;inert &amp; text&quot;"></button>');
+    }
+});
+
+test('mixed-case HTML ARIA and enumerated booleans keep explicit values without changing other names', () => {
+    assert.equal(html(h('div', {
+        'Aria-hidden': false, 'ARIA-EXPANDED': true, SPELLCHECK: false,
+        Draggable: true, CONTENTEDITABLE: false, Hidden: true
+    })), '<div Aria-hidden="false" ARIA-EXPANDED="true" SPELLCHECK="false" Draggable="true" CONTENTEDITABLE="false" Hidden></div>');
+    assert.equal(html(h('svg', { viewBox: '0 0 1 1' },
+        h('feGaussianBlur', { stdDeviation: 2 }))),
+        '<svg viewBox="0 0 1 1"><feGaussianBlur stdDeviation="2"></feGaussianBlur></svg>');
+});

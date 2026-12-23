@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Match HTML handler prefixes and boolean ARIA/enumerated attribute names
+  ASCII case-insensitively without changing ordinary SVG attribute casing.
+  Drop non-string handler values instead of serializing function source.
+- Preserve the first parsed line break for ordinary HTML textarea, pre and
+  listing children (including asynchronous children). Trusted inner HTML
+  stays verbatim.
+- Clarify script/style raw-text parsing and fix static CSS in older demos
+  using explicit, fixed trusted code. HTML escaping is unchanged.
+
 ## 0.1.0-alpha.7 · 2026-12-23 · unpublished
 
 - Scope classic JSX declarations to the named `h` factory; importing the

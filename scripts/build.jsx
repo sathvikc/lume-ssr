@@ -3,7 +3,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { renderToString, h, Fragment, serializeState } from '../src/index.js';
+import { renderToString, h, Fragment, raw, serializeState } from '../src/index.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -346,7 +346,7 @@ async function buildStaticExample() {
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{title}</title>
-        <style>{`
+        <style>{raw(`
           body {
             max-width: 800px;
             margin: 0 auto;
@@ -375,7 +375,7 @@ async function buildStaticExample() {
           .nav a:hover {
             text-decoration: underline;
           }
-        `}</style>
+        `)}</style>
       </head>
       <body>
         <nav className="nav">
@@ -454,7 +454,7 @@ async function buildBlogExample() {
   const postsDir = path.join(exampleSrcDir, 'posts');
   fs.mkdirSync(exampleDistDir, { recursive: true });
   
-  // Simple markdown parser
+  // Simple Markdown parser for trusted local posts only; not an HTML sanitizer.
   function parseMarkdown(content) {
     const frontmatterRegex = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/;
     const match = content.match(frontmatterRegex);
@@ -498,7 +498,7 @@ async function buildBlogExample() {
         <meta charSet="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>{title}</title>
-        <style>{`
+        <style>{raw(`
           body {
             max-width: 800px;
             margin: 0 auto;
@@ -579,7 +579,7 @@ async function buildBlogExample() {
             background: none;
             padding: 0;
           }
-        `}</style>
+        `)}</style>
       </head>
       <body>
         <div className="header">
