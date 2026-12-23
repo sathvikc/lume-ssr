@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased · pending independent review
+
+- Scope classic JSX declarations to the named `h` factory; importing the
+  plain renderer no longer introduces global JSX declarations. This fixes a
+  strict TypeScript conflict with React 18 types. Automatic runtime entry
+  points keep their scoped JSX declarations.
+- Code that relied on lume-ssr's ambient `JSX.Element` should import
+  `Element` explicitly from `lume-ssr`. See
+  [JSX setup and migration](docs/api-reference.md#using-more-than-one-jsx-provider).
+  No runtime, export, or dependency changes.
+
 ## 0.1.0-alpha.6 · 2026-12-23 · unpublished
 
 - Supply type declarations for the three existing compatibility subpaths;

@@ -35,6 +35,33 @@ export default {
 import { h, Fragment } from 'lume-ssr';
 ```
 
+Import the factory as a named binding (from `lume-ssr` or `lume-ssr/jsx`)
+and configure the matching factory and fragment names. TypeScript resolves
+classic JSX types from `h.JSX` rather than an ambient global namespace.
+
+### Using more than one JSX provider
+
+lume-ssr no longer declares a global `JSX` namespace. If your application
+previously used its global `JSX.Element`, import the type explicitly
+(`import type { Element } from 'lume-ssr'`). Alternatively use
+`h.JSX.Element` with a named factory import, or import the automatic
+runtime's namespace (`import type { JSX as LumeJSX } from 'lume-ssr/jsx-runtime'`).
+
+In an automatic-JSX TypeScript project, separate modules can select their
+own provider with a file-level directive, for example:
+
+```tsx
+/** @jsxImportSource lume-ssr */
+import { renderToString } from 'lume-ssr';
+export const html = await renderToString(<p>Hello</p>);
+```
+
+Keep each JSX tree and its return values with the chosen provider. This
+supports coexisting type declarations; it does not make other providers'
+component or virtual-node values valid lume-ssr children. For classic JSX,
+use the named `h` factory shown above rather than relying on a global type
+fallback.
+
 ---
 
 The root ESM entry exports the public API below. For existing consumers,

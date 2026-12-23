@@ -1078,3 +1078,88 @@ maintainer decide whether and how to publish.
   packaged documentation and both bundled examples are present.
   No tag, publish, dependency or API change beyond the reviewed
   checkpoint.
+
+## Scoped JSX compatibility checkpoint (pending independent review)
+
+Base: `e2753ac238974862d2da53fbb6780ea674efb4db`, 0.1.0-alpha.6.
+A focused final-gate check found a concrete type-level integration blocker,
+not a missing renderer feature. Importing `h` and `renderToString` from a
+plain TypeScript file in a clean packed consumer with React 18 types failed
+strict compilation in both NodeNext and Bundler modes (TS2300 duplicate
+`JSX.Element`, TS2411 incompatible intrinsic attribute declarations). The
+React-only control passed. Mixing automatic React JSX with classic Lume
+JSX also produced TS2786. The root ambient declaration was identical in
+alpha.5 and the original main, so this predates the alpha.6 package work.
+
+React 19, Preact and Hono automatic-provider controls compiled before
+the change, but even a plain import of the renderer unexpectedly introduced
+an unrestricted global `JSX.IntrinsicElements` index (the no-Lume control
+reported TS2503 for the absent ambient namespace).
+
+### Decision and migration
+
+Use the factory's scoped JSX namespace: change the existing
+`declare global { namespace JSX ... }` to
+`export namespace h { namespace JSX ... }`. TypeScript checks
+[the named classic factory's JSX namespace](https://www.typescriptlang.org/docs/handbook/jsx.html)
+before its global fallback; see
+[per-file JSX factory selection](https://www.typescriptlang.org/tsconfig/jsxFactory.html).
+The automatic production and development runtime entry points already
+export their own scoped namespace; leave them intact. No runtime source,
+runtime export, package export map, dependency, or peer dependency changes.
+
+The intentional type-level compatibility tradeoff is that an adopter no
+longer gets lume-ssr's ambient `JSX.Element` just by importing a rendering
+function. Import `Element` explicitly from the root, use `h.JSX.Element`
+with the named factory, or use
+`import type { JSX as LumeJSX } from 'lume-ssr/jsx-runtime'`. All three type
+forms were verified. Classic JSX should import the factory as a named
+binding and configure the matching pragma or factory name (including a
+named import alias); code relying on a global fallback for other factory
+expressions must migrate. Do not add an ambient-namespace shim or another
+public rendering API. Scoped type coexistence does not allow sharing
+virtual nodes/components between different JSX renderers.
+
+The optional repository checker `node scripts/check-jsx-coexistence.mjs`
+packs the local package and installs pinned TypeScript 5.9.3 and each
+provider into distinct temporary consumers; pass `--offline` if those
+packages are already cached. It is not shipped in the package and adds
+no dependency to the repository's package metadata. The checker compiles
+a provider-only control, then a plain non-JSX Lume import, then per-file
+provider/Lume automatic JSX plus classic named and aliased factory/fragment
+cases and explicit migration types. It uses strict NodeNext/Bundler,
+no skipLibCheck, both production and development automatic JSX transforms,
+and negative ambient-type and React unknown-tag assertions.
+
+### Validation and handoff
+
+The new checker against the exact unmodified alpha.6 archive failed as
+expected (React18 TS2300/TS2411 and unused negative ambient assertion),
+after its provider-only control compiled. Earlier temporary prototype
+fixtures with the scoped declaration passed plain and mixed JSX in strict
+NodeNext/Bundler and both automatic transforms for React 18.3.1 with
+@types/react 18.3.33, React 19.3.1 with @types/react 19.3.4, Preact 11.3.0,
+and Hono 5.0.5; ambient-negative probes matched their no-Lume controls.
+
+The final new checker completed all 16 provider/resolution/transform
+combinations on the actual patched tarball, each with its three strict
+compilations (provider-only, plain import, mixed provider). The ordinary
+packed package checker with Node 22/24 stream paths also passed: all six
+exports, bundled guides and demo server, ESM, strict TypeScript 5.9.3
+production/development/classic JSX under NodeNext and Bundler. Separate
+classic React18 plus classic Lume files in one project passed in both
+resolutions. The scoped Lume types did not relax React's own tag checks.
+
+Repeated full-output strict Node 22.24.0 tests on exact alpha.6 before the
+type-only change ran 20 consecutive times with 149/149 passes each. The
+previous single unidentified 148/149 count remains an unexplained
+transient; no test modification, reproduced cause, or flake-free claim.
+After the declaration change, strict core tests on Node 22.24.0 and 24.24.0
+also passed 149/149; the actual packed native Bun 1.5.0 and Deno 2.9.10
+portability checks passed. The Deno host's known disconnect warning
+remains. Browser/runtime source and examples are unchanged, and no new
+browser behavior claim is made.
+
+Independent review should rerun the actual packed compatibility checker
+and base package fixtures before any unused pre-1.0 prerelease increment.
+No tag, publication or version bump at this checkpoint.

@@ -92,6 +92,11 @@ console.log(html);
 
 Save this as `page.tsx`, run `npx tsc`, then `node page.js`.
 
+JSX types are scoped to the selected runtime or classic factory. For existing
+projects that used the global `JSX.Element` supplied by lume-ssr, switch to
+`import type { Element } from 'lume-ssr'`. See the JSX setup in the bundled API
+reference for classic JSX and projects using more than one JSX provider.
+
 ## Where text belongs
 
 **Pass data as element or Fragment children.** Strings there are escaped,

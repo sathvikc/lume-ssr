@@ -187,7 +187,7 @@ declare const _default: {
 };
 export default _default;
 
-declare global {
+export namespace h {
     namespace JSX {
         type Element = import('./index.js').Element;
         interface ElementChildrenAttribute {
