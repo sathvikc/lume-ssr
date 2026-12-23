@@ -1,7 +1,7 @@
 {
   "name": "lume-ssr",
-  "version": "1.0.0",
-  "description": "Infrastructure for the web. A minimal, standards-based JSX-to-HTML rendering primitive.",
+  "version": "0.1.0-alpha.1",
+  "description": "Render HTML strings and Fetch responses from JavaScript or typed JSX with no runtime dependencies.",
   "type": "module",
   "main": "src/index.js",
   "types": "types/index.d.ts",
