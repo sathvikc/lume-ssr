@@ -25,7 +25,7 @@ await once(server, 'listening');
 const url = 'http://127.0.0.1:' + server.address().port;
 
 async function check(mode) {
-    const parent = deferred(), child = deferred();
+    const parent = deferred(), child = deferred(), cancelled = deferred();
     const page = await browser.newPage({ javaScriptEnabled: mode !== 'disabled' });
     page.setDefaultTimeout(5000);
     const errors = [], chunks = [];
@@ -33,12 +33,18 @@ async function check(mode) {
     serve = async res => {
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         if (mode === 'csp') res.setHeader('Content-Security-Policy', "script-src 'none'");
-        const stream = renderToStream(() => h('main', null,
-            h(Suspense, { fallback: 'parent', onError: () => 'recovered' },
-                h('section', null, h(Suspense, { fallback: 'child' }, child.promise), '/', parent.promise))
-        ));
+        const stream = renderToStream(() => {
+            if (mode === 'table') {
+                return h('main', null, h('table', null, h('tbody', null,
+                    h(Suspense, { fallback: 'parent' }, h('tr', null, h('td', null, parent.promise))))));
+            }
+            return h('main', null,
+                h(Suspense, { fallback: 'parent', onError: () => 'recovered' },
+                    h('section', null, h(Suspense, { fallback: 'child' }, child.promise), '/', parent.promise))
+            );
+        });
         const reader = stream.getReader();
-        res.on('close', () => reader.cancel());
+        res.on('close', () => reader.cancel().then(cancelled.resolve, cancelled.reject));
         while (true) {
             const { value, done } = await reader.read();
             if (done) break;
@@ -53,6 +59,32 @@ async function check(mode) {
         const main = page.locator('main');
         assert.equal(await main.textContent(), 'parent');
         assert.equal(chunks.length, 1);
+        if (mode === 'disconnect') {
+            await page.close();
+            const timeout = setTimeout(() => cancelled.reject(new Error('HTTP disconnect missing')), 5000);
+            try {
+                await cancelled.promise;
+            } finally {
+                clearTimeout(timeout);
+            }
+            child.reject('unused');
+            parent.reject('unused');
+            await new Promise(resolve => setImmediate(resolve));
+            assert.equal(chunks.length, 1);
+            console.log(browser.version(), 'disconnect forwarded to reader.cancel()');
+            return;
+        }
+        if (mode === 'table') {
+            // Characterize the current limitation. HTML foster parenting
+            // moves the temporary div before the table, taking the swap with it.
+            assert.equal(await page.locator('main > [data-lume-boundary]').count(), 1);
+            parent.resolve('done');
+            await page.waitForLoadState('load');
+            assert.equal(await page.locator('tbody tr').count(), 0);
+            assert.equal(await page.locator('main > tr').textContent(), 'done');
+            console.log(browser.version(), 'reproduced misplaced row');
+            return;
+        }
         if (mode === 'child-first') child.resolve('done');
         if (mode === 'failed') parent.reject('parent');
         else parent.resolve('done');
@@ -81,12 +113,12 @@ async function check(mode) {
         assert.deepEqual(errors, []);
         console.log(browser.version(), mode, 'passed');
     } finally {
-        await page.close();
+        if (!page.isClosed()) await page.close();
     }
 }
 
 try {
-    for (const mode of ['child-first', 'parent-first', 'failed', 'csp', 'disabled']) await check(mode);
+    for (const mode of ['child-first', 'parent-first', 'failed', 'disconnect', 'csp', 'disabled', 'table']) await check(mode);
 } finally {
     server.close();
     await browser.close();
