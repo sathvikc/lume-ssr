@@ -1,0 +1,17 @@
+{
+  "name": "lume-ssr-cart-proof",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json && esbuild client.js --bundle --minify --format=esm --platform=browser --target=es2022 --outfile=dist/client.bundle.js",
+    "test": "npm run build && node test.mjs"
+  },
+  "dependencies": {
+    "lume-ssr": "file:./lume-ssr-0.1.0-alpha.9.tgz"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1",
+    "typescript": "5.9.3"
+  }
+}

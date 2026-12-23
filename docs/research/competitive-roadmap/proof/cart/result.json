@@ -1,0 +1,297 @@
+{
+  "baseline": "ada362bd1fa54a833d03319b54811627f8b2d1e7",
+  "package": "0.1.0-alpha.9",
+  "node": "v24.24.0",
+  "results": [
+    {
+      "name": "chromium static no browser JavaScript",
+      "status": "PASS",
+      "browser": "158.0.8127.0",
+      "scriptRequests": 0
+    },
+    {
+      "name": "chromium JavaScript disabled native fallback + cart navigation",
+      "status": "PASS",
+      "browser": "158.0.8127.0",
+      "apiRequestsBeforeNavigation": 0
+    },
+    {
+      "name": "chromium packed same TSX server/browser, delayed JSON, core CSP, focus & escaping",
+      "status": "PASS",
+      "browser": "158.0.8127.0",
+      "moduleResponseCount": 9,
+      "sharedCompiledModuleSHA256": "a5b49957a5d205ea1217a8432e21cb417bfcbe2a13d80a76b9f276218b412b0c",
+      "resourceTiming": [
+        {
+          "path": "/cart.js",
+          "encodedBodySize": 275,
+          "decodedBodySize": 575,
+          "transferSize": 575
+        },
+        {
+          "path": "/client.js",
+          "encodedBodySize": 803,
+          "decodedBodySize": 2040,
+          "transferSize": 1103
+        },
+        {
+          "path": "/vendor/core/async.js",
+          "encodedBodySize": 794,
+          "decodedBodySize": 2227,
+          "transferSize": 1094
+        },
+        {
+          "path": "/vendor/core/jsx.js",
+          "encodedBodySize": 1745,
+          "decodedBodySize": 6258,
+          "transferSize": 2045
+        },
+        {
+          "path": "/vendor/core/plugins.js",
+          "encodedBodySize": 886,
+          "decodedBodySize": 2498,
+          "transferSize": 1186
+        },
+        {
+          "path": "/vendor/core/registration.js",
+          "encodedBodySize": 194,
+          "decodedBodySize": 418,
+          "transferSize": 494
+        },
+        {
+          "path": "/vendor/core/render.js",
+          "encodedBodySize": 1039,
+          "decodedBodySize": 3522,
+          "transferSize": 1339
+        },
+        {
+          "path": "/vendor/core/utils.js",
+          "encodedBodySize": 1878,
+          "decodedBodySize": 6477,
+          "transferSize": 2178
+        },
+        {
+          "path": "/vendor/jsx-runtime.js",
+          "encodedBodySize": 395,
+          "decodedBodySize": 809,
+          "transferSize": 695
+        }
+      ],
+      "totals": {
+        "encodedBodySize": 8009,
+        "decodedBodySize": 24824,
+        "transferSize": 10709
+      }
+    },
+    {
+      "name": "chromium failed fetch retains fallback; retry populates, preserves refresh-focus",
+      "status": "PASS",
+      "browser": "158.0.8127.0"
+    },
+    {
+      "name": "chromium malformed response rejected without updating DOM",
+      "status": "PASS",
+      "browser": "158.0.8127.0"
+    },
+    {
+      "name": "chromium overlapping request abort/latest-wins",
+      "status": "PASS",
+      "browser": "158.0.8127.0"
+    },
+    {
+      "name": "chromium stale result ignored even when cancellation unavailable",
+      "status": "PASS",
+      "browser": "158.0.8127.0",
+      "intentionallyUncancelled": true
+    },
+    {
+      "name": "chromium optional bundled enhancement: same rendered DOM and one script",
+      "status": "PASS",
+      "browser": "158.0.8127.0",
+      "resourceTiming": [
+        {
+          "path": "/client.bundle.js",
+          "encodedBodySize": 2447,
+          "decodedBodySize": 6247,
+          "transferSize": 2747
+        }
+      ]
+    },
+    {
+      "name": "firefox static no browser JavaScript",
+      "status": "PASS",
+      "browser": "162.0.1",
+      "scriptRequests": 0
+    },
+    {
+      "name": "firefox JavaScript disabled native fallback + cart navigation",
+      "status": "PASS",
+      "browser": "162.0.1",
+      "apiRequestsBeforeNavigation": 0
+    },
+    {
+      "name": "firefox packed same TSX server/browser, delayed JSON, core CSP, focus & escaping",
+      "status": "PASS",
+      "browser": "162.0.1",
+      "moduleResponseCount": 9,
+      "sharedCompiledModuleSHA256": "a5b49957a5d205ea1217a8432e21cb417bfcbe2a13d80a76b9f276218b412b0c",
+      "resourceTiming": [
+        {
+          "path": "/cart.js",
+          "encodedBodySize": 275,
+          "decodedBodySize": 575,
+          "transferSize": 575
+        },
+        {
+          "path": "/client.js",
+          "encodedBodySize": 803,
+          "decodedBodySize": 2040,
+          "transferSize": 1103
+        },
+        {
+          "path": "/vendor/core/async.js",
+          "encodedBodySize": 794,
+          "decodedBodySize": 2227,
+          "transferSize": 1094
+        },
+        {
+          "path": "/vendor/core/jsx.js",
+          "encodedBodySize": 1745,
+          "decodedBodySize": 6258,
+          "transferSize": 2045
+        },
+        {
+          "path": "/vendor/core/plugins.js",
+          "encodedBodySize": 886,
+          "decodedBodySize": 2498,
+          "transferSize": 1186
+        },
+        {
+          "path": "/vendor/core/registration.js",
+          "encodedBodySize": 194,
+          "decodedBodySize": 418,
+          "transferSize": 494
+        },
+        {
+          "path": "/vendor/core/render.js",
+          "encodedBodySize": 1039,
+          "decodedBodySize": 3522,
+          "transferSize": 1339
+        },
+        {
+          "path": "/vendor/core/utils.js",
+          "encodedBodySize": 1878,
+          "decodedBodySize": 6477,
+          "transferSize": 2178
+        },
+        {
+          "path": "/vendor/jsx-runtime.js",
+          "encodedBodySize": 395,
+          "decodedBodySize": 809,
+          "transferSize": 695
+        }
+      ],
+      "totals": {
+        "encodedBodySize": 8009,
+        "decodedBodySize": 24824,
+        "transferSize": 10709
+      }
+    },
+    {
+      "name": "firefox failed fetch retains fallback; retry populates, preserves refresh-focus",
+      "status": "PASS",
+      "browser": "162.0.1"
+    },
+    {
+      "name": "firefox malformed response rejected without updating DOM",
+      "status": "PASS",
+      "browser": "162.0.1"
+    },
+    {
+      "name": "firefox overlapping request abort/latest-wins",
+      "status": "PASS",
+      "browser": "162.0.1"
+    },
+    {
+      "name": "firefox stale result ignored even when cancellation unavailable",
+      "status": "PASS",
+      "browser": "162.0.1",
+      "intentionallyUncancelled": true
+    },
+    {
+      "name": "firefox optional bundled enhancement: same rendered DOM and one script",
+      "status": "PASS",
+      "browser": "162.0.1",
+      "resourceTiming": [
+        {
+          "path": "/client.bundle.js",
+          "encodedBodySize": 2447,
+          "decodedBodySize": 6247,
+          "transferSize": 2747
+        }
+      ]
+    }
+  ],
+  "uniqueAssets": [
+    {
+      "path": "/client.js",
+      "raw": 2040,
+      "gzip": 985,
+      "brotli": 803
+    },
+    {
+      "path": "/cart.js",
+      "raw": 575,
+      "gzip": 317,
+      "brotli": 275
+    },
+    {
+      "path": "/vendor/core/render.js",
+      "raw": 3522,
+      "gzip": 1297,
+      "brotli": 1039
+    },
+    {
+      "path": "/vendor/jsx-runtime.js",
+      "raw": 809,
+      "gzip": 474,
+      "brotli": 395
+    },
+    {
+      "path": "/vendor/core/registration.js",
+      "raw": 418,
+      "gzip": 244,
+      "brotli": 194
+    },
+    {
+      "path": "/vendor/core/utils.js",
+      "raw": 6477,
+      "gzip": 2208,
+      "brotli": 1878
+    },
+    {
+      "path": "/vendor/core/jsx.js",
+      "raw": 6258,
+      "gzip": 2051,
+      "brotli": 1745
+    },
+    {
+      "path": "/vendor/core/async.js",
+      "raw": 2227,
+      "gzip": 989,
+      "brotli": 794
+    },
+    {
+      "path": "/vendor/core/plugins.js",
+      "raw": 2498,
+      "gzip": 1058,
+      "brotli": 886
+    },
+    {
+      "path": "/client.bundle.js",
+      "raw": 6247,
+      "gzip": 2738,
+      "brotli": 2447
+    }
+  ]
+}

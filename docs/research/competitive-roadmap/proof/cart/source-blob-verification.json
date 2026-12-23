@@ -1,0 +1,134 @@
+{
+  "commit": "ada362bd1fa54a833d03319b54811627f8b2d1e7",
+  "method": "Original GitHub connector blob SHAs at pinned commit compared to git hash-object of installed package; after scratch reset, independently re-packed exact same commit and re-checked all installed source, types and manifest files against those pinned GitHub values.",
+  "packSHA256": "937d692a3dc38c248bb3fc3407fad04812d49950b9faf6a41237f051cc5932fd",
+  "files": [
+    {
+      "path": "src/core/a11y.js",
+      "sha": "93d07c7d24e0f12d6f7e314c708f5a9059a7a694",
+      "match": true,
+      "repacked_local_git_sha": "93d07c7d24e0f12d6f7e314c708f5a9059a7a694",
+      "repacked_match": true
+    },
+    {
+      "path": "src/core/async.js",
+      "sha": "06dee6f23108698bc25630c3e0cb02748fac1578",
+      "match": true,
+      "repacked_local_git_sha": "06dee6f23108698bc25630c3e0cb02748fac1578",
+      "repacked_match": true
+    },
+    {
+      "path": "src/core/jsx.js",
+      "sha": "fcb69c93ec17cb782fca2d19e15b61c48cad7245",
+      "match": true,
+      "repacked_local_git_sha": "fcb69c93ec17cb782fca2d19e15b61c48cad7245",
+      "repacked_match": true
+    },
+    {
+      "path": "src/core/plugins.js",
+      "sha": "8be156ed07596828fa6c0aed18d78f8d8167588a",
+      "match": true,
+      "repacked_local_git_sha": "8be156ed07596828fa6c0aed18d78f8d8167588a",
+      "repacked_match": true
+    },
+    {
+      "path": "src/core/registration.js",
+      "sha": "c1fbdbe7d998e711ba6e211eaca5400fc800d753",
+      "match": true,
+      "repacked_local_git_sha": "c1fbdbe7d998e711ba6e211eaca5400fc800d753",
+      "repacked_match": true
+    },
+    {
+      "path": "src/core/render.js",
+      "sha": "5ecaf8a52e19c86037fe8c1429891e7039210a26",
+      "match": true,
+      "repacked_local_git_sha": "5ecaf8a52e19c86037fe8c1429891e7039210a26",
+      "repacked_match": true
+    },
+    {
+      "path": "src/core/stream.js",
+      "sha": "0ddb87a4383b45744a289e059a0c93a0c630283f",
+      "match": true,
+      "repacked_local_git_sha": "0ddb87a4383b45744a289e059a0c93a0c630283f",
+      "repacked_match": true
+    },
+    {
+      "path": "src/core/utils.js",
+      "sha": "24e190ff855c4d32a0a26cef4fbcfc74ec4f38fc",
+      "match": true,
+      "repacked_local_git_sha": "24e190ff855c4d32a0a26cef4fbcfc74ec4f38fc",
+      "repacked_match": true
+    },
+    {
+      "path": "src/index.js",
+      "sha": "b4f6d00323462e663131ff92311ca862b0128a07",
+      "match": true,
+      "repacked_local_git_sha": "b4f6d00323462e663131ff92311ca862b0128a07",
+      "repacked_match": true
+    },
+    {
+      "path": "src/jsx-dev-runtime.js",
+      "sha": "0d59043f38a720dbb9a741ec108513062166e819",
+      "match": true,
+      "repacked_local_git_sha": "0d59043f38a720dbb9a741ec108513062166e819",
+      "repacked_match": true
+    },
+    {
+      "path": "src/jsx-runtime.js",
+      "sha": "a9cc219e10117b135fd6c7880c9dcfe33f77272f",
+      "match": true,
+      "repacked_local_git_sha": "a9cc219e10117b135fd6c7880c9dcfe33f77272f",
+      "repacked_match": true
+    },
+    {
+      "path": "types/index.d.ts",
+      "sha": "abdb9856ab0c566663abe10d57ada67e81d14ca6",
+      "match": true,
+      "repacked_local_git_sha": "abdb9856ab0c566663abe10d57ada67e81d14ca6",
+      "repacked_match": true
+    },
+    {
+      "path": "types/jsx-dev-runtime.d.ts",
+      "sha": "f2452875f1232cd6392ccbeecdc6b9118f1805eb",
+      "match": true,
+      "repacked_local_git_sha": "f2452875f1232cd6392ccbeecdc6b9118f1805eb",
+      "repacked_match": true
+    },
+    {
+      "path": "types/jsx-runtime.d.ts",
+      "sha": "5b71f7ff0a2de3286a84a7ece0aeab5946066eb9",
+      "match": true,
+      "repacked_local_git_sha": "5b71f7ff0a2de3286a84a7ece0aeab5946066eb9",
+      "repacked_match": true
+    },
+    {
+      "path": "types/jsx.d.ts",
+      "sha": "07e695cb68c6fe69bbef4fef66edd9561af5cea6",
+      "match": true,
+      "repacked_local_git_sha": "07e695cb68c6fe69bbef4fef66edd9561af5cea6",
+      "repacked_match": true
+    },
+    {
+      "path": "types/render.d.ts",
+      "sha": "47d1bc198238b86527fc6b4f04d28cc77bd1a928",
+      "match": true,
+      "repacked_local_git_sha": "47d1bc198238b86527fc6b4f04d28cc77bd1a928",
+      "repacked_match": true
+    },
+    {
+      "path": "types/utils.d.ts",
+      "sha": "d7c63b0f23c76f16eec104f3b08ef59a93137c71",
+      "match": true,
+      "repacked_local_git_sha": "d7c63b0f23c76f16eec104f3b08ef59a93137c71",
+      "repacked_match": true
+    },
+    {
+      "path": "package.json",
+      "sha": "60f38256fb79b074bac18350ba18eca370934fa3",
+      "match": true,
+      "repacked_local_git_sha": "60f38256fb79b074bac18350ba18eca370934fa3",
+      "repacked_match": true
+    }
+  ],
+  "repackedVerificationUTC": "2026-12-23T16:50:10.937273+00:00"
+}

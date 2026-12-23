@@ -1,0 +1,12 @@
+{
+  "compilerOptions": {
+    "module": "NodeNext",
+    "target": "ES2022",
+    "jsx": "react-jsx",
+    "jsxImportSource": "lume-ssr",
+    "outDir": "dist",
+    "strict": true,
+    "skipLibCheck": false
+  },
+  "include": ["cart.tsx"]
+}
