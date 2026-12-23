@@ -2,21 +2,22 @@
 
 Can the Lume-SSR alpha.9 renderer implement the useful parts of islands architecture in an existing server without a new framework, mandatory Lume.js, hydration or a mandatory bundler?
 
-This synthetic example is **selective enhancement**, not hydration. A server-rendered native details/summary cart disclosure remains useful without JavaScript. The exact same compiled typed JSX function renders both the initial empty cart and the new cart body after delayed JSON arrives. The browser imports the same module as the server and updates only a display region. The link to the full cart and enhancement-only refresh button remain outside that region. The example uses the installed package, not source imports or an altered runtime.
+This synthetic example is **selective enhancement**, not hydration. A server-rendered native details/summary cart disclosure remains useful without JavaScript. The exact same compiled typed JSX function renders both the initial empty cart and the new cart body after delayed JSON arrives. The browser imports the same module as the server and updates only a display region. The stable “Open full cart” link and enhancement-only refresh button remain outside that region. The example uses the installed package, not source imports or an altered runtime.
 
 ## Reproduce
 
-Copy the files in this directory into a temporary consumer and use the pinned baseline tarball. One way from a clean temporary parent directory, assuming the consumer source is already copied into ./cart-proof:
+Copy this directory to `./cart-proof` in a clean temporary parent directory. Run the commands below from that parent. The browser harness is stored verbatim as [test.mjs.example](test.mjs.example) so the repository's dependency-free `node --test` run skips it. Restore the filename **in the temporary consumer only**. The test overwrites that copy's result.json.
 
     git clone https://github.com/sathvikc/lume-ssr.git baseline
     git -C baseline checkout --detach ada362bd1fa54a833d03319b54811627f8b2d1e7
     (cd baseline && npm pack --ignore-scripts --pack-destination ../cart-proof)
     cd cart-proof
-    npm install --ignore-scripts --no-audit --no-fund
+    cp test.mjs.example test.mjs
+    npm ci --ignore-scripts --no-audit --no-fund
     npx playwright install chromium firefox
     npm test
 
-Use Node 24 for this exact test harness; the library itself supports Node 18+. No generated tarball or node_modules belongs in the research branch. The checked-in result.json is from an actual post-recovery run. The previously observed tarball SHA256 was 937d692a3dc38c248bb3fc3407fad04812d49950b9faf6a41237f051cc5932fd. Pack byte identity may vary across packaging tooling. All 18 installed source, declarations and manifest matched pinned GitHub blobs (source-blob-verification.json). The previously compiled shared module SHA256 was a5b49957a5d205ea1217a8432e21cb417bfcbe2a13d80a76b9f276218b412b0c; the test compares the local compiled module and actual same-origin browser-served bytes.
+Use Node 24 for this exact test harness; the library itself supports Node 18+. No generated tarball or node_modules belongs in the research branch. The checked-in result.json is from an actual post-recovery run. The previously observed tarball SHA256 was 937d692a3dc38c248bb3fc3407fad04812d49950b9faf6a41237f051cc5932fd. Both proof lockfiles check the packed bytes. Use npm 11.21.3 to match the recovered environment. If another packer produces different bytes, verify the installed files against the pinned blobs and record a new local lock and pack hash separately. All 18 installed source, declarations and manifest matched pinned GitHub blobs (source-blob-verification.json). The previously compiled shared module SHA256 was a5b49957a5d205ea1217a8432e21cb417bfcbe2a13d80a76b9f276218b412b0c; the test compares the local compiled module and actual same-origin browser-served bytes.
 
 Select browsers with CART_BROWSERS=chromium or CART_BROWSERS=firefox. CART_CHROMIUM_PATH can select an available Chromium executable. CART_TOOLING_DIR may point to a separate directory with the pinned Playwright package installed. Start node server.mjs after building to print a loopback-only URL: /demo serves native ESM, /bundled is the optional optimized variant, /static ships no scripts at all, and /cart serves the complete cart. Node v24.24.0, TypeScript 5.9.3, esbuild 0.28.2 and Playwright 1.66.1 were used in the original runs.
 
@@ -31,8 +32,8 @@ Two complete runs before the cloud scratch reset: eight checks in each of Chromi
 3. Delayed JSON: empty SSR content exists first; populated DOM matches server-generated HTML after parsing. Exact compiled module served bytes match local module. Unsafe-looking names/attributes remain text, no injected image/dialog. Summary retains focus. CSP holds without unsafe-inline/eval.
 4. HTTP 503 retains fallback and displays retry; retry works, refresh button retains focus.
 5. Malformed data rejected; retry works.
-6. First request cancelled, newest result wins, repeated refresh works.
-7. Synthetic fault injection strips AbortSignal from first fetch; stale response actually arrives after newer response and revision guard ignores it.
+6. The client calls abort on overlap. The test checks latest content after the original deadline and another refresh. It does not assert transport cancellation or server work stopping.
+7. Synthetic fault injection strips AbortSignal from cart fetches. The stale body is observed and the final DOM stays current. Server delays favor the newer request, but the harness does not timestamp completion order.
 8. Optional bundle produces same rendered DOM, focus, CSP with one JS script.
 
 No JS-enabled page errors/dialogs/CSP violations in the completed runs. Earlier Firefox-only favicon warning was fixed by allowing same-origin images and replying 204 for /favicon.ico.
@@ -47,7 +48,9 @@ Both engines reported the same totals across the original runs and the recovered
 
 ## Boundaries and recommendation
 
-Fixed audited template, narrow validated prop records, normal HTML escaping. The app explicitly inserts rendered markup into innerHTML (a trusted HTML sink); this is not a sanitizer or arbitrary markup injection primitive, does not validate URL/CSS/handlers/raw HTML/srcdoc. Trusted Types enforcement untested; do not bless arbitrary HTML with a universal policy. CSP restricts scripts and connections to same origin plus static import-map hash. Do not send server secrets to browser.
+The module starts its first fetch on page load, even if the user never touches the cart. The initial empty state is synthetic. A production cart with unknown contents should offer a neutral “View cart” fallback until it has an authoritative count. The stable full-cart link is outside the replaceable region, but the template's “Start shopping” and “Go to cart” links are inside it and can lose focus on a refresh.
+
+Fixed local template, narrow validated prop records, normal HTML escaping. The app explicitly inserts rendered markup into innerHTML (a trusted HTML sink); this is not a sanitizer or arbitrary markup injection primitive, does not validate URL/CSS/handlers/raw HTML/srcdoc. Trusted Types enforcement untested; do not bless arbitrary HTML with a universal policy. CSP restricts scripts and connections to same origin plus static import-map hash. Do not send server secrets to browser.
 
 Real authenticated cart must authorize every request, apply appropriate private/no-store caching, request validation and CSRF protection on mutations. Fixture endpoint has no auth or mutations. No production security/accessibility certification.
 

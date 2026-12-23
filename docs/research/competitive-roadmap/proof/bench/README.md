@@ -4,7 +4,7 @@
 
 Fetch the exact [Lume-SSR alpha.9 source](https://github.com/sathvikc/lume-ssr/tree/ada362bd1fa54a833d03319b54811627f8b2d1e7). From that checkout, run `npm pack --pack-destination /path/to/this-directory`; the local package is `lume-ssr-0.1.0-alpha.9.tgz`. The observed 40,338-byte tarball SHA-256 was `937d692a3dc38c248bb3fc3407fad04812d49950b9faf6a41237f051cc5932fd` before and after restoration. This pack is deliberately not checked into the research branch.
 
-In this directory, on Node 24 and npm:
+Use a temporary copy of this directory with Node 24.24.0 and npm 11.21.3 for the restored setup. The lockfile checks the tarball integrity. The historical [alpha.9 record](../../../../design/EVOLUTION.md#alpha9-decision) used npm 11.19.1 and recorded 40,334 bytes, so a different pack size alone does not establish changed source. Keep any regenerated lock and tarball separate and compare the [pinned file hashes](../cart/source-blob-verification.json) before comparing results.
 
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
@@ -21,7 +21,7 @@ Original scratch files were lost in a cloud-computer reset after measured outcom
 
 ## Direct rendering
 
-[New raw baseline measurements](fresh-bench.json) include all samples, medians/CV and three subprocess memory measurements. Production automatic JSX, same exact 46-byte paragraph, 2,999-byte 100-row list, 57-byte buffered direct async output. Each implementation's exact output was asserted before timing. Two warmups per renderer/workload plus 12 rotated/interleaved repetitions at 150,000/1,800/25,000 iterations. Consumption included to avoid dead-code elimination; includes component creation + render, excludes imports, HTTP, I/O, transforms, timers and streaming. Kita uses safe:true for text. Preact's direct async fixture returned an unmatched empty div and React static is not equivalent to an async renderer; omit those cells, not evidence of lack of async or Suspense in those ecosystems.
+[New raw baseline measurements](fresh-bench.json) include all samples, medians/CV and three subprocess memory measurements. The harness calls each automatic JSX runtime directly in production mode. It checks a 46-byte paragraph, a 2,999-byte 100-row list and a 57-byte buffered direct async result. Each implementation's exact output was asserted before timing. Two warmups per renderer/workload plus 12 rotated/interleaved repetitions at 150,000/1,800/25,000 iterations. Timed loops consume the final character, which can force string flattening. Each sample is rounded to whole ops/s before computing the median and population CV. The loop includes element creation and rendering. It excludes imports, HTTP, I/O, transforms, timers and streaming. Kita uses safe:true for text. Preact's direct async fixture returned an unmatched empty div and React static is not equivalent to an async renderer; omit those cells, not evidence of lack of async or Suspense in those ecosystems.
 
 | Renderer | Text ops/s (CV) | List ops/s (CV) | Async ops/s (CV) |
 | --- | ---: | ---: | ---: |
@@ -47,7 +47,7 @@ Kita remained fastest on these cases. Lume was close to Hono on list and faster 
 | Preact | 5,715 | 22.3% | 16,189 |
 | React | 4,528 | 18.3% | 18,789 |
 
-CV ~17–22% makes small differences unsuitable for ranking. This punctuation-heavy case does not predict real app latency.
+Rates fall across all six renderers around rounds 4–5 in this run. Rotation balances starting positions but does not eliminate this shift. CV ~17–22% makes small differences unsuitable for ranking. This punctuation-heavy case does not predict real app latency.
 
 ## Entry-specific package footprint
 
@@ -62,4 +62,4 @@ CV ~17–22% makes small differences unsuitable for ranking. This punctuation-he
 | Preact | 20,382 | 8,523 | 7,790 |
 | React | 234,801 | 70,393 | 39,858 |
 
-Fresh sizes exactly match the pre-reset measurements, including Lume's zero runtime/peer dependencies. These are not browser payloads, installed package compression, whole app sizes, network latency, or a full framework comparison. The compact server-entry Lume result is a useful scope signal; it is not proof of a universal performance advantage.
+Fresh sizes exactly match the pre-reset measurements, including Lume's zero runtime/peer dependencies. The build measures emitted bytes without executing the bundle. These are not browser payloads, installed package compression, whole app sizes, network latency, or a full framework comparison. The compact server-entry Lume result is a useful scope signal; it is not proof of a universal performance advantage.
