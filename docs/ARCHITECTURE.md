@@ -4,7 +4,9 @@ See [the standalone plan](design/EVOLUTION.md) for the current scope and verific
 
 ## Problem it solves
 
-Render standard JSX to HTML on the server or at build time with zero client runtime and zero dependencies — including **out-of-order streaming** for slow async data — without buying a framework's routing/state/build ecosystem.
+Render JavaScript or JSX to HTML on the server or at build time with
+zero runtime or peer dependencies. Plain and buffered output require no
+browser JavaScript. Optional out-of-order Suspense swaps use inline scripts.
 
 ## System diagram
 
@@ -53,7 +55,8 @@ Render standard JSX to HTML on the server or at build time with zero client runt
   `on*` string values render escaped, functions are dropped.
 
 ### `src/core/jsx.js`
-- `h()` flattens array children for components and plugins. Ordinary elements
+- `h()` uses an own children prop when positional children are absent.
+  It flattens array children for components and plugins. Ordinary elements
   traverse arrays directly. It invokes function components with filtered
   children, runs element plugins for string tags, validates the
   tag name (throws on invalid), handles `dangerouslySetInnerHTML`, void tags, and builds
@@ -64,8 +67,9 @@ Render standard JSX to HTML on the server or at build time with zero client runt
   numbers, drops null/undefined/booleans (enables `{cond && <X/>}`).
 
 ### `src/jsx-runtime.js` / `src/jsx-dev-runtime.js`
-React-17 automatic transform (`jsx`/`jsxs`/`Fragment`) delegating to `h` —
-`"jsx": "react-jsx"` + `"jsxImportSource": "lume-ssr"` just works (tested).
+Automatic transforms (`jsx`/`jsxs`/`jsxDEV`/`Fragment`) delegate to `h`.
+For an explicit key after a spread, compilers can instead import
+`createElement` from the root module. It drops the key and calls `h`.
 
 ### `src/core/render.js`
 - `renderToString` — recursive over functions/elements/arrays/promises/SafeStrings;

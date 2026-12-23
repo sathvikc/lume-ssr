@@ -27,6 +27,11 @@ export default {
 };
 ```
 
+Some transforms use a named `createElement` import from `lume-ssr` for a
+`key` after spread props, as in `<Row {...fields} key={id} />`. That
+compiler fallback delegates to `h` and drops the explicit key. Rendering
+doesn't need keys. Use an ordinary named prop for data the component needs.
+
 ### Classic pragma
 
 ```javascript
@@ -38,6 +43,22 @@ import { h, Fragment } from 'lume-ssr';
 Import the factory as a named binding (from `lume-ssr` or `lume-ssr/jsx`)
 and configure the matching factory and fragment names. TypeScript resolves
 classic JSX types from `h.JSX` rather than an ambient global namespace.
+
+### Components with children
+
+With either transform, JSX accepts one child or a list for the standard
+`Component` type. The function receives a flat array with null, undefined
+and boolean entries removed. Promises remain in the array until rendered.
+Calling the function directly bypasses this step.
+
+```tsx
+import type { Component } from 'lume-ssr';
+
+const Panel: Component<{ title: string }> = ({ title, children = [] }) =>
+    <section><h2>{title}</h2>{children.map(c => <div>{c}</div>)}</section>;
+
+const example = <Panel title="Stock"><p>Tea &amp; coffee</p></Panel>;
+```
 
 ### Using more than one JSX provider
 
@@ -76,6 +97,10 @@ JSX pragma function.
 - `type`: HTML tag name (string) or component function.
 - `props`: Object containing attributes/props.
 - `children`: Child elements.
+
+When called without positional children, `h` reads an own `props.children`
+value. This also applies to classic JSX spreads. Positional children take
+precedence even when the sole child is `undefined`.
 
 HTML tags return a `SafeString`, or a `Promise<SafeString>` when async.
 Function components return their own result. Prefer returning elements so they
@@ -151,18 +176,38 @@ same applies to `renderToStream` and `htmlResponse`. Use
 Renders to a web-standard `ReadableStream<Uint8Array>`. Consume it with
 `new Response(stream)` on tested Fetch runtimes (Node, Deno, Bun), or
 `Readable.fromWeb(stream)` on Node. See [runtime portability](portability.md).
-Pass a component **function** so `Suspense` boundaries can register with the render:
+Pass a component **function** so `Suspense` boundaries can register with the render.
+
+### Node HTTP streaming
+
+For a Node HTTP handler with a `Page` component, handle both synchronous
+render errors and rejected streams. A bare `.pipe(res)` leaves source
+errors unhandled and can terminate the server.
 
 ```javascript
-import { renderToStream, Suspense } from 'lume-ssr';
-
 import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+import { renderToStream } from 'lume-ssr';
 
-app.get('/', (req, res) => {
-  const stream = renderToStream(() => <Page />);
-  Readable.fromWeb(stream).pipe(res);
-});
+export async function sendPage(req, res) {
+    try {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        const stream = renderToStream(Page, { url: req.url });
+        await pipeline(Readable.fromWeb(stream), res);
+    } catch (error) {
+        console.error('Page delivery failed', error);
+        if (res.destroyed) return;
+        if (res.headersSent) res.destroy();
+        else res.writeHead(500).end('Rendering failed');
+    }
+}
 ```
+
+Node's [pipeline](https://nodejs.org/api/stream.html#streampipelinesource-transforms-destination-callback)
+tears down the streams on failure or disconnect. The socket may already
+be closed when the catch block runs. Await `renderToString` before
+sending a response if you need a reliable error status. To stop your
+own work on disconnect, also give it an application signal.
 
 ## `Suspense`
 

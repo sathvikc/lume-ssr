@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { jsx, jsxs, Fragment } from '../src/jsx-runtime.js';
 import { jsxDEV } from '../src/jsx-dev-runtime.js';
+import * as runtime from '../src/index.js';
 
 const html = (el) => String(el);
 
@@ -41,4 +42,18 @@ test('jsxDEV matches jsx output', () => {
         html(jsxDEV('p', { children: 'hi' }, undefined, false, undefined, undefined)),
         html(jsx('p', { children: 'hi' }))
     );
+});
+
+test('automatic JSX fallback after a spread keeps child semantics and omits key', async () => {
+    const { createElement } = runtime;
+    const props = Object.freeze({ title: 'a"&', children: '<from props>', key: 'row' });
+    assert.equal(html(createElement('p', props)), '<p title="a&quot;&amp;">&lt;from props&gt;</p>');
+    const Row = ({ children, ...attrs }) => {
+        assert.deepEqual(attrs, { title: 'a"&' });
+        return jsx('li', { ...attrs, children });
+    };
+    const result = createElement(Row, props, jsx('i', { children: 'early' }), Promise.resolve('<late>'));
+    assert.equal(html(await result), '<li title="a&quot;&amp;"><i>early</i>&lt;late&gt;</li>');
+    assert.throws(() => createElement('invalid tag', props), /Invalid tag name/);
+    assert.equal(createElement(() => 'plain', null), 'plain');
 });

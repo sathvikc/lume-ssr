@@ -12,6 +12,7 @@ export { Fragment } from './index.js';
 
 export namespace JSX {
     type Element = import('./index.js').Element;
+    type LibraryManagedAttributes<C, P> = import('./index.js').h.JSX.LibraryManagedAttributes<C, P>;
     interface ElementChildrenAttribute {
         children: {};
     }

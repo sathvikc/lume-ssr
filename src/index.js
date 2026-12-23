@@ -23,5 +23,14 @@ export {
 import { h, Fragment } from './core/jsx.js';
 import { renderToString } from './core/render.js';
 
+/**
+ * Automatic JSX compilers import this fallback for a key after a spread.
+ * Keep the explicit key out of component props, as the jsx runtime does.
+ */
+export function createElement(type, props, ...children) {
+    const { key, ...rest } = props ?? {};
+    return h(type, rest, ...children);
+}
+
 // Default export for convenience
 export default { h, Fragment, renderToString };

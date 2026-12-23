@@ -76,6 +76,30 @@ test('calls function components with props and children', () => {
     );
 });
 
+test('classic JSX uses own children props only when positional children are absent', async () => {
+    const props = Object.freeze({ children: ['<tag>', [false, null, 0, Promise.resolve('&')]] });
+    const List = ({ children }) => {
+        assert.equal(children.length, 3);
+        return h('ul', null, children);
+    };
+    assert.equal(html(await h(List, props)), '<ul>&lt;tag&gt;0&amp;</ul>');
+    assert.equal(html(await h('p', props)), '<p>&lt;tag&gt;0&amp;</p>');
+    assert.equal(html(h('p', props, 'override')), '<p>override</p>');
+    assert.equal(html(h('p', props, undefined)), '<p></p>');
+    assert.equal(html(h('p', Object.create(props))), '<p></p>');
+    assert.equal(html(h('br', { children: Promise.reject(new Error('unused')) })), '<br />');
+});
+
+test('a children prop is consumed once and overridden eager promises are observed', async () => {
+    let reads = 0;
+    const props = { get children() { reads++; return '&'; } };
+    assert.equal(html(h(Fragment, props)), '&amp;');
+    assert.equal(reads, 1);
+    const ignored = { children: [Promise.reject(new Error('overridden'))] };
+    assert.equal(html(h('p', ignored, 'only')), '<p>only</p>');
+    await new Promise(resolve => setTimeout(resolve, 0));
+});
+
 test('dangerouslySetInnerHTML injects raw html', () => {
     assert.equal(
         html(h('div', { dangerouslySetInnerHTML: { __html: '<b>raw</b>' } })),

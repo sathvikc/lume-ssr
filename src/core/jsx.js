@@ -82,6 +82,15 @@ function preserveLeadingLF(content) {
  */
 export function h(type, props, ...children) {
     try {
+        // Classic JSX can supply children through a spread. Nested JSX
+        // takes precedence, even when the positional child is undefined.
+        if (props && Object.hasOwn(props, 'children')) {
+            const { children: supplied, ...attrs } = props;
+            props = attrs;
+            if (!children.length) children = [supplied];
+            else observeDiscardedPromises(supplied);
+        }
+
         // If type is a function (component), call it.
         // Components get the filtered-children contract (no null/boolean holes);
         // plain elements skip the filter - formatChild renders those as ''.

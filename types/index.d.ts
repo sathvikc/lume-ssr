@@ -69,6 +69,9 @@ export function h<T extends string | Component<any>>(
     ...children: Child[]
 ): T extends Component<any> ? ReturnType<T> : RenderedElement;
 
+/** Automatic JSX fallback for an explicit key after a spread. */
+export const createElement: typeof h;
+
 export function Fragment(props?: { children?: Child | Child[] }): RenderedElement;
 
 /** Render a list of children; Promise when any child is async. */
@@ -187,9 +190,18 @@ declare const _default: {
 };
 export default _default;
 
+// JSX can supply one child before h normalizes it to an array. Only
+// adapt the general Child[] contract, preserving narrower declarations.
+type JSXChildren<T> = [T] extends [Child[] | undefined]
+    ? Child[] extends T ? T | Child : T
+    : T;
+
 export namespace h {
     namespace JSX {
         type Element = import('./index.js').Element;
+        type LibraryManagedAttributes<C, P> = {
+            [K in keyof P]: K extends 'children' ? JSXChildren<P[K]> : P[K];
+        };
         interface ElementChildrenAttribute {
             children: {};
         }

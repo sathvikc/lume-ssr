@@ -72,3 +72,31 @@ if (!(await nonceResponse.text()).includes('<script nonce="test">')) throw new E
 if (false) htmlResponse(Label, { progressive: 'false' });
 // @ts-expect-error A nonce is a string.
 if (false) renderToStream(Label, {}, { nonce: 123 });
+
+// A key after a spread can emit a root createElement import instead of jsx.
+const Box: Component<{ title: string }> = ({ title, children = [] }) =>
+    <section title={title}>{children.map(child => <p>{child}</p>)}</section>;
+const details = { title: 'A&B' };
+const content = { children: '<data>' };
+const box = <Box {...details} key={1}><span {...content} key="s" /></Box>;
+const text = <Box title="text">{Promise.resolve('<text>')}</Box>;
+if (await renderToString(box) !== '<section title="A&amp;B"><p><span>&lt;data&gt;</span></p></section>' ||
+    await renderToString(text) !== '<section title="text"><p>&lt;text&gt;</p></section>') {
+    throw new Error('Invalid single child or key after spread');
+}
+const Required = ({ children }: { children: Child[] }) => <div>{children}</div>;
+const Pair = ({ children }: { children: [string, string] }) => <p>{children}</p>;
+const Custom = ({ children }: { children: any }) => <p>{children.length}</p>;
+if (false) {
+    const one = <Required>hello</Required>;
+    const many = <Box title="many">hello<i /></Box>;
+    const custom = <Custom>{{ name: 'custom' }}</Custom>;
+    // @ts-expect-error A required child cannot be omitted.
+    const missing = <Required />;
+    // @ts-expect-error A narrower tuple still requires two children.
+    const short = <Pair>hello</Pair>;
+    // @ts-expect-error Component props still have their declared types.
+    const badTitle = <Box title={42}>hello</Box>;
+    // @ts-expect-error An arbitrary object is not a child.
+    const badChild = <Box title="bad">{{ label: 'no' }}</Box>;
+}

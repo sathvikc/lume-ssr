@@ -1413,3 +1413,96 @@ Final package: 30 files, 38,553 compressed / 115,472 unpacked bytes;
 runtime source bytes 36,266 exactly, no dependencies or peer dependencies.
 The existing security policy remains byte-identical. No publication,
 tag, runtime source or dependency change.
+
+## Standalone quality review · 2026-12-23
+
+Started at verified branch tip `9e2b04d3150b8d2f6737ed3b879d3c5088e2368d`.
+The alpha.8 tarball installed offline as the only package and passed the
+existing ESM, strict TSX and Bun/Deno fixtures. A separate consumer exposed
+three gaps in everyday component use and a failure in the Node recipe.
+
+### Why keep this library small
+
+A backend can use one row component for static files, request-time fragments
+and complete HTML forms. A slow cell can become async without changing the
+component's place in the tree. Plain ESM needs no transform. For a page
+whose status depends on success, await the final HTML. To serve slow regions
+progressively, opt into the inline script contract by registering Suspense
+boundaries. The workshop example demonstrates where buffered HTML is enough.
+
+Other renderers also solve parts of this problem. React offers
+[static markup](https://react.dev/reference/react-dom/server/renderToStaticMarkup)
+and an asynchronous [prerender API](https://react.dev/reference/react-dom/static/prerender).
+[Preact](https://preactjs.com/guide/v11/server-side-rendering/) separates
+synchronous and asynchronous string rendering.
+[Hono JSX](https://hono.dev/docs/guides/jsx) also has async components,
+streaming and nonce support. The README in the benchmark's locked
+`@kitajs/html` 4.2.13 calls for explicit `safe` on dynamic text.
+The reason to choose lume-ssr is the combination of immediate synchronous
+results, one awaitable string path, automatic child escaping and a small
+dependency-free package that works inside an existing server. Keep routing,
+state and client behavior outside the renderer. No framework migration or
+speed ranking follows from this comparison.
+
+### Corrections and tradeoffs
+
+1. **Honor automatic JSX compiler output.** In a separate ESM consumer,
+   `<Row {...fields} key={id} />` passed strict TypeScript 5.9.3 but the
+   emitted module failed to load. Native Bun 1.5.0 and Deno 2.9.10 also
+   reported the missing root export. The [TypeScript transformer](https://github.com/microsoft/TypeScript/blob/v5.9.3/src/compiler/transformers/jsx.ts#L260-L286)
+   deliberately falls back to `createElement` in this case. Add that named
+   root binding with the factory signature, drop the explicit key and call
+   `h`. It is compiler support. The default export and six package paths
+   stay intact. Reordering props by hand would leave valid TSX broken.
+2. **Separate JSX input from component arguments.** A single element or
+   text child of a typed `Component` produced TS2322 or TS2747 even though
+   the function received the correct array at runtime. Use TypeScript's
+   [LibraryManagedAttributes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#support-for-defaultprops-in-jsx)
+   in the scoped classic and automatic namespaces. Adapt the general
+   `Child[]` prop at JSX call sites. Keep the function's array type for
+   code using `children.map`. Preserve required props, narrower tuples,
+   invalid-child errors and the absence of a global JSX namespace.
+3. **Handle children passed through classic props.** The typed classic
+   input `<div children="text" />` emitted an empty div, as did a component
+   with children in a spread. Use own children when no positional children
+   are present, normalize once before components and plugins, and observe
+   native promises in overridden slots. This changes direct `h` calls
+   that previously ignored a children prop. Remove that prop to keep
+   intentionally empty output. Ordinary escaping, explicit raw exceptions
+   and tag validation apply as before. The renderer only sees the final
+   props and arguments that JavaScript actually passes.
+4. **Handle Node stream failures in the guide.** The old bare
+   `Readable.fromWeb(stream).pipe(res)` terminated isolated Node 18 and 24
+   servers on an async root rejection with an unhandled error event.
+   Use [pipeline](https://nodejs.org/api/stream.html#streampipelinesource-transforms-destination-callback)
+   with a catch in the Node recipe. A failed pipeline may already have
+   destroyed the connection. Buffer to guarantee a chosen HTTP error
+   response. No Node dependency or server adapter in the universal core.
+
+### Lead checks before independent review
+
+- The new factory and classic children tests failed on the original source.
+  The updated packed fixtures in `scripts/consumer/page.tsx` and `classic.tsx`
+  also failed against the original declarations. Both now compile and run
+  under strict TypeScript 5.9.3 with NodeNext and Bundler. The automatic
+  fixture runs under production and development transforms on Node,
+  Bun 1.5.0 and Deno 2.9.10. Deno also checks it. Native HTTP passed with
+  the previously documented Deno warning on deliberate disconnect.
+- Full strict suites passed 157/157 on Node 18.20.8, 20.20.2, 22.24.0 and
+  24.22.3. The retention and slow-reader probes passed on each. The
+  installed API guide's Node handler was copied into a loopback server
+  with synthetic Page outcomes on all four versions. Verified escaped
+  success, synchronous throw producing 500, rejected root closing the
+  connection, disconnected fallback followed by late rejection with
+  zero recovery calls, and a successful subsequent request.
+- Using the locked production benchmark on Node 24.22.3, ten alternating
+  pairs measured medians of 6,018.5 pages/s for the installed alpha.8 and
+  6,036.5 for the correction. Three fresh comparison runs measured 4,477,
+  5,349 and 5,797 pages/s for lume-ssr, each with 17,757 bytes. All five
+  adapters passed the harness's normalized output check. This noisy
+  shared-host synchronous table measures neither spread-heavy JSX nor
+  deployed server performance.
+
+The candidate still carries alpha.8 metadata for review. Verify any next
+pre-1.0 prerelease against the registry after review. Leave tags and
+publication to the maintainer.

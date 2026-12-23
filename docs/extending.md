@@ -105,23 +105,24 @@ for the tested runtime versions and native Bun and Deno server examples.
 
 ```javascript
 // Fetch-handler shape; wire it to your server
-import { htmlResponse } from 'lume-ssr';
+import { htmlResponse, renderToString } from 'lume-ssr';
 export default {
   fetch: (req) => htmlResponse(Page, { props: { url: req.url }, signal: req.signal })
 };
 
-// Express / Fastify / raw Node (strings)
-app.get('/', async (req, res) => {
-  res.send(`<!DOCTYPE html>${await renderToString(<Page url={req.url} />)}`);
-});
-
-// Node streaming
-import { Readable } from 'node:stream';
-app.get('/', (req, res) => {
-  res.setHeader('content-type', 'text/html; charset=utf-8');
-  Readable.fromWeb(renderToStream(() => <Page url={req.url} />)).pipe(res);
+// Express (strings)
+app.get('/', async (req, res, next) => {
+  try {
+    res.send(`<!DOCTYPE html>${await renderToString(<Page url={req.url} />)}`);
+  } catch (error) {
+    next(error);
+  }
 });
 ```
+
+For [Node HTTP streaming](api-reference.md#node-http-streaming), use a
+pipeline with error handling. A rejected render or client disconnect can
+close the connection before a replacement response can be sent.
 
 ## Stability promise
 
