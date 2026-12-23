@@ -63,13 +63,14 @@ export interface HTMLAttributes {
     [attr: string]: unknown;
 }
 
-import type { Callable, PropsOf, OptionalProps, DirectArgs, NonCallable, JSXPropsArgs } from './call-args.js';
+import type { Callable, PropsOf, OptionalProps, DirectArgs, NonCallable, JSXPropsArgs, KeylessProps } from './call-args.js';
 
 export function h<F extends Component<any>>(type: F, ...args: JSXPropsArgs<PropsOf<F>, Child[]>): ReturnType<F>;
 export function h(type: string, props?: Record<string, unknown> | null, ...children: Child[]): RenderedElement;
 
 /** Automatic JSX fallback for an explicit key after a spread. */
-export const createElement: typeof h;
+export function createElement<F extends Component<any>>(type: F, ...args: JSXPropsArgs<KeylessProps<PropsOf<F>>, Child[]>): ReturnType<F>;
+export function createElement(type: string, props?: Record<string, unknown> | null, ...children: Child[]): RenderedElement;
 
 export function Fragment(props?: { children?: Child | Child[] }): RenderedElement;
 

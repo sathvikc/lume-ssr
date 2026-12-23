@@ -1890,3 +1890,46 @@ report already demonstrate shared templates, native form/fragment
 fallbacks and script-free ordered streaming. Revisit browser or framework
 interoperability when a reproducible defect or missing step in such a
 workflow is identified.
+
+### Independent alpha.12 review
+
+The initial alpha.12 pack (SHA256 d56866153cc4aa4bab6e8ecfba2cae39ac6ccd9411cb739a3bfc346200e49ce6)
+still accepted `createElement(RequiredKey, { key: 'ok' })` when a component
+called `key.toUpperCase()`. Executing that exact installed package threw
+because the fallback removes the key. Direct `h` and `jsx` with a key
+inside their props worked; the separate automatic JSX key is not delivered.
+A scalar-only children prop also compiled in direct factories and threw
+when the component invoked `children.toUpperCase()` on the normalized array.
+
+The independent correction distinguishes the fallback declaration from
+`h` and rejects scalar-only children props for direct factory calls while
+retaining existing array contracts, including narrower arrays. All factory
+children are filtered arrays: the declarations cannot guarantee tuple
+length or narrower element types, and JSX syntax retains its existing
+checks. Validate narrower expectations in the component. Direct render
+helpers still pass the actual props unchanged, so a scalar children prop
+there remains legitimate. This is not a promise of universal soundness:
+explicit unknown/any erasure, overloaded and generic callables, and
+structural excess props have ordinary TypeScript limitations.
+
+The independent strict consumer checked missing and wrong props, callable
+unions, discriminated union props, whole-argument defaults, explicit wrong
+generic arguments and the response option shape; ordinary invalid calls
+were rejected. Six additional negative assertions and four executable
+positive checks bring the direct fixture to 32 expected errors. Packed
+checks pass TS 5.4.5 and 5.9.3 in NodeNext and Bundler, with classic,
+production and development TSX; all 11 packaged runtime JS files remain
+byte-identical to the reviewed alpha.11 pack.
+
+Stop at the reviewed alpha.12 checkpoint until a real adopter workflow
+provides a new reproducible requirement or defect. Do not expand the API
+merely to chase theoretical type or framework parity.
+
+Final corrected npm pack (45 entries): 56,710 compressed and 171,766
+unpacked bytes; SHA256
+1764b145bbbc095031ebd2aa29f196391bebaf2c84b7fded0c7605b005d5e168.
+The final packed checks on both compiler versions include the positive
+dictionary-props fallback case. The independent mixed-provider check
+was run on the preceding stricter fallback declaration (before relaxing
+it for index signatures); the final dedicated package checks verify the
+relaxation and the required-key rejection together.

@@ -195,9 +195,14 @@ The direct render helpers pass the props object unchanged (or `{}` when
 omitted); they do not create a children array. A component that requires
 children needs them in those props. In contrast, `h`, `createElement`
 and the JSX runtimes always supply a normalized children array. Direct
-factory calls check the other props; they cannot prove the number or
+factory calls reject a scalar-only children declaration; use an array
+contract such as `Child[]` and validate narrower element types or tuple
+lengths in the component. Direct factories cannot prove the number or
 content of children after flattening/filtering. JSX syntax retains its
-existing child checks. An entire-parameter default containing required
+existing child checks and does not change that runtime contract. The
+compiler fallback `createElement` also rejects a required `key` prop
+because it removes the key before calling the component; use a normal
+named prop for required identifiers. An entire-parameter default containing required
 fields is not a substitute for passing those fields: the renderer passes
 an empty object rather than undefined.
 

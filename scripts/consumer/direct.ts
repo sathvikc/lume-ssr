@@ -9,6 +9,9 @@ const Async = async ({ id }: { id: number }) => Ticket({ id });
 const WholeDefault = ({ id }: { id: number } = { id: 5 }) => Ticket({ id });
 const Defaults = ({ id = 7 }: { id?: number } = {}) => Ticket({ id });
 const NoProps = () => 'plain';
+const Dictionary = (props: Record<string, unknown>) => String(props.label);
+const RequiredKey = ({ key }: { key: string }) => key.toUpperCase();
+const ScalarChildren = ({ children }: { children: string }) => children.toUpperCase();
 const KeyProbe = ({ key }: { key?: string | number }) => String(key ?? 'missing');
 const Annotated: Component<{ id: number }> = Ticket;
 const Box = ({ id, children }: { id: number; children: Child[] }) => h('p', null, id, ...children);
@@ -53,6 +56,10 @@ for (const actual of [renderToString(Defaults), new Response(renderToStream(Defa
     htmlResponse(Defaults, opts).text(), renderToString(h(Defaults)), renderToString(jsx(Defaults, null))]) {
     if (await actual !== '<p>7</p>') throw new Error('Default props');
 }
+if (h(RequiredKey, { key: 'ok' }) !== 'OK' ||
+    jsx(RequiredKey, { key: 'ok' }) !== 'OK' ||
+    createElement(Dictionary, { label: 'ok', key: 1 }) !== 'ok' ||
+    await renderToString(ScalarChildren, { children: 'ok' }) !== 'OK') throw new Error('Direct props contract');
 if (h(KeyProbe, { key: 'classic' }) !== 'classic' ||
     createElement(KeyProbe, { key: 'fallback' }) !== 'missing' ||
     jsx(KeyProbe, {}, 'automatic') !== 'missing' ||
@@ -102,6 +109,18 @@ if (false) {
     h(Ticket, null);
     // @ts-expect-error Wrong props in classic subpath.
     classic(Ticket, { id: 'wrong' });
+    // @ts-expect-error The fallback strips key, so a required key cannot be fulfilled.
+    createElement(RequiredKey, { key: 'ok' });
+    // @ts-expect-error Automatic runtime positional key is not a component prop.
+    jsx(RequiredKey, {}, 'ok');
+    // @ts-expect-error A scalar-only child prop cannot receive the normalized array.
+    h(ScalarChildren, { children: 'ok' });
+    // @ts-expect-error The automatic runtime also normalizes children.
+    jsx(ScalarChildren, { children: 'ok' });
+    // @ts-expect-error The fallback also normalizes children.
+    createElement(ScalarChildren, { children: 'ok' });
+    // @ts-expect-error The development runtime also normalizes children.
+    jsxDEV(ScalarChildren, { children: 'ok' });
     // @ts-expect-error Key does not replace required props.
     createElement(Ticket, { key: 1 });
     // @ts-expect-error Direct automatic factory also checks props.

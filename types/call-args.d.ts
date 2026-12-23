@@ -17,11 +17,25 @@ export type DirectArgs<P, O = never> = OptionalProps<P> extends true
 // the component overload, including a union that contains a callable.
 export type NonCallable<T> = T & (Extract<T, Function> extends never ? unknown : never);
 
+// Factories always supply an array; scalar-only children cannot be satisfied.
+// Narrow array elements and tuple lengths remain caller responsibilities.
+type FactoryProps<P> = P extends unknown
+    ? 'children' extends keyof P
+        ? Child[] extends P['children'] ? P
+            : [Extract<P['children'], readonly unknown[]>] extends [never] ? never : P
+        : P
+    : never;
+
+// The compiler's createElement fallback drops key before calling h.
+export type KeylessProps<P> = P extends unknown
+    ? Omit<P, 'key'> extends P ? P : never
+    : never;
+
 type JSXCallProps<P> = P extends unknown ? Omit<P, 'children'> & {
         children?: Child | ('children' extends keyof P ? P['children'] : never);
         key?: string | number;
     } : never;
-export type JSXPropsArgs<P, Tail extends unknown[]> = {} extends JSXCallProps<Exclude<P, undefined>>
-    ? [props?: JSXCallProps<Exclude<P, undefined>> | null, ...tail: Tail]
-    : [props: JSXCallProps<Exclude<P, undefined>>, ...tail: Tail];
+export type JSXPropsArgs<P, Tail extends unknown[]> = {} extends JSXCallProps<FactoryProps<Exclude<P, undefined>>>
+    ? [props?: JSXCallProps<FactoryProps<Exclude<P, undefined>>> | null, ...tail: Tail]
+    : [props: JSXCallProps<FactoryProps<Exclude<P, undefined>>>, ...tail: Tail];
 
