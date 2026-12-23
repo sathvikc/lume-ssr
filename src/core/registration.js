@@ -2,11 +2,11 @@
 // signals or a controller here, or keep a registration open across an await.
 export let activeBoundaries = null;
 
-export function evaluate(boundaries, component, props) {
+export function evaluate(boundaries, fn, ...args) {
     const previous = activeBoundaries;
     activeBoundaries = boundaries;
     try {
-        return component(props);
+        return fn(...args);
     } finally {
         activeBoundaries = previous;
     }

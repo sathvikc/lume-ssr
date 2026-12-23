@@ -14,7 +14,7 @@ export function renderToString(component, props = {}) {
     }
     // A buffered render called inside a streaming component owns no markers.
     if (activeBoundaries !== null) {
-        return evaluate(null, () => renderToString(component, props));
+        return evaluate(null, renderToString, component, props);
     }
     if (typeof component === 'function') {
         return renderToString(component(props));
