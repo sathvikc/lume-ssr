@@ -996,3 +996,85 @@ hosting claims, mixed JSX provider guarantees, a full production security
 or assistive-technology audit, and stable release are not justified by
 this scope or evidence. Prefer new work only for a demonstrated consumer
 obstacle, rather than a feature checklist or arbitrary version bumps.
+
+## Independent review and alpha6 handoff
+
+The independent reviewer went through the exact checkpoint
+`89641f697940da5f8f817792dfaba2fddc4d2bcd` from a fresh clone. They confirmed
+149/149 tests on each of Node 18/20/22/24, the retention and slow-reader
+checks, the exact 30-file 36,452-byte tarball, its guide links and copied
+README ESM/TSX examples, and all six typed exports with TypeScript 5.9.3
+under NodeNext and Bundler in production/development automatic and classic
+JSX. The real Bun and Deno native HTTP/TSX tests passed. Extra strict
+subprocess probes covered cross-realm and ordinary subclass promises,
+lazy thenables, throwing accessors, cyclic/repeated inputs, void/raw
+rendering and preservation of the original error. The reviewer verified
+actual computed custom-property color and all 18 stream HTTP scenarios
+in each Chromium and Firefox, plus the native inventory navigation and
+form workflow with JavaScript disabled and enabled.
+
+No additional concrete blocker was found. The deliberately narrow cleanup
+only handles already-started native promises on renderer-owned discard or
+synchronous-failure paths. Exotic constructor/species hooks and work that a
+successful component or trusted plugin discards remain application-owned.
+The associated trust and cancellation contracts are unchanged. Versioning
+this reviewed milestone is justified by actual new-adopter package
+readiness and reproducible defect fixes; there is no reason to enlarge the
+renderer API or invent another primitive at this point.
+
+`npm view lume-ssr versions dist-tags --json` and the public registry's
+read-only JSON endpoint on December 23 returned only 0.0.0 and historical
+1.0.0, with latest pointing to 1.0.0. Advance package and lock metadata
+together to the unused **0.1.0-alpha.6** and record the changelog. Do not
+create a tag or publish. The historical latest is not modified. Runtime
+source and tests are exactly the independently reviewed checkpoint; this
+handoff changes only the release metadata, changelog and decision record.
+
+### Final broader quality gate
+
+Evaluate the whole package afresh as an independently useful prerelease,
+not as a stable or production-certified release. The evidence so far
+supports script-free HTML-first forms and optional progressive streaming,
+plain ESM and optional typed JSX on measured Node/Bun/Deno versions, zero
+runtime dependencies, a documented trust boundary and reproducible package
+checks. Known remaining uncertainties are mixed JSX providers and
+unmeasured managed edge runtimes, application-owned cancellation of
+render-stage work, exotic promise hooks, performance on dedicated hardware,
+and production security/accessibility of an application made with the
+renderer. Native form demo limitations are intentional and documented;
+these are not claims of general production readiness. Fix only materially
+reproduced problems that block or mislead an adopter; do not add speculative
+features. If the broader independent gate confirms this foundation, stop
+this development run with the unpublished alpha line intact and let the
+maintainer decide whether and how to publish.
+
+### Post-version verification
+
+- Tested actual metadata-updated alpha.6 on Node 18.20.8, 20.20.2,
+  22.24.0 and 24.24.0: the full strict suite passed 149/149 in each
+  engine and the retention/pressure probes matched the reviewed
+  checkpoint. The first Node 22 run reported 148/149; the failure
+  identity and assertion were lost by a tail-only capture. Immediate
+  full-output rerun and 12 additional full-output runs on Node 22
+  all passed 149/149. Cause was not established; do not infer a
+  timer-order issue or claim flake-free tests. No test change or runtime
+  behavior change is made in this version metadata bump.
+- The actual alpha.6 pack passed the clean strict TypeScript 5.9.3 ESM,
+  six-export, NodeNext/Bundler production/development/classic TSX
+  consumer, guide and bundled inventory server checks, with the four
+  Node stream consumers in the first post-version pack run. After the
+  scratch environment reconnected, reconstructed the same metadata
+  changes from the exact verified 89641f6 tree and confirmed no source,
+  typing, test, README or example changes. Re-ran Node 24 core,
+  retention/pressure, clean strict package and native HTTP/TSX checks
+  in Bun 1.5.0 and Deno 2.9.10. Both runtimes passed actual installed
+  alpha.6, and the inventory handler tests passed Node/Bun/Deno plus
+  Node HTTP adapter. The already documented host warnings on Deno's
+  deliberate disconnect remain. The browser code and examples are
+  identical to the independently verified checkpoint; no additional
+  browser run was necessary for a metadata and changelog change.
+- Final package: 30 files, 36,792 bytes compressed / 110,288 unpacked.
+  Runtime sources remain 35,558 bytes exactly. All six export targets,
+  packaged documentation and both bundled examples are present.
+  No tag, publish, dependency or API change beyond the reviewed
+  checkpoint.

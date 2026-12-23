@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.1.0-alpha.6 · 2026-12-23 · unpublished
+
+- Supply type declarations for the three existing compatibility subpaths;
+  verify all six entries with NodeNext and Bundler resolution, production and
+  development automatic JSX, and classic JSX in a clean packed consumer.
+- Bundle exact-version user guides, security policy, changelog and two working
+  ESM examples. Online README links follow the evolution branch rather than
+  historical main; offline documentation matches the installed version.
+- Observe discarded native child promise rejections on void, raw and
+  synchronous failure paths without starting lazy thenables or replacing
+  the original error. Preserve case-sensitive CSS custom property names
+  while retaining HTML encoding. No new public APIs or runtime dependencies.
+- Verify strict core suites, package consumers, native HTTP portability and
+  real Chromium/Firefox flows; see the
+  [independent review and alpha.6 handoff](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md#independent-review-and-alpha6-handoff).
+
 ## 0.1.0-alpha.5 · 2026-12-23 · unpublished
 
 - Add a complete [standalone inventory consumer](examples/inventory/README.md)
