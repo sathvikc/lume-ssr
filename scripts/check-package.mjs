@@ -19,6 +19,8 @@ try {
         'examples/standalone.mjs', 'examples/inventory/app.mjs', 'examples/inventory/server.mjs'];
     const adoption = ["README.md", "view.tsx", "tsconfig.json", "loader.mjs", "controller.mjs", "lume.mjs", "json-dom.mjs", "fragment.mjs", "fixtures.mjs", "server.mjs"];
     docs.push(...adoption.map(file => 'examples/selective-enhancement/' + file));
+    const report = ['README.md', 'report.mjs', 'fixture.mjs', 'server.mjs'];
+    docs.push(...report.map(file => 'examples/ordered-report/' + file));
     for (const path of docs) assert.ok(paths.has(path), 'Missing packaged resource: ' + path);
     assert.ok([...paths].every(path => path.startsWith('src/') || path.startsWith('types/') ||
         docs.includes(path) || path === 'package.json' || path === 'LICENSE'),
@@ -82,6 +84,31 @@ try {
         assert.equal((await fetch(demo.origin + '/api/cart')).status, 401);
     } finally {
         await demo.close();
+    }
+    const reportRoot = join(cwd, packageRoot, 'examples/ordered-report');
+    const { bufferedReport, orderedReport, shell } = await import(pathToFileURL(join(reportRoot, 'report.mjs')).href);
+    const { createCursor } = await import(pathToFileURL(join(reportRoot, 'fixture.mjs')).href);
+    const cursor = createCursor({ count: 10 });
+    const reader = orderedReport(cursor.openRows).getReader();
+    assert.equal(cursor.stats.opened, 0);
+    assert.equal(new TextDecoder().decode((await reader.read()).value), shell);
+    assert.equal(cursor.stats.requested, 0);
+    await reader.read();
+    assert.equal(cursor.stats.requested, 1);
+    await reader.cancel();
+    assert.equal(cursor.stats.released, 1);
+    const ordered = await new Response(orderedReport(createCursor({ count: 3 }).openRows)).text();
+    assert.equal(ordered, await bufferedReport(createCursor({ count: 3 }).openRows));
+    assert.doesNotMatch(ordered, /<script|<img|data-lume-boundary/);
+    const { startReportServer } = await import(pathToFileURL(join(reportRoot, 'server.mjs')).href);
+    const reportServer = await startReportServer();
+    try {
+        const response = await fetch(reportServer.origin + '/?count=3&delay=0');
+        assert.equal(response.status, 200);
+        assert.equal(await response.text(), ordered);
+        assert.equal((await fetch(reportServer.origin + '/?before=1')).status, 503);
+    } finally {
+        await reportServer.close();
     }
     copyFileSync('examples/standalone.mjs', join(cwd, 'standalone.mjs'));
     const html = execFileSync(process.execPath, ['standalone.mjs'], { cwd, encoding: 'utf8' });

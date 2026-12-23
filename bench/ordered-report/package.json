@@ -1,0 +1,12 @@
+{
+  "name": "lume-ordered-report-comparison",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "jsx-async-runtime": "4.0.1",
+    "lume-ssr": "file:./lume-ssr-0.1.0-alpha.11.tgz"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

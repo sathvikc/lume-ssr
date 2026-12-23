@@ -57,6 +57,10 @@ Try the [standalone inventory application](https://github.com/sathvikc/lume-ssr/
 complete native search, form validation and POST/redirect/GET flow without
 client JavaScript or a framework.
 
+For a finite asynchronous inventory cursor, the [ordered report example](examples/ordered-report/README.md)
+streams complete table rows as script-free HTML with application-owned
+request lifetime and demand-driven Web Streams.
+
 For a page that already has a JSON API, try the [typed shared cart example](examples/selective-enhancement/README.md).
 It loads an enhancement on first open, keeps a native form fallback, and
 compares reusing JSX in the browser with ordinary DOM or a server fragment.

@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.1.0-alpha.11 · 2026-12-23 · unpublished
+
+- Bundle a script-free ordered inventory report recipe using native Web
+  Streams, complete escaped rows and an application-owned finite cursor.
+- Document backpressure, cooperative producer cancellation, and the
+  distinction between errors before and after HTTP headers commit.
+- Compare the same report with buffered rendering and the actual
+  jsx-async-runtime async-iterable path. No new renderer/API, types,
+  runtime dependencies or exports.
+
 ## 0.1.0-alpha.10 · 2026-12-23 · unpublished
 
 - Bundle a typed shared-cart example with a native form and optional

@@ -1,0 +1,666 @@
+{
+  "node": "v24.24.0",
+  "v8": "13.6.233.17-node.66",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "kernel": "6.18.64",
+  "peer": "4.0.1",
+  "baseline": "ffa0fe52c9d70e080c6d04dddf3643b9fd7d9614",
+  "packageVersion": "0.1.0-alpha.11",
+  "packSHA256": "5e22583c47739b03a6b2a69ffb0c192e4233fa334bbf741862e0d90e183265af",
+  "noDemand": {
+    "count": 16,
+    "beforeAnyRead": {
+      "buffered": {
+        "opened": 1,
+        "requested": 16,
+        "yielded": 16,
+        "released": 1,
+        "aborted": 0
+      },
+      "bufferedConcat": {
+        "opened": 1,
+        "requested": 16,
+        "yielded": 16,
+        "released": 1,
+        "aborted": 0
+      },
+      "ordered": {
+        "opened": 0,
+        "requested": 0,
+        "yielded": 0,
+        "released": 0,
+        "aborted": 0
+      },
+      "jar": {
+        "opened": 1,
+        "requested": 16,
+        "yielded": 16,
+        "released": 1,
+        "aborted": 0
+      }
+    }
+  },
+  "slowReader": {
+    "orderedAfterShellAndEachOfFourRows": [
+      {
+        "opened": 0,
+        "requested": 0,
+        "yielded": 0,
+        "released": 0,
+        "aborted": 0
+      },
+      {
+        "opened": 1,
+        "requested": 1,
+        "yielded": 1,
+        "released": 0,
+        "aborted": 0
+      },
+      {
+        "opened": 1,
+        "requested": 2,
+        "yielded": 2,
+        "released": 0,
+        "aborted": 0
+      },
+      {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 0,
+        "aborted": 0
+      },
+      {
+        "opened": 1,
+        "requested": 4,
+        "yielded": 4,
+        "released": 0,
+        "aborted": 0
+      }
+    ],
+    "orderedAfterCancel": {
+      "opened": 1,
+      "requested": 4,
+      "yielded": 4,
+      "released": 1,
+      "aborted": 1
+    },
+    "jarAfterShellOnly": {
+      "opened": 1,
+      "requested": 16,
+      "yielded": 16,
+      "released": 1,
+      "aborted": 0
+    }
+  },
+  "lifecycle": {
+    "preAborted": {
+      "opened": 0,
+      "requested": 0,
+      "yielded": 0,
+      "released": 0,
+      "aborted": 0
+    },
+    "pendingCancel": {
+      "opened": 1,
+      "requested": 1,
+      "yielded": 0,
+      "released": 1,
+      "aborted": 1
+    },
+    "pendingCancelMs": 0.9368850000000748,
+    "externalAbort": {
+      "opened": 1,
+      "requested": 1,
+      "yielded": 0,
+      "released": 1,
+      "aborted": 1
+    },
+    "jarCancelReturnedBeforePendingItem": true,
+    "jarFinallyAfterRelease": true,
+    "uncooperativeNativeCancelAwaitedCleanup": true,
+    "cancelledAcquisition": {
+      "returns": 1,
+      "nexts": 0
+    },
+    "cleanupFailureReturnCalls": 1,
+    "failureStages": [
+      "buffered before output",
+      "ordered after row",
+      "jar after row"
+    ],
+    "emptyAll": true
+  },
+  "delayed": [
+    {
+      "mode": "buffered",
+      "count": 3,
+      "delay": 75,
+      "firstChunkMs": 228.13555100000002,
+      "firstRowMs": 228.13555100000002,
+      "duration": 228.24005900000003,
+      "chunks": 1,
+      "totalBytes": 840,
+      "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562",
+      "initialHeap": 7709864,
+      "observedHeap": 7835640,
+      "afterGcHeap": 7776488,
+      "maxRSSKiB": 42572,
+      "stats": {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "buffered-concat",
+      "count": 3,
+      "delay": 75,
+      "firstChunkMs": 226.75834199999997,
+      "firstRowMs": 226.75834199999997,
+      "duration": 226.80179799999996,
+      "chunks": 1,
+      "totalBytes": 840,
+      "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562",
+      "initialHeap": 7784040,
+      "observedHeap": 7843056,
+      "afterGcHeap": 7799432,
+      "maxRSSKiB": 42828,
+      "stats": {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "ordered",
+      "count": 3,
+      "delay": 75,
+      "firstChunkMs": 0.9105449999999564,
+      "firstRowMs": 76.51640100000009,
+      "duration": 231.64641900000015,
+      "chunks": 5,
+      "totalBytes": 840,
+      "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562",
+      "initialHeap": 7797200,
+      "observedHeap": 8219216,
+      "afterGcHeap": 8120656,
+      "maxRSSKiB": 43212,
+      "stats": {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "jar",
+      "count": 3,
+      "delay": 75,
+      "firstChunkMs": 0.7755819999999858,
+      "firstRowMs": 76.35814699999992,
+      "duration": 227.81472200000007,
+      "chunks": 5,
+      "totalBytes": 840,
+      "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562",
+      "initialHeap": 8120400,
+      "observedHeap": 8360032,
+      "afterGcHeap": 8210512,
+      "maxRSSKiB": 43340,
+      "stats": {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "buffered-concat",
+      "count": 3,
+      "delay": 75,
+      "firstChunkMs": 226.63956800000005,
+      "firstRowMs": 226.63956800000005,
+      "duration": 226.69473100000005,
+      "chunks": 1,
+      "totalBytes": 840,
+      "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562",
+      "initialHeap": 8209248,
+      "observedHeap": 8262280,
+      "afterGcHeap": 8223408,
+      "maxRSSKiB": 43340,
+      "stats": {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "ordered",
+      "count": 3,
+      "delay": 75,
+      "firstChunkMs": 0.1650189999995746,
+      "firstRowMs": 75.76579099999981,
+      "duration": 226.7640319999996,
+      "chunks": 5,
+      "totalBytes": 840,
+      "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562",
+      "initialHeap": 8221392,
+      "observedHeap": 8292304,
+      "afterGcHeap": 8233888,
+      "maxRSSKiB": 43340,
+      "stats": {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "jar",
+      "count": 3,
+      "delay": 75,
+      "firstChunkMs": 0.2852010000001428,
+      "firstRowMs": 75.12889899999982,
+      "duration": 237.3417690000001,
+      "chunks": 5,
+      "totalBytes": 840,
+      "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562",
+      "initialHeap": 8231496,
+      "observedHeap": 8308544,
+      "afterGcHeap": 8246368,
+      "maxRSSKiB": 43468,
+      "stats": {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "buffered",
+      "count": 3,
+      "delay": 75,
+      "firstChunkMs": 226.67576299999928,
+      "firstRowMs": 226.67576299999928,
+      "duration": 226.73060599999917,
+      "chunks": 1,
+      "totalBytes": 840,
+      "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562",
+      "initialHeap": 8253560,
+      "observedHeap": 8294352,
+      "afterGcHeap": 8257704,
+      "maxRSSKiB": 43468,
+      "stats": {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "ordered",
+      "count": 3,
+      "delay": 75,
+      "firstChunkMs": 0.1593910000001415,
+      "firstRowMs": 75.77378200000021,
+      "duration": 226.83565699999963,
+      "chunks": 5,
+      "totalBytes": 840,
+      "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562",
+      "initialHeap": 8255448,
+      "observedHeap": 8337792,
+      "afterGcHeap": 8279760,
+      "maxRSSKiB": 43468,
+      "stats": {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "jar",
+      "count": 3,
+      "delay": 75,
+      "firstChunkMs": 0.23093900000003487,
+      "firstRowMs": 74.91747299999952,
+      "duration": 226.0409639999998,
+      "chunks": 5,
+      "totalBytes": 840,
+      "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562",
+      "initialHeap": 8295312,
+      "observedHeap": 8370592,
+      "afterGcHeap": 8308816,
+      "maxRSSKiB": 43468,
+      "stats": {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "buffered",
+      "count": 3,
+      "delay": 75,
+      "firstChunkMs": 226.86711899999955,
+      "firstRowMs": 226.86711899999955,
+      "duration": 226.91543199999978,
+      "chunks": 1,
+      "totalBytes": 840,
+      "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562",
+      "initialHeap": 8307144,
+      "observedHeap": 8347536,
+      "afterGcHeap": 8312704,
+      "maxRSSKiB": 43468,
+      "stats": {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "buffered-concat",
+      "count": 3,
+      "delay": 75,
+      "firstChunkMs": 225.7545399999999,
+      "firstRowMs": 225.7545399999999,
+      "duration": 226.05332699999963,
+      "chunks": 1,
+      "totalBytes": 840,
+      "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562",
+      "initialHeap": 8311576,
+      "observedHeap": 8350248,
+      "afterGcHeap": 8314736,
+      "maxRSSKiB": 43468,
+      "stats": {
+        "opened": 1,
+        "requested": 3,
+        "yielded": 3,
+        "released": 1,
+        "aborted": 0
+      }
+    }
+  ],
+  "large": [
+    {
+      "mode": "buffered",
+      "count": 50000,
+      "delay": 0,
+      "firstChunkMs": 178.952527,
+      "firstRowMs": 178.952527,
+      "duration": 205.30676400000002,
+      "chunks": 1,
+      "totalBytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "initialHeap": 7710256,
+      "observedHeap": 85057248,
+      "afterGcHeap": 12854216,
+      "maxRSSKiB": 168260,
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "buffered-concat",
+      "count": 50000,
+      "delay": 0,
+      "firstChunkMs": 245.827654,
+      "firstRowMs": 245.827654,
+      "duration": 293.02925100000004,
+      "chunks": 1,
+      "totalBytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "initialHeap": 7710760,
+      "observedHeap": 85853568,
+      "afterGcHeap": 12849456,
+      "maxRSSKiB": 162668,
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "ordered",
+      "count": 50000,
+      "delay": 0,
+      "firstChunkMs": 0.6900220000000132,
+      "firstRowMs": 1.4440510000000017,
+      "duration": 210.01755500000002,
+      "chunks": 50002,
+      "totalBytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "initialHeap": 7710728,
+      "observedHeap": 13319008,
+      "afterGcHeap": 8209984,
+      "maxRSSKiB": 57376,
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "jar",
+      "count": 50000,
+      "delay": 0,
+      "firstChunkMs": 1.0211520000000007,
+      "firstRowMs": 1.723171999999991,
+      "duration": 210.32645200000002,
+      "chunks": 50002,
+      "totalBytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "initialHeap": 7709896,
+      "observedHeap": 13172016,
+      "afterGcHeap": 8243664,
+      "maxRSSKiB": 58548,
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "buffered-concat",
+      "count": 50000,
+      "delay": 0,
+      "firstChunkMs": 305.41129,
+      "firstRowMs": 305.41129,
+      "duration": 366.586463,
+      "chunks": 1,
+      "totalBytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "initialHeap": 7710352,
+      "observedHeap": 94494656,
+      "afterGcHeap": 12849216,
+      "maxRSSKiB": 171088,
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "ordered",
+      "count": 50000,
+      "delay": 0,
+      "firstChunkMs": 0.7745400000000018,
+      "firstRowMs": 1.6088200000000086,
+      "duration": 211.17872999999997,
+      "chunks": 50002,
+      "totalBytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "initialHeap": 7710752,
+      "observedHeap": 13510312,
+      "afterGcHeap": 8210248,
+      "maxRSSKiB": 57588,
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "jar",
+      "count": 50000,
+      "delay": 0,
+      "firstChunkMs": 1.1300970000000063,
+      "firstRowMs": 2.4276980000000066,
+      "duration": 232.63053499999998,
+      "chunks": 50002,
+      "totalBytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "initialHeap": 7710752,
+      "observedHeap": 13308912,
+      "afterGcHeap": 8243496,
+      "maxRSSKiB": 58072,
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "buffered",
+      "count": 50000,
+      "delay": 0,
+      "firstChunkMs": 200.62007499999999,
+      "firstRowMs": 200.62007499999999,
+      "duration": 237.65250400000002,
+      "chunks": 1,
+      "totalBytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "initialHeap": 7710280,
+      "observedHeap": 92134296,
+      "afterGcHeap": 12854240,
+      "maxRSSKiB": 168548,
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "ordered",
+      "count": 50000,
+      "delay": 0,
+      "firstChunkMs": 0.7927780000000126,
+      "firstRowMs": 1.6368620000000078,
+      "duration": 188.206286,
+      "chunks": 50002,
+      "totalBytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "initialHeap": 7710848,
+      "observedHeap": 13287056,
+      "afterGcHeap": 8209984,
+      "maxRSSKiB": 57628,
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "jar",
+      "count": 50000,
+      "delay": 0,
+      "firstChunkMs": 1.1185689999999795,
+      "firstRowMs": 1.958406999999994,
+      "duration": 248.978801,
+      "chunks": 50002,
+      "totalBytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "initialHeap": 7710776,
+      "observedHeap": 13492104,
+      "afterGcHeap": 8243304,
+      "maxRSSKiB": 57376,
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "buffered",
+      "count": 50000,
+      "delay": 0,
+      "firstChunkMs": 228.471829,
+      "firstRowMs": 228.471829,
+      "duration": 284.23609899999997,
+      "chunks": 1,
+      "totalBytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "initialHeap": 7708760,
+      "observedHeap": 90893080,
+      "afterGcHeap": 12854216,
+      "maxRSSKiB": 168148,
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "mode": "buffered-concat",
+      "count": 50000,
+      "delay": 0,
+      "firstChunkMs": 353.96968200000003,
+      "firstRowMs": 353.96968200000003,
+      "duration": 436.335119,
+      "chunks": 1,
+      "totalBytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "initialHeap": 7709880,
+      "observedHeap": 93976536,
+      "afterGcHeap": 12849264,
+      "maxRSSKiB": 169932,
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    }
+  ]
+}

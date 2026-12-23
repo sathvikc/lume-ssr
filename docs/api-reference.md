@@ -251,6 +251,12 @@ script).
 
 ### Stream policy
 
+Buffered rendering and progressive Suspense are not an ordered async-iterator
+API. For a finite cursor whose rows should arrive in order without script
+swaps, see the [ordered report recipe](../examples/ordered-report/README.md).
+It composes renderToString per row with a pull-controlled Web Stream and
+explicit application cancellation.
+
 `renderToStream(Page, props, { progressive: false })` (or
 `htmlResponse(Page, { props, progressive: false })`) disables progressive
 boundary registration for the component function. Suspense becomes

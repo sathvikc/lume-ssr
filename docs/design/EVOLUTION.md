@@ -1713,3 +1713,110 @@ and JAR's async iterable path using an actual finite inventory workload;
 only add a primitive if measurable application value and composition justify
 it. A feature-count driven islands implementation has no demonstrated value
 from this cart experiment.
+
+## Alpha11 decision · 2026-12-23
+
+The [ordered report](../../examples/ordered-report/README.md) answers the
+script-free async cursor question raised after alpha.10. A finite report
+does not require Suspense swap scripts or an async-iterator JSX feature.
+One ordinary escaped row component, fixed opening/closing HTML and a
+pull-controlled native Web Stream are enough. The [comparison source and
+raw evidence](../../bench/ordered-report/README.md) includes Lume buffered
+array and incremental-string paths, the ordered recipe, and the actual
+jsx-async-runtime 4.0.1 async-iterable entry.
+
+### Decisions and evidence
+
+- Keep the source's highWaterMark at zero and acquire the cursor only when
+  the next row is requested. The actual no-demand fixture: buffered and
+  JAR paths each produced all 16 rows before any read, ordered produced
+  zero. The slow-reader sequence after its shell yielded precisely
+  0/1/2/3/4 requested rows, and cancellation released before requesting
+  another. Do not infer TCP or database backpressure from this alone.
+  JAR 4.0.1 streams early in order but its installed writer enqueues
+  independently of desiredSize; prefer whichever source contract fits
+  the application.
+- Use cooperative signal plus iterator return, not a blanket claim
+  that stream cancellation interrupts arbitrary work. Pending cooperative
+  row cancellation released once without yielding; external abort reported
+  its original error. Tests also covered pre-abort, cancellation during
+  synchronous acquisition, cleanup rejection, non-cooperative return
+  delay, and empty/error reports. The direct JAR cancellation returned
+  before the gated next() settled; its finally ran after the gate opened.
+  HTTP comparisons explicitly gave every producer the app's disconnect
+  signal. Do not conflate output cancellation and DB/client cancellation.
+- A fixed valid table shell and complete rows permit early native parsing,
+  with no scripts, client runtime, markers or template-move machinery. The
+  completion footer is emitted only after normal exhaustion. The buffered
+  failure returned 500 before output; both streaming HTTP failures returned
+  partial content and a failing body after 200, without the success footer.
+  Preflight chose 503 before committing. Validate permission and required
+  setup before headers; once output commits, the status cannot be changed.
+- Identical data and HTML: all four modes generated exact byte-identical
+  5,037,842-byte documents for 50,000 rows, in three rotated subprocess
+  samples each (SHA256 d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e).
+  Sampled heap: buffered array about 85–92 MB, buffered concat 86–94 MB,
+  ordered and JAR about 13–14 MB with an immediate consuming hash sink.
+  These are observed heap samples, not strict peaks or guarantees; neither
+  streaming mode universally wins. Three 75 ms rows gave buffered first
+  output about 226–228 ms, ordered/JAR shell under about one ms and first
+  row near 76 ms. Actual three-row loopback HTTP first chunk was about
+  373 ms buffered and five/six ms streamed with a 120 ms delay per row.
+  Browser tests with JavaScript disabled observed the valid table header
+  while zero rows had been produced for both streaming modes, versus all
+  four rows/marker already present when buffered. These are local source,
+  HTTP and DOM observations, not deployed throughput or paint metrics.
+- No new public primitive is justified: standards already provide the
+  necessary pull, cancellation and encoding mechanism, and the app can
+  decide preflight vs buffering and error policy. Ship a runnable narrow
+  recipe and guide, not cursor/DB policy, generic streaming JSX or a
+  framework surface. JAR remains a direct peer with a convenient explicit
+  iterable API and comparable memory with an immediate sink. Real driver
+  cancellation, browser/network buffering, proxies, managed edge platforms,
+  mobile networks and production accessibility remain outside this proof.
+
+### Verified alpha.11
+
+Registry versions were only 0.0.0 and historical 1.0.0, latest 1.0.0;
+0.1.0-alpha.11 was unused. No stable release, tag or publication.
+Actual npm 11.21.3 pack, Node 24.24.0: 44 files, 54,234 compressed /
+163,652 unpacked bytes, SHA256
+5e22583c47739b03a6b2a69ffb0c192e4233fa334bbf741862e0d90e183265af.
+The added bytes are guides and local example source. Runtime source,
+all declarations, six exports and zero runtime/peer dependencies match
+the independently reviewed alpha.10.
+
+- Actual installed alpha.11 generated the four-way raw comparison, HTTP
+  error/disconnect checks and all six script-free browser mode runs on
+  Chromium 158.0.8127.0 and Firefox 162.0.1. Both parsed correct table
+  structure, escaped the malicious-looking fixture text, preserved row
+  order and showed the completion marker only on successful report
+  generation. Actual browser tab closes and HTTP disconnects released
+  the cancellable delayed producer before it yielded a row.
+- Direct Web Streams, Response, concurrent independent reports and
+  cancellation passed on Node 18.20.8, 20.20.2, 22.24.0, 24.24.0,
+  Bun 1.5.0 and Deno 2.9.10. Native Bun and Deno Fetch HTTP returned the
+  complete report and observed cooperative cancellation on client body
+  cancel (requested=1, yielded=0, released=1, aborted=1). Deno printed
+  its known legacy request-signal and deliberate disconnect warning.
+  This does not certify real DB cancellation or proxy delivery.
+- All four Node versions passed 158/158 strict core tests. The actual
+  pack check verified no dependencies, six typed exports, NodeNext/Bundler
+  classic/prod/dev TSX, four-node stream fixtures, prior examples, the
+  installed ordered report's pull/cancel and byte-equivalent complete HTTP.
+  The earlier portable core ESM, native TSX, Fetch/Streams and HTTP
+  fixtures passed on Bun and Deno; the new Node HTTP recipe also passed
+  on Node 18/20/22 separately.
+
+**Next meaningful question:** direct component calls currently lose type
+information even though JSX call sites infer their props. A TypeScript
+5.9.3 strict NodeNext probe on the alpha.11 consumer compiled all five
+intentionally incorrect calls for a required-number-prop component:
+renderToString(Ticket), renderToString(Ticket, {id:'wrong'}),
+renderToStream(Ticket, {id:'wrong'}), htmlResponse(Ticket,
+{props:{id:'wrong'}}), and h(Ticket, {id:'wrong'}). Investigate typed
+overloads, non-callable/trusted-markup fallbacks, generic/default/no-prop
+components, standard compiler output and mixed JSX-provider coexistence.
+Do not claim TypeScript enforces the HTML trust boundary or remove
+intentional custom-attribute compatibility. This is a more concrete DX
+problem than adding an unproven iterable or islands API.
