@@ -861,3 +861,138 @@ Next milestone: fresh-adopter package readiness. Inspect the tarball,
 installation/discovery documentation, links, exports, types and current
 security/trust contract with a new consumer, then fix only demonstrated
 obstacles. Keep the independently usable renderer small and portable.
+
+## Fresh-adopter package checkpoint (pending independent review)
+
+Base: `07e24117eea896a342d3d01010564d3a27b9a7b3`, 0.1.0-alpha.5.
+This checkpoint tests the experience of an external developer installing
+an actual tarball, not resolving source from a repository or relying on a
+workspace's ambient dependencies. No version increment until review.
+
+### Decisions and reproduced observations
+
+1. **Keep compatibility subpaths and make them typed.** In a fresh alpha.5
+   install, TypeScript 5.9.3 emitted TS7016 for each of `lume-ssr/jsx`,
+   `lume-ssr/render` and `lume-ssr/utils` under both NodeNext and Bundler
+   resolution. The JavaScript modules are already public exports; removing
+   them would break existing imports. Add matching declaration modules
+   that re-export the same root declarations (including the nominal
+   SafeString class) plus the two existing utility functions. Put each
+   `types` condition first, consistent with the
+   [TypeScript ESM resolution documentation](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html).
+   All six import paths still resolve to the same JavaScript modules. No
+   new runtime API, dependency, generated declarations or CommonJS promise.
+2. **Put version-matched user resources in the package.** The alpha.5
+   tarball contained 17 files and none of the README's linked docs,
+   examples or security policy. npm
+   [renders the README on the package page](https://docs.npmjs.com/about-package-readme-files/)
+   and historically [rewrites GitHub-relative links](https://blog.npmjs.org/post/109508231330/nicely-presented-markup).
+   Relying on that can lead a new adopter to stale default-branch content,
+   and the local package had nothing for an offline read. Use explicit
+   online links to the current evolution branch, clearly described as
+   living docs; supply the exact installed version's four user guides,
+   security policy, changelog and two runnable ESM examples in the package.
+   Ship neither the decision history nor tests, benchmarks, build tools or
+   development dependencies. The package check verifies the allowlist,
+   installed relative link targets, actual source targets for the online
+   file links, and invokes the bundled standalone example and inventory
+   server. This avoids a prepack transformation or relying entirely on a
+   moving branch; the actual registry page of an unpublished version was
+   not rendered or tested. The README now includes a POSIX-shell pack and
+   install sequence and a tested TypeScript 5.9.3 setup, with precise
+   language for an unpublished prerelease and optional client behavior.
+3. **Consume ignored eager rejection paths, not application work.** In an
+   exact baseline Node 24 strict-unhandled-rejection process, a void element
+   or nonempty dangerouslySetInnerHTML rendered correct synchronous HTML
+   but then terminated on a rejected ignored child; a caught invalid-tag
+   throw also terminated on a different orphaned child rejection. Observe
+   known discarded children on the void/raw/failure paths with a separate
+   native-promise-only observer. Preserve the original synchronous return
+   or throw; do not await children or invoke callback recovery. Crucially,
+   assimilating a custom thenable on an ignored path would start new work.
+   Use the intrinsic Promise then method to check for a native Promise slot
+   without reading a child object's then property, inspect nested own
+   indexed data descriptors without calling getters, and track repeated
+   promises/arrays weakly to stop cyclic discarded graphs from scheduling
+   an endless observation loop. Leave the existing stream-specific observer
+   unchanged. Direct renderChildren also observes unvisited siblings after
+   synchronous conversion failure. Regression tests include nested arrays,
+   a never-settling ignored child, original tag/component errors, ordinary
+   cross-realm and subclass promises, throwing/lazy then getters, inert
+   nested array getters, repeated and cyclic inputs. This is not application
+   cancellation: components, trusted plugins and exotic Promise
+   constructor/species hooks remain application-owned, and the previous
+   eager buffered recovery distinction remains. The raw HTML and trust/name
+   validation contracts are unchanged.
+4. **Preserve CSS custom property names.** The baseline style object
+   `{"--accentColor":"red","color":"var(--accentColor)"}` emitted
+   `--accent-color` and therefore could not resolve its own property.
+   [CSS Variables Level 1](https://www.w3.org/TR/css-variables-1/#defining-variables)
+   defines case-sensitive custom property names. Preserve keys beginning
+   `--` in formatStyle; ordinary camel-case conversion and HTML encoding of
+   every key and value remain. Test actual case preservation, normal
+   property conversion and the quote/ampersand encoding of inert marker
+   strings. No CSS value policy or style API growth.
+
+### Verification
+
+- Baseline: actual npm pack, clean offline install, 17 files,
+  15,723 packed / 48,642 unpacked bytes; the runtime source files totaled
+  33,390 bytes. Checkpoint: 30 files, 36,452 packed / 109,207 unpacked bytes;
+  runtime source files 35,558 bytes (+2,168). The extra ~20 KB compressed is
+  principally the version-matched guides, example source and changelog;
+  no additional package dependency or browser-runtime code. The package
+  install lock contains exactly the consumer and lume-ssr.
+- Exact copied code snippets from the packed README ran in a clean ESM
+  consumer under Node 24 with the optional TypeScript 5.9.3 dev compiler.
+  Output: `<ul><li>Tea &amp; coffee</li><li>&lt;Seasonal&gt;</li></ul>` and
+  `<p>Hello A &amp; B</p>`. The independently reusable
+  `node scripts/check-package.mjs /path/to/tsc [other-node-paths...]`
+  now also checks all six import and declaration targets, installed
+  docs/examples, strict production/development automatic and classic JSX
+  under NodeNext and Bundler, nominal SafeString identity and actual native
+  example HTTP response. The bundled inventory demo remains loopback-only
+  fictional data; don't deploy it as a stock system.
+- All **149/149** tests passed with strict unhandled rejections on Node
+  18.20.8, 20.20.2, 22.24.0 and 24.24.0, including seven new cases across JSX
+  and attribute tests. Retention and slow-reader probes passed on all four
+  (0 writes unread; 1 shell/15,796 bytes; 9 writes/540,620 bytes after eight
+  more reads). Clean packed Bun 1.5.0 and Deno 2.9.10 native ESM/TSX and
+  direct/native HTTP portability passed again; expected Deno host warnings
+  are unchanged. Inventory Node/Bun/Deno Fetch handler and Node adapter
+  assertions passed; the final browser workflow packed this checkpoint.
+- Chromium 158.0.8127.0 and Firefox 153.0 with Playwright Core 1.62.1 each
+  passed all 18 real HTTP stream scenarios and the complete native inventory
+  GET/POST/receipt workflow with JavaScript both disabled and enabled.
+  Separate computed-style checks using the serialized sample in both
+  browsers returned custom property `red` and computed `rgb(255, 0, 0)`.
+- The production benchmark kept equivalent 17,757-byte output. On Node
+  24.24.0, a ten-pair comparison against the packed baseline after the
+  rejection fix measured median 5,384 vs 6,054 pages/s. After the CSS fix,
+  a ten-pair run measured 4,866.5 vs 4,674 pages/s. The final native-only
+  cleanup checkpoint measured 4,875 vs 5,017.5 pages/s in ten alternating
+  pairs. Shared-machine
+  throughput and run order vary, as in earlier milestones. No consistent
+  direction or new performance claim; the normal path remains synchronous.
+
+### Resume after independent review
+
+Review this exact checkpoint and verify the packed adopter path, the new
+subpath declarations, ignored-rejection behavior (using a strict process),
+custom property encoding, and actual package contents. Fix concrete
+reviewer findings and only then consider a new unused 0.x prerelease with
+package/lock/changelog together. Keep the historical 1.0.0 and published
+registry untouched; tags and publication are solely the maintainer's
+later decision. Use an explicit prerelease distribution tag if later
+publishing, rather than inadvertently replacing the historical latest.
+
+The evidence now supports an HTML-first standalone prerelease, subject to
+review: consumers can install one small dependency-free runtime, use plain
+ESM or optional typed JSX on measured runtimes, see the exact-version docs,
+and run native search/forms or progressive streaming with documented
+limits. No additional core primitive emerged from the workshop consumer.
+A general router, client framework, extra component system, managed edge
+hosting claims, mixed JSX provider guarantees, a full production security
+or assistive-technology audit, and stable release are not justified by
+this scope or evidence. Prefer new work only for a demonstrated consumer
+obstacle, rather than a feature checklist or arbitrary version bumps.

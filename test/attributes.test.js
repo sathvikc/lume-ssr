@@ -124,3 +124,12 @@ test('style keys and values stay inside the quoted attribute', () => {
     assert.equal(formatStyle(style), css);
     assert.equal(html(h('i', { style })), `<i style="${css}"></i>`);
 });
+
+test('style objects preserve case-sensitive custom properties and still escape names', () => {
+    const style = { '--accentColor': 'red', color: 'var(--accentColor)', fontSize: '12px' };
+    const css = '--accentColor: red; color: var(--accentColor); font-size: 12px';
+    assert.equal(formatStyle(style), css);
+    assert.equal(html(h('p', { style }, 'sample')), '<p style="' + css + '">sample</p>');
+    assert.equal(formatStyle({ '--Key" data-note="a&<b>': '"&' }),
+        '--Key&quot; data-note=&quot;a&amp;&lt;b&gt;: &quot;&amp;');
+});

@@ -19,15 +19,34 @@
       "types": "./types/jsx-dev-runtime.d.ts",
       "default": "./src/jsx-dev-runtime.js"
     },
-    "./jsx": "./src/core/jsx.js",
-    "./render": "./src/core/render.js",
-    "./utils": "./src/core/utils.js"
+    "./jsx": {
+      "types": "./types/jsx.d.ts",
+      "default": "./src/core/jsx.js"
+    },
+    "./render": {
+      "types": "./types/render.d.ts",
+      "default": "./src/core/render.js"
+    },
+    "./utils": {
+      "types": "./types/utils.d.ts",
+      "default": "./src/core/utils.js"
+    }
   },
   "files": [
     "src",
     "types",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "SECURITY.md",
+    "CHANGELOG.md",
+    "docs/api-reference.md",
+    "docs/extending.md",
+    "docs/client-hydration.md",
+    "docs/portability.md",
+    "examples/standalone.mjs",
+    "examples/inventory/README.md",
+    "examples/inventory/app.mjs",
+    "examples/inventory/server.mjs"
   ],
   "engines": {
     "node": ">=18"
@@ -61,5 +80,6 @@
     "express": "^4.18.0",
     "tsx": "^4.20.6",
     "vite": "^5.0.0"
-  }
+  },
+  "homepage": "https://github.com/sathvikc/lume-ssr/tree/evolution/standalone-ssr#readme"
 }

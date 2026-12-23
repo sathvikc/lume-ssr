@@ -1,4 +1,4 @@
-import { isThenable, joinAsync } from './async.js';
+import { isThenable, joinAsync, observeDiscardedPromises } from './async.js';
 import { formatAttributes, isSelfClosing, escapeHtml, SafeString } from './utils.js';
 import { registeredPlugins, applyElementPlugins } from './plugins.js';
 
@@ -41,7 +41,13 @@ function formatChild(child) {
 export function renderChildren(children) {
     let out = '';
     for (let i = 0; i < children.length; i++) {
-        const part = formatChild(children[i]);
+        let part;
+        try {
+            part = formatChild(children[i]);
+        } catch (error) {
+            observeDiscardedPromises(children, i + 1);
+            throw error;
+        }
         if (typeof part !== 'string') {
             return joinAsync(children, i, part, formatChild).then(rest => out + rest);
         }
@@ -68,54 +74,64 @@ function flattenChildren(children) {
  * @returns {SafeString|Promise<SafeString>} HTML string wrapped in SafeString
  */
 export function h(type, props, ...children) {
-    // If type is a function (component), call it.
-    // Components get the filtered-children contract (no null/boolean holes);
-    // plain elements skip the filter - formatChild renders those as ''.
-    if (typeof type === 'function') {
-        const filtered = flattenChildren(children).filter(c =>
-            c !== null && c !== undefined && c !== false && c !== true
-        );
-        return type({ ...props, children: filtered });
+    try {
+        // If type is a function (component), call it.
+        // Components get the filtered-children contract (no null/boolean holes);
+        // plain elements skip the filter - formatChild renders those as ''.
+        if (typeof type === 'function') {
+            const filtered = flattenChildren(children).filter(c =>
+                c !== null && c !== undefined && c !== false && c !== true
+            );
+            return type({ ...props, children: filtered });
+        }
+
+        if (typeof type === 'string') {
+            // Element plugins may replace tag, props or children
+            if (registeredPlugins.length) {
+                const result = applyElementPlugins(type, props, flattenChildren(children));
+                type = result.tag;
+                props = result.props;
+                children = result.children;
+            }
+
+            if (typeof type !== 'string' || !VALID_TAG_NAME.test(type)) {
+                throw new Error(`Invalid tag name: ${JSON.stringify(type)}`);
+            }
+
+            // Handle dangerouslySetInnerHTML (formatAttributes ignores the key)
+            let innerHTML = null;
+            if (props && props.dangerouslySetInnerHTML && props.dangerouslySetInnerHTML.__html) {
+                innerHTML = props.dangerouslySetInnerHTML.__html;
+            }
+
+            const attrs = formatAttributes(props);
+
+            // Handle self-closing (void) tags - children are not allowed
+            if (isSelfClosing(type)) {
+                if (children.length) observeDiscardedPromises(children);
+                return new SafeString(`<${type}${attrs} />`);
+            }
+
+            if (innerHTML !== null) {
+                observeDiscardedPromises(children);
+                return new SafeString(`<${type}${attrs}>${innerHTML}</${type}>`);
+            }
+
+            const content = renderChildren(children);
+            if (content instanceof Promise) {
+                return content.then(c => new SafeString(`<${type}${attrs}>${c}</${type}>`));
+            }
+            return new SafeString(`<${type}${attrs}>${content}</${type}>`);
+        }
+
+        observeDiscardedPromises(children);
+        return new SafeString('');
+    } catch (error) {
+        // Preserve a synchronous renderer error, but observe eager input
+        // children the renderer cannot use after that error.
+        observeDiscardedPromises(children);
+        throw error;
     }
-
-    if (typeof type === 'string') {
-        // Element plugins may replace tag, props or children
-        if (registeredPlugins.length) {
-            const result = applyElementPlugins(type, props, flattenChildren(children));
-            type = result.tag;
-            props = result.props;
-            children = result.children;
-        }
-
-        if (typeof type !== 'string' || !VALID_TAG_NAME.test(type)) {
-            throw new Error(`Invalid tag name: ${JSON.stringify(type)}`);
-        }
-
-        // Handle dangerouslySetInnerHTML (formatAttributes ignores the key)
-        let innerHTML = null;
-        if (props && props.dangerouslySetInnerHTML && props.dangerouslySetInnerHTML.__html) {
-            innerHTML = props.dangerouslySetInnerHTML.__html;
-        }
-
-        const attrs = formatAttributes(props);
-
-        // Handle self-closing (void) tags - children are not allowed
-        if (isSelfClosing(type)) {
-            return new SafeString(`<${type}${attrs} />`);
-        }
-
-        if (innerHTML !== null) {
-            return new SafeString(`<${type}${attrs}>${innerHTML}</${type}>`);
-        }
-
-        const content = renderChildren(children);
-        if (content instanceof Promise) {
-            return content.then(c => new SafeString(`<${type}${attrs}>${c}</${type}>`));
-        }
-        return new SafeString(`<${type}${attrs}>${content}</${type}>`);
-    }
-
-    return new SafeString('');
 }
 
 /**

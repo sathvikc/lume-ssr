@@ -5,13 +5,32 @@ Use the same function in a static build and a Fetch handler. Synchronous trees
 render immediately. Async children resolve in order. The package has no
 runtime or peer dependencies and ordinary rendering sends no browser code.
 
-## Try this branch
+## Install and try
 
 Use Node 18+ and ESM. The same packed package has been verified on Bun 1.5.0
-and Deno 2.9.10; see [runtime portability](docs/portability.md).
-This is a prerelease line. The registry's historical
-`latest` is different. From this checkout, run `node examples/standalone.mjs`
-directly or use `npm pack` and install the resulting local tarball in your app.
+and Deno 2.9.10; see [runtime portability](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/portability.md).
+
+This development line uses pre-1.0 prereleases. Once a prerelease is
+published, install its exact version rather than assuming the registry's
+`latest` points to it. To try the current unpublished branch, run the ESM
+example in the checkout or pack and install it in a separate project
+(POSIX shell, from a clean directory):
+
+```sh
+git clone --branch evolution/standalone-ssr --single-branch https://github.com/sathvikc/lume-ssr.git
+cd lume-ssr
+node examples/standalone.mjs
+tarball=$(npm pack --silent)
+cd ..
+mkdir lume-demo && cd lume-demo
+npm init -y
+npm pkg set type=module
+npm install --offline --ignore-scripts --no-audit --no-fund "../lume-ssr/$tarball"
+```
+
+Put the following in `demo.mjs` in the consumer and run
+`node demo.mjs`. No build step or runtime dependency beyond lume-ssr is
+required.
 
 ```js
 import { h, htmlResponse, renderDocument, renderToString } from 'lume-ssr';
@@ -31,21 +50,25 @@ const page = await renderDocument({
 
 // In a Fetch handler, return the fragment as a Response.
 const response = htmlResponse(Stock, { props });
+console.log(await response.text());
 ```
 
-Try the [standalone inventory application](examples/inventory/README.md) for a
+Try the [standalone inventory application](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/inventory/README.md) for a
 complete native search, form validation and POST/redirect/GET flow without
 client JavaScript or a framework.
 
-Use `await` when a component may become async. A rejected child rejects
+Use `await` when a component may become async. A rejected rendered child rejects
 the containing render. When status depends on successful rendering, await
 the string before constructing the Response. A stream can fail after headers
 are sent.
 
 ## JSX and TypeScript
 
-JSX syntax needs a transform. For TypeScript in an ESM project, use these
-compiler options. The emitted code imports the included JSX runtime.
+JSX syntax needs a transform. In the ESM consumer, install TypeScript as a
+development tool (`npm install --save-dev typescript@5.9.3`, the tested
+compiler version) and put these options in `tsconfig.json`. This is optional;
+the plain JavaScript example above needs no compiler. The emitted code imports
+the included JSX runtime.
 
 ```json
 {
@@ -64,7 +87,10 @@ import { renderToString } from 'lume-ssr';
 
 const Greeting = ({ name }: { name: string }) => <p>Hello {name}</p>;
 const html = await renderToString(<Greeting name="A & B" />);
+console.log(html);
 ```
+
+Save this as `page.tsx`, run `npx tsc`, then `node page.js`.
 
 ## Where text belongs
 
@@ -99,21 +125,30 @@ The renderer then delivers fully resolved HTML in one chunk without generating
 swap scripts. For progressive HTML under a nonce-based CSP, pass the fresh
 request nonce as `{ nonce }` and set the matching CSP header on the response.
 Do not put per-request nonces in global plugins. See the
-[stream policy and mixed rendering recipes](docs/api-reference.md#stream-policy).
+[stream policy and mixed rendering recipes](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-reference.md#stream-policy).
 
 Pass a request signal as `htmlResponse(Page, { props, signal: req.signal })`
 or `renderToStream(Page, props, { signal: req.signal })`. Abort errors the
 body. Cancelling a reader stops output quietly. Pass a signal separately to
 fetches or other cancellable application work, including buffered error
 recovery. Reads limit output buffering and registered progressive recovery,
-while components and buffered recovery still start eagerly. See [stream lifecycle](docs/api-reference.md#stream-lifecycle).
+while components and buffered recovery still start eagerly. See [stream lifecycle](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-reference.md#stream-lifecycle).
 
-- [API reference](docs/api-reference.md) and [security boundaries](SECURITY.md)
-- [Element plugins and server integrations](docs/extending.md)
-- [Optional client behavior](docs/client-hydration.md)
-- [Runtime portability and native Fetch servers](docs/portability.md)
-- [Runnable ESM example](examples/standalone.mjs) and [TSX package check](scripts/consumer/page.tsx)
-- [Design decisions and verification](docs/design/EVOLUTION.md)
-- [Benchmarks](bench/README.md) and [contributing](CONTRIBUTING.md)
+### Documentation and examples
+
+The online links below follow the current development branch, not the
+historical default branch or a frozen release. For the exact installed
+version, the package also includes the user guides in `docs/`,
+`SECURITY.md`, `CHANGELOG.md`, and the two runnable ESM examples in
+`examples/`. The source checkout contains the test runners, benchmarks and
+decision history.
+
+- [API reference](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-reference.md) and [security boundaries](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/SECURITY.md)
+- [Element plugins and server integrations](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/extending.md)
+- [Optional client behavior](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/client-hydration.md)
+- [Runtime portability and native Fetch servers](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/portability.md)
+- [Runnable ESM example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/standalone.mjs) and [TSX package check](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/scripts/consumer/page.tsx)
+- [Design decisions and verification](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md)
+- [Benchmarks](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/README.md) and [contributing](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/CONTRIBUTING.md)
 
 MIT

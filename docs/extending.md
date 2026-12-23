@@ -79,7 +79,7 @@ composition already is one. A "layout" is a component that takes children; a
 a request to a component.
 
 ```javascript
-// A router in ~10 lines, using the standard URLPattern API
+// Router sketch for a runtime providing URLPattern (or supply a polyfill).
 const routes = [
   { pattern: new URLPattern({ pathname: '/' }), page: Home },
   { pattern: new URLPattern({ pathname: '/posts/:slug' }), page: Post },

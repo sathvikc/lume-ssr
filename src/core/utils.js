@@ -87,7 +87,8 @@ export function formatStyle(styleObj) {
     }
     return Object.entries(styleObj)
         .map(([key, value]) => {
-            const kebabKey = escapeHtml(camelToKebab(key));
+            // Custom property names are case-sensitive, unlike standard CSS names.
+            const kebabKey = escapeHtml(key.startsWith('--') ? key : camelToKebab(key));
             const escapedValue = escapeHtml(String(value));
             return `${kebabKey}: ${escapedValue}`;
         })

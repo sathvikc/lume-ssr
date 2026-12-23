@@ -1,6 +1,8 @@
 # Client-Side Hydration
 
-Lume-SSR renders static HTML strings. To add interactivity, you can "hydrate" the HTML on the client side using any library.
+Lume-SSR renders HTML without requiring client JavaScript. If a page needs
+interactivity, attach behavior using native DOM APIs or a compatible client
+library. lume-js is optional.
 
 ## Passing state from server to client
 
@@ -20,7 +22,8 @@ res.send(`<!DOCTYPE html>
 
 > ⚠️ Avoid the common `window.__STATE__ = ${JSON.stringify(state)}` pattern inside a
 > `<script>` tag — if any state value contains `</script>`, it becomes an XSS hole.
-> `serializeState()` exists so you never have to think about this.
+> `serializeState()` encodes that JSON for this HTML context. All data sent
+> to the browser is visible to the client; never include server secrets.
 
 ## Using Lume.js
 
@@ -35,9 +38,9 @@ const store = state(initial);
 bindDom(document.body, store);
 ```
 
-Because lume-js binds through `data-*` attributes, there is no tree reconciliation:
-the server HTML doesn't need to match a client render, so hydration mismatches
-cannot happen.
+lume-js binds existing `data-*` attributes rather than reconciling a client
+VDOM tree. Your markup and binding names still need to match the client-side
+behavior.
 
 ## Using Alpine.js
 

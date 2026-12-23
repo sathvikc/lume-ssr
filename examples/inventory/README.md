@@ -6,12 +6,18 @@ quantity, and get a receipt. It uses only the renderer and web primitives.
 Nothing in the browser depends on JavaScript, a JSX build, lume-js or a
 framework. Search and form submission use ordinary navigation.
 
-## Run from this checkout
+## Run the demo
 
 With Node 18+:
 
 ```sh
 node examples/inventory/server.mjs
+```
+
+If you installed the package in your project, the same demo is bundled:
+
+```sh
+node node_modules/lume-ssr/examples/inventory/server.mjs
 ```
 
 Open http://127.0.0.1:8000 and search for `coffee`. Request Tea & coffee and
@@ -70,7 +76,7 @@ using their native server APIs, as described in
 
 ## Reproduce verification
 
-From the checkout, the runner packs and offline-installs the renderer in a
+From the [source checkout](https://github.com/sathvikc/lume-ssr/tree/evolution/standalone-ssr), the runner packs and offline-installs the renderer in a
 temporary consumer, then runs HTTP handler assertions and optionally actual
 loopback browser tests. These tests exercise real native search and POST forms
 with both JavaScript off and on, keyboard skip and error links, 320px/1024px

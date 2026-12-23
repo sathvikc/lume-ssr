@@ -37,6 +37,11 @@ import { h, Fragment } from 'lume-ssr';
 
 ---
 
+The root ESM entry exports the public API below. For existing consumers,
+`lume-ssr/jsx`, `lume-ssr/render` and `lume-ssr/utils` expose the corresponding
+helpers with type declarations. `lume-ssr/jsx-runtime` and
+`lume-ssr/jsx-dev-runtime` support the automatic JSX transforms.
+
 ## `h(type, props, ...children)`
 
 JSX pragma function.
@@ -47,7 +52,13 @@ JSX pragma function.
 
 HTML tags return a `SafeString`, or a `Promise<SafeString>` when async.
 Function components return their own result. Prefer returning elements so they
-compose the same way as roots and children.
+compose the same way as roots and children. Void elements and elements using
+nonempty `dangerouslySetInnerHTML.__html` ignore their children. The renderer
+observes discarded native promises without waiting for them or calling lazy
+thenables' methods. This does not cancel application work. Avoid starting
+work for ignored children. Components and trusted plugins remain responsible
+for application work they discard themselves; exotic promises with custom
+species hooks are also application-owned.
 
 Security behavior:
 - String children and attribute values are HTML-escaped.
@@ -59,6 +70,7 @@ Security behavior:
 Attribute handling:
 - `className` → `class`, `htmlFor` → `for`.
 - `style` accepts an object (`{ backgroundColor: 'red' }` → `background-color: red`).
+  Custom property names such as `--accentColor` keep their original casing.
 - Boolean props render as bare attributes (`disabled`), except `aria-*` and the
   enumerated attributes `draggable` / `spellcheck` / `contenteditable`, which
   render explicit `"true"` / `"false"` values as the HTML spec requires.
@@ -97,6 +109,8 @@ Pass a component **function** so `Suspense` boundaries can register with the ren
 
 ```javascript
 import { renderToStream, Suspense } from 'lume-ssr';
+
+import { Readable } from 'node:stream';
 
 app.get('/', (req, res) => {
   const stream = renderToStream(() => <Page />);

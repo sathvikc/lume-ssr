@@ -1,5 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { runInNewContext } from 'node:vm';
 import { h, Fragment, SafeString, renderToString, renderChildren } from '../src/index.js';
 
 const html = (el) => String(el);
@@ -148,4 +149,70 @@ test('thenable children and roots preserve their respective text contracts', asy
     const child = { then(resolve) { resolve('<i>'); } };
     assert.equal(await renderToString(h('p', null, child)), '<p>&lt;i&gt;</p>');
     assert.equal(await renderToString(child), '<i>');
+});
+
+test('void elements and explicit raw markup keep their output without orphaned child rejections', async () => {
+    const ignored = () => [Promise.resolve([Promise.reject(new Error('ignored'))])];
+    const unread = new Promise(() => {});
+    assert.equal(String(h('img', { alt: 'demo' }, ignored(), unread)), '<img alt="demo" />');
+    assert.equal(String(h('div', { dangerouslySetInnerHTML: { __html: '<b>trusted</b>' } }, ignored(), unread)),
+        '<div><b>trusted</b></div>');
+    await new Promise(resolve => setTimeout(resolve, 0));
+});
+
+test('synchronous h errors keep the original error and observe unused eager children', async () => {
+    const ignored = () => Promise.resolve([Promise.reject(new Error('ignored'))]);
+    assert.throws(() => h('div!', null, ignored()), /Invalid tag name/);
+    const reason = new Error('component failed');
+    assert.throws(() => h(() => { throw reason; }, null, ignored()), error => error === reason);
+    const bad = { get then() { throw new Error('ignored getter'); } };
+    assert.throws(() => h('div!', null, bad, ignored()), /Invalid tag name/);
+    await new Promise(resolve => setTimeout(resolve, 0));
+});
+
+test('direct renderChildren observes later siblings when child conversion throws', async () => {
+    const reason = new Error('conversion failed');
+    const value = { toString() { throw reason; } };
+    assert.throws(() => renderChildren([value, Promise.reject(new Error('ignored'))]),
+        error => error === reason);
+    await new Promise(resolve => setTimeout(resolve, 0));
+});
+
+
+test('discarding children does not start lazy thenables or access nested array getters', async () => {
+    let accessed = 0;
+    const lazy = { get then() { accessed++; return resolve => resolve('late'); } };
+    const nested = [];
+    Object.defineProperty(nested, 0, { get() { accessed++; return 'late'; } });
+    assert.equal(String(h('img', { alt: 'demo' }, lazy, nested)), '<img alt="demo" />');
+    assert.equal(String(h('p', { dangerouslySetInnerHTML: { __html: '<b>trusted</b>' } }, lazy, nested)), '<p><b>trusted</b></p>');
+    assert.throws(() => h('invalid!', null, lazy, nested), /Invalid tag name/);
+    const reason = new Error('conversion failed');
+    const bad = [{ toString() { throw reason; } }, lazy, nested];
+    assert.throws(() => renderChildren(bad), error => error === reason);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    assert.equal(accessed, 0);
+});
+
+test('discarded native promises include foreign realms and ordinary subclasses, not then overrides', async () => {
+    let accessed = 0;
+    class NativeSubclass extends Promise {
+        get then() { accessed++; throw new Error('overridden then'); }
+    }
+    const crossRealm = runInNewContext('Promise.reject(new Error("ignored cross-realm"))');
+    const subclass = NativeSubclass.reject(new Error('ignored subclass'));
+    const nested = [Promise.resolve([crossRealm, subclass])];
+    assert.equal(String(h('br', null, nested)), '<br />');
+    await new Promise(resolve => setTimeout(resolve, 0));
+    assert.equal(accessed, 0);
+});
+
+test('discarded cyclic arrays and repeated promises do not cause an endless observation loop', async () => {
+    const cycle = [];
+    cycle.push(cycle);
+    let resolve;
+    const promise = new Promise(done => { resolve = done; });
+    resolve([promise, Promise.reject(new Error('ignored'))]);
+    assert.equal(String(h('br', null, cycle, promise, promise)), '<br />');
+    await new Promise(done => setTimeout(done, 0));
 });

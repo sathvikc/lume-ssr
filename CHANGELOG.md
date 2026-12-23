@@ -11,7 +11,7 @@
   forbidden Fetch methods without an internal server error.
 - No renderer behavior, public API or dependency changes. The example is a
   local synthetic demo, not a production inventory system. See
-  [review and readiness evidence](docs/design/EVOLUTION.md#independent-review-and-alpha5-handoff).
+  [review and readiness evidence](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md#independent-review-and-alpha5-handoff).
 
 ## 0.1.0-alpha.4 · 2026-12-23 · unpublished
 
@@ -23,7 +23,7 @@
 - Document Deno's legacy request-abort behavior and measured disconnect-only
   option; do not claim verification on managed edge hosts.
   See [runtime portability](docs/portability.md) and the
-  [independent review](docs/design/EVOLUTION.md#independent-review-and-alpha4-handoff).
+  [independent review](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md#independent-review-and-alpha4-handoff).
 
 ## 0.1.0-alpha.3 · 2026-12-23 · unpublished
 
@@ -50,7 +50,7 @@
   work as appropriate; this is a clarification of prior behavior.
 - Reserved marker collisions and reusing a rendered boundary remain
   unsupported. See [stream policy](docs/api-reference.md#stream-policy)
-  and [independent review](docs/design/EVOLUTION.md#independent-review-and-alpha3-handoff).
+  and [independent review](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md#independent-review-and-alpha3-handoff).
 
 ## 0.1.0-alpha.2 · 2026-12-23 · unpublished
 
@@ -73,12 +73,12 @@
 - Eager work can continue after cancellation. Give cancellable operations
   their own signal. Progressive swaps still require inline scripts and a
   valid location for a div. See [stream lifecycle](docs/api-reference.md#stream-lifecycle)
-  and [decisions and checks](docs/design/EVOLUTION.md).
+  and [decisions and checks](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md).
 
 ## 0.1.0-alpha.1 · 2026-12-23 · unpublished
 
 First standalone prerelease checkpoint from main at f21c1e9. The historical
-npm release remains separate. See [verification and rationale](docs/design/EVOLUTION.md).
+npm release remains separate. See [verification and rationale](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md).
 
 - HTML-encode style object keys and coerced state IDs. Report a missing
   top-level JSON representation with a TypeError.
