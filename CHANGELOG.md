@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased · pending independent review
+## 0.1.0-alpha.7 · 2026-12-23 · unpublished
 
 - Scope classic JSX declarations to the named `h` factory; importing the
   plain renderer no longer introduces global JSX declarations. This fixes a
@@ -10,6 +10,10 @@
   `Element` explicitly from `lume-ssr`. See
   [JSX setup and migration](docs/api-reference.md#using-more-than-one-jsx-provider).
   No runtime, export, or dependency changes.
+- Verify strict TypeScript coexistence with pinned React 18/19, Preact
+  and Hono providers in separate packed consumers under NodeNext and
+  Bundler. See the
+  [independent review and alpha7 handoff](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md#independent-review-and-alpha7-handoff).
 
 ## 0.1.0-alpha.6 · 2026-12-23 · unpublished
 

@@ -1163,3 +1163,77 @@ browser behavior claim is made.
 Independent review should rerun the actual packed compatibility checker
 and base package fixtures before any unused pre-1.0 prerelease increment.
 No tag, publication or version bump at this checkpoint.
+
+## Independent review and alpha7 handoff
+
+The independent reviewer accepted exact checkpoint
+`d71ed26405130042956b783b0bc2f704c162a85b` from a fresh packed consumer.
+The added optional offline checker passed all 16 provider, module-resolution
+and automatic-transform configurations, 48 strict compilations covering
+provider-only controls, plain Lume imports and mixed JSX. On the exact
+unmodified alpha.6 commit `e2753ac238974862d2da53fbb6780ea674efb4db`, the
+same regression checker failed after the successful provider-only control:
+TS2578 for the ambient-negative assertion, TS2300 for duplicate JSX.Element
+and TS2411 for conflicting intrinsic attributes. The reviewer also
+confirmed classic React18 and classic Lume coexist in one project and
+named factory aliases and fragments work. No material issue identified.
+
+The standard actual clean-package checks passed all six typed exports,
+ESM, strict TypeScript 5.9.3 production/development/classic TSX with both
+NodeNext and Bundler. The reviewed tarball contained the intended 30 files,
+37,490 bytes compressed, with no internal decision log, developer tooling,
+runtime dependency or peer dependency addition. Node 24.24.0 strict
+core tests passed 149/149. Actual packed Bun and Deno ESM/TSX and HTTP
+checks passed.
+
+The registry was rechecked before this bump: `npm view lume-ssr versions
+dist-tags --json` returned only 0.0.0 and 1.0.0, with latest at 1.0.0.
+Advance the unused **0.1.0-alpha.7** prerelease metadata and changelog,
+not the historical published latest. This is a reviewed, material
+type-adoption improvement; package source, type declarations and fixtures
+are identical to the accepted checkpoint. No runtime or export behavior
+change, public API growth, new runtime dependency, tag or publication.
+
+### Remaining final-gate limits
+
+The mixed JSX tests establish type coexistence in the measured isolated
+projects, not that it is safe to exchange component/virtual-node values
+across renderers or use unsupported unnamed classic factories. Legacy
+ambient JSX users should migrate to the scoped forms recorded above.
+The earlier unidentifiable Node22 test-count transient remains
+unexplained despite repeated full-output passes. Existing browser,
+streaming, native-runtime and product tests cover their documented
+cases; they do not certify managed edge hosts, production applications,
+performance on dedicated hardware, full assistive-technology support,
+or cancellation of caller-owned work. Unusual promise constructors and
+species hooks remain application-owned. The next quality gate should
+weigh the actual evidence and investigate only material reproducible
+new problems. No additional API or arbitrary version bump is implied.
+
+### Post-version verification
+
+The actual local 0.1.0-alpha.7 pack contained 30 files, 37,538 compressed
+bytes / 112,692 unpacked, and exactly the previous 35,558 runtime-source
+bytes. Package and both root lockfile version fields match. All six
+exports are present, with no new runtime/peer dependency, test tooling
+or internal decision history in the tarball.
+
+Reran the optional checker against the actual alpha.7 pack. All 12
+React18/React19/Preact combinations passed (36 strict compilations). The
+cloud scratch computer restarted before the Hono compiler ran. Reattached,
+repackaged the same unchanged alpha.7 tree and resumed only Hono using a
+temporary copy of the same checker with a provider selection filter;
+all four remaining combinations passed (12 more strict compilations).
+All 16 provider/NodeNext-or-Bundler/production-or-development JSX
+configurations therefore passed across the two runs; the committed fixture
+itself is unchanged from the independently reviewed version.
+
+Reran the standard actual alpha.7 packed ESM, six typed exports, strict
+automatic production/development and classic TSX checks in NodeNext and
+Bundler (TypeScript 5.9.3), bundled guide and example checks, and Node
+22/24 packed stream consumers. Strict core suites passed 149/149 on
+Node 22.24.0 and 24.24.0. Actual packed native Bun 1.5.0 and Deno 2.9.10
+ESM, native TSX and HTTP checks passed, including the expected documented
+Deno disconnect warning. The runtime, examples and browser fixtures
+remain exactly as previously reviewed; no additional browser run or
+runtime behavior claim was needed for this metadata-only advance.
