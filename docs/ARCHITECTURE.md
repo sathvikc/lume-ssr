@@ -14,7 +14,7 @@ Render standard JSX to HTML on the server or at build time with zero client runt
                                                      ▼
         ┌─────────────────────────────────────────────────────────┐
         │ src/core/jsx.js  h(type, props, ...children)            │
-        │   • lazy flatten (only when an array child exists)      │
+        │   • flatten inputs for components and plugins only      │
         │   • element plugins hook (registeredPlugins.length ⇒ 0-cost when unused)
         │   • tag-name validation  • dangerouslySetInnerHTML      │
         │   • renderChildren: sync fast path, switches to         │
@@ -53,9 +53,9 @@ Render standard JSX to HTML on the server or at build time with zero client runt
   `on*` string values render escaped, functions are dropped.
 
 ### `src/core/jsx.js`
-- `h()` flattens children **lazily** (only if an array child exists — flattening also
-  hoists nested Promises to where `renderChildren` can await them), invokes function
-  components with filtered children, runs element plugins for string tags, validates the
+- `h()` flattens array children for components and plugins. Ordinary elements
+  traverse arrays directly. It invokes function components with filtered
+  children, runs element plugins for string tags, validates the
   tag name (throws on invalid), handles `dangerouslySetInnerHTML`, void tags, and builds
   `SafeString` (or `Promise<SafeString>` when children are async).
 - `renderChildren()` renders synchronously until it meets a Promise, then switches to

@@ -50,6 +50,15 @@ export function renderChildren(children) {
     return out;
 }
 
+// Only components and plugins require a flat list before rendering.
+// Ordinary elements can walk nested arrays directly in renderChildren.
+function flattenChildren(children) {
+    for (let i = 0; i < children.length; i++) {
+        if (Array.isArray(children[i])) return children.flat(Infinity);
+    }
+    return children;
+}
+
 /**
  * JSX pragma function - converts JSX to HTML strings
  *
@@ -59,20 +68,11 @@ export function renderChildren(children) {
  * @returns {SafeString|Promise<SafeString>} HTML string wrapped in SafeString
  */
 export function h(type, props, ...children) {
-    // Components and plugins receive flat children even before rendering.
-    let flattenedChildren = children;
-    for (let i = 0; i < flattenedChildren.length; i++) {
-        if (Array.isArray(flattenedChildren[i])) {
-            flattenedChildren = children.flat(Infinity);
-            break;
-        }
-    }
-
     // If type is a function (component), call it.
     // Components get the filtered-children contract (no null/boolean holes);
     // plain elements skip the filter - formatChild renders those as ''.
     if (typeof type === 'function') {
-        const filtered = flattenedChildren.filter(c =>
+        const filtered = flattenChildren(children).filter(c =>
             c !== null && c !== undefined && c !== false && c !== true
         );
         return type({ ...props, children: filtered });
@@ -81,10 +81,10 @@ export function h(type, props, ...children) {
     if (typeof type === 'string') {
         // Element plugins may replace tag, props or children
         if (registeredPlugins.length) {
-            const result = applyElementPlugins(type, props, flattenedChildren);
+            const result = applyElementPlugins(type, props, flattenChildren(children));
             type = result.tag;
             props = result.props;
-            flattenedChildren = result.children;
+            children = result.children;
         }
 
         if (typeof type !== 'string' || !VALID_TAG_NAME.test(type)) {
@@ -108,7 +108,7 @@ export function h(type, props, ...children) {
             return new SafeString(`<${type}${attrs}>${innerHTML}</${type}>`);
         }
 
-        const content = renderChildren(flattenedChildren);
+        const content = renderChildren(children);
         if (content instanceof Promise) {
             return content.then(c => new SafeString(`<${type}${attrs}>${c}</${type}>`));
         }

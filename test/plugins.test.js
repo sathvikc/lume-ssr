@@ -126,3 +126,17 @@ test('plugin replacements must supply string tag names before validation', () =>
         element: () => ({ tag: new String('i') })
     }, () => h('b')), /Invalid tag name/);
 });
+
+test('plugins and components still see flat input before recursive child rendering', () => {
+    const observed = [];
+    const Wrapper = ({ children }) => {
+        observed.push(children);
+        return h('p', null, [children]);
+    };
+    const result = withPlugin({
+        name: 'observe-list',
+        element(tag, props, children) { observed.push(children); }
+    }, () => h(Wrapper, null, [['a'], [false, ['b']]]));
+    assert.deepEqual(observed, [['a', 'b'], ['a', 'b']]);
+    assert.equal(String(result), '<p>ab</p>');
+});
