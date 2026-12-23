@@ -44,6 +44,17 @@ test('jsxDEV matches jsx output', () => {
     );
 });
 
+test('automatic JSX renders large lists without spreading them into function arguments', async () => {
+    const children = Array(150000).fill('x');
+    children[children.length - 1] = '<end>';
+    const expected = 'x'.repeat(children.length - 1) + '&lt;end&gt;';
+    assert.equal(html(jsx('p', { children })), '<p>' + expected + '</p>');
+    assert.equal(html(jsxDEV(Fragment, { children })), expected);
+    const failure = new Error('last item');
+    children[children.length - 1] = Promise.reject(failure);
+    await assert.rejects(jsxs('p', { children }), error => error === failure);
+});
+
 test('automatic JSX fallback after a spread keeps child semantics and omits key', async () => {
     const { createElement } = runtime;
     const props = Object.freeze({ title: 'a"&', children: '<from props>', key: 'row' });

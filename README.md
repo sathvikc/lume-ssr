@@ -111,7 +111,9 @@ callbacks and the `head`, `body`, `scripts` slots of `renderDocument`.
 The same rules apply after awaiting. Never send untrusted text directly to
 these positions, `raw` or `dangerouslySetInnerHTML`. Specify props yourself.
 HTML escaping cannot validate URLs, CSS, handlers, script contents or whole
-objects of user-selected attributes. Script and style bodies do not decode
+objects of user-selected attributes. Treat an iframe's `srcdoc` as trusted
+HTML. Browsers parse the decoded attribute as a separate document.
+Script and style bodies do not decode
 HTML character references; prefer external assets, or explicit `raw()` for
 audited static code only. Use `serializeState` for JSON data.
 

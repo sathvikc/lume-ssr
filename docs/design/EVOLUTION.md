@@ -1506,3 +1506,24 @@ speed ranking follows from this comparison.
 The candidate still carries alpha.8 metadata for review. Verify any next
 pre-1.0 prerelease against the registry after review. Leave tags and
 publication to the maintainer.
+
+### Independent review findings
+
+The independent reviewer challenged checkpoint
+`d3c4d7e0c0c89faa6034132ba06ee6fde092afb1` with a separate packed install.
+
+- **Large mapped lists.** The existing automatic runtime spread each array
+  into one argument per child. The reviewer reproduced a RangeError at
+  130,000 children and a rejected last child left unobserved after the
+  throw. The compiler fallback took the ordinary array path and succeeded.
+  I reproduced the failure on Node 18/20/22/24 and Deno 2.9.10 with
+  150,000 text entries as a tag, component and fragment. Bun 1.5.0
+  handled this size before the change. Pass the array as one ordinary
+  child and let `h` handle it. All three shapes now render the exact
+  escaped result on all six engines. The new runtime test failed against
+  d3c4d7e and checks both output and the late item's rejection. This
+  removes a function argument limit. Memory still scales with the data.
+- **Attribute context.** Mention [iframe srcdoc](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-srcdoc)
+  directly in the README and API trust guidance. Quoting the outer
+  attribute leaves the browser free to parse its decoded value as HTML.
+  The application owns that document. No serializer or policy change.

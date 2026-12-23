@@ -118,6 +118,10 @@ Security behavior:
   (whitespace, quotes, `=`, `>`, `/`) are dropped. Alpine/Vue-style names
   (`@click`, `:class`, `x-on:click.prevent`) are allowed.
 - Invalid tag names throw.
+- Choose attributes yourself and validate interpreted values such as URLs,
+  CSS and event code. An iframe's [`srcdoc`](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-srcdoc)
+  is a separate HTML document. The browser decodes the outer attribute
+  before parsing that document, so only supply trusted HTML there.
 
 Attribute handling:
 - `className` → `class`, `htmlFor` → `for`.

@@ -12,9 +12,8 @@ export function jsx(type, props, key) {
     if (children === undefined) {
         return h(type, rest);
     }
-    if (Array.isArray(children)) {
-        return h(type, rest, ...children);
-    }
+    // h already handles child arrays. Spreading a mapped list here can
+    // exceed the engine's argument limit before any child is observed.
     return h(type, rest, children);
 }
 
