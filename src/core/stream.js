@@ -1,3 +1,4 @@
+import { observeUnused } from './async.js';
 import { SafeString } from './utils.js';
 import { renderChildren } from './jsx.js';
 import { renderToString } from './render.js';
@@ -29,11 +30,13 @@ export function Suspense({ fallback = '', children = [], onError } = {}) {
 
     // Fully synchronous content needs no boundary
     if (!(content instanceof Promise)) {
+        observeUnused(fallback);
         return new SafeString(content);
     }
 
     // Outside a streaming render: behave like a plain async pass-through
     if (activeBoundaries === null) {
+        observeUnused(fallback);
         return content.then(
             c => new SafeString(c),
             err => {

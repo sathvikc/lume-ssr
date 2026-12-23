@@ -9,21 +9,22 @@ export class SafeString {
 }
 
 /** Anything that can appear as a JSX child. */
-export type Child =
+export type Child = ResolvedChild | PromiseLike<ResolvedChild>;
+type ResolvedChild =
     | string
     | number
     | boolean
     | null
     | undefined
     | SafeString
-    | Promise<Child>
     | Child[];
 
 /** The result of rendering a JSX element. */
-export type Element = SafeString | Promise<SafeString>;
+export type Element = ComponentResult;
+type RenderedElement = SafeString | Promise<SafeString>;
 
 /** What a component may return. */
-export type ComponentResult = Element | string | Promise<string | SafeString>;
+export type ComponentResult = Markup | Promise<Markup>;
 
 /** A component is a plain function from props to markup. */
 export type Component<P = {}> = (props: P & { children?: Child[] }) => ComponentResult;
@@ -62,13 +63,13 @@ export interface HTMLAttributes {
     [attr: string]: unknown;
 }
 
-export function h(
-    type: string | Component<any>,
+export function h<T extends string | Component<any>>(
+    type: T,
     props?: Record<string, unknown> | null,
     ...children: Child[]
-): Element;
+): T extends Component<any> ? ReturnType<T> : RenderedElement;
 
-export function Fragment(props?: { children?: Child | Child[] }): Element;
+export function Fragment(props?: { children?: Child | Child[] }): RenderedElement;
 
 /** Render a list of children; Promise when any child is async. */
 export function renderChildren(children: Child[]): string | Promise<string>;
@@ -134,7 +135,7 @@ export function Suspense(props: {
     fallback?: Child;
     children?: Child | Child[];
     onError?: (err: unknown) => Child;
-}): Element;
+}): RenderedElement;
 
 /** Enable render-time accessibility warnings (defaults to console.warn). */
 export function enableA11yWarnings(handler?: (message: string) => void): void;

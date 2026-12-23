@@ -149,3 +149,12 @@ test('invalid asynchronous fallbacks do not orphan rejected work', async () => {
     }, Promise.reject(new Error('bad content')))), /fallback must be synchronous/);
     await new Promise(resolve => setImmediate(resolve));
 });
+
+test('unused fallback rejections cannot escape sync streams or buffered rendering', async () => {
+    const ignored = () => [Promise.resolve([Promise.reject(new Error('unused'))])];
+    const chunks = await collect(renderToStream(() => h(Suspense, { fallback: ignored() }, 'ok')));
+    assert.deepEqual(chunks, ['ok']);
+    const buffered = h(Suspense, { fallback: ignored() }, Promise.resolve('ok'));
+    assert.equal(await renderToString(buffered), 'ok');
+    await new Promise(resolve => setImmediate(resolve));
+});

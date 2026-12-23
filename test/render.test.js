@@ -177,3 +177,15 @@ test('renderArray converts throws after asynchronous work to rejections', async 
     await assert.rejects(list, err => err === reason);
     assert.throws(() => renderArray([1], () => { throw reason; }), err => err === reason);
 });
+
+test('a sync root error leaves no rejected siblings and does not invoke later components', async () => {
+    const failure = new Error('render failed');
+    let called = false;
+    assert.throws(() => renderToString([
+        () => { throw failure; },
+        () => { called = true; },
+        [Promise.resolve([Promise.reject(new Error('later'))])]
+    ]), err => err === failure);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(called, false);
+});

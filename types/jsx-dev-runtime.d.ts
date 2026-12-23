@@ -1,13 +1,13 @@
-import type { Component, Element } from './index.js';
+import type { Component, SafeString } from './index.js';
 import { Fragment, JSX } from './jsx-runtime.js';
 
-export function jsxDEV(
-    type: string | Component<any>,
+export function jsxDEV<T extends string | Component<any>>(
+    type: T,
     props?: Record<string, unknown> | null,
     key?: string | number,
     isStaticChildren?: boolean,
     source?: unknown,
     self?: unknown
-): Element;
+): T extends Component<any> ? ReturnType<T> : SafeString | Promise<SafeString>;
 
 export { Fragment, JSX };

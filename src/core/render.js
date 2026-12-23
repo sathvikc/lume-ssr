@@ -1,5 +1,5 @@
 import { SafeString, escapeHtml } from './utils.js';
-import { isThenable, joinAsync } from './async.js';
+import { isThenable, joinAsync, observeUnused } from './async.js';
 
 /**
  * Render a component or already serialized HTML. Use h or Fragment for text.
@@ -18,7 +18,12 @@ export function renderToString(component, props = {}) {
         return Promise.resolve(component).then(renderToString);
     }
     if (Array.isArray(component)) {
-        return renderArray(component, renderToString);
+        try {
+            return renderArray(component, renderToString);
+        } catch (error) {
+            observeUnused(component);
+            throw error;
+        }
     }
     return String(component);
 }

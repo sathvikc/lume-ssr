@@ -1,14 +1,14 @@
-import type { Child, Component, Element, HTMLAttributes } from './index.js';
+import type { Component, HTMLAttributes, SafeString } from './index.js';
 
-export function jsx(
-    type: string | Component<any>,
+export function jsx<T extends string | Component<any>>(
+    type: T,
     props?: Record<string, unknown> | null,
     key?: string | number
-): Element;
+): T extends Component<any> ? ReturnType<T> : SafeString | Promise<SafeString>;
 
 export const jsxs: typeof jsx;
 
-export function Fragment(props?: { children?: Child | Child[] }): Element;
+export { Fragment } from './index.js';
 
 export namespace JSX {
     type Element = import('./index.js').Element;

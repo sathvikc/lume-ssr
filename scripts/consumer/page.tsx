@@ -1,6 +1,6 @@
 import {
     h, htmlResponse, renderArray, renderDocument, renderToString, serializeState,
-    type SafeString
+    type SafeString, type Child, type Component, type Element
 } from 'lume-ssr';
 
 const Item = async ({ label }: { label: string }) => <li>{label}</li>;
@@ -31,4 +31,18 @@ if (fragment !== '<ul>' + expected + '</ul>' || !(await page).includes(fragment)
 }
 if (await renderToString(h('i', null, Promise.resolve([Promise.resolve('<')]))) !== '<i>&lt;</i>') {
     throw new Error('Invalid nested output');
+}
+
+const Label: Component<{ label: string }> = ({ label }) => <p>{label}</p>;
+const annotated: Element = <Label label="OK" />;
+const like: PromiseLike<string> = Promise.resolve('<ok>');
+const promised = <p>{like}</p>;
+async function childText(value: Child) {
+    return String(await value);
+}
+const plain: string = h(() => 'plain', null);
+if (await renderToString(annotated) !== '<p>OK</p>' ||
+    await renderToString(promised) !== '<p>&lt;ok&gt;</p>' ||
+    await childText(like) !== '<ok>' || plain !== 'plain') {
+    throw new Error('Invalid annotated component or promise-like child');
 }
