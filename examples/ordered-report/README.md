@@ -60,14 +60,17 @@ application supplies a synchronous factory returning an AsyncIterable and
 passes the provided internal AbortSignal to its database/client where
 supported. The synthetic cursor implements a cancellable timer and finally
 cleanup; a real cursor must release its resource on error, return and
-normal exhaustion. The consumer may use new Response(stream) or the
+normal exhaustion. If a factory cannot return an iterator (it throws during
+acquisition), its own acquisition logic must release any resources it took. The consumer may use new Response(stream) or the
 Node adapter shown here.
 
 A high water mark of zero means the source does not open the cursor until
 a row is requested. The opening document is produced on the first pull;
 each subsequent pull awaits at most one next() and emits one complete row
 or the tail. Reader cancellation calls return() once on the acquired
-iterator and aborts the application-owned internal signal. An external
+iterator and aborts the application-owned internal signal. If cancellation
+happens during the synchronous factory, its cleanup promise still waits for
+the acquired iterator to be returned; it does not pull a row. An external
 abort errors the reader immediately and initiates cleanup. A rejected
 return() propagates through explicit reader cancellation; failures during
 background abort/error cleanup must be handled by the app.
@@ -75,9 +78,12 @@ background abort/error cleanup must be handled by the app.
 This does not stop other work automatically. If a generator ignores its
 signal or has a never-settling next(), its queued return() may not complete.
 The reader can stop receiving chunks but cursor release is not guaranteed
-until the application cooperates. The example's cancel promise waits for
+until the application cooperates. The example's explicit cancel promise waits for
 cursor return; the external abort path does not delay reporting the reader
-error. Use appropriate timeouts, bounded cursor pages and driver cancellation
+error. The buffered comparison also checks for abort after acquisition and
+explicitly returns an unfinished cursor on failure (including a custom
+next() rejection). It preserves the primary error if cleanup rejects; its
+error response waits for cooperative cleanup. Use appropriate timeouts, bounded cursor pages and driver cancellation
 for real data sources. Never wrap an eager unbounded collection producer and
 assume the renderer made it pull-driven.
 

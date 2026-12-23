@@ -4,27 +4,27 @@
     "observations": [
       {
         "mode": "buffered",
-        "headersMs": 368.96885399999996,
-        "firstMs": 372.554805,
-        "completeMs": 373.522507,
+        "headersMs": 365.22960000000006,
+        "firstMs": 367.206297,
+        "completeMs": 368.516457,
         "shellOnlyFirst": false,
         "bytes": 840,
         "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562"
       },
       {
         "mode": "ordered",
-        "headersMs": 4.640189000000078,
-        "firstMs": 4.795243000000028,
-        "completeMs": 369.44161600000007,
+        "headersMs": 7.0479440000000295,
+        "firstMs": 7.201677000000018,
+        "completeMs": 378.42734599999994,
         "shellOnlyFirst": true,
         "bytes": 840,
         "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562"
       },
       {
         "mode": "jar",
-        "headersMs": 6.337312000000111,
-        "firstMs": 6.5027919999999995,
-        "completeMs": 368.75209600000017,
+        "headersMs": 6.650810000000092,
+        "firstMs": 6.774677000000111,
+        "completeMs": 372.3382680000002,
         "shellOnlyFirst": true,
         "bytes": 840,
         "sha256": "5a817d6f4bba352971965563078cc35635488f848880fc4704926a16aa14e562"
@@ -91,35 +91,35 @@
       "version": "158.0.8127.0",
       "modes": {
         "buffered": {
-          "shellObservedMs": 952.6970900000001,
+          "shellObservedMs": 950.6074209999997,
           "early": {
             "rows": 4,
             "producerYielded": 4,
             "completeMarker": true
           },
-          "completeMs": 1014.1624800000004,
+          "completeMs": 1047.9556749999997,
           "rows": 4,
           "validTable": true
         },
         "ordered": {
-          "shellObservedMs": 63.04071000000022,
+          "shellObservedMs": 83.11248000000023,
           "early": {
             "rows": 0,
             "producerYielded": 0,
             "completeMarker": false
           },
-          "completeMs": 944.5842490000005,
+          "completeMs": 960.9481570000003,
           "rows": 4,
           "validTable": true
         },
         "jar": {
-          "shellObservedMs": 44.26549700000032,
+          "shellObservedMs": 44.986846000000696,
           "early": {
             "rows": 0,
             "producerYielded": 0,
             "completeMarker": false
           },
-          "completeMs": 937.4732089999998,
+          "completeMs": 951.4911390000007,
           "rows": 4,
           "validTable": true
         }
@@ -139,35 +139,35 @@
       "version": "162.0.1",
       "modes": {
         "buffered": {
-          "shellObservedMs": 990.1120529999989,
+          "shellObservedMs": 1004.3241829999997,
           "early": {
             "rows": 4,
             "producerYielded": 4,
             "completeMarker": true
           },
-          "completeMs": 1057.266189,
+          "completeMs": 1127.279058,
           "rows": 4,
           "validTable": true
         },
         "ordered": {
-          "shellObservedMs": 63.71860800000104,
+          "shellObservedMs": 116.16444600000068,
           "early": {
             "rows": 0,
             "producerYielded": 0,
             "completeMarker": false
           },
-          "completeMs": 1025.4749570000004,
+          "completeMs": 1020.9826809999995,
           "rows": 4,
           "validTable": true
         },
         "jar": {
-          "shellObservedMs": 60.72042099999999,
+          "shellObservedMs": 81.55755500000123,
           "early": {
             "rows": 0,
             "producerYielded": 0,
             "completeMarker": false
           },
-          "completeMs": 963.2329460000001,
+          "completeMs": 1030.2977500000015,
           "rows": 4,
           "validTable": true
         }

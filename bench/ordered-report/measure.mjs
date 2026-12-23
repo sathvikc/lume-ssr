@@ -181,6 +181,101 @@ async function lifecycle() {
     await until(()=>lateReturns===1);
     assert.equal(lateNexts,0);
 
+    // Explicit reader.cancel() from inside the factory must wait for the cursor
+    // it has not returned yet, and report that cursor's return rejection.
+    let localReader, localCancel, localReturns=0, localNexts=0, localCancelled=false;
+    let allowReturn;
+    const returnGate=new Promise(resolve=>{allowReturn=resolve;});
+    localReader=orderedReport(()=>{
+        localCancel=localReader.cancel('cancel from factory').then(()=>{localCancelled=true;});
+        return {
+            [Symbol.asyncIterator](){return this;},
+            next(){++localNexts;return {done:true};},
+            async return(){++localReturns;await returnGate;return {done:true};}
+        };
+    }).getReader();
+    assert.equal(text((await localReader.read()).value),shell);
+    assert.equal((await localReader.read()).done,true);
+    await until(()=>localReturns===1);
+    await sleep(10);
+    assert.equal(localCancelled,false);
+    assert.equal(localNexts,0);
+    allowReturn();
+    await localCancel;
+    assert.equal(localReturns,1);
+
+    const acquiredCleanupError=new Error('acquired cursor return failed');
+    let failingReader, failingCancel, failingReturns=0;
+    failingReader=orderedReport(()=>{
+        failingCancel=assert.rejects(failingReader.cancel('cancel from iterator'),error=>error===acquiredCleanupError);
+        return {
+            [Symbol.asyncIterator](){return this;},
+            next(){throw Error('must not request a row');},
+            return(){++failingReturns;throw acquiredCleanupError;}
+        };
+    }).getReader();
+    await failingReader.read();
+    assert.equal((await failingReader.read()).done,true);
+    await failingCancel;
+    assert.equal(failingReturns,1);
+
+    // Before first pull or after only the shell, cancellation opens no cursor.
+    for (const afterShell of [false,true]) {
+        const unopened=createCursor({count:1});
+        const r=orderedReport(unopened.openRows).getReader();
+        if(afterShell)assert.equal(text((await r.read()).value),shell);
+        await r.cancel();
+        assert.equal(unopened.stats.opened,0);
+    }
+    const openFailure=new Error('factory failed synchronously');
+    const openErrorReader=orderedReport(()=>{throw openFailure;}).getReader();
+    assert.equal(text((await openErrorReader.read()).value),shell);
+    await assert.rejects(openErrorReader.read(),error=>error===openFailure);
+
+    // Buffered and ordered custom next() failures must return unfinished
+    // iterators exactly once. A secondary return() failure cannot mask the
+    // primary failure or escape as an unhandled rejection.
+    let primaryReturns=0, loggedCleanups=0;
+    const primary=new Error('custom next failed'), secondary=new Error('custom return failed');
+    const originalLog=console.error;
+    try {
+        console.error=(message,error)=>{
+            assert.equal(message,'Report cursor cleanup failed:');
+            assert.equal(error,secondary);
+            ++loggedCleanups;
+        };
+        for(const mode of ['buffered','ordered']){
+            const custom=()=>({
+                [Symbol.asyncIterator](){return this;},
+                next(){throw primary;},
+                return(){++primaryReturns;throw secondary;}
+            });
+            if(mode==='buffered')await assert.rejects(bufferedReport(custom),error=>error===primary);
+            else {
+                const r=orderedReport(custom).getReader();
+                assert.equal(text((await r.read()).value),shell);
+                await assert.rejects(r.read(),error=>error===primary);
+                await until(()=>loggedCleanups===2);
+            }
+        }
+        assert.equal(primaryReturns,2);
+        assert.equal(loggedCleanups,2);
+    } finally {console.error=originalLog;}
+
+    // The buffered factory can synchronously abort before yielding its cursor.
+    const bufferAbort=new AbortController();
+    let bufferNexts=0,bufferReturns=0;
+    await assert.rejects(bufferedReport(()=>{
+        bufferAbort.abort(primary);
+        return {
+            [Symbol.asyncIterator](){return this;},
+            next(){++bufferNexts;return {done:true};},
+            return(){++bufferReturns;return {done:true};}
+        };
+    },{signal:bufferAbort.signal}),error=>error===primary);
+    assert.equal(bufferNexts,0);
+    assert.equal(bufferReturns,1);
+
     let returnCalls = 0;
     const cleanupFailure = new Error('cleanup failed');
     const cleanup = orderedReport(() => ({
@@ -219,6 +314,10 @@ async function lifecycle() {
         jarCancelReturnedBeforePendingItem: true, jarFinallyAfterRelease: true,
         uncooperativeNativeCancelAwaitedCleanup: cleanupDone,
         cancelledAcquisition: { returns: lateReturns, nexts: lateNexts },
+        explicitCancelDuringAcquisition: { awaitedReturn: localCancelled, returns: localReturns, nexts: localNexts, rejectedReturnPropagated: failingReturns === 1 },
+        cancelWithoutCursorAndFactoryThrow: true,
+        customNextError: { returns: primaryReturns, loggedCleanups, primaryPreserved: true },
+        bufferedAbortedAcquisition: { returns: bufferReturns, nexts: bufferNexts },
         cleanupFailureReturnCalls:returnCalls, failureStages:['buffered before output','ordered after row','jar after row'],
         emptyAll:true };
 }

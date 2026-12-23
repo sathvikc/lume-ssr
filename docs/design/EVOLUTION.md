@@ -1744,7 +1744,12 @@ jsx-async-runtime 4.0.1 async-iterable entry.
   delay, and empty/error reports. The direct JAR cancellation returned
   before the gated next() settled; its finally ran after the gate opened.
   HTTP comparisons explicitly gave every producer the app's disconnect
-  signal. Do not conflate output cancellation and DB/client cancellation.
+  signal. Independent review corrected the acquisition handshake so explicit
+  cancellation inside the synchronous factory waits for the acquired
+  iterator's return, and corrected buffered custom-next failure/abort
+  cleanup while preserving the primary error. Exactly-once return, zero next
+  after acquisition abort and secondary cleanup rejection were verified.
+  Do not conflate output cancellation and DB/client cancellation.
 - A fixed valid table shell and complete rows permit early native parsing,
   with no scripts, client runtime, markers or template-move machinery. The
   completion footer is emitted only after normal exhaustion. The buffered
@@ -1755,13 +1760,14 @@ jsx-async-runtime 4.0.1 async-iterable entry.
 - Identical data and HTML: all four modes generated exact byte-identical
   5,037,842-byte documents for 50,000 rows, in three rotated subprocess
   samples each (SHA256 d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e).
-  Sampled heap: buffered array about 85–92 MB, buffered concat 86–94 MB,
+  Sampled heap: buffered array about 91–109 MB, buffered concat 95–108 MB,
   ordered and JAR about 13–14 MB with an immediate consuming hash sink.
   These are observed heap samples, not strict peaks or guarantees; neither
   streaming mode universally wins. Three 75 ms rows gave buffered first
-  output about 226–228 ms, ordered/JAR shell under about one ms and first
-  row near 76 ms. Actual three-row loopback HTTP first chunk was about
-  373 ms buffered and five/six ms streamed with a 120 ms delay per row.
+  output about 225–230 ms, ordered shell about 0.2–1.1 ms and JAR about
+  0.3–8.3 ms; first row near 75–80 ms. Actual three-row loopback HTTP
+  first chunk was about 367 ms buffered and 7 ms streamed with a 120 ms
+  delay per row.
   Browser tests with JavaScript disabled observed the valid table header
   while zero rows had been produced for both streaming modes, versus all
   four rows/marker already present when buffered. These are local source,
@@ -1779,9 +1785,9 @@ jsx-async-runtime 4.0.1 async-iterable entry.
 
 Registry versions were only 0.0.0 and historical 1.0.0, latest 1.0.0;
 0.1.0-alpha.11 was unused. No stable release, tag or publication.
-Actual npm 11.21.3 pack, Node 24.24.0: 44 files, 54,234 compressed /
-163,652 unpacked bytes, SHA256
-5e22583c47739b03a6b2a69ffb0c192e4233fa334bbf741862e0d90e183265af.
+Actual npm 11.21.3 pack, Node 24.24.0: 44 files, 54,820 compressed /
+165,502 unpacked bytes, SHA256
+1850dfe7a4ad84ba0cd0b206a0b242da440473bb564844cb3c608540c836362e.
 The added bytes are guides and local example source. Runtime source,
 all declarations, six exports and zero runtime/peer dependencies match
 the independently reviewed alpha.10.
@@ -1793,24 +1799,27 @@ the independently reviewed alpha.10.
   order and showed the completion marker only on successful report
   generation. Actual browser tab closes and HTTP disconnects released
   the cancellable delayed producer before it yielded a row.
-- Direct Web Streams, Response, concurrent independent reports and
-  cancellation passed on Node 18.20.8, 20.20.2, 22.24.0, 24.24.0,
+- The corrected direct Web Streams, Response, concurrent independent
+  reports, cancellation and acquisition handshake passed on Node 18.20.8, 20.20.2, 22.24.0, 24.24.0,
   Bun 1.5.0 and Deno 2.9.10. Native Bun and Deno Fetch HTTP returned the
   complete report and observed cooperative cancellation on client body
   cancel (requested=1, yielded=0, released=1, aborted=1). Deno printed
   its known legacy request-signal and deliberate disconnect warning.
   This does not certify real DB cancellation or proxy delivery.
-- All four Node versions passed 158/158 strict core tests. The actual
+- The initial alpha.11 runtime (unchanged by the recipe correction) passed
+  158/158 strict core tests on all four Node versions. The original
   pack check verified no dependencies, six typed exports, NodeNext/Bundler
   classic/prod/dev TSX, four-node stream fixtures, prior examples, the
   installed ordered report's pull/cancel and byte-equivalent complete HTTP.
   The earlier portable core ESM, native TSX, Fetch/Streams and HTTP
-  fixtures passed on Bun and Deno; the new Node HTTP recipe also passed
-  on Node 18/20/22 separately.
+  fixtures passed on Bun and Deno; the initial Node HTTP recipe also passed
+  on Node 18/20/22 separately. The corrected package check and complete
+  Node HTTP/browser comparison were independently rerun on Node 24.
 
 **Next meaningful question:** direct component calls currently lose type
 information even though JSX call sites infer their props. A TypeScript
-5.9.3 strict NodeNext probe on the alpha.11 consumer compiled all five
+5.9.3 strict NodeNext and Bundler probes on the alpha.11 consumer independently
+compiled all five
 intentionally incorrect calls for a required-number-prop component:
 renderToString(Ticket), renderToString(Ticket, {id:'wrong'}),
 renderToStream(Ticket, {id:'wrong'}), htmlResponse(Ticket,

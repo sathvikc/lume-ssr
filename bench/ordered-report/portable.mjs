@@ -37,7 +37,43 @@ abort.abort(new Error('pre-abort'));
 const pre=createCursor({count:1});
 await assert.rejects(orderedReport(pre.openRows,{signal:abort.signal}).getReader().read(),/pre-abort/);
 assert.equal(pre.stats.opened,0);
-console.log('Portable Web Streams, Response, concurrent cursors and cancellation passed');
+
+// The acquisition/cancel handshake is required across Web Stream implementations.
+let cancelledReader, cancelPromise, cancelResolved=false, returnCalls=0, nextCalls=0;
+let permitReturn;
+const gate=new Promise(resolve=>{permitReturn=resolve;});
+cancelledReader=orderedReport(()=>{
+    cancelPromise=cancelledReader.cancel('cancel during acquisition').then(()=>{cancelResolved=true;});
+    return {
+        [Symbol.asyncIterator](){return this;},
+        next(){++nextCalls;return {done:true};},
+        async return(){++returnCalls;await gate;return {done:true};}
+    };
+}).getReader();
+await cancelledReader.read();
+assert.equal((await cancelledReader.read()).done,true);
+await until(()=>returnCalls===1);
+await sleep(10);
+assert.equal(cancelResolved,false);
+assert.equal(nextCalls,0);
+permitReturn();
+await cancelPromise;
+assert.equal(returnCalls,1);
+
+const bufferedAbort=new AbortController();
+const bufferedFailure=new Error('abort while acquiring buffered cursor');
+let bufferedReturns=0,bufferedNexts=0;
+await assert.rejects(bufferedReport(()=>{
+    bufferedAbort.abort(bufferedFailure);
+    return {
+        [Symbol.asyncIterator](){return this;},
+        next(){++bufferedNexts;return {done:true};},
+        return(){++bufferedReturns;return {done:true};}
+    };
+},{signal:bufferedAbort.signal}),error=>error===bufferedFailure);
+assert.equal(bufferedNexts,0);
+assert.equal(bufferedReturns,1);
+console.log('Portable Web Streams, Response, concurrent cursors, cancellation and acquisition cleanup passed');
 
 const engine=globalThis.Bun?'bun':globalThis.Deno?'deno':'node';
 if(engine!=='node'){

@@ -2,6 +2,10 @@
 
 ## 0.1.0-alpha.11 · 2026-12-23 · unpublished
 
+- Independently reviewed cursor cleanup: explicit cancellation during
+  synchronous acquisition waits for the acquired iterator return; buffered
+  failure returns unfinished custom cursors without hiding the primary error.
+
 - Bundle a script-free ordered inventory report recipe using native Web
   Streams, complete escaped rows and an application-owned finite cursor.
 - Document backpressure, cooperative producer cancellation, and the

@@ -14,17 +14,43 @@ export function Row({ id, name, available }) {
         h('th', { scope: 'row' }, id), h('td', null, name), h('td', null, available));
 }
 
+function reportCleanup(error) {
+    // A secondary cleanup/logging failure must not replace the report error.
+    try { console.error('Report cursor cleanup failed:', error); } catch { /* preserve primary failure */ }
+}
+
 // Buffer when HTTP status depends on every row succeeding.
 export async function bufferedReport(openRows, { signal } = {}) {
     const rows = [];
     const work = signal ?? new AbortController().signal;
+    let cursor;
+    let exhausted = false;
     work.throwIfAborted();
-    for await (const row of openRows(work)) {
+    try {
+        cursor = openRows(work)[Symbol.asyncIterator]();
+        while (true) {
+            work.throwIfAborted();
+            const item = await cursor.next();
+            if (item.done) {
+                exhausted = true;
+                break;
+            }
+            work.throwIfAborted();
+            rows.push(Row(item.value));
+        }
         work.throwIfAborted();
-        rows.push(Row(row));
+        const html = await renderToString(rows);
+        work.throwIfAborted();
+        return shell + html + tail;
+    } catch (error) {
+        // Async iteration does not call return() when a custom next() fails.
+        // Close an acquired, unfinished cursor explicitly and preserve the
+        // original error even if cleanup fails.
+        if (!exhausted) {
+            try { await cursor?.return?.(); } catch (failure) { reportCleanup(failure); }
+        }
+        throw error;
     }
-    work.throwIfAborted();
-    return shell + await renderToString(rows) + tail;
 }
 
 // Application-owned cursor lifetime, not a new library API.
@@ -38,19 +64,20 @@ export function orderedReport(openRows, { signal } = {}) {
     let stopped = false;
     let cleanup;
 
-    function reportCleanup(error) {
-        console.error('Report cursor cleanup failed:', error);
-    }
-
     function stop(reason) {
         if (stopped) return cleanup;
         stopped = true;
         signal?.removeEventListener('abort', abort);
-        const cursor = iterator;
-        iterator = undefined;
         output = undefined;
+        // Defer cursor lookup until synchronous acquisition has completed. A
+        // factory can cancel the reader before returning its cursor; the
+        // original cancellation promise must still wait for that return().
+        cleanup = Promise.resolve().then(() => {
+            const cursor = iterator;
+            iterator = undefined;
+            return cursor?.return?.();
+        });
         work.abort(reason); // Producer must cooperate with this signal.
-        cleanup = Promise.resolve().then(() => cursor?.return?.());
         return cleanup;
     }
 
@@ -80,17 +107,15 @@ export function orderedReport(openRows, { signal } = {}) {
                     return;
                 }
                 if (!iterator) {
-                    const cursor = openRows(work.signal)[Symbol.asyncIterator]();
-                    // Acquisition may synchronously trigger caller cancellation.
-                    if (stopped) {
-                        try { await cursor.return?.(); } catch (error) { reportCleanup(error); }
-                        return;
-                    }
-                    iterator = cursor;
+                    iterator = openRows(work.signal)[Symbol.asyncIterator]();
+                    // stop() will release an iterator acquired during cancellation.
+                    if (stopped) return;
                 }
                 const item = await iterator.next();
                 if (stopped) return;
-                if (item.done) {
+                const done = item.done;
+                if (stopped) return;
+                if (done) {
                     // The producer has completed normally and owns its finally.
                     iterator = undefined;
                     stopped = true;
@@ -100,7 +125,9 @@ export function orderedReport(openRows, { signal } = {}) {
                     controller.close();
                     return;
                 }
-                const html = await renderToString(Row, item.value);
+                const row = item.value;
+                if (stopped) return;
+                const html = await renderToString(Row, row);
                 if (!stopped) controller.enqueue(encoder.encode(html));
             } catch (error) {
                 fail(error);

@@ -36,7 +36,7 @@ checks. JAR is installed only in this comparison consumer, not the library.
 ## Observed alpha.11 results · 2026-12-23
 
 The actual installed package was alpha.11, SHA256
-5e22583c47739b03a6b2a69ffb0c192e4233fa334bbf741862e0d90e183265af.
+1850dfe7a4ad84ba0cd0b206a0b242da440473bb564844cb3c608540c836362e.
 All report source came from that pack. Node 24.24.0, Linux x64, pinned JAR
 4.0.1. See [result.json](result.json) for the raw samples and assertions.
 The delayed comparison uses three rows with 75 ms each, in three rotated
@@ -47,10 +47,10 @@ rows and 5,037,842 bytes for 50,000 rows.
 
 | Mode | Rows produced before any read (finite 16) | First chunk, delayed (ms range) | First row (ms range) |
 |---|---:|---:|---:|
-| Lume buffered array | 16 | 226.7–228.1 | 226.7–228.1 |
-| Lume buffered incremental concat | 16 | 225.8–226.8 | 225.8–226.8 |
-| Lume pull-controlled ordered | 0 | 0.16–0.91 | 75.8–76.5 |
-| JAR direct async iterable | 16 | 0.23–0.78 | 74.9–76.4 |
+| Lume buffered array | 16 | 226.4–229.1 | 226.4–229.1 |
+| Lume buffered incremental concat | 16 | 225.5–229.5 | 225.5–229.5 |
+| Lume pull-controlled ordered | 0 | 0.21–1.05 | 75.8–76.7 |
+| JAR direct async iterable | 16 | 0.31–8.29 | 75.0–79.9 |
 
 After consuming only the ordered shell the cursor had still requested zero
 rows. After the following four reads, with 25 ms idle between them, its
@@ -66,10 +66,10 @@ and its [source repository](https://github.com/jeasx/jsx-async-runtime).
 
 | Mode | 50k chunks | Observed sampled heap bytes (range) | Process maxRSS KiB (range) |
 |---|---:|---:|---:|
-| Lume buffered array | 1 | 85,057,248–92,134,296 | 168,148–168,548 |
-| Lume buffered incremental concat | 1 | 85,853,568–94,494,656 | 162,668–171,088 |
-| Lume ordered | 50,002 | 13,287,056–13,510,312 | 57,376–57,628 |
-| JAR | 50,002 | 13,172,016–13,492,104 | 57,376–58,548 |
+| Lume buffered array | 1 | 91,186,840–108,518,528 | 167,672–171,880 |
+| Lume buffered incremental concat | 1 | 95,268,296–107,578,232 | 172,204–176,912 |
+| Lume ordered | 50,002 | 13,092,616–13,332,584 | 57,960–59,548 |
+| JAR | 50,002 | 13,144,768–13,584,776 | 57,128–58,320 |
 
 All large-run SHA256 values matched
 d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e.
@@ -93,13 +93,28 @@ gated non-cooperative item; its iterator finally ran after gate release.
 The ordered recipe closes the pending read but its cancel promise awaits
 return() cleanup, so an ignored signal also requires producer cooperation.
 
+Independent review reproduced a missing acquisition handshake in the first
+alpha.11 example: explicit reader.cancel from inside the synchronous factory
+resolved while the newly acquired iterator's return was still gated. The
+corrected recipe schedules cleanup after synchronous acquisition and waits
+for return, including a rejected return. The buffered for-await loop also
+did not return a custom iterator when next threw, and could request one row
+if the factory itself aborted. The corrected buffered path checks abort
+before requesting rows and explicitly closes unfinished acquired cursors on
+failure, preserving the primary error while logging secondary cleanup
+failure. The rerun assertions confirm exactly one return per failed/cancelled
+cursor, no next after an aborted acquisition, and cancellation before or
+after the shell (but before a row) opens no cursor. A failed factory must
+release resources that it did not hand to the app. Non-cooperative pending
+next/return can still delay cleanup; these fixes do not prove driver release.
+
 ### Actual HTTP and browser parsing
 
 [http-browser.json](http-browser.json) contains the raw loopback results.
 With three rows delayed 120 ms each, the first HTTP chunk arrived at
-372.6 ms for buffered, 4.8 ms for ordered and 6.5 ms for JAR in the recorded
+367.2 ms for buffered, 7.2 ms for ordered and 6.8 ms for JAR in the recorded
 run. Both streaming modes first delivered just the shell; all documents
-were identical and finished at approximately 369–374 ms. These are local
+were identical and finished at approximately 369–378 ms. These are local
 observations, not production TTFB predictions.
 
 Preflight returned 503 without a cursor. Buffered row failure returned
@@ -114,19 +129,19 @@ Real Chromium 158.0.8127.0 and Firefox 162.0.1, JavaScript disabled:
 both formed a valid table with exact row order, headers, escaped malicious-looking
 fixture text, no script and a completion marker. For four rows delayed
 220 ms, both browsers' DOM had thead before any row was produced by either
-streaming mode (about 44–64 ms from navigation). The buffered case had
+streaming mode (about 45–116 ms from navigation). The buffered case had
 all four rows and the completion marker when thead was observed
-(about 953–990 ms). This is observed DOM availability, not first paint.
+(about 951–1,004 ms). This is observed DOM availability, not first paint.
 Closing each browser's ordered tab disconnected the HTTP response and
 released the pending cursor before any row yielded.
 
-Direct Web Streams/Response, concurrent isolated cursors and cooperative
-cancellation passed in Node 18.20.8, 20.20.2, 22.24.0, 24.24.0, Bun 1.5.0
+Corrected direct Web Streams/Response, concurrent isolated cursors, cooperative
+cancellation and explicit acquisition cleanup regression passed in Node 18.20.8, 20.20.2, 22.24.0, 24.24.0, Bun 1.5.0
 and Deno 2.9.10. Native Bun and Deno Fetch HTTP also delivered the report
 and observed client cancellation with requested=1, yielded=0, released=1,
 aborted=1; Deno emitted its existing legacy signal/cancellation warning.
-The Node HTTP adapter was also exercised on all four supported Node
-versions. WebKit, proxies, compression buffering, real authentication,
+The corrected Node HTTP adapter was independently rerun on Node 24; the
+initial alpha.11 adapter was also exercised on all four supported Node versions. WebKit, proxies, compression buffering, real authentication,
 database cancellation semantics and managed edge deployment were not tested.
 
 ### Decision
