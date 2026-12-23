@@ -497,3 +497,73 @@ recovery and per-request isolation. Test real supported paths only. Consider
 broader progressive HTML contexts later if a concrete consumer needs them
 beyond the verified mixed/subtree recipe. No VDOM, router, build tool or
 lume-js dependency.
+
+## Independent review and alpha3 handoff
+
+An independent, read-only reviewer checked the exact progressive policy
+checkpoint `2cc0b519a50f7fd86f71cd39f1691e25116598f1`. They independently
+ran all 136 tests on Node 18/20/22/24, a clean package consumer, and the 16
+live HTTP scenarios in both Chromium and Firefox. Two additional contract
+gaps were reproduced rather than new regressions in the checkpoint:
+
+- **Buffered recovery is eager application work.** An unregistered
+  Suspense `onError` can run before a read or after reader cancellation
+  or abort, including a nested `renderToString` inside progressive output.
+  The previous alpha.2 nested buffered path reproduced the same behavior.
+  Only *registered progressive* recoveries are gated by output demand and
+  abandoned on termination. Keep this distinction instead of creating
+  global cancellation state or attempting to cancel caller-owned promises.
+  The docs now tell callers to pass and check their own application signal.
+  Six tests pin unread, cancelled and aborted streams for both root buffered
+  and nested buffered recovery. In every case the ordinary promise recovery
+  runs once, but the renderer writes nothing before demand or after stop.
+- **Inert templates are not live destinations.** An authored
+  `<template>` with a progressive Suspense keeps its fallback inside the
+  inert fragment in both browsers. A buffered render resolves the intended
+  template contents instead, preserving inertness and emitting no
+  renderer-generated swaps. The new live HTTP comparison pins both
+  outcomes. The supported contract is the ordinary live DOM in valid flow
+  contexts; buffer inert template contents just as with restricted table,
+  select and SVG positions. No parser or global marker machinery was added.
+
+The feedback required documentation and test precision, not a change to
+the rendering semantics verified by the reviewer. The version is advanced
+to **0.1.0-alpha.3** in package and lock metadata; CHANGELOG records the
+policy API, constraints and clarified recovery behavior. The public registry
+was checked before the bump: only 0.0.0 and 1.0.0 were listed, with latest
+1.0.0. This prerelease is not published or tagged.
+
+### Verification after review feedback
+
+- Final test suite: **142/142** on each Node 18.20.8, 20.20.2, 22.24.0
+  and 24.24.0 with strict unhandled rejections; the retention probe and
+  slow-reader probe passed on all four (zero writes before first read;
+  one 15,796-byte shell write; nine writes totaling 540,620 bytes after
+  eight more reads).
+- Strict declarations, clean offline install of the alpha.3 tarball,
+  all six exports, standalone ESM, production/development TSX and stream
+  consumers on all four Node versions passed with TypeScript 5.9.3.
+- **18 live HTTP fixture scenarios each** passed in Chromium 158.0.8127.0
+  and Firefox 153.0, including the two inert-template cases. Correct nonce
+  swaps, wrong nonce fallback, restricted-context buffering and mixed
+  composition remain verified.
+- Legacy async examples, all seven example builds via `node --import tsx`
+  and standalone ESM passed. Production benchmark retained the equivalent
+  17,757-byte output contract; one run measured Lume at 5,871 pages/s, not
+  a statistically supported performance claim.
+
+### Next milestone: non-Node portability
+
+Start on the latest evolution branch. Reuse the alpha.3 tarball and
+`scripts/consumer/stream.mjs` to verify at least one genuinely non-Node
+runtime (Bun or Deno), including root rendering, progressive and buffered
+consumption, Response headers, abort/cancel reasons, concurrent request
+isolation, recovery and slow-reader demand. Reuse exact equivalent inputs,
+not framework-specific mocks; record versions, environments, actual
+limitations and any compatibility tradeoffs. Expand claims only after
+measured platform evidence. Fix discrepancies with Web-standard primitives
+and narrowly scoped tests, keep zero runtime dependencies and no lume-js
+requirement. Review independently before another 0.x prerelease. Browser
+support for direct restricted or inert positions remains intentionally
+limited to the documented buffered alternative; don't implement a second
+renderer if there is no concrete consumer gap.

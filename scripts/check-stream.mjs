@@ -179,6 +179,43 @@ async function contexts(mode) {
 
 // Reserved marker-like elements must not be mistaken for renderer-owned
 // destinations or chunks. These fixtures are deliberate collision probes.
+// A template authored by the application is inert: it is not a live swap
+// destination. Buffer a component that must produce resolved template HTML.
+async function inertTemplate(progressive) {
+    const late = deferred();
+    const name = '<Seasonal> & tea';
+    const mode = progressive ? 'inert-progressive' : 'inert-buffered';
+    await visit(mode, () => h('main', null,
+        h('template', { id: 'authored' },
+            h(Suspense, { fallback: 'waiting' }, h('span', null, late.promise)))
+    ), async (page, chunks) => {
+        const template = page.locator('#authored');
+        if (progressive) {
+            await template.waitFor({ state: 'attached' });
+            assert.equal(await template.evaluate(el => el.content.textContent), 'waiting');
+            assert.equal(chunks.length, 1);
+        } else {
+            assert.equal(chunks.length, 0);
+        }
+        late.resolve(name);
+        await page.waitForLoadState('load');
+        assert.equal(await page.locator('main').textContent(), '');
+        assert.equal(await page.locator('template').count(), 1);
+        if (progressive) {
+            // Characterize an unsupported position, not a successful swap.
+            assert.equal(await template.evaluate(el => el.content.textContent), 'waiting');
+            assert.equal(await template.evaluate(el => el.content.querySelectorAll('[data-lume-boundary]').length), 1);
+            assert.equal(chunks.length, 2);
+        } else {
+            assert.equal(await template.evaluate(el => el.content.querySelector('span').textContent), name);
+            assert.equal(await template.evaluate(el => el.content.querySelectorAll('[data-lume-boundary],script').length), 0);
+            assert.equal(chunks.length, 1);
+            assert.doesNotMatch(chunks[0], /data-lume-|<script/);
+        }
+    }, { progressive });
+    console.log(browser.version(), mode, 'passed');
+}
+
 async function composition() {
     const task = deferred();
     await visit('composition', () => h('main', null,
@@ -285,6 +322,8 @@ async function noncePolicy(mode, allowed, supplied) {
 try {
     await composition();
     await ambiguous();
+    await inertTemplate(true);
+    await inertTemplate(false);
     await mixed();
     await nonceAttribute();
     await Promise.all([

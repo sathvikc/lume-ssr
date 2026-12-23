@@ -51,7 +51,8 @@ These are red lines for maintainers, contributors, and AI agents alike:
   escapes it in every generated script attribute. The server controls CSP
   headers and validates any policy inputs. Never keep a request nonce in
   global plugin state. Use `progressive: false` under script-src 'none', when
-  JavaScript must be optional, or when a temporary div is invalid.
+  JavaScript must be optional, or when a temporary div is invalid or outside
+  the ordinary live DOM (such as authored inert template contents).
 - Reserved stream markers and the swap function are an internal protocol,
   not a security boundary. Do not create matching reserved attributes in
   application markup, mutate boundary markers, reuse an emitted boundary,

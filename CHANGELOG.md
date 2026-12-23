@@ -1,9 +1,37 @@
 # Changelog
 
+## 0.1.0-alpha.3 · 2026-12-23 · unpublished
+
+- Add `progressive: false` to `renderToStream` and `htmlResponse`
+  for fully resolved HTML without generated swap scripts.
+- Add a per-response `nonce` for generated scripts in progressive rendering.
+  The server still generates CSP nonces and sets its own policy headers.
+- Scope swaps to their preceding chunk and a unique live div marker. Reject
+  duplicate emitted boundaries instead of silently reusing their markers.
+- Verify a mixed progressive shell plus buffered restricted subtree, correct
+  and wrong nonces in concurrent requests, and script-free inventory under
+  disabled JavaScript and strict CSP in Chromium and Firefox.
+
+### Compatibility
+
+- Out-of-order progressive swaps apply to ordinary live DOM locations
+  where the temporary div is valid. Buffer direct table, row, select, SVG
+  and inert authored template contents. A CSP nonce does not override
+  disabled scripts or make these contexts valid.
+- Output demand and cancellation control registered progressive recoveries.
+  An unregistered buffered `onError`, including a nested buffered subtree,
+  follows the eager application promise. It can run before a read or after
+  cancelling or aborting the body. Pass a signal to cancellable application
+  work as appropriate; this is a clarification of prior behavior.
+- Reserved marker collisions and reusing a rendered boundary remain
+  unsupported. See [stream policy](docs/api-reference.md#stream-policy)
+  and [independent review](docs/design/EVOLUTION.md#independent-review-and-alpha3-handoff).
+
 ## 0.1.0-alpha.2 · 2026-12-23 · unpublished
 
 - Encode one chunk per pull. Cancel a reader or unlocked Response body to
-  abandon pending output and suppress later boundary recovery and logging.
+  abandon pending output and suppress later registered progressive boundary
+  recovery and logging.
   Add optional `renderToStream(Page, props, { signal })` and
   `htmlResponse(Page, { props, signal })`. Abort errors reads with its reason.
 - Isolate nested buffered functions, streams and reentrant reads. Release
@@ -13,7 +41,8 @@
 
 ### Compatibility
 
-- Drain or cancel each body. Recovery and logging now wait for reader demand.
+- Drain or cancel each body. Registered progressive recovery and logging
+  now wait for reader demand.
   Previously a nested template could arrive before its marker. Consumers
   must allow the parent to finish independently of that child chunk.
 - Eager work can continue after cancellation. Give cancellable operations

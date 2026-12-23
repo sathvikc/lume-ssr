@@ -615,3 +615,49 @@ test('a duplicate emitted by a later replacement rejects before writing that chu
     child.reject('unused');
     assert.equal(events.writes, 1);
 }));
+
+for (const nested of [false, true]) {
+    for (const state of ['unread', 'cancelled', 'aborted']) {
+        test(`${nested ? 'nested' : 'root'} buffered recovery stays eager when the body is ${state}`, () =>
+            observeStream(async events => {
+                const task = deferred(), controller = new AbortController();
+                let calls = 0;
+                const recover = () => h(Suspense, {
+                    fallback: 'inner fallback',
+                    onError() {
+                        calls++;
+                        return h('b', null, '<retry>');
+                    }
+                }, task.promise);
+                const page = nested
+                    ? () => h(Suspense, { fallback: 'outer fallback' },
+                        Promise.resolve(renderToString(recover)).then(raw))
+                    : recover;
+                const reader = renderToStream(page, {}, {
+                    progressive: nested, signal: controller.signal
+                }).getReader();
+
+                if (state === 'cancelled') await reader.cancel('disconnect');
+                if (state === 'aborted') {
+                    const closed = assert.rejects(reader.closed, reason => reason === 'disconnect');
+                    controller.abort('disconnect');
+                    await closed;
+                }
+                task.reject('offline');
+                await turn();
+                assert.equal(calls, 1);
+                // Buffered application recovery can run even when the stream
+                // hasn't been read or is gone, but cannot write after stop.
+                assert.equal(events.writes, 0);
+                if (state === 'unread') {
+                    if (nested) assert.match(await readText(reader), /outer fallback/);
+                    assert.match(await readText(reader), /<b>&lt;retry&gt;<\/b>/);
+                    assert.ok((await reader.read()).done);
+                } else if (state === 'cancelled') {
+                    assert.ok((await reader.read()).done);
+                } else {
+                    await assert.rejects(reader.read(), reason => reason === 'disconnect');
+                }
+            }));
+    }
+}

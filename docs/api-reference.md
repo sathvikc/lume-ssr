@@ -118,15 +118,17 @@ script).
 
 - Inside `renderToString` (or with fully sync children) it is transparent —
   content renders in place.
-- Without `onError`, a failed boundary keeps its fallback and the error is
-  logged.
+- Without `onError`, a failed registered progressive boundary keeps its
+  fallback and the error is logged when read. A buffered or otherwise
+  unregistered boundary instead propagates rejection.
 - The fallback must be synchronous. An `onError` result is rendered like a child.
   Return an element for markup. Strings are escaped.
 - Boundaries register only during synchronous root evaluation. After an
   `await`, they resolve in place. The shell waits for all work outside boundaries.
-- Inline swap scripts bypass element plugins. A temporary div must be valid
-  in its parent; do not use it directly inside a table, row, select or SVG.
-  Use the buffered path for restricted HTML positions or a script-free page.
+- Inline swap scripts bypass element plugins. The temporary div must be
+  valid in its parent and be in the ordinary live document DOM. Do not
+  use it directly inside a table, row, select, SVG or an authored inert
+  `<template>`. Use the buffered path for these positions or a script-free page.
 - Reserve `data-lume-boundary`, `data-lume-chunk` and `window.$lume`
   for the renderer. Use one progressive stream per document. Insert each
   marker once, unchanged; reusing the same emitted boundary errors the body.
@@ -152,7 +154,9 @@ leaving a fallback. To decide the HTTP status before sending headers, await
 Use this path for `script-src 'none'`, disabled JavaScript, or when the
 temporary div would be misplaced or removed by the HTML parser (including
 table rows, select options and SVG). A browser may move or drop invalid
-markers even if scripts are allowed.
+markers even if scripts are allowed. An authored `<template>` has inert
+contents that are not swap destinations in the live document: put resolved
+HTML there with buffered rendering if it will be cloned later.
 
 For a mixed page, buffer a restricted subtree and suspend its *whole* valid
 flow container. The conversion to `raw` below only trusts HTML produced by
@@ -220,11 +224,17 @@ async function Stock({ signal }) {
   to forward disconnects. Reader cancellation cannot abort a caller's signal.
   Already started promises, components and async handlers can keep running.
 - **Demand.** Read to completion or cancel. The source waits for a read before
-  encoding each chunk, invoking recovery or logging a visible boundary error.
-  One read can start several async recoveries so a slow one cannot block
-  siblings. Eager component work and resolved strings can still take space
-  proportional to the whole render. There is no byte or concurrency limit.
-  Adapters, tees and clients may buffer further.
+  encoding each chunk, invoking a **registered progressive** boundary's
+  recovery or logging its visible error. One read can start several async
+  recoveries so a slow one cannot block siblings. A Suspense outside that
+  registration window, including a root buffered stream or a nested
+  `renderToString` call, follows the ordinary application promise path:
+  its `onError` can start before a read or after cancellation or abort.
+  Pass an application signal and check it in the handler when recovery
+  work must stop; the renderer only controls its own output and registered
+  progressive recoveries. Eager component work and resolved strings can
+  still take space proportional to the whole render. There is no byte or
+  concurrency limit. Adapters, tees and clients may buffer further.
 - **Isolation.** Pass request data as props or closures. Register stateless
   plugins at startup. Nested streams start their own marker sequence. Calling
   the buffered renderer with a function suspends registration for that call.

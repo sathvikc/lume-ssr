@@ -86,7 +86,8 @@ React-17 automatic transform (`jsx`/`jsxs`/`Fragment`) delegating to `h` —
   The explicit buffered policy disables registration; the subtree resolves as ordinary HTML.
   Outside progressive rendering it's a transparent async pass-through. `onError(err)`
   may recover with markup; otherwise progressive rendering leaves the fallback
-  and logs, while buffered rendering rejects.
+  and logs, while buffered rendering rejects. Only registered progressive
+  recovery waits for output demand; buffered recovery is application work.
 - **`renderToStream`** — evaluates the component function while a module-level boundary
   registry is active (JSX evaluation is fully synchronous, so concurrent renders can't
   interleave), flushes the shell + an inline swap script, then streams each boundary as

@@ -13,7 +13,9 @@ import { activeBoundaries, evaluate } from './registration.js';
  * - Inside renderToString (or with fully sync children): transparent - the
  *   content renders in place.
  * - `onError(err)` may return replacement markup for a failed boundary.
- *   Without it, a failed boundary keeps its fallback and the error is logged.
+ *   Registered progressive recovery is demand-gated; without recovery, keep
+ *   the fallback and log. Unregistered recovery follows the eager application
+ *   promise, which can continue after cancellation; without it, reject.
  *
  * @param {object} props
  * @param {any} [props.fallback=''] - Markup shown until content resolves (must be sync)

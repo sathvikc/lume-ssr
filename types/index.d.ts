@@ -124,6 +124,7 @@ export function raw(str: string | SafeString): SafeString;
  * the output with signal.reason. Pass a signal to application work separately.
  * Set progressive to false for fully buffered output. nonce is applied to
  * the renderer-generated swap scripts; CSP headers are the caller's job.
+ * Unregistered buffered recovery follows eager application promises.
  */
 export function renderToStream<P>(
     component: Component<P> | unknown,
