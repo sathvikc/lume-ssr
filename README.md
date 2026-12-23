@@ -73,7 +73,7 @@ are sent.
 ## JSX and TypeScript
 
 JSX syntax needs a transform. In the ESM consumer, install TypeScript as a
-development tool (`npm install --save-dev typescript@5.9.3`, the tested
+development tool (TypeScript 5.4 or newer; `npm install --save-dev typescript@5.9.3`, the tested
 compiler version) and put these options in `tsconfig.json`. This is optional;
 the plain JavaScript example above needs no compiler. The emitted code imports
 the included JSX runtime.

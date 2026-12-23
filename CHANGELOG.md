@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.0-alpha.12 · 2026-12-23 · unpublished
+
+- Direct typed rendering and JSX factory calls reject missing required
+  component props and incompatible values. Preserve explicit props type
+  arguments, optional props, trusted pre-rendered values, and scoped JSX
+  compatibility. The declarations require TypeScript 5.4 or newer.
+- No runtime changes, exports or dependencies.
+
 ## 0.1.0-alpha.11 · 2026-12-23 · unpublished
 
 - Independently reviewed cursor cleanup: explicit cancellation during

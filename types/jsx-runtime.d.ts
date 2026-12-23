@@ -1,10 +1,8 @@
+import type { JSXPropsArgs, PropsOf } from './call-args.js';
 import type { Component, HTMLAttributes, SafeString } from './index.js';
 
-export function jsx<T extends string | Component<any>>(
-    type: T,
-    props?: Record<string, unknown> | null,
-    key?: string | number
-): T extends Component<any> ? ReturnType<T> : SafeString | Promise<SafeString>;
+export function jsx<F extends Component<any>>(type: F, ...args: JSXPropsArgs<PropsOf<F>, [key?: string | number]>): ReturnType<F>;
+export function jsx(type: string, props?: Record<string, unknown> | null, key?: string | number): SafeString | Promise<SafeString>;
 
 export const jsxs: typeof jsx;
 

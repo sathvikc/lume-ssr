@@ -29,8 +29,11 @@ export default {
 
 Some transforms use a named `createElement` import from `lume-ssr` for a
 `key` after spread props, as in `<Row {...fields} key={id} />`. That
-compiler fallback delegates to `h` and drops the explicit key. Rendering
-doesn't need keys. Use an ordinary named prop for data the component needs.
+compiler fallback delegates to `h` after removing the key. Intrinsic
+rendering omits key from HTML. A direct `h` call may forward key in
+component props, but the automatic runtime ignores its separate key
+argument. Rendering does not need keys; use an ordinary named prop for
+data the component needs.
 
 ### Classic pragma
 
@@ -172,8 +175,42 @@ same applies to `renderToStream` and `htmlResponse`. Use
 `h(Fragment, null, text)` to render untrusted text.
 
 - `component`: Component function, JSX element, or array of elements.
-- `props`: Props object (optional, used when `component` is a function).
+- `props`: Props object, required for a typed component with required props.
+  Omit it only if the component accepts an empty object.
 - **Returns**: `string` (if sync) or `Promise<string>` (if async) — just `await` it.
+
+### Direct calls in TypeScript
+
+Annotate the component's props once; direct rendering calls and JSX both
+check the declared shape. For example:
+
+```ts
+const Ticket = ({ id }: { id: number }) => h('p', null, id);
+const html = await renderToString(Ticket, { id: 42 });
+const response = htmlResponse(Ticket, { props: { id: 42 } });
+// renderToString(Ticket) and h(Ticket, { id: '42' }) are type errors.
+```
+
+The direct render helpers pass the props object unchanged (or `{}` when
+omitted); they do not create a children array. A component that requires
+children needs them in those props. In contrast, `h`, `createElement`
+and the JSX runtimes always supply a normalized children array. Direct
+factory calls check the other props; they cannot prove the number or
+content of children after flattening/filtering. JSX syntax retains its
+existing child checks. An entire-parameter default containing required
+fields is not a substitute for passing those fields: the renderer passes
+an empty object rather than undefined.
+
+A union of possible component functions needs props valid for each function,
+or narrow to the selected component first. Explicit props type arguments to
+the render helpers remain supported.
+For generic or overloaded components, prefer a specialized wrapper if
+relationships between props must be inferred together (TypeScript's
+`Parameters` exposes the generic bound or last overload). Pre-rendered
+strings, SafeString, arrays, promises and unknown non-component data
+remain supported. Unknown or any values lose static guarantees; this
+does not validate trusted HTML at runtime. TypeScript 5.4 or newer is
+required by these declarations; the runtime does not require TypeScript.
 
 ## `renderToStream(component, props?, options?)`
 

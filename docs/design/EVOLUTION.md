@@ -1829,3 +1829,64 @@ components, standard compiler output and mixed JSX-provider coexistence.
 Do not claim TypeScript enforces the HTML trust boundary or remove
 intentional custom-attribute compatibility. This is a more concrete DX
 problem than adding an unproven iterable or islands API.
+
+## Alpha.12 decision: typed direct calls
+
+The installed reviewed alpha.11 package accepted eight deliberately invalid
+calls in TS 5.9.3 strict NodeNext and Bundler: missing required props in
+renderToString; a string-valued numeric prop in renderToString,
+renderToStream, htmlResponse, h, jsx, jsxs and jsxDEV. JSX syntax already
+checked props; the broad unknown fallback and uncorrelated factory props
+did not. This is a real API usability defect rather than a new feature.
+
+Infer the direct call's prop shape from the callable's first parameter,
+require props unless an empty object is valid, intersect the prop domains
+of a runtime-selected callable union without intersecting a single
+component's union-valued props, and keep the non-callable
+fallback for the existing value/stringification contract. Preserve the
+explicit props type argument form with a separate NoInfer tuple overload.
+NoInfer is a TypeScript 5.4 intrinsic; recommend the already tested 5.9.3
+and verify the minimum new declaration version against the packaged
+consumer. See [5.4 release notes](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-5-4.html)
+and [Parameters utility type](https://www.typescriptlang.org/docs/handbook/utility-types.html#parameterstype).
+The renderer supplies {} by default, not undefined, so a default
+parameter whose shape has required fields still needs explicit props.
+Factory calls construct a normalized children array; do not model that
+as required caller props. Keep JSX name/children declaration namespaces
+and arbitrary intrinsic attributes intact. Do not mistake erased
+unknown/any values or TypeScript's generic constraint/last-overload
+inference for proof of the HTML trust boundary or child arity. Generic
+correlations can be expressed by specializing the component before use.
+
+No runtime change or new public entry point: this addresses a proved
+development error using declarations and executable consumer tests.
+
+### Verified alpha.12
+
+- Exact reviewed alpha.11 pack SHA256
+  1850dfe7a4ad84ba0cd0b206a0b242da440473bb564844cb3c608540c836362e;
+  the eight invalid direct calls compile under strict TS 5.9.3 in both
+  resolution modes. The final consumer fixture has 26 intentional type
+  errors, all rejected; executable positive calls check output, explicit
+  props type arguments, async/default/no-prop functions, constrained
+  generics, union-valued props, both branches of a runtime-selected
+  callable union, required children, key behavior and pre-rendered data.
+- TypeScript 5.4.5 and 5.9.3 packed NodeNext/Bundler production/dev/classic
+  checks pass. React 18/19, Preact and Hono provider-only, plain imports
+  and mixed JSX pass all 48 configurations with TS 5.9.3. Existing 158
+  runtime tests pass strictly on Node 18.20.8, 20.20.2, 22.24.0 and
+  24.24.0; packed streams run on all four. The final installed pack's
+  runtime files match the reviewed alpha.11 byte for byte; all six public
+  exports remain present and runtime/peer dependencies remain absent.
+- npm 11.21.3 / Node 24.24.0 pack: 45 files, 56,384 compressed and
+  170,561 unpacked bytes, SHA256
+  d56866153cc4aa4bab6e8ecfba2cae39ac6ccd9411cb739a3bfc346200e49ce6.
+  Registry listed only 0.0.0 and historical 1.0.0; 0.1.0-alpha.12 was unused.
+  No stable release, tag or publication.
+
+Next step should come from a concrete adopter workflow rather than an
+unmeasured surface expansion. The packed cart, inventory and ordered
+report already demonstrate shared templates, native form/fragment
+fallbacks and script-free ordered streaming. Revisit browser or framework
+interoperability when a reproducible defect or missing step in such a
+workflow is identified.

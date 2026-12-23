@@ -121,6 +121,7 @@ try {
     }
     copyFileSync('scripts/consumer/page.tsx', join(cwd, 'page.tsx'));
     copyFileSync('scripts/consumer/subpaths.ts', join(cwd, 'subpaths.ts'));
+    copyFileSync('scripts/consumer/direct.ts', join(cwd, 'direct.ts'));
     copyFileSync('scripts/consumer/classic.tsx', join(cwd, 'classic.tsx'));
     for (const resolution of [
         ['--module', 'NodeNext', '--moduleResolution', 'NodeNext'],
@@ -128,9 +129,10 @@ try {
     ]) {
         for (const jsx of ['react-jsx', 'react-jsxdev']) {
             run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
-                '--jsx', jsx, '--jsxImportSource', 'lume-ssr', 'page.tsx', 'subpaths.ts']);
+                '--jsx', jsx, '--jsxImportSource', 'lume-ssr', 'page.tsx', 'subpaths.ts', 'direct.ts']);
             run(process.execPath, ['page.js']);
             run(process.execPath, ['subpaths.js']);
+            run(process.execPath, ['direct.js']);
         }
         run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
             '--jsx', 'react', '--jsxFactory', 'h', '--jsxFragmentFactory', 'Fragment', 'classic.tsx']);

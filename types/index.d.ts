@@ -63,11 +63,10 @@ export interface HTMLAttributes {
     [attr: string]: unknown;
 }
 
-export function h<T extends string | Component<any>>(
-    type: T,
-    props?: Record<string, unknown> | null,
-    ...children: Child[]
-): T extends Component<any> ? ReturnType<T> : RenderedElement;
+import type { Callable, PropsOf, OptionalProps, DirectArgs, NonCallable, JSXPropsArgs } from './call-args.js';
+
+export function h<F extends Component<any>>(type: F, ...args: JSXPropsArgs<PropsOf<F>, Child[]>): ReturnType<F>;
+export function h(type: string, props?: Record<string, unknown> | null, ...children: Child[]): RenderedElement;
 
 /** Automatic JSX fallback for an explicit key after a spread. */
 export const createElement: typeof h;
@@ -79,14 +78,15 @@ export function renderChildren(children: Child[]): string | Promise<string>;
 
 /** Plain strings here are trusted HTML. Put data inside h() or Fragment. */
 export function renderToString(component: string | SafeString): string;
-export function renderToString(component: PromiseLike<unknown>): Promise<string>;
-export function renderToString<P>(
-    component: Component<P>,
-    props?: P
+export function renderToString<T extends PromiseLike<unknown>>(component: NonCallable<T>): Promise<string>;
+export function renderToString<F extends Callable>(
+    component: F, ...args: DirectArgs<PropsOf<F>>
 ): string | Promise<string>;
-export function renderToString(
-    component: unknown,
-    props?: Record<string, unknown>
+export function renderToString<P>(
+    component: Component<P>, ...args: NoInfer<DirectArgs<P>>
+): string | Promise<string>;
+export function renderToString<T>(
+    component: NonCallable<T>, props?: Record<string, unknown>
 ): string | Promise<string>;
 
 type Markup = string | SafeString;
@@ -129,10 +129,15 @@ export function raw(str: string | SafeString): SafeString;
  * the renderer-generated swap scripts; CSP headers are the caller's job.
  * Unregistered buffered recovery follows eager application promises.
  */
+type StreamOptions = { signal?: AbortSignal; progressive?: boolean; nonce?: string };
+export function renderToStream<F extends Callable>(
+    component: F, ...args: DirectArgs<PropsOf<F>, StreamOptions>
+): ReadableStream<Uint8Array>;
 export function renderToStream<P>(
-    component: Component<P> | unknown,
-    props?: P,
-    options?: { signal?: AbortSignal; progressive?: boolean; nonce?: string }
+    component: Component<P>, ...args: NoInfer<DirectArgs<P, StreamOptions>>
+): ReadableStream<Uint8Array>;
+export function renderToStream<T>(
+    component: NonCallable<T>, props?: Record<string, unknown>, options?: StreamOptions
 ): ReadableStream<Uint8Array>;
 
 /**
@@ -173,9 +178,18 @@ export function unuse(name: string): void;
  * Render a component into a web-standard Response with text/html headers.
  * Streams Suspense boundaries automatically.
  */
+type HtmlInit = ResponseInit & StreamOptions;
+type ResponseArgs<P> = OptionalProps<P> extends true
+    ? [init?: HtmlInit & { props?: P }]
+    : [init: HtmlInit & { props: Exclude<P, undefined> }];
+export function htmlResponse<F extends Callable>(
+    component: F, ...args: ResponseArgs<PropsOf<F>>
+): Response;
 export function htmlResponse<P>(
-    component: Component<P> | unknown,
-    init?: ResponseInit & { props?: P; signal?: AbortSignal; progressive?: boolean; nonce?: string }
+    component: Component<P>, ...args: NoInfer<ResponseArgs<P>>
+): Response;
+export function htmlResponse<T>(
+    component: NonCallable<T>, init?: HtmlInit & { props?: Record<string, unknown> }
 ): Response;
 
 export function escapeHtml(str: string | SafeString): string;
