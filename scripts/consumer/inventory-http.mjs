@@ -53,7 +53,15 @@ assert.equal((await get('/receipt/2')).status, 404);
 assert.equal((await get('/missing')).status, 404);
 const method = await handle(new Request('http://example.test/request', { method: 'PUT' }));
 assert.equal(method.status, 405);
-assert.equal(method.headers.get('allow'), 'GET, POST');
+assert.equal(method.headers.get('allow'), 'GET, HEAD, POST');
+for (const path of ['/', '/request?item=tea', '/receipt/1', '/missing', '/styles.css']) {
+    const [withBody, head] = await Promise.all([
+        get(path), handle(new Request('http://example.test' + path, { method: 'HEAD' }))
+    ]);
+    assert.equal(head.status, withBody.status);
+    assert.deepEqual([...head.headers], [...withBody.headers]);
+    assert.equal(await head.text(), '');
+}
 
 console.log('Inventory Fetch handler passed GET/search, validation, escaping, POST/303/receipt and error statuses.');
 
@@ -62,6 +70,7 @@ console.log('Inventory Fetch handler passed GET/search, validation, escaping, PO
 // server lifecycle is covered separately by the portability fixture.
 if (!globalThis.Bun && !globalThis.Deno) {
     const { once } = await import('node:events');
+    const { createConnection } = await import('node:net');
     const { startInventoryServer } = await import('./server.mjs');
     const { server, origin } = await startInventoryServer();
     try {
@@ -73,10 +82,33 @@ if (!globalThis.Bun && !globalThis.Deno) {
         assert.equal(sent.status, 303);
         assert.equal(sent.headers.get('location'), '/receipt/1');
         assert.ok((await text(await fetch(origin + sent.headers.get('location')), 200)).includes(escaped));
+        const head = await fetch(origin + '/request', { method: 'HEAD' });
+        assert.equal(head.status, 200);
+        assert.equal(await head.text(), '');
+
+        // Fetch intentionally prevents these methods from being sent. Use
+        // raw loopback HTTP to check the real Node adapter/parser boundary.
+        const port = Number(new URL(origin).port);
+        const raw = (method, target) => new Promise((resolve, reject) => {
+            let data = '';
+            const socket = createConnection(port, '127.0.0.1', () => {
+                socket.write(method + ' ' + target + ' HTTP/1.1\r\nHost: 127.0.0.1:' + port +
+                    '\r\nConnection: close\r\n\r\n');
+            });
+            socket.on('data', chunk => { data += chunk; });
+            socket.on('end', () => resolve(data));
+            socket.on('error', reject);
+            socket.setTimeout(5000, () => socket.destroy(new Error('Raw HTTP request timed out')));
+        });
+        assert.match(await raw('TRACE', '/request'), /^HTTP\/1\.1 501 /);
+        assert.match(await raw('CONNECT', '127.0.0.1:8000'), /^HTTP\/1\.1 501 /);
+        // The Node HTTP parser can reject TRACK before the adapter sees it.
+        assert.match(await raw('TRACK', '/request'), /^HTTP\/1\.1 (400|501) /);
     } finally {
+        const closed = once(server, 'close');
         server.close();
         server.closeAllConnections();
-        await once(server, 'close');
+        await closed;
     }
-    console.log('Inventory Node HTTP adapter passed search, actual POST/303 and receipt.');
+    console.log('Inventory Node HTTP adapter passed search, actual POST/303, receipt, HEAD and raw unsupported methods.');
 }

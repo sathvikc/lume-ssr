@@ -802,3 +802,62 @@ concrete obstacles; do not widen renderer scope merely because it is
 possible. A published beta/stable release, package tags, managed edge
 claims, production stock system and full assistive-technology validation
 are outside this checkpoint.
+
+
+## Independent review and alpha5 handoff
+
+The independent read-only reviewer checked the exact checkpoint
+`7a95cb0c849d16b87c1afebe0359f89213640667`. A fresh packed consumer passed
+the Node/Bun/Deno handler assertions and both actual Chromium and Firefox
+flows with JavaScript off and on. Additional duplicate/empty/Unicode form
+cases, literal inert SVG-looking text and receipt-isolation probes passed.
+
+One real integration boundary issue was identified and reproduced:
+Node's actual HTTP parser accepts TRACE, then the Fetch Request constructor
+rejects it, yielding the adapter's generic 500 and error log. In an
+independent local raw HTTP probe with Node 24.24.0, CONNECT was dispatched
+outside the ordinary Request path and received no response; TRACK was
+rejected by the parser with 400. The Fetch Request constructor rejects
+all three methods. The small adapter now explicitly returns 501 for
+forbidden methods it receives and handles Node's separate CONNECT event
+without tunneling. The app still uses 405 with a route-specific Allow
+header for unsupported Fetch-compatible methods. Raw loopback assertions
+verify TRACE and CONNECT 501 and TRACK parser/adapter rejection on all four
+Node versions. This belongs at the demo adapter boundary, not inside the
+renderer.
+
+HEAD now returns the same status and headers as GET without a body,
+including missing pages and the CSS resource; it does not create a
+receipt or run POST validation. Direct Fetch assertions check HEAD/GET
+parity on Node, Bun and Deno and the Node loopback test checks an actual
+HEAD response. No new framework helper or public API is needed.
+
+A separate package-readiness item remains: relative README links to docs
+and examples are not included in the tarball and may not work for a fresh
+registry adopter. Address this deliberately in the next readiness audit,
+rather than changing package contents or link policy in the example
+milestone.
+
+The registry was checked before bumping: only historical 0.0.0 and 1.0.0
+were present; 0.1.0-alpha.5 was unused. Increment package and lock metadata
+together because this is a reviewed real-consumer readiness milestone.
+No tag, publication, stable release, renderer change or dependency change.
+
+Final packed alpha.5 verification after the review fixes and metadata
+change: 142/142 core tests on Node 18.20.8, 20.20.2, 22.24.0 and 24.24.0
+with strict unhandled rejections; new inventory Fetch and actual Node
+adapter checks on each engine (including raw forbidden methods).
+Bun 1.5.0 and Deno 2.9.10 passed the direct inventory handler checks
+including HEAD. The clean package ESM and production/development TSX
+consumer passed using TypeScript 5.9.3. Native portability check passed
+on Bun and Deno, including actual HTTP fixtures; Deno's already documented
+host disconnect warnings remain expected. The complete native browser
+inventory workflow passed again on Chromium 158.0.8127.0 and Firefox 153.0,
+each with JavaScript disabled and enabled. All runs installed the local
+packed 0.1.0-alpha.5 with no runtime dependency. Existing core/stream
+browser tests were not rerun for example-only changes.
+
+Next milestone: fresh-adopter package readiness. Inspect the tarball,
+installation/discovery documentation, links, exports, types and current
+security/trust contract with a new consumer, then fix only demonstrated
+obstacles. Keep the independently usable renderer small and portable.

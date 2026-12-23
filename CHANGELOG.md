@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.1.0-alpha.5 · 2026-12-23 · unpublished
+
+- Add a complete [standalone inventory consumer](examples/inventory/README.md)
+  demonstrating native search, server-validated forms, accessible field
+  errors, escaped data and POST/303/GET without client JavaScript or a framework.
+- Verify the actual offline-packed app on Node, Bun and Deno, and the native
+  browser flow in Chromium and Firefox with JavaScript disabled and enabled.
+- Verify Node's HTTP adapter boundary with HEAD, TRACE and CONNECT; decline
+  forbidden Fetch methods without an internal server error.
+- No renderer behavior, public API or dependency changes. The example is a
+  local synthetic demo, not a production inventory system. See
+  [review and readiness evidence](docs/design/EVOLUTION.md#independent-review-and-alpha5-handoff).
+
 ## 0.1.0-alpha.4 · 2026-12-23 · unpublished
 
 - Verify the standalone packed package on Bun 1.5.0 and Deno 2.9.10,

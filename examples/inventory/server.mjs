@@ -9,6 +9,12 @@ import { createInventoryHandler } from './app.mjs';
 export async function startInventoryServer(port = 0) {
     const handle = createInventoryHandler();
     const server = createServer(async (req, res) => {
+        // Fetch Request cannot represent these methods. Decline at the
+        // adapter boundary rather than turning a valid HTTP request into 500.
+        if (['TRACE', 'TRACK', 'CONNECT'].includes(req.method)) {
+            res.writeHead(501, { 'content-type': 'text/plain; charset=utf-8' }).end('Method not implemented');
+            return;
+        }
         try {
             const request = new Request(new URL(req.url, 'http://127.0.0.1'), {
                 method: req.method, headers: req.headers,
@@ -22,6 +28,10 @@ export async function startInventoryServer(port = 0) {
             if (!res.headersSent) res.writeHead(500, { 'content-type': 'text/plain; charset=utf-8' }).end('Server error');
             else res.destroy(error);
         }
+    });
+    // Node dispatches CONNECT separately. This application is not a proxy.
+    server.on('connect', (_req, socket) => {
+        socket.end('HTTP/1.1 501 Not Implemented\r\nConnection: close\r\nContent-Length: 0\r\n\r\n');
     });
     server.listen(port, '127.0.0.1');
     await once(server, 'listening');

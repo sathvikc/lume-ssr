@@ -60,6 +60,10 @@ using their native server APIs, as described in
   controls accept them. The error summary links to the field; field errors
   have `aria-invalid` and `aria-describedby`. An accepted request returns
   303 to a GET page with a receipt, never a second POST on refresh.
+  HEAD returns the same status and headers as GET without a body. Unsupported
+  Fetch-compatible methods receive 405 and an Allow header on known routes.
+  The Node adapter declines TRACE and CONNECT with 501 instead of passing
+  unsupported methods to Fetch; Node's parser may reject TRACK first.
 - CSS is a local resource; the demo serves `script-src 'none'`. No swap
   script or hydration state is needed for this workflow. Use progressive
   mode only for an application that benefits from it and can support scripts.
@@ -70,7 +74,8 @@ From the checkout, the runner packs and offline-installs the renderer in a
 temporary consumer, then runs HTTP handler assertions and optionally actual
 loopback browser tests. These tests exercise real native search and POST forms
 with both JavaScript off and on, keyboard skip and error links, 320px/1024px
-layout, escaped text, native history and refresh. Supply Playwright Core
+layout, escaped text, native history and refresh. Direct and raw loopback
+HTTP assertions also pin HEAD and forbidden-method handling. Supply Playwright Core
 externally; it isn't a package dependency:
 
 ```sh

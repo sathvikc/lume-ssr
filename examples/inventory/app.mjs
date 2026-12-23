@@ -149,12 +149,12 @@ const notFound = () => page('Not found', [h('h1', null, 'Page not found'), link(
 export function createInventoryHandler() {
     const receipts = new Map();
     let nextId = 1;
-    return async request => {
+    const route = async request => {
         const url = new URL(request.url);
         const method = request.method;
         const receipt = /^\/receipt\/([1-9][0-9]*)$/.exec(url.pathname);
-        const allowed = url.pathname === '/request' ? ['GET', 'POST'] :
-            url.pathname === '/' || url.pathname === '/styles.css' || receipt ? ['GET'] : [];
+        const allowed = url.pathname === '/request' ? ['GET', 'HEAD', 'POST'] :
+            url.pathname === '/' || url.pathname === '/styles.css' || receipt ? ['GET', 'HEAD'] : [];
         if (!allowed.length) return notFound();
         if (!allowed.includes(method)) return new Response('Method not allowed', {
             status: 405, headers: { allow: allowed.join(', ') }
@@ -171,7 +171,7 @@ export function createInventoryHandler() {
             const record = receipts.get(receipt[1]);
             return record ? page('Request recorded', h(Receipt, record)) : notFound();
         }
-        if (method === 'GET') {
+        if (method === 'GET' || method === 'HEAD') {
             return page('New request', h(RequestForm, {
                 values: { item: url.searchParams.get('item') || '', quantity: '1', note: '' }
             }));
@@ -193,5 +193,12 @@ export function createInventoryHandler() {
         return new Response(null, { status: 303, headers: {
             location: '/receipt/' + id, 'cache-control': 'no-store'
         } });
+    };
+    return async request => {
+        const response = await route(request);
+        // HEAD uses the same status and headers as GET, without a body.
+        return request.method === 'HEAD' ? new Response(null, {
+            status: response.status, headers: response.headers
+        }) : response;
     };
 }
