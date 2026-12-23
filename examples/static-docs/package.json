@@ -1,0 +1,21 @@
+{
+  "name": "lume-ssr-static-docs-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node build-site.mjs",
+    "verify": "tsc && node verify.mjs",
+    "browser": "node browser.mjs"
+  },
+  "devDependencies": {
+    "unified": "11.0.5",
+    "remark-parse": "11.0.0",
+    "remark-rehype": "11.1.2",
+    "rehype-slug": "6.0.0",
+    "rehype-sanitize": "6.0.0",
+    "rehype-stringify": "10.0.1",
+    "unist-util-visit": "5.2.0",
+    "typescript": "5.9.3",
+    "playwright-core": "1.56.1"
+  }
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1 · 2026-12-23 · unpublished
+
+- Add a static documentation-site example that consumes the packed renderer. It validates Markdown links, handles nested paths, and uses typed JSX for the layout.
+- No changes to the renderer, types, exports or runtime dependencies.
+
 ## 0.1.0 · 2026-12-23 · unpublished
 
 - Make the README, guides and examples easier to follow.

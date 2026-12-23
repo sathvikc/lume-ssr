@@ -6,7 +6,7 @@ Use `h()` in plain JavaScript, or enable JSX in your compiler.
 The earlier 0.1.0-alpha.4 package was tested on Linux x64 with Node 18/20/22/24,
 Bun 1.5.0 and Deno 2.9.10. The Bun and Deno checks execute the same installed
 package (including all six public export paths) and both use a real local
-HTTP server. This is version-specific evidence, not a claim that every
+HTTP server. The 0.1.0 documentation milestone also passed the packed Bun and Deno checks on those versions and the Node 24 tests. This is version-specific evidence, not a claim that every
 runtime, edge host, older version or network adapter has been tested.
 
 ## Native Fetch servers

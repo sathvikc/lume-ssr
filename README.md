@@ -83,6 +83,7 @@ Run `npx tsc`, then `node page.js`. The output is the same as the plain JavaScri
 
 ## What you can build
 
+- [Static documentation site](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/static-docs/README.md): build three Markdown pages, shared navigation and a stylesheet, with no browser JavaScript. The example tools stay in the checkout.
 - [Inventory app](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/inventory/README.md): search, submit a form, show validation errors and redirect to a receipt. No client JavaScript.
 - [Ordered report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-report/README.md): send a large table one complete row at a time using a web stream.
 - [Cart preview](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/selective-enhancement/README.md): load optional browser behavior when a user opens the cart, while keeping a working native form.

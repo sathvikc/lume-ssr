@@ -1942,3 +1942,29 @@ The maintainer chose ordinary 0.x milestones rather than alpha labels for the ne
 The README now starts with a working JavaScript example, a real output and a complete-page example. Other guides describe a task first, then constraints where they matter. Preserve the full security document and technical evidence; internal decisions and benchmark reports remain under their existing paths. Public docs should use ordinary words, concrete actions, short paragraphs and examples, following [Google's developer writing guide](https://developers.google.com/style/tone), [Microsoft's style guide](https://learn.microsoft.com/style-guide/top-10-tips-style-voice), and [GOV.UK plain-language guidance](https://service-manual.ons.gov.uk/content/writing-for-users/plain-language). Avoid unsupported adjectives, filler promises, unexplained jargon and repetitive contrasts rather than treating words as a reliable AI detector. AGENTS.md holds the shared project instructions; CLAUDE.md imports it.
 
 Next adopter check: use the renderer to generate a small documentation page with Markdown-rendered trusted fragments, reusable navigation, metadata and per-page links; verify a complete static output on a non-root URL. Prefer implementing this through existing h(), raw() and renderDocument() in a consumer. Extract a core improvement only if the trial demonstrates a real renderer defect or missing primitive. Lume Docs is the natural consumer.
+
+## 0.1.1: static documentation adopter
+
+The isolated example consumes the packed 0.1.0 renderer rather than its
+source files. Three Markdown pages share a typed TSX layout; the build
+handles navigation, metadata, escaped code, sanitized content, heading IDs
+and validated file/fragment references at the domain root and a nested mount.
+Chromium 158.0.8127.0 verified navigation and local images at both paths with
+JavaScript disabled, a restrictive CSP and a 360px viewport.
+
+Use the maintained Markdown/sanitization pipeline in the separate consumer,
+not in the renderer. Keep raw HTML disabled, sanitize before treating the
+result as trusted HTML, and rewrite only URL attributes against the known
+source/asset manifest or explicit allowed external schemes. The sanitizer's
+heading prefix avoids DOM-name collisions. Layout uses the charset and
+viewport already supplied by renderDocument; adding duplicates is unnecessary.
+The example lockfile covers build/test tooling, and its renderer install
+must use a local pack (the old registry 1.0.0 is unrelated).
+
+No reproducible renderer defect or missing primitive was found. A patch
+milestone is enough; no runtime exports, types or dependencies changed.
+A native template could render the same content but must supply its own
+escaping. No comparative performance claim is made. Stop expanding SSR
+until the next adopter need appears. Lume Docs can use this recipe as a
+starting point, not as its entire design or a new SSR API. No tag or
+publication.
