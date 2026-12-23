@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { h, renderToString, renderToStream, Suspense } from '../src/index.js';
+import { h, htmlResponse, renderToString, renderToStream, Suspense, use } from '../src/index.js';
 
 async function collect(stream) {
     const decoder = new TextDecoder();
@@ -158,3 +158,170 @@ test('unused fallback rejections cannot escape sync streams or buffered renderin
     assert.equal(await renderToString(buffered), 'ok');
     await new Promise(resolve => setImmediate(resolve));
 });
+
+function deferred() {
+    let resolve, reject;
+    const promise = new Promise((yes, no) => { resolve = yes; reject = no; });
+    return { promise, resolve, reject };
+}
+
+const turn = () => new Promise(resolve => setImmediate(resolve));
+const readText = async reader => new TextDecoder().decode((await reader.read()).value);
+
+// A cancelled reader hides attempts to write to a closed controller.
+// Count calls *before* the Web Streams implementation accepts or rejects them.
+async function observeStream(run) {
+    const events = { writes: 0, logs: [], unhandled: [] };
+    const proto = ReadableStreamDefaultController.prototype;
+    const enqueue = proto.enqueue;
+    const log = console.error;
+    const unhandled = error => events.unhandled.push(error);
+    proto.enqueue = function (chunk) {
+        events.writes++;
+        return enqueue.call(this, chunk);
+    };
+    console.error = (...args) => events.logs.push(args);
+    process.on('unhandledRejection', unhandled);
+    try {
+        await run(events);
+        await turn();
+        assert.deepEqual(events.unhandled, []);
+        assert.deepEqual(events.logs, []);
+    } finally {
+        proto.enqueue = enqueue;
+        console.error = log;
+        process.off('unhandledRejection', unhandled);
+    }
+}
+
+test('cancel before shell drops output and observes rejection', () => observeStream(async events => {
+    const shell = deferred(), late = deferred();
+    const reader = renderToStream(() => [shell.promise, h(Suspense, {}, late.promise)]).getReader();
+    const read = reader.read();
+    await reader.cancel('disconnect');
+    assert.ok((await read).done);
+    late.reject(new Error('unused'));
+    shell.resolve('never sent');
+    await turn();
+    assert.equal(events.writes, 0);
+}));
+
+test('Response body cancellation after shell abandons pending successes and failures', () =>
+    observeStream(async events => {
+        const ok = deferred(), bad = deferred(), handled = deferred();
+        let calls = 0;
+        const reader = htmlResponse(() => [
+            h(Suspense, {}, ok.promise),
+            h(Suspense, {}, bad.promise),
+            h(Suspense, { onError: () => ++calls }, handled.promise)
+        ]).body.getReader();
+        assert.match(await readText(reader), /window\.\$lume/);
+        await reader.cancel();
+        ok.resolve('late');
+        bad.reject(new Error('late'));
+        handled.reject(new Error('late'));
+        await turn();
+        assert.equal(calls, 0);
+        assert.equal(events.writes, 1);
+    }));
+
+test('cancel with a pending read inside async error recovery', () => observeStream(async events => {
+    const started = deferred(), replacement = deferred(), late = deferred();
+    const reader = renderToStream(() => [
+        h(Suspense, { onError() { started.resolve(); return replacement.promise; } }, Promise.reject('bad')),
+        h(Suspense, {}, late.promise)
+    ]).getReader();
+    await reader.read();
+    const read = reader.read();
+    await started.promise;
+    await reader.cancel();
+    assert.ok((await read).done);
+    replacement.resolve('<unused>');
+    late.reject(new Error('late'));
+    await turn();
+    assert.equal(events.writes, 1);
+}));
+
+test('slow reader controls writes and recovery, even when all results are ready', () =>
+    observeStream(async events => {
+        let calls = 0;
+        const count = 64;
+        const reader = renderToStream(() => Array.from({ length: count }, (_, i) =>
+            h(Suspense, { onError: () => { calls++; return 'x'.repeat(8192); } }, Promise.reject(i))
+        )).getReader();
+        await turn();
+        assert.equal(events.writes, 0);
+        await reader.read();
+        await turn();
+        assert.equal(calls, 0);
+        for (let i = 1; i <= count; i++) {
+            assert.equal((await reader.read()).done, false);
+            await turn();
+            assert.equal(events.writes, i + 1);
+            assert.equal(calls, i);
+        }
+        await reader.closed;
+    }));
+
+test('interleaved streams, nested responses and buffered functions isolate registrations', async () => {
+    const unregister = use({
+        name: 'request-label',
+        element(tag, props) {
+            if (tag === 'b') return { props: { title: props.label } };
+        }
+    });
+    const a = deferred(), b = deferred(), nested = deferred();
+    const errors = [];
+    let inner;
+    const Page = ({ label, task }) => {
+        if (label === 'A') {
+            inner = htmlResponse(Page, { props: { label: 'N', task: nested } }).body.getReader();
+            assert.throws(() => renderToStream(() => { throw new Error('inner'); }), /inner/);
+        }
+        const buffered = renderToString(() => h(Suspense, {}, Promise.resolve(label + '-buffered')));
+        return [buffered, h(Suspense, {
+            fallback: label + '-wait',
+            onError(err) {
+                errors.push([label, err]);
+                return h('b', { label }, err);
+            }
+        }, task.promise)];
+    };
+    try {
+        const first = renderToStream(Page, { label: 'A', task: a }).getReader();
+        const second = renderToStream(Page, { label: 'B', task: b }).getReader();
+        for (const [reader, label] of [[second, 'B'], [inner, 'N'], [first, 'A']]) {
+            const shell = await readText(reader);
+            assert.ok(shell.startsWith(label + '-buffered<div data-lume-boundary="0"'));
+            assert.ok(shell.includes('>' + label + '-wait</div>'));
+            assert.doesNotMatch(shell, /data-lume-boundary="1"/);
+        }
+        for (const [reader, task, label] of [[inner, nested, 'N'], [second, b, 'B'], [first, a, 'A']]) {
+            task.reject('<' + label + '>');
+            assert.equal(await readText(reader),
+                `<template data-lume-chunk="0"><b title="${label}">&lt;${label}&gt;</b></template><script>$lume(0)</script>`);
+            assert.ok((await reader.read()).done);
+        }
+        assert.deepEqual(errors, [['N', '<N>'], ['B', '<B>'], ['A', '<A>']]);
+    } finally {
+        unregister();
+    }
+});
+
+test('failed parent never streams unreachable children or waits for them', () => observeStream(async events => {
+    const slow = deferred();
+    const reader = renderToStream(() => h(Suspense, {
+        fallback: 'loading', onError: () => 'failed'
+    }, h(Suspense, {}, Promise.resolve('unused')), h(Suspense, {}, slow.promise),
+    Promise.reject('parent'))).getReader();
+    await reader.read();
+    const next = await readText(reader);
+    let closed = false;
+    reader.closed.then(() => { closed = true; });
+    await turn();
+    slow.reject('late');
+    await turn();
+    assert.match(next, />failed<\/template>/);
+    assert.ok(closed);
+    assert.equal(events.writes, 2);
+}));
