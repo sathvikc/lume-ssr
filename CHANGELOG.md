@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.1.0-alpha.8 · 2026-12-23 · unpublished
 
 - Match HTML handler prefixes and boolean ARIA/enumerated attribute names
   ASCII case-insensitively without changing ordinary SVG attribute casing.
@@ -10,6 +10,8 @@
   stays verbatim.
 - Clarify script/style raw-text parsing and fix static CSS in older demos
   using explicit, fixed trusted code. HTML escaping is unchanged.
+- Verify packed Node/Bun/Deno consumers and actual Chromium/Firefox HTML
+  parsing; see the [independent review and alpha8 handoff](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md#independent-review-and-alpha8-handoff).
 
 ## 0.1.0-alpha.7 · 2026-12-23 · unpublished
 

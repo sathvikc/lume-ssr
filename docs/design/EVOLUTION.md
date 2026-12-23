@@ -1350,3 +1350,66 @@ to exhaust usage. Browser newline compensation applies only to the ordinary
 HTML serialization path for these three tags, not an XML parser, arbitrary
 trusted markup or every browser parsing normalization. Keep the documented
 application-owned trust and cancellation boundaries.
+
+## Independent review and alpha8 handoff
+
+A separate read-only reviewer independently checked the exact renderer
+checkpoint `90c44d443af4411b47849188a5c724e412802e79`. Strict core suites
+passed **154/154** on each Node 18/20/22/24, retention/slow-reader probes,
+clean packed six-export ESM and strict TypeScript NodeNext/Bundler
+production/development/classic JSX, and actual Bun/Deno native HTTP.
+The new packed HTML parser check passed both Chromium and Firefox, all
+18 existing real loopback streaming cases each, and the packed inventory
+navigation/form workflow with JavaScript disabled and enabled on both.
+
+Additional focused independent probes confirmed that discarded inert
+getters are not accessed, custom tags named `pre-foo`, `listing-card` and
+`textarea-element` retain their ordinary serialization, an HTML PRE
+containing a leading comment before a line break is not double-compensated,
+and async CRLF/Fragment composition keeps the intended parsed value.
+All six fixed CSS templates were confirmed static, with no interpolation
+or closing style sequence, and seven builder outputs plus static/blog
+generators (17 HTML files) preserved literal CSS quotes. The existing
+security policy is byte-identical to the baseline.
+
+No concrete new blocker arose in this bounded review. The registry was
+checked again before versioning: only 0.0.0 and the historical 1.0.0 are
+present, with latest pointing to 1.0.0. Advance the unused **0.1.0-alpha.8**
+prerelease metadata in package and lock together and record the changelog.
+No runtime, declarations, tests, examples, or policy changes in this
+metadata bump. No tag or publication.
+
+### Final broader quality gate
+
+Review the whole exact alpha.8 package as an independently useful early
+prerelease. Do not infer an application security/accessibility certification,
+XML or managed edge runtime support, shared JSX component interoperability,
+flawless performance, or caller-owned async cancellation from the current
+positive tests. The previous Node22 transient was unidentified and did
+not recur in subsequent captured runs; there is no flake-free claim.
+Avoid new primitives or feature checklist expansion without a concrete
+adopter obstacle. Existing evidence supports plain ESM and optional typed
+JSX, dependency-free server-rendered forms/navigation, escaped data with
+documented trust boundaries, and optional demand-controlled progressive
+streaming.
+
+### Post-version verification
+
+The metadata-updated alpha.8 passed the actual offline pack checker:
+all six ESM exports, TypeScript 5.9.3 strict NodeNext/Bundler, production,
+development and classic JSX, packaged guide/demo and four Node stream
+consumers. Strict full suites passed **154/154** each on Node 18.20.8,
+20.20.2, 22.24.0 and 24.24.0, including retention and pressure probes
+(0 writes unread; 1 shell write/15,796 bytes; 9 writes/540,620 bytes after
+eight additional reads). Native Bun 1.5.0/Deno 2.9.10 ESM/TSX and real
+HTTP checks passed; inventory direct Fetch and Node HTTP checks passed.
+The documented deliberate Deno disconnect warning remains expected.
+The actual alpha.8 packed HTML-text/attribute/CSS fixture passed Firefox
+153.0 and Chromium 158.0.8127.0. The reviewed runtime and examples are
+unchanged; existing 18 stream browser scenarios and inventory browser
+checks were independently verified before the metadata-only bump.
+
+Final package: 30 files, 38,553 compressed / 115,472 unpacked bytes;
+runtime source bytes 36,266 exactly, no dependencies or peer dependencies.
+The existing security policy remains byte-identical. No publication,
+tag, runtime source or dependency change.
