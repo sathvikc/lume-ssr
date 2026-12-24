@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.4 · 2026-12-24 · unpublished
+
+- Add a packed Node SQLite list example: bound SQL parameters, independently absent stock, synchronous driver limits and cooperative HTTP disconnect cleanup. No renderer, dependency or API changes.
+
 ## 0.3.3 · 2026-12-24 · unpublished
 
 - Keep earlier promises observed when a later array getter fails during async rendering. The error rejects the list and can be handled by its Suspense boundary.

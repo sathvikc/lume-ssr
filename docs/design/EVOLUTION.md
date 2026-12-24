@@ -2197,3 +2197,42 @@ Firefox run in this pass.
 The installed consumer also passed strict TypeScript 5.9.3 with NodeNext
 and Bundler resolution across all six exports and three JSX modes, plus
 the packed stream checks on all four Node versions.
+
+## 0.3.4 · A real SQLite list adopter
+
+The earlier ordered report verifies an application-owned, pull-controlled
+synthetic cursor. This example addresses a different choice: buffering a
+small database-backed list with independent row detail work, stable order
+and a known row-level missing record. It uses only Node's built-in SQLite
+driver and HTTP server, with a temporary file seeded with synthetic data.
+The renderer stays unchanged and its Node 18 support is unaffected. The
+example requires Node 22.13+; it is deliberately an application recipe,
+not a database integration API.
+
+On a GET, one read-only connection performs a bounded parameterized
+ordered list query, then four detail queries via async row components
+when no filter is supplied. One detail is absent and displays a safe
+fallback; quantity zero is preserved. The first detail deliberately
+waits longer, yet remains first in the HTML. All started tasks settle
+before the handle closes; unexpected failure is a buffered HTTP error,
+not a new status after headers. HEAD and invalid request parameters do
+not open a request handle. A native GET form and scoped row/column
+headers need no client scripts.
+
+The actual local socket tests disconnect before all detail queries and
+again after the three faster details have finished: zero and three
+detail queries respectively, the slow outstanding query never starts,
+the request handle closes, and a later request still succeeds. These
+are cancellation of application waits and cleanup boundaries, not
+interruption of a synchronous SQLite statement. No production storage,
+authorization, database performance or managed runtime behavior is
+claimed. The query-per-item pattern is intentionally bounded; favor
+joins/batch queries when appropriate.
+
+The HTTP verifier passed on Node 22.24.0 and 24.24.0. Chromium
+143.0.7499.0 verified the installed example at a 320px viewport with
+JavaScript disabled, including native form navigation, literal escaped
+markup, row headers and the missing-stock fallback. No outside requests
+were made. The existing 168 core tests passed with strict unhandled
+rejections; the installed package retained all six typed exports and
+existing consumer checks. No actual unexpected SQL exception was injected.

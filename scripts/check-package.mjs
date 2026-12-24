@@ -21,6 +21,7 @@ try {
     docs.push(...adoption.map(file => 'examples/selective-enhancement/' + file));
     const report = ['README.md', 'report.mjs', 'fixture.mjs', 'server.mjs'];
     docs.push(...report.map(file => 'examples/ordered-report/' + file));
+    docs.push(...['README.md', 'server.mjs', 'verify.mjs'].map(file => 'examples/sqlite-list/' + file));
     for (const path of docs) assert.ok(paths.has(path), 'Missing packaged resource: ' + path);
     assert.ok([...paths].every(path => path.startsWith('src/') || path.startsWith('types/') ||
         docs.includes(path) || path === 'package.json' || path === 'LICENSE'),
@@ -111,6 +112,10 @@ try {
         assert.equal((await fetch(reportServer.origin + '/?before=1')).status, 503);
     } finally {
         await reportServer.close();
+    }
+    const [major, minor] = process.versions.node.split('.').map(Number);
+    if (major > 22 || (major === 22 && minor >= 13)) {
+        run(process.execPath, ['--unhandled-rejections=strict', join(packageRoot, 'examples/sqlite-list/verify.mjs')]);
     }
     copyFileSync('examples/standalone.mjs', join(cwd, 'standalone.mjs'));
     const html = execFileSync(process.execPath, ['standalone.mjs'], { cwd, encoding: 'utf8' });
