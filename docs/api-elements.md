@@ -91,7 +91,7 @@ Attribute handling:
     marks a command as not translatable.
   - `autocorrect`: `"on"` / `"off"`. Use `false` to override an inherited on state
     in browsers that support this attribute; it does not turn off autocomplete.
-  String values remain literal. For example, use `hidden="until-found"` or `contenteditable="plaintext-only"` in typed JSX. Pass `null` or `undefined` to omit a prop and allow the native default or inheritance. Use `writingsuggestions={false}` to opt out of writing suggestions in browsers that implement the attribute.
+  String values remain literal. For example, use `hidden="until-found"` or `contenteditable="plaintext-only"` in typed JSX. Pass `null` or `undefined` to omit a prop and allow the native default or inheritance. Use `writingsuggestions={false}` to opt out of writing suggestions in browsers that implement the attribute. The typed keyword unions list standard lowercase values; code reading these attributes from `HTMLAttributes` may need to check whether a value is a string or boolean.
 - Tag and ordinary attribute case is preserved (SVG `<feGaussianBlur>`, `viewBox` work). HTML event prefixes and boolean ARIA/enumerated attribute names are recognized ASCII case-insensitively.
 - Non-string `on*` props are dropped regardless of ASCII letter case. String values render as classic lowercase `onclick="..."` attributes; their code must be application-controlled.
 

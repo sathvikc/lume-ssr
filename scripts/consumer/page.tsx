@@ -109,3 +109,13 @@ const nativeKeywords = <main>
     <textarea writingsuggestions={false} />
 </main>;
 void nativeKeywords;
+
+// @ts-expect-error Not a native hidden keyword.
+const wrongHidden = <div hidden="show" />;
+// @ts-expect-error Draggable has no empty keyword.
+const wrongDraggable = <div draggable="" />;
+// @ts-expect-error Not a native spellcheck keyword.
+const wrongSpellcheck = <div spellcheck="wrong" />;
+// @ts-expect-error Inherit is an IDL value, not a content attribute keyword.
+const wrongEditing = <div contenteditable="inherit" />;
+void [wrongHidden, wrongDraggable, wrongSpellcheck, wrongEditing];
