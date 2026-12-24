@@ -2336,3 +2336,34 @@ negative probes. parse5 and TypeScript were separate verification tools,
 not package dependencies. Chromium's executable and Firefox were not
 available on this computer; no visual, actual browser DOM, assistive
 technology or performance claim is made.
+
+## 0.3.4 · Local edge Worker adoption
+
+The [edge Worker example](../../examples/edge-worker/README.md) exercises
+the installed package in local workerd 2026-12-17 using Miniflare
+5.20261217.1, rather than assuming that a Node Fetch mock establishes edge
+portability. esbuild 0.28.2 bundles typed JSX and package ESM with its
+browser platform option; strict TypeScript 5.9.3 checks the same code.
+Bundle inputs are restricted to the installed package and the two
+example files, with no external imports. Both Node compatibility flags
+are disabled at compatibility date 2026-12-17
+([Cloudflare flags](https://developers.cloudflare.com/workers/configuration/compatibility-flags/#nodejs-compatibility)).
+No cloud account or deployment is involved.
+
+The actual loopback tests checked escaped request-local form data,
+content type, status, script-free CSP, concurrent progressive shells
+before their resolved templates, fresh matching nonces, and request
+isolation. Controlled native Stream probes within workerd checked
+cancel, late failure, exact abort reason and buffered recovery. On the
+loopback client a deliberate disconnect rejected the reader with
+AbortError, and a subsequent request succeeded. The incoming signal
+exists, but the server-side abort event was not observed in the local
+logs; there is no claim of server-side cleanup or hosted-runtime
+disconnect behavior. No browser swap, performance or edge deployment
+test is claimed.
+
+All 168 existing tests passed on Node 24.24.0. The workerd example is
+checkout-only and uses pinned verification tools in a separate consumer.
+There is no runtime dependency, API, type or version change; the example
+addresses a concrete deployment style rather than adding a platform
+adapter to the universal renderer.

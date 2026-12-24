@@ -96,5 +96,22 @@ disconnect can print a host AbortError even when all assertions pass.
 
 The existing browser fixture checks the actual progressive DOM behavior.
 The native-runtime HTTP test checks bytes and server lifecycle, not DOM
-swaps or CSP execution in new browsers. Cloudflare Workers and other managed
-edge services are not exercised by this check.
+swaps or CSP execution in new browsers.
+
+## Local Workers
+
+A separate [edge Worker example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/edge-worker/README.md)
+tests the installed 0.3.4 package in local workerd 2026-12-17 via
+Miniflare 5.20261217.1. Its bundled typed handler runs with both Node
+compatibility flags disabled. It checks script-free responses, concurrent
+progressive responses and controlled stream abort and cancellation inside
+the Worker. A loopback HTTP client also canceled a response, but the
+server-side request abort event was not observed in the local logs.
+That is not evidence of server-side cleanup after a disconnect. The
+example links the runtime's documented request signal behavior and
+shows how to pass it separately to application work.
+
+The example uses only loopback, no remote bindings or Cloudflare account.
+The native Bun/Deno check above does not run this example. Neither
+check establishes managed edge deployment, browser execution, or a
+hosted service performance result.
