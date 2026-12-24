@@ -24,6 +24,39 @@ assert.equal(htmlResponse('ok', { headers: { 'content-type': 'text/plain' } })
 assert.equal(await renderToString(h('i', null, [Promise.resolve([Promise.resolve('<')]), '&'])),
     '<i>&lt;&amp;</i>');
 
+// Check native Fetch metadata validation, not only successful rendering.
+// A rejected ResponseInit must not start a component; duplicate cookies and
+// native normalization must survive the metadata-only validation response.
+let starts = 0;
+const component = () => { starts++; return h('p', null, '<data>'); };
+for (const init of [{ status: 204 }, { status: 205 }, { status: 304 },
+    { status: 99 }, { status: 101 }, { status: 600 }, { statusText: 'bad\n' },
+    { statusText: 'bad\r' }, { statusText: 'bad\0' }, { statusText: 'bad\x7f' },
+    { statusText: '\u2603' }, { headers: { 'bad name': 'x' } }]) {
+    assert.throws(() => htmlResponse(component, init));
+    assert.equal(starts, 0);
+}
+const headers = [['Set-Cookie', 'a=1; Path=/'], ['Set-Cookie', 'b=2; Path=/'],
+    ['Content-Type', 'text/custom'], ['X-Check', '  native  ']];
+const native = new Response(null, { status: 201, statusText: 'Cr\xe9ated\t', headers });
+let conversions = 0, textConversions = 0;
+const valid = htmlResponse(component, {
+    status: { valueOf() { conversions++; return 201; } },
+    statusText: { toString() { textConversions++; return 'Cr\xe9ated\t'; } }, headers
+});
+assert.equal(conversions, 1);
+assert.equal(textConversions, 1);
+assert.equal(starts, 1);
+assert.equal(valid.status, native.status);
+assert.equal(valid.statusText, native.statusText);
+assert.deepEqual([...valid.headers], [...native.headers]);
+assert.deepEqual(valid.headers.getSetCookie(), ['a=1; Path=/', 'b=2; Path=/']);
+assert.equal(await valid.text(), '<p>&lt;data&gt;</p>');
+for (const init of [{ status: 304 }, { status: 101 }, { statusText: 'bad\n' }]) {
+    assert.throws(() => htmlResponse([Promise.reject(new Error('started already'))], init));
+}
+await turn();
+
 const controller = new AbortController();
 const reason = { kind: 'cancel-render' };
 const direct = htmlResponse(() => new Promise(() => {}), { signal: controller.signal });

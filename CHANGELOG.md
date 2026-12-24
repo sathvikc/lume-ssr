@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 · 2026-12-24 · unpublished
+
+- Reject invalid Fetch response statuses and reason phrases before invoking a component, including on Bun.
+- Expand packed-consumer portability checks to direct TypeScript calls, classic JSX and native Fetch metadata.
+
 ## 0.3.0 · 2026-12-24 · unpublished
 
 - Compose nested arrays and promises in document head, body and script slots without separators or promise strings. Existing string slots and document defaults are unchanged. Metadata policy stays with the application.

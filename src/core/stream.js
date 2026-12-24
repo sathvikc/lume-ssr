@@ -99,9 +99,15 @@ export function htmlResponse(component, init = {}) {
         props = p; signal = s; progressive = g; nonce = n;
         const headers = new Headers(responseInit.headers);
         if (!headers.has('content-type')) headers.set('content-type', 'text/html; charset=utf-8');
-        // Let Fetch validate and normalize the response metadata before
-        // starting application work. A null-body status is not an HTML response.
+        // Normalize once, then enforce the Fetch status and reason-phrase
+        // rules even on hosts whose native constructor is more permissive.
         validated = new Response(null, { ...responseInit, headers });
+        if (validated.status < 200 || validated.status > 599) {
+            throw new RangeError('htmlResponse status must be between 200 and 599');
+        }
+        if (/[^\x09\x20-\x7e\x80-\xff]/.test(validated.statusText)) {
+            throw new TypeError('htmlResponse statusText must be a valid HTTP reason phrase');
+        }
         if ([204, 205, 304].includes(validated.status)) {
             throw new TypeError('htmlResponse requires a status that permits a body; use new Response(null, init)');
         }

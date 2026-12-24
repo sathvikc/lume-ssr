@@ -3,11 +3,12 @@
 Lume-SSR returns HTML strings, web streams of bytes or Fetch responses. The package does not import Node APIs or depend on a server adapter.
 Use `h()` in plain JavaScript, or enable JSX in your compiler.
 
-The earlier 0.1.0-alpha.4 package was tested on Linux x64 with Node 18/20/22/24,
-Bun 1.5.0 and Deno 2.9.10. The Bun and Deno checks execute the same installed
-package (including all six public export paths) and both use a real local
-HTTP server. The 0.1.0 documentation milestone also passed the packed Bun and Deno checks on those versions and the Node 24 tests. This is version-specific evidence, not a claim that every
-runtime, edge host, older version or network adapter has been tested.
+The 0.3.1 package was tested on Linux x64 with Node 18/20/22/24,
+Bun 1.5.0 and Deno 2.9.10. The Bun and Deno checks use an installed copy of
+the same package, including all six public export paths, and a real loopback
+HTTP server. Deno also checks the fixtures with its TypeScript 6.0.3 compiler.
+This is version-specific evidence, not a claim that every runtime, edge
+host, older version or network adapter has been tested.
 
 ## Native Fetch servers
 
@@ -78,15 +79,19 @@ node scripts/check-package.mjs /path/to/tsc
 node scripts/check-portability.mjs /path/to/bun /path/to/deno
 ```
 
-Use `-` instead of an executable to skip that runtime. It packs the local checkout, installs only lume-ssr offline in a
-temporary consumer, checks escaped inventory output, all six export paths,
-both native JSX transforms, and controlled stream cases. Deno also checks
-the TypeScript fixture. The HTTP fixture binds an ephemeral port on loopback
+Use `-` instead of an executable to skip that runtime. To also run the HTTP
+fixture with Deno's newer request-abort behavior on supported releases, append
+`--deno-no-legacy-abort` after the two runtime paths. The script packs the local
+checkout and installs only lume-ssr offline in a temporary consumer. It checks
+escaped inventory output, all six export paths, production, development and
+classic JSX, direct TypeScript calls and controlled stream cases. Deno also
+checks the types of the fixtures. The HTTP fixture binds an ephemeral port on loopback
 only and shuts down afterwards. It exercises status, headers, buffered
 recovery, progressive shells before promise settlement, concurrent request
 isolation, nonces, a controlled disconnect and late failed application work.
-Direct stream cases check demand, abort reason identity and silent reader
-cancellation independently of HTTP buffering. On Deno 2.9.10, the intentional
+Direct cases check response metadata (invalid statuses and reason phrases,
+coercion and separate cookies), nested document slots, demand, abort reason
+identity and silent reader cancellation independently of HTTP buffering. On Deno 2.9.10, the intentional
 disconnect can print a host AbortError even when all assertions pass.
 
 The existing browser fixture checks the actual progressive DOM behavior.

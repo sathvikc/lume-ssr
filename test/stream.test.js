@@ -398,19 +398,22 @@ test('htmlResponse validates metadata before evaluating a component', async () =
     let started = 0;
     const component = () => { started++; return h('p', null, 'A & B'); };
     for (const init of [{ status: 204 }, { status: 205 }, { status: 304 },
-        { status: 99 }, { status: 600 }, { statusText: 'bad\n' }, { headers: { 'bad name': 'x' } }]) {
+        { status: 99 }, { status: 101 }, { status: 600 }, { statusText: 'bad\n' },
+        { statusText: 'bad\r' }, { statusText: 'bad\0' }, { statusText: 'bad\x7f' },
+        { statusText: '\u2603' }, { headers: { 'bad name': 'x' } }]) {
         assert.throws(() => htmlResponse(component, init));
         assert.equal(started, 0);
     }
-    let conversions = 0;
+    let conversions = 0, textConversions = 0;
     const response = htmlResponse(component, {
         status: { valueOf() { conversions++; return 201; } },
-        statusText: 'Created',
+        statusText: { toString() { textConversions++; return 'Cr\xe9ated\t'; } },
         headers: { 'content-type': 'text/custom', 'x-adopter': 'yes' }
     });
     assert.equal(conversions, 1);
+    assert.equal(textConversions, 1);
     assert.equal(response.status, 201);
-    assert.equal(response.statusText, 'Created');
+    assert.equal(response.statusText, 'Cr\xe9ated\t');
     assert.equal(response.headers.get('content-type'), 'text/custom');
     assert.equal(response.headers.get('x-adopter'), 'yes');
     assert.equal(await response.text(), '<p>A &amp; B</p>');

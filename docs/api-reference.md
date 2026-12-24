@@ -408,7 +408,9 @@ export default {
 };
 ```
 
-Response metadata is validated before the renderer starts the component. A
+Response metadata is validated before the renderer starts the component.
+The status must be 200–599, and `statusText` must be empty or a valid
+[HTTP reason phrase](https://www.rfc-editor.org/rfc/rfc9112.html#section-4). A
 status of 204, 205 or 304 cannot contain HTML; use
 `new Response(null, { status, headers })` instead. For HEAD, return a
 bodyless response with the appropriate GET representation headers before

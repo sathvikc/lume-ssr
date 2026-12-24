@@ -2087,3 +2087,40 @@ for this pass; no universal portability or performance claim is made.
 TypeScript 5.4.5 and 5.9.3 both passed strict checks and executable
 consumers for all six exports, production/development/classic JSX, under
 NodeNext and Bundler resolution.
+
+
+## 0.3.1: align Fetch metadata validation across runtimes
+
+Run the 0.3.0 packed consumer on Bun 1.5.0 and Deno 2.9.10. The existing
+rendering and HTTP fixtures passed on both. Adding explicit metadata probes
+found a difference: Bun allowed status 101 and a body, as well as status
+text containing LF, CR, NUL, DEL or characters outside a byte string; the
+renderer started a component for those inputs. Deno rejected them. This is
+an observed constructor and component-lifecycle difference, not evidence
+of an HTTP wire exploit.
+
+The [Fetch response initialization rules](https://fetch.spec.whatwg.org/#concept-response-initialize)
+require status 200–599 and an empty or valid reason phrase. The
+[HTTP/1.1 reason phrase grammar](https://www.rfc-editor.org/rfc/rfc9112.html#section-4)
+permits tab, space, visible ASCII and legacy high bytes. Validate the
+native normalized status and reason phrase before invoking application
+work, in addition to the existing bodyless-status check. Keep the native
+Headers processing and normalize caller-provided values only once; no new
+adapter, API, dependencies or hot JSX path changes.
+
+The expanded `check-portability.mjs` exercises all six export paths, direct
+TypeScript calls and classic JSX as well as the existing two automatic JSX
+modes. It also verifies metadata validation, one coercion of each value,
+separate cookies, rejection cleanup and the previous nested document/stream
+cases against an installed tarball. Tested Bun 1.5.0, Deno 2.9.10 (TypeScript
+6.0.3), and Deno's optional no-legacy-abort mode. Deno printed the expected
+intentional disconnect errors; no assertion failed. The binaries came from
+pinned official npm platform packages `@oven/bun-linux-x64@1.5.0` and
+`@deno/linux-x64-glibc@2.9.10`, with published SHA-512 archive integrity
+verified before extraction. No runtime install scripts were run. Node
+18.20.8, 20.20.2, 22.24.0 and 24.24.0 each passed all 163 source tests
+and the packed stream check. The full packed consumer passed TypeScript
+5.4.5 and 5.9.3 under strict NodeNext and Bundler resolution. The Hono 5.0.5
+Fetch example passed with the same packaged renderer on Node 24, Bun and
+Deno using synthetic requests (not a new browser test). No managed edge,
+HTTP/2/3 or physical device test, and no publish or tag.
