@@ -34,7 +34,7 @@ export default {
         brand: 'Lume SSR',
         css: 'theme.css',
         sourceLink: false,
-        announcement: 'Development branch · 0.3.4 · Not published to npm',
+        announcement: 'Development branch · 0.3.5 · Not published to npm',
         links: [
             { text: 'Quick start', href: '/quickstart/' },
             { text: 'API', href: '/docs/api-reference/' },

@@ -1,0 +1,106 @@
+{
+  "mode": "--no-turbo-inlining diagnostic only",
+  "sampleCount": 869,
+  "rows": [
+    {
+      "name": "escapeHtml",
+      "url": "core/utils.js",
+      "count": 547
+    },
+    {
+      "name": "",
+      "url": "",
+      "count": 115
+    },
+    {
+      "name": "(garbage collector)",
+      "url": "",
+      "count": 23
+    },
+    {
+      "name": "h",
+      "url": "core/jsx.js",
+      "count": 16
+    },
+    {
+      "name": "compileForInternalLoader",
+      "url": "bootstrap/realm",
+      "count": 9
+    },
+    {
+      "name": "",
+      "url": "escape-cost/workloads.mjs",
+      "count": 9
+    },
+    {
+      "name": "formatChild",
+      "url": "core/jsx.js",
+      "count": 6
+    },
+    {
+      "name": "formatAttributes",
+      "url": "core/utils.js",
+      "count": 5
+    },
+    {
+      "name": "renderChildren",
+      "url": "core/jsx.js",
+      "count": 5
+    },
+    {
+      "name": "RegExp: [&<>\"']",
+      "url": "",
+      "count": 5
+    },
+    {
+      "name": "",
+      "url": "escape-cost/workloads.mjs",
+      "count": 4
+    },
+    {
+      "name": "page",
+      "url": "escape-cost/workloads.mjs",
+      "count": 4
+    },
+    {
+      "name": "renderDocument",
+      "url": "core/render.js",
+      "count": 4
+    },
+    {
+      "name": "compileForInternalLoader",
+      "url": "bootstrap/realm",
+      "count": 3
+    },
+    {
+      "name": "compileForInternalLoader",
+      "url": "bootstrap/realm",
+      "count": 3
+    },
+    {
+      "name": "isSelfClosing",
+      "url": "core/utils.js",
+      "count": 3
+    },
+    {
+      "name": "RegExp: ^[a-zA-Z][a-zA-Z0-9-]*$",
+      "url": "",
+      "count": 3
+    },
+    {
+      "name": "__require",
+      "url": "undici/undici",
+      "count": 2
+    },
+    {
+      "name": "compileForInternalLoader",
+      "url": "bootstrap/realm",
+      "count": 2
+    },
+    {
+      "name": "compileForInternalLoader",
+      "url": "bootstrap/realm",
+      "count": 2
+    }
+  ]
+}

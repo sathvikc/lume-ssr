@@ -122,6 +122,51 @@ test('escapeHtml escapes all dangerous characters', () => {
     assert.equal(escapeHtml(`&<>"'`), '&amp;&lt;&gt;&quot;&#039;');
 });
 
+test('escapeHtml preserves the same entities at sparse and dense scan boundaries', () => {
+    const reference = str => str.replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    const fixtures = [];
+    for (const n of [0, 1, 31, 32, 63, 64, 127, 254, 255, 256, 257, 511, 1024, 4096]) {
+        const clean = 'x'.repeat(n);
+        fixtures.push(clean, clean + '<', '"' + clean,
+            clean + '&<>\"\'' + clean, clean + '.'.repeat(63) + '&'.repeat(8),
+            '&<>\"\''.repeat(n) + clean);
+    }
+    // Every UTF-16 code unit, including isolated surrogates, is preserved except the five entities.
+    for (let i = 0; i < 65536; i += 256) {
+        fixtures.push('prefix<&' + String.fromCharCode(...Array.from({ length: 256 }, (_, k) => i + k)) + 'suffix">');
+    }
+    // Repeated sparse and dense transitions also exercise the regex's lastIndex reset.
+    let seed = 0x13579bdf;
+    const next = () => { seed = (Math.imul(1664525, seed) + 1013904223) >>> 0; return seed; };
+    const alphabet = ['&', '<', '>', '"', "'", ' ', '\n', 'é', '🌲', '\ud800', '\udfff', '文'];
+    for (let i = 0; i < 200; i++) {
+        let str = '';
+        const n = 200 + next() % 1200;
+        for (let k = 0; k < n; k++) {
+            const a = next() >>> 16;
+            str += a % (1 + i % 50) ? 'x' : alphabet[a % alphabet.length];
+        }
+        fixtures.push(str);
+    }
+    for (const str of fixtures) {
+        const expected = reference(str);
+        assert.equal(escapeHtml(str), expected);
+        assert.equal(escapeHtml('&'), '&amp;');
+        assert.equal(escapeHtml(str), expected);
+    }
+});
+
+test('long sparse and mixed values remain escaped in text, attributes and style', () => {
+    const prefix = 'Long plain text 🌲 '.repeat(70);
+    const value = prefix + '"<&>' + "'&".repeat(400);
+    const expected = value.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    assert.equal(html(h('p', { title: value }, value)), `<p title="${expected}">${expected}</p>`);
+    assert.equal(formatStyle({ '--custom': value }), `--custom: ${expected}`);
+});
+
 test('escapeHtml passes SafeString through unescaped', () => {
     assert.equal(escapeHtml(new SafeString('<b>')), '<b>');
 });

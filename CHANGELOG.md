@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.5 · 2026-12-24 · unpublished
+
+- **Escaping:** Long text with sparse HTML entities can render faster without changing escaping rules or the output.
+
 ## 0.3.4 · 2026-12-24 · unpublished
 
 - **Documentation:** Shorter introduction, focused API pages, clearer example navigation and one set of repository writing rules.
