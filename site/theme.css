@@ -1,0 +1,31 @@
+/* Customize the default theme without replacing its layout or navigation. */
+:root {
+  --bg: #f9fafc;
+  --text: #18233d;
+  --muted: #4c5972;
+  --line: #cdd5e1;
+  --accent: #284eb3;
+  --panel: #eaf0fc;
+  --lume-site-width: 1320px;
+  --lume-home-width: 960px;
+  --lume-content-width: 780px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141a2b;
+    --text: #e8edf9;
+    --muted: #b1bed6;
+    --line: #43506a;
+    --accent: #9dbaff;
+    --panel: #202c47;
+  }
+}
+header { border-top: 4px solid var(--accent); }
+.home-page h1 { max-width: 20ch; font-size: clamp(2.1rem, 5vw, 3.7rem); line-height: 1.1; letter-spacing: -.04em; }
+.home-actions li:first-child a { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.home-actions a { min-height: 44px; }
+.home-features li { background: var(--panel); }
+.home-features h2 { font-size: 1.1rem; }
+article pre { border: 1px solid var(--line); }
+article th { background: var(--panel); text-align: left; }
+.page-links { margin-top: 2rem; }

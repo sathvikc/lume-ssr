@@ -110,6 +110,8 @@ For ordinary HTML, render the whole page before responding. If you use `Suspense
 - [Runtime support and examples](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/portability.md)
 - [Design history](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md) and [benchmark methods](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/README.md)
 
+The [documentation website source and local build instructions](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/README.md) use Lume Docs as a separate build tool. The site is not deployed yet.
+
 The links follow the development branch. Your installed package contains matching guides, examples, security notes and changelog.
 
 ## Version status

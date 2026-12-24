@@ -2367,3 +2367,45 @@ checkout-only and uses pinned verification tools in a separate consumer.
 There is no runtime dependency, API, type or version change; the example
 addresses a concrete deployment style rather than adding a platform
 adapter to the universal renderer.
+
+## Documentation website adoption (0.3.4, documentation-only)
+
+Decision: build the real Lume-SSR site in this repository with Lume Docs,
+rather than extending the older migration fixture. Keep the renderer
+independent. The four public guides and changelog remain authoritative
+where they are; the site copies only that explicit list into generated
+build input. The landing, onboarding, safety, examples and FAQ belong to
+the site. Security and source examples are linked, not copied into pages.
+
+The generator is the unpublished Lume Docs 0.21.0 exact revision
+`46565750261117ff8d3267f98f3086e44ce87618`. Install or run it separately;
+see [site build instructions](../../site/README.md). This pins source and
+allows the dependency graph from its checked-in lock to be reproduced.
+The site uses local body search and the default accessible reading layout
+with its own color tokens. There is no hosting workflow or required
+runtime dependency, no generated output in Git and no package version
+change for documentation-only work.
+
+Checks on December 24, 2026 (Node 24.24.0, Linux):
+
+- Installed the freshly packed generator (0.21.0; SHA-512
+  `2bc2e0a672295de39530164a870d71fcb7a5865ed31736e32f55c7e6bd78eaf7753790c5bae27ed6288897bb68109ef56b528222d8d1ca2ed3c3cb33ccfa832c`)
+  in a separate consumer. CLI check and build passed for both `/` and
+  `/lume-ssr/`: 11 documentation pages, one theme asset.
+- At each base, the HTML audit covered 13 HTML files (including search and
+  404), 447 local links/assets, 194 fragments, zero duplicate IDs, and
+  no scripts on ordinary pages. Actual loopback preview passed GET and
+  HEAD for 17 generated files/routes and returned 404 for a missing URL.
+  The browser executable was unavailable; this is HTTP/HTML evidence,
+  not a visual, mobile, browser search or accessibility test.
+- The installed 0.3.4 package ran the new JS snippets and strict TSX
+  compiled with TypeScript 5.9.3. The Fetch handler returned the asserted
+  200 status and body. All 168 runtime tests passed. Pack lists have the
+  same 48 paths, only README changed; no site files or dependencies
+  added. No release tag, deployment or npm publication was performed.
+
+The generated site is deliberately not a live demonstration of backend
+examples or edge hosting. Existing runtime evidence and its version
+limits remain in the canonical guides. The next adopter review should
+check the site in a real browser, including mobile layout, search and the
+light/dark palette; then maintainers can choose hosting independently.

@@ -1,0 +1,69 @@
+// This site uses the external Lume Docs CLI. No dependency on it at runtime.
+const repo = 'https://github.com/sathvikc/lume-ssr';
+const branch = 'evolution/standalone-ssr';
+// Pin the external examples and design links, not editable local doc content.
+const reference = 'c51ceb062ed999470f83a88c5c673a041350ce06';
+const base = process.env.LUME_DOCS_BASE ?? '/';
+const siteUrl = process.env.LUME_DOCS_SITE_URL;
+const shared = new Set(['CHANGELOG.md', 'docs/api-reference.md',
+    'docs/client-hydration.md', 'docs/extending.md', 'docs/portability.md']);
+
+export default {
+    title: 'Lume SSR',
+    source: 'generated-content',
+    outDir: 'dist-docs',
+    base,
+    ...(siteUrl ? { siteUrl, sitemap: true } : {}),
+    frontmatter: true,
+    search: 'body',
+    githubSource: {
+        repository: 'sathvikc/lume-ssr',
+        commit: reference,
+        refs: [branch],
+        externalFiles: [
+            'SECURITY.md', 'bench/README.md', 'docs/design/EVOLUTION.md',
+            'examples/standalone.mjs', 'examples/static-docs/README.md',
+            'examples/inventory/README.md', 'examples/sqlite-list/README.md',
+            'examples/edge-worker/README.md', 'examples/foreign-content/README.md',
+            'examples/ordered-report/README.md', 'examples/selective-enhancement/README.md',
+            'examples/fetch-hono/README.md'
+        ],
+        localRoutes: { 'README.md': '/' }
+    },
+    theme: {
+        brand: 'Lume SSR',
+        css: 'theme.css',
+        sourceLink: false,
+        announcement: 'Development branch · 0.3.4 · Not published to npm',
+        links: [
+            { text: 'Quick start', href: '/quickstart/' },
+            { text: 'API', href: '/docs/api-reference/' },
+            { text: 'Examples', href: '/examples/' },
+            { text: 'GitHub', href: repo }
+        ],
+        footer: 'Lume SSR · MIT licensed · Built with Lume Docs',
+        pageLinks({ file }) {
+            const source = shared.has(file) ? file : 'site/content/' + file;
+            return [{ text: 'View page source', href: repo + '/blob/' + branch + '/' + source }];
+        }
+    },
+    navigation: [
+        { title: 'Start here', pages: [
+            { file: 'index.md', title: 'Overview' },
+            { file: 'quickstart.md', title: 'Quick start' },
+            { file: 'rendering.md', title: 'Rendering HTML' },
+            { file: 'safety.md', title: 'Safety and errors' }
+        ] },
+        { title: 'Build an application', pages: [
+            { file: 'examples.md', title: 'Examples' },
+            { file: 'docs/portability.md', title: 'Runtime portability' },
+            { file: 'docs/client-hydration.md', title: 'Browser behavior (optional)' },
+            { file: 'docs/extending.md', title: 'Plugins and integration' }
+        ] },
+        { title: 'Reference', pages: [
+            { file: 'docs/api-reference.md', title: 'API reference' },
+            { file: 'faq.md', title: 'FAQ' },
+            { file: 'CHANGELOG.md', title: 'Release history' }
+        ] }
+    ]
+};
