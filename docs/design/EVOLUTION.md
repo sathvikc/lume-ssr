@@ -2027,3 +2027,23 @@ mobile verification. No tag/publish. A future concrete adopter should
 drive any change to the renderer, for example integration of custom
 layouts with document metadata and application-owned HTTP policies;
 ordinary composition remains the default escape hatch.
+
+## 0.2.1: validate Fetch metadata before rendering
+
+A component can start asynchronous work before the response is sent.
+On 0.2.0 a valid component was invoked even when the Response constructor
+then rejected status 204/304/99 or an invalid status text. Cancellation
+detaches the source but cannot undo arbitrary component work.
+
+Validate metadata with the native Response constructor first, using no
+body, and reject valid-but-bodyless status 204, 205 or 304 explicitly.
+Reuse the normalized status, text and headers when attaching the stream.
+Do not add a request argument or silently turn an HTML response into a
+bodyless one. The caller knows the representation and cache policy.
+Already started native promises are observed on validation failure; no
+skipped component is invoked. Fetch and HTTP references and the
+[Hono recipe](../../examples/fetch-hono/README.md) explain explicit HEAD
+and null-body responses. This is a patch to the existing error path,
+not an HTTP framework. A real Hono 5.0.5 packed consumer tests GET, HEAD,
+fragment, 204, missing route, CSP and invalid response behavior. No Hono
+dependency is included in the renderer.

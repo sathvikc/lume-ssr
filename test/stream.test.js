@@ -394,6 +394,32 @@ test('terminal paths detach listeners, including response construction failure',
     assert.equal(listeners(), 0);
 });
 
+test('htmlResponse validates metadata before evaluating a component', async () => {
+    let started = 0;
+    const component = () => { started++; return h('p', null, 'A & B'); };
+    for (const init of [{ status: 204 }, { status: 205 }, { status: 304 },
+        { status: 99 }, { status: 600 }, { statusText: 'bad\n' }, { headers: { 'bad name': 'x' } }]) {
+        assert.throws(() => htmlResponse(component, init));
+        assert.equal(started, 0);
+    }
+    let conversions = 0;
+    const response = htmlResponse(component, {
+        status: { valueOf() { conversions++; return 201; } },
+        statusText: 'Created',
+        headers: { 'content-type': 'text/custom', 'x-adopter': 'yes' }
+    });
+    assert.equal(conversions, 1);
+    assert.equal(response.status, 201);
+    assert.equal(response.statusText, 'Created');
+    assert.equal(response.headers.get('content-type'), 'text/custom');
+    assert.equal(response.headers.get('x-adopter'), 'yes');
+    assert.equal(await response.text(), '<p>A &amp; B</p>');
+    assert.equal(started, 1);
+    const unused = Promise.reject(new Error('already started'));
+    assert.throws(() => htmlResponse([unused], { status: 304 }), TypeError);
+    await new Promise(resolve => setImmediate(resolve));
+});
+
 test('root and recovery failures abandon sibling work and error the body', () =>
     observeStream(async events => {
         for (const mode of ['root', 'throw', 'reject']) {

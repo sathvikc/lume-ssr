@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.1 · 2026-12-24 · unpublished
+
+- Validate HTML response status, status text and headers before invoking a component. Invalid responses no longer start work. Use a native null-body Response for 204, 205 and 304.
+- Add a packed-consumer Hono integration recipe with HEAD handling and script-free HTML.
+
 ## 0.2.0 · 2026-12-24 · unpublished
 
 - Add optional `htmlAttrs` and `bodyAttrs` to `renderDocument` for direction, themes and layout attributes. Existing output and defaults stay unchanged; the usual attribute escaping applies.

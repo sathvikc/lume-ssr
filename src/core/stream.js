@@ -1,4 +1,4 @@
-import { observeUnused } from './async.js';
+import { observeDiscardedPromises, observeUnused } from './async.js';
 import { escapeHtml, SafeString } from './utils.js';
 import { renderChildren } from './jsx.js';
 import { renderToString } from './render.js';
@@ -93,16 +93,28 @@ const SWAP_SCRIPT =
  * @returns {Response}
  */
 export function htmlResponse(component, init = {}) {
-    const { props, signal, progressive, nonce, ...responseInit } = init;
-    const headers = new Headers(responseInit.headers);
-    if (!headers.has('content-type')) {
-        headers.set('content-type', 'text/html; charset=utf-8');
+    let props, signal, progressive, nonce, validated;
+    try {
+        const { props: p, signal: s, progressive: g, nonce: n, ...responseInit } = init;
+        props = p; signal = s; progressive = g; nonce = n;
+        const headers = new Headers(responseInit.headers);
+        if (!headers.has('content-type')) headers.set('content-type', 'text/html; charset=utf-8');
+        // Let Fetch validate and normalize the response metadata before
+        // starting application work. A null-body status is not an HTML response.
+        validated = new Response(null, { ...responseInit, headers });
+        if ([204, 205, 304].includes(validated.status)) {
+            throw new TypeError('htmlResponse requires a status that permits a body; use new Response(null, init)');
+        }
+    } catch (error) {
+        observeDiscardedPromises(component);
+        throw error;
     }
     const body = renderToStream(component, props, { signal, progressive, nonce });
     try {
-        return new Response(body, { ...responseInit, headers });
+        return new Response(body, {
+            status: validated.status, statusText: validated.statusText, headers: validated.headers
+        });
     } catch (error) {
-        // Invalid status, etc. No consumer will ever take ownership.
         body.cancel().catch(() => {});
         throw error;
     }

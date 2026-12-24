@@ -408,6 +408,13 @@ export default {
 };
 ```
 
+Response metadata is validated before the renderer starts the component. A
+status of 204, 205 or 304 cannot contain HTML; use
+`new Response(null, { status, headers })` instead. For HEAD, return a
+bodyless response with the appropriate GET representation headers before
+calling the renderer. The router owns method handling and cache policy.
+See the [Hono integration example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fetch-hono/README.md).
+
 ## `use(plugin)` / `unuse(name)`
 
 Register a plugin to inspect or change HTML elements during rendering. Returns an unregister function. See
