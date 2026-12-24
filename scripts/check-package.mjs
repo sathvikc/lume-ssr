@@ -14,7 +14,8 @@ try {
     const paths = new Set(files.map(({ path }) => path));
     const packageRoot = 'node_modules/lume-ssr';
     const docs = ['README.md', 'SECURITY.md', 'CHANGELOG.md',
-        'docs/api-reference.md', 'docs/extending.md', 'docs/client-hydration.md',
+        'docs/README.md', 'docs/api-reference.md', 'docs/api-elements.md', 'docs/api-rendering.md',
+        'docs/api-streams.md', 'docs/api-utilities.md', 'docs/extending.md', 'docs/client-hydration.md',
         'docs/portability.md', 'examples/inventory/README.md',
         'examples/standalone.mjs', 'examples/inventory/app.mjs', 'examples/inventory/server.mjs'];
     const adoption = ["README.md", "view.tsx", "tsconfig.json", "loader.mjs", "controller.mjs", "lume.mjs", "json-dom.mjs", "fragment.mjs", "fixtures.mjs", "server.mjs"];

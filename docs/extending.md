@@ -95,7 +95,7 @@ app.get('/', async (req, res, next) => {
 
 For a Fetch framework, see the [Hono integration example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fetch-hono/README.md) for explicit HEAD responses and native null-body statuses.
 
-For [Node HTTP streaming](api-streams.md#node-http-streaming), use a pipeline with error handling. A rejected render or client disconnect can close the connection before a replacement response can be sent.
+For [Express streaming over Node HTTP](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md), see the runnable buffered and progressive routes, including explicit HEAD, clean errors before the first byte, and cancellation on disconnect. A direct [stream pipeline](api-streams.md#node-http-streaming) can destroy an unsent response on upstream failure; read the first chunk before committing headers when a clean HTTP error matters.
 
 ## Compatibility
 

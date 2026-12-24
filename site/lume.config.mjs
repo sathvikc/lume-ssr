@@ -26,7 +26,7 @@ export default {
             'examples/inventory/README.md', 'examples/sqlite-list/README.md',
             'examples/edge-worker/README.md', 'examples/foreign-content/README.md',
             'examples/ordered-report/README.md', 'examples/selective-enhancement/README.md',
-            'examples/fetch-hono/README.md'
+            'examples/fetch-hono/README.md', 'examples/express-http/README.md'
         ],
         localRoutes: { 'README.md': '/' }
     },

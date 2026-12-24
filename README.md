@@ -35,7 +35,7 @@ To use the renderer in another project, see [local package installation](https:/
 | [Cart](examples/selective-enhancement/README.md) | Optional client enhancement over a native form. |
 | [Static docs](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/static-docs/README.md) | Markdown pages with shared navigation. |
 
-[All examples](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/examples.md) include Hono, local Workers and inline SVG/MathML. These are runnable local examples, not hosted demos.
+[All examples](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/examples.md) include Express, Hono, local Workers and inline SVG/MathML. These are runnable local examples, not hosted demos.
 
 ## Documentation
 
