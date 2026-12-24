@@ -157,6 +157,18 @@ Attribute handling:
   String values render as classic lowercase `onclick="..."` attributes;
   their code must be application-controlled.
 
+### Inline SVG and MathML
+
+Use native markup names such as `stroke-width`, `viewBox` and
+`linearGradient`. The HTML parser assigns namespaces. This renderer does
+not infer attribute value types from the surrounding namespace or map
+React-specific SVG names. For keyword attributes such as MathML
+`displaystyle` and SVG `preserveAlpha`, pass literal strings
+(`"true"` or `"false"`), not JSX booleans. Do not treat escaped SVG
+markup as sanitized SVG; names, URLs and interpreted values remain
+application-controlled. See the
+[inline report example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md).
+
 ### Text in special HTML elements
 
 For normal rendered children of HTML `textarea`, `pre` and `listing`, the

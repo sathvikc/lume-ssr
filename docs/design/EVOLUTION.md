@@ -2295,3 +2295,44 @@ matched the installed bytes. Compared with the previous reviewed 0.3.4
 package, only README.md changed within the tarball. No runtime/test
 changes or artificial version increment were needed; this pass did not
 rerun the previous full runtime matrix or publish anything.
+
+## 0.3.4 · Inline SVG and MathML adopter
+
+A small report shows what the standalone renderer can already do without
+a client runtime. The [example](../../examples/foreign-content/README.md)
+uses typed JSX for an icon, an SVG chart with names and an equivalent
+table, a MathML fraction, and an HTML label inside SVG `foreignObject`.
+It serves the complete report under a script-free policy.
+
+The installed 0.3.4 package preserves the native attribute spellings
+`viewBox`, `stroke-width` and `stop-color`. The HTML parser assigns
+SVG, MathML and the nested HTML namespaces. The report also verifies
+that text with angle brackets and ampersands survives as text. The
+renderer does not map React-style SVG attributes or infer foreign-content
+attribute value types. A deliberate baseline probe using
+`displaystyle={false}`, `preserveAlpha={true}` and `strokeWidth={2}`
+produced an absent attribute, an empty keyword attribute, and
+`strokewidth` rather than `stroke-width`, respectively. Literal
+keyword strings and native spelling produce the intended parsed
+attributes. Those values follow the
+[HTML parser rules](https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inforeign),
+[MathML Core](https://www.w3.org/TR/mathml-core/#the-displaystyle-and-scriptlevel-attributes)
+and [SVG Filter Effects](https://www.w3.org/TR/filter-effects-1/).
+
+This is a documentation and adoption improvement, not a renderer bug
+fix. Adding namespace-dependent conversions to the string renderer
+would change its documented generic boolean behavior, require parent
+context at a time when child markup may already be rendered, or create
+a list of global exceptions. Native string props work without those
+changes. No version bump, new runtime option or dependency.
+
+All 168 existing tests passed on Node 24.24.0. The packed 0.3.4 package
+was installed locally, and the independent example compiled under strict
+NodeNext TypeScript 5.9.3. The actual response matched the complete
+document bytes; parse5 7.3.0 checked the namespace tree, explicit
+keyword attributes, text, title/description IDs, HTML table row labels,
+and absence of injected elements/scripts. It also reproduced the
+negative probes. parse5 and TypeScript were separate verification tools,
+not package dependencies. Chromium's executable and Firefox were not
+available on this computer; no visual, actual browser DOM, assistive
+technology or performance claim is made.
