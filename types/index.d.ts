@@ -39,7 +39,7 @@ export interface HTMLAttributes {
     title?: string;
     lang?: string;
     dir?: string;
-    hidden?: boolean;
+    hidden?: boolean | '' | 'hidden' | 'until-found';
     tabindex?: number | string;
     role?: string;
     href?: string;
@@ -54,9 +54,9 @@ export interface HTMLAttributes {
     required?: boolean;
     readonly?: boolean;
     selected?: boolean;
-    draggable?: boolean;
-    spellcheck?: boolean;
-    contenteditable?: boolean;
+    draggable?: boolean | 'true' | 'false';
+    spellcheck?: boolean | '' | 'true' | 'false';
+    contenteditable?: boolean | '' | 'true' | 'false' | 'plaintext-only';
     dangerouslySetInnerHTML?: { __html: string };
     children?: Child | Child[];
     key?: string | number;

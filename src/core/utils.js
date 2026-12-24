@@ -148,9 +148,9 @@ function isValidAttrName(key) {
     return true;
 }
 
-// Enumerated attributes take literal "true"/"false" values; a bare attribute
-// name (the boolean-attribute shorthand) is invalid for these.
-const ENUMERATED_ATTRS = new Set(['draggable', 'spellcheck', 'contenteditable']);
+// These enumerated attributes need explicit keywords, especially to avoid
+// dropping false and silently inheriting the parent's state.
+const ENUMERATED_ATTRS = new Set(['draggable', 'spellcheck', 'contenteditable', 'writingsuggestions']);
 
 /**
  * Format props object to HTML attributes string

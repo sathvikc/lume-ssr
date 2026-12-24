@@ -100,3 +100,12 @@ if (false) {
     // @ts-expect-error An arbitrary object is not a child.
     const badChild = <Box title="bad">{{ label: 'no' }}</Box>;
 }
+
+// Native HTML keyword strings that must be accepted by typed JSX.
+const nativeKeywords = <main>
+    <section hidden="until-found" contenteditable="plaintext-only" />
+    <div draggable="false" spellcheck="true" />
+    <div contenteditable="" spellcheck="" hidden="hidden" />
+    <textarea writingsuggestions={false} />
+</main>;
+void nativeKeywords;

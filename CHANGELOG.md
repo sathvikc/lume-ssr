@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.6 · 2026-12-24 · unpublished
+
+- **HTML attributes:** Preserve explicit writing-suggestion booleans and accept native hidden, editing, dragging and spellcheck keywords in typed JSX.
+
 ## 0.3.5 · 2026-12-24 · unpublished
 
 - **Escaping:** Long text with sparse HTML entities can render faster without changing escaping rules or the output.

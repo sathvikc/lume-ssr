@@ -62,6 +62,14 @@ test('enumerated attributes render explicit true/false', () => {
     assert.equal(html(h('div', { contenteditable: true })), '<div contenteditable="true"></div>');
 });
 
+test('writing suggestions preserve an explicit opt-out and native string values', () => {
+    assert.equal(html(h('textarea', { writingsuggestions: false })), '<textarea writingsuggestions="false"></textarea>');
+    assert.equal(html(h('div', { WritingSuggestions: true })), '<div WritingSuggestions="true"></div>');
+    assert.equal(html(h('div', { writingsuggestions: 'false' })), '<div writingsuggestions="false"></div>');
+    assert.equal(html(h('div', { writingsuggestions: null })), '<div></div>');
+    assert.equal(html(h('div', { writingsuggestions: undefined })), '<div></div>');
+});
+
 test('boolean translate and autocorrect reflect their HTML keywords', () => {
     assert.equal(html(h('code', { translate: false }, 'npm install lume-ssr')),
         '<code translate="no">npm install lume-ssr</code>');
