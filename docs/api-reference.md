@@ -138,6 +138,8 @@ Security behavior:
 Attribute handling:
 - `className` → `class`, `htmlFor` → `for`.
 - `style` accepts an object (`{ backgroundColor: 'red' }` → `background-color: red`).
+  Both `WebkitLineClamp` and `webkitLineClamp` produce `-webkit-line-clamp`.
+  You can also write dashed CSS names directly.
   Custom property names such as `--accentColor` keep their original casing.
 - Boolean props use bare attributes (`disabled`) when true, and are omitted
   when false, with these HTML and ARIA keyword exceptions:
@@ -383,6 +385,9 @@ async function Stock({ signal }) {
   to close quietly, or `await response.body.cancel()` on an unlocked body.
   Releasing a lock leaves the stream live. Arrange for your server adapter
   to forward disconnects. Reader cancellation cannot abort a caller's signal.
+  For a pre-aborted signal, invalid stream options or an unused Suspense
+  fallback, cleanup observes native promises without starting lazy thenables
+  or reading skipped array getters.
   Already started promises, components and async handlers can keep running.
 - **Demand.** Read to completion or cancel. The source waits for a read before
   encoding each chunk, invoking a registered progressive boundary's
@@ -493,6 +498,8 @@ Create a complete HTML document with a doctype, charset and viewport meta tags.
   SafeStrings, nested arrays of markup and promises of those values. Arrays are
   joined in input order without separators. The result is a string for synchronous
   slots and a Promise of a string otherwise. A rejected slot rejects the document.
+  If an array getter throws after an earlier item has started asynchronous
+  rendering in that list, the result rejects with the getter error.
 
 For a localized layout with a theme, add ordinary HTML attributes:
 

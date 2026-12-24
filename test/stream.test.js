@@ -690,3 +690,32 @@ for (const nested of [false, true]) {
             }));
     }
 }
+
+test('discarding a stream root or fallback never starts lazy work', () => observeStream(async () => {
+    let starts = 0;
+    const lazy = { then(resolve) { starts++; resolve('unused'); } };
+    const reason = new Error('cancelled');
+    const skipped = { get then() { throw new Error('unused getter'); } };
+    const signal = AbortSignal.abort(reason);
+    const response = htmlResponse([lazy, Promise.reject(reason)], { signal });
+    await assert.rejects(response.text(), err => err === reason);
+    assert.throws(() => renderToStream([skipped], {}, { nonce: 1 }), /nonce must be a string/);
+    assert.throws(() => renderToStream([lazy], {}, { progressive: null }), /must be a boolean/);
+    assert.equal(String(h(Suspense, { fallback: skipped }, 'ok')), 'ok');
+    assert.equal(await renderToString(h(Suspense, { fallback: lazy }, Promise.resolve('<ok>'))), '&lt;ok&gt;');
+    await turn();
+    assert.equal(starts, 0);
+}));
+
+test('an async list with a failing getter recovers inside its own boundary', async () => {
+    const children = [Promise.reject(new Error('first')), , Promise.reject(new Error('late'))];
+    Object.defineProperty(children, 1, { get() { throw new Error('<offline>'); } });
+    const chunks = await collect(renderToStream(() => h('main', null,
+        h(Suspense, { fallback: 'loading', onError: err => err.message }, Promise.resolve(children)),
+        h(Suspense, { fallback: 'waiting' }, Promise.resolve('ready'))
+    )));
+    assert.match(chunks[0], /loading.*waiting/);
+    assert.ok(chunks.some(chunk => chunk.includes('data-lume-chunk="0">&lt;offline&gt;</template>')));
+    assert.ok(chunks.some(chunk => chunk.includes('data-lume-chunk="1">ready</template>')));
+    await turn();
+});

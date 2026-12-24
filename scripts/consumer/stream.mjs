@@ -66,3 +66,19 @@ documentAbort.abort('aborted metadata');
 await assert.rejects(abortedBody, reason => reason === 'aborted metadata');
 rejectMetadata(new Error('late metadata'));
 await new Promise(resolve => setTimeout(resolve, 0));
+
+// Skipping a lazy query must not start it. Native rejections still need observation.
+let starts = 0;
+const lazy = { then(resolve) { starts++; resolve('unused'); } };
+const skipped = htmlResponse([lazy, Promise.reject(new Error('unused'))], {
+    signal: AbortSignal.abort('already gone')
+});
+await assert.rejects(skipped.text(), err => err === 'already gone');
+const rows = [Promise.reject(new Error('early row')), , Promise.reject(new Error('late row'))];
+Object.defineProperty(rows, 1, { get() { throw new Error('<offline>'); } });
+const recovered = htmlResponse(() => h(Suspense, {
+    fallback: lazy, onError: err => err.message
+}, Promise.resolve(rows)), { progressive: false });
+assert.equal(await recovered.text(), '&lt;offline&gt;');
+await new Promise(resolve => setTimeout(resolve, 0));
+assert.equal(starts, 0);

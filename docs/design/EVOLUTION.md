@@ -2156,3 +2156,44 @@ normalized output. Ten alternating before/after Lume-only measurements
 shared CPU) gave medians 4,159 and 4,529.5 pages/s. The spread was large;
 this is not evidence of an application speedup. The changed boolean branch
 is outside the ordinary string-attribute fast path. No publishing or tags.
+
+## 0.3.3 · Async failures, skipped work and WebKit style keys
+
+In a packed 0.3.2 consumer, a throwing array getter after a rejected
+head entry left an unhandled rejection even when the caller caught the
+document error. The list used `slice` before observing its first rendered
+promise. A getter could also return a new promise before a later getter
+threw. Keep the partial snapshot so cleanup can observe both, plus native
+promises in the unread tail. Reject the list with the original getter
+error. Preserve input order, skip holes and finish reading the list before
+running the remaining callbacks. The progressive case now recovers with
+escaped text while an independent sibling still delivers its result.
+
+A pre-aborted response also started a skipped lazy thenable. A throwing
+`then` getter could replace a stream option error. Use the existing
+native-promise cleanup for these paths and unused fallbacks. Skip rendered
+SafeStrings to avoid a failed native promise check on each discarded
+element. Cancellation still leaves already running application work under
+the caller's control.
+
+A four-line article with 20px line height, vertical `-webkit-box` and a
+two-line clamp measured 80px on 0.3.2 in Chromium 143.0.7499.0. The browser
+ignored the generated `webkit-line-clamp` and `webkit-box-orient` properties.
+With literal dashed keys it measured 40px and both CSSOM spellings reflected
+the clamp. Add the leading dash for `Webkit` and `webkit` before an uppercase
+letter in style objects only. The packed fixture now measures 40px with
+JavaScript disabled. Dashed names, custom property case, escaping and the
+public camelToKebab helper keep their previous behavior.
+
+All four new regressions failed on the original branch. All 168 tests
+passed with strict unhandled rejections on Node 18.20.8, 20.20.2,
+22.24.0 and 24.24.0. The V8 retention probe passed on Node 24. The
+five-renderer benchmark produced equivalent normalized HTML. Packed
+local checks covered Chromium, Bun 1.5.0 and Deno 2.9.10 native HTTP
+and TSX, and synthetic Hono 5.0.5 Fetch dispatch on Node 24, Bun and
+Deno. Deno reported its expected disconnect errors and legacy signal
+warning. No new dependencies, API changes, managed edge tests or
+Firefox run in this pass.
+The installed consumer also passed strict TypeScript 5.9.3 with NodeNext
+and Bundler resolution across all six exports and three JSX modes, plus
+the packed stream checks on all four Node versions.

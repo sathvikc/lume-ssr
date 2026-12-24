@@ -1,4 +1,4 @@
-import { observeDiscardedPromises, observeUnused } from './async.js';
+import { observeDiscardedPromises } from './async.js';
 import { escapeHtml, SafeString } from './utils.js';
 import { renderChildren } from './jsx.js';
 import { renderToString } from './render.js';
@@ -28,13 +28,13 @@ export function Suspense({ fallback = '', children = [], onError } = {}) {
 
     // Fully synchronous content needs no boundary
     if (!(content instanceof Promise)) {
-        observeUnused(fallback);
+        observeDiscardedPromises(fallback);
         return new SafeString(content);
     }
 
     // Outside a streaming render: behave like a plain async pass-through
     if (activeBoundaries === null) {
-        observeUnused(fallback);
+        observeDiscardedPromises(fallback);
         return content.then(
             c => new SafeString(c),
             err => {
@@ -149,15 +149,15 @@ export function htmlResponse(component, init = {}) {
  */
 export function renderToStream(component, props = {}, { signal, progressive = true, nonce } = {}) {
     if (typeof progressive !== 'boolean') {
-        observeUnused(component);
+        observeDiscardedPromises(component);
         throw new TypeError('Stream progressive option must be a boolean');
     }
     if (nonce !== undefined && typeof nonce !== 'string') {
-        observeUnused(component);
+        observeDiscardedPromises(component);
         throw new TypeError('Stream nonce must be a string');
     }
     if (signal?.aborted) {
-        observeUnused(component);
+        observeDiscardedPromises(component);
         return new ReadableStream({ start(controller) { controller.error(signal.reason); } });
     }
     const boundaries = [];
@@ -276,7 +276,7 @@ function streamOutput(root, boundaries, signal, scriptOpen) {
                     if (html instanceof Promise) {
                         // Don't block ready siblings behind an async replacement.
                         if (controller) watch(item, html.then(success));
-                        else observeUnused(html);
+                        else observeDiscardedPromises(html);
                         continue;
                     }
                     if (!controller) return; // A handler can abort synchronously.

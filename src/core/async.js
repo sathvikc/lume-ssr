@@ -1,3 +1,5 @@
+import { SafeString } from './utils.js';
+
 // Promises from other realms do not share our Promise constructor.
 export function isThenable(value) {
     return value != null && typeof value.then === 'function';
@@ -6,21 +8,23 @@ export function isThenable(value) {
 // Once the first async result appears, observe all siblings together.
 // The async mapper turns subsequent synchronous throws into rejections too.
 export function joinAsync(items, index, first, render) {
-    const rest = items.slice(index + 1).map(async item => render(item));
-    return Promise.all([first, ...rest]).then(parts => parts.join(''));
-}
-
-// JSX eagerly starts promises even in unused fallbacks or after a failed
-// root. Observe that work without calling any skipped component functions.
-export function observeUnused(value) {
-    if (Array.isArray(value)) {
-        for (const child of value) observeUnused(child);
-    } else if (isThenable(value)) {
-        Promise.resolve(value).then(observeUnused).catch(() => {});
+    // Snapshot before running callbacks, as slice() would. Keep the partial
+    // list so a throwing getter cannot orphan promises returned by earlier ones.
+    const rest = [];
+    let i = index + 1;
+    try {
+        for (const length = items.length; i < length; i++) {
+            if (i in items) rest.push(items[i]);
+        }
+    } catch (error) {
+        observeDiscardedPromises([first, rest]);
+        observeDiscardedPromises(items, i + 1);
+        return Promise.reject(error);
     }
+    return Promise.all([first, ...rest.map(async item => render(item))]).then(parts => parts.join(''));
 }
 
-// A void/raw element (or a synchronous render failure) discards inputs.
+// Rendering can skip inputs on failure, cancellation or unused branches.
 // Observe already-started native promises without starting lazy thenables
 // or invoking accessors on nested child arrays. Promise species/hooks and
 // other exotic objects remain the application's responsibility.
@@ -36,7 +40,8 @@ export function observeDiscardedPromises(value, start = 0, seen = new WeakSet())
                 const item = Object.getOwnPropertyDescriptor(value, key);
                 if (item && 'value' in item) observeDiscardedPromises(item.value, 0, seen);
             }
-        } else {
+        } else if (!(value instanceof SafeString)) {
+            // Skip rendered fallbacks to avoid throwing on every unused element.
             // The intrinsic checks for a native Promise internal slot
             // (including across realms) without reading value.then.
             Promise.prototype.then.call(value, result => observeDiscardedPromises(result, 0, seen), () => {});

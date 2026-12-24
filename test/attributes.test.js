@@ -166,3 +166,11 @@ test('mixed-case HTML ARIA and enumerated booleans keep explicit values without 
         h('feGaussianBlur', { stdDeviation: 2 }))),
         '<svg viewBox="0 0 1 1"><feGaussianBlur stdDeviation="2"></feGaussianBlur></svg>');
 });
+
+test('style objects serialize both WebKit CSSOM spellings with the leading dash', () => {
+    assert.equal(formatStyle({ WebkitLineClamp: 2, webkitBoxOrient: 'vertical' }),
+        '-webkit-line-clamp: 2; -webkit-box-orient: vertical');
+    assert.equal(formatStyle({ '-webkit-line-clamp': 3, '--WebkitColor': 'red', webkit: 'x' }),
+        '-webkit-line-clamp: 3; --WebkitColor: red; webkit: x');
+    assert.equal(formatStyle({ 'WebkitFoo"': '"&' }), '-webkit-foo&quot;: &quot;&amp;');
+});

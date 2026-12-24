@@ -88,7 +88,9 @@ export function formatStyle(styleObj) {
     return Object.entries(styleObj)
         .map(([key, value]) => {
             // Custom property names are case-sensitive, unlike standard CSS names.
-            const kebabKey = escapeHtml(key.startsWith('--') ? key : camelToKebab(key));
+            // Both WebkitLineClamp and webkitLineClamp name -webkit-line-clamp.
+            const name = /^[Ww]ebkit[A-Z]/.test(key) ? '-' + key : key;
+            const kebabKey = escapeHtml(name.startsWith('--') ? name : camelToKebab(name));
             const escapedValue = escapeHtml(String(value));
             return `${kebabKey}: ${escapedValue}`;
         })

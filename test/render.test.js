@@ -246,3 +246,19 @@ test('a failed document slot does not invoke unused thenable getters', async () 
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(reads, 0);
 });
+
+test('a failing array getter after async work rejects without orphaning eager siblings', async () => {
+    const failure = new Error('could not read metadata');
+    let reads = 0;
+    const slots = [Promise.reject(new Error('first')), , , Promise.reject(new Error('last'))];
+    Object.defineProperty(slots, 1, { get() {
+        reads++;
+        return Promise.reject(new Error('already read'));
+    } });
+    Object.defineProperty(slots, 2, { get() { throw failure; } });
+    Object.defineProperty(slots, 4, { get() { reads++; return 'unreachable'; } });
+
+    await assert.rejects(renderDocument({ head: [slots] }), err => err === failure);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(reads, 1);
+});

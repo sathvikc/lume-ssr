@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.3 · 2026-12-24 · unpublished
+
+- Keep earlier promises observed when a later array getter fails during async rendering. The error rejects the list and can be handled by its Suspense boundary.
+- Avoid starting lazy thenables in skipped stream roots and unused fallbacks. Preserve the original validation or abort error.
+- Serialize `WebkitLineClamp`, `webkitBoxOrient` and other camel-case WebKit style keys with the CSS `-webkit-` prefix.
+
 ## 0.3.2 · 2026-12-24 · unpublished
 
 - Serialize boolean `translate` and `autocorrect` with their native HTML keywords, including false values that override inherited defaults.

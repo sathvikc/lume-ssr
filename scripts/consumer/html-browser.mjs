@@ -34,6 +34,10 @@ const body = h('main', null,
     raw('<pre id="raw">\ntrusted</pre>'),
     h('div', { id: 'escaped', title: inert }, inert),
     h('div', { id: 'trusted' }),
+    h('article', { id: 'clamped', style: {
+        display: '-webkit-box', overflow: 'hidden', lineHeight: '20px', whiteSpace: 'pre',
+        webkitBoxOrient: 'vertical', WebkitLineClamp: 2
+    } }, 'one\ntwo\nthree\nfour'),
     h('select', null, h('option', { id: 'option', value: inert }, inert))
 );
 try {
@@ -81,6 +85,15 @@ try {
     assert.deepEqual(JSON.parse(await page.locator('#__lume_state__').textContent()), { inert });
     assert.equal(await page.locator('#escaped').evaluate(el => getComputedStyle(el, '::before').content), 'none');
     assert.equal(await page.locator('#trusted').evaluate(el => getComputedStyle(el, '::before').content), '"marker text"');
+    const card = await page.locator('#clamped').evaluate(el => ({
+        supported: CSS.supports('-webkit-line-clamp', '2'),
+        lines: getComputedStyle(el).getPropertyValue('-webkit-line-clamp'),
+        height: el.clientHeight
+    }));
+    if (card.supported) {
+        assert.equal(card.lines, '2');
+        assert.equal(card.height, 40);
+    }
     await page.close();
     console.log(browser.browserType().name(), browser.version(), 'passed parsed HTML and raw-text checks');
 } finally {
