@@ -1,0 +1,7 @@
+# Long-text escape cost trial
+
+Baseline: exact packaged 0.3.4 from 520fd038a832edf12e9d2a15a48a788da069a247. A realistic 100 KiB article with sparse escaping was the discovery workload. In development the direct regular-expression replacement was faster on sparse text but worse on dense text; it is not the proposed change. The alternatives are tested locally, not part of runtime until verified.
+
+The final candidate must preserve every output byte, keep automatic text/attribute escaping, and show at least 20% less median time on both the sparse-long and fresh Unicode sparse pages. Require two independently launched confirmation processes (same CPU affinity, alternating execution order, one-third warmup each timed batch, seven batches). If any other workload shows more than 15% median regression in both confirmations, do not ship. Report all measured workloads, including dense text and mixed density; no claim that all pages speed up. Do not retune against the final confirmation results. A/B timing includes UTF-8 output byte length, not network. A/A timing is a noise control, not a confidence interval.
+
+Original nine workloads were locally frozen before development. Fresh Unicode and dense-transition workloads are frozen here before final candidate selection and timing. These are deterministic fictional application data plus the actual installed inventory handler. No user data. One shared Linux host, no service latency, no production claim.

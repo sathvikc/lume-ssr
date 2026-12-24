@@ -20,6 +20,14 @@ const denseNotes = Array.from({ length: 8 }, (_, i) => section(i, 512, true));
 const cleanNotes = notes.map(x => x.replace(/[&<>]/g, '_'));
 const rows = Array.from({ length: 100 }, (_, i) => ({ name: `User <${i}> “quoted”`, id: i }));
 const variation = Array.from({ length: 18 }, (_, i) => section(i, 173 + i * 371));
+// A second, distinct recipe set (frozen before the final candidate timing).
+const extra = Array.from({ length: 20 }, (_, i) => {
+    const line = `A ${i}th record — café 🌲 and テスト. `;
+    const normal = line.repeat(29 + i * 17);
+    return normal.slice(0, 37 + i * 29) + "<class='a'>&" + normal.slice(37 + i * 29);
+});
+const mixedLate = Array.from({ length: 8 }, (_, i) => extra[i] + '&<>"\''.repeat(120 + i * 17));
+const mixedEarly = mixedLate.map((_, i) => '&<>"\''.repeat(100 + i) + extra[i]);
 const all = [];
 for (const root of roots) {
     const base = resolve(root, 'node_modules/lume-ssr');
@@ -52,6 +60,11 @@ for (const root of roots) {
         'async-rows': { n: 80, fn: asyncPage },
         'actual-inventory': { n: 250, fn: inventory },
         'progressive-long': { n: 80, fn: progressive },
+        ...(mode === '--confirm' ? {
+            'fresh-unicode-sparse': { n: 100, fn: () => page(extra) },
+            'fresh-late-dense': { n: 100, fn: () => page(mixedLate) },
+            'fresh-early-dense': { n: 100, fn: () => page(mixedEarly) }
+        } : {}),
     } });
 }
 const names = Object.keys(all[0].workloads);
@@ -69,6 +82,7 @@ if (mode === '--profile') {
 } else {
     const out = [];
     const rounds = mode === '--quick' ? 3 : 7;
+    const multiplier = mode === '--quick' ? 1 : 8;
     for (let round = 0; round < rounds; round++) {
         for (const name of names) {
             const result = { round, name, ms: [] };
@@ -77,16 +91,16 @@ if (mode === '--profile') {
                 const w = all[j].workloads[name];
                 const awaited = w.fn.constructor.name === 'AsyncFunction';
                 let consumed = 0;
-                for (let i = 0; i < Math.ceil(w.n / 3); i++) {
+                for (let i = 0; i < Math.ceil(w.n * multiplier / 3); i++) {
                     const html = awaited ? await w.fn() : w.fn();
                     consumed += Buffer.byteLength(html);
                 }
                 const start = performance.now();
-                for (let i = 0; i < w.n; i++) {
+                for (let i = 0; i < w.n * multiplier; i++) {
                     const html = awaited ? await w.fn() : w.fn();
                     consumed += Buffer.byteLength(html);
                 }
-                result.ms[j] = (performance.now() - start) / w.n;
+                result.ms[j] = (performance.now() - start) / (w.n * multiplier);
                 assert.ok(consumed > 0);
             }
             out.push(result);
