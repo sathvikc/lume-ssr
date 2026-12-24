@@ -2,6 +2,8 @@
 
 ## 0.3.4 · 2026-12-24 · unpublished
 
+- **Documentation:** Shorter introduction, focused API pages, clearer example navigation and one set of repository writing rules.
+
 - Add a packed Node SQLite list example: bound SQL parameters, independently absent stock, synchronous driver limits and cooperative HTTP disconnect cleanup. No renderer, dependency or API changes.
 
 ## 0.3.3 · 2026-12-24 · unpublished

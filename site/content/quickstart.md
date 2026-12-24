@@ -1,15 +1,14 @@
 # Quick start
 
-Node.js 18 or later runs the renderer. JSX is optional and requires a compiler.
+Build an HTML greeting. You need Node.js 18+; no compiler is required unless you choose JSX.
 
 ## Install the development package
 
-Version 0.3.4 is not published. The historical npm latest release is 1.0.0, not the version documented here. Install a tarball from the pinned development source instead (Git and npm required):
+The 0.3.4 branch is unpublished; npm’s historical 1.0.0 is different. Install the local development package (Git and npm required):
 
 ```sh
-git clone https://github.com/sathvikc/lume-ssr.git
+git clone --branch evolution/standalone-ssr --single-branch https://github.com/sathvikc/lume-ssr.git
 cd lume-ssr
-git checkout --detach c51ceb062ed999470f83a88c5c673a041350ce06
 tarball="$(pwd)/$(npm pack --silent)"
 cd ..
 mkdir lume-demo && cd lume-demo
@@ -63,4 +62,4 @@ console.log(await renderToString(<Greeting name="A & B" />));
 
 Run `npx tsc`, then `node page.js`. It prints the same HTML.
 
-Next, see [rendering HTML](rendering.md), or consult the [JSX setup reference](docs/api-reference.md#jsx-setup) for classic JSX, components with children and multiple JSX providers.
+Next: [render a full page](rendering.md) or [see the JSX options](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-elements.md#jsx-setup).

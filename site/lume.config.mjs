@@ -5,8 +5,8 @@ const branch = 'evolution/standalone-ssr';
 const reference = 'c51ceb062ed999470f83a88c5c673a041350ce06';
 const base = process.env.LUME_DOCS_BASE ?? '/';
 const siteUrl = process.env.LUME_DOCS_SITE_URL;
-const shared = new Set(['CHANGELOG.md', 'docs/api-reference.md',
-    'docs/client-hydration.md', 'docs/extending.md', 'docs/portability.md']);
+const shared = new Set(['CHANGELOG.md', 'docs/api-reference.md', 'docs/api-elements.md', 'docs/api-rendering.md',
+    'docs/api-streams.md', 'docs/api-utilities.md', 'docs/client-hydration.md', 'docs/extending.md', 'docs/portability.md']);
 
 export default {
     title: 'Lume SSR',
@@ -61,7 +61,13 @@ export default {
             { file: 'docs/extending.md', title: 'Plugins and integration' }
         ] },
         { title: 'Reference', pages: [
-            { file: 'docs/api-reference.md', title: 'API reference' },
+            { title: 'API reference', pages: [
+                { file: 'docs/api-reference.md', title: 'Overview' },
+                { file: 'docs/api-elements.md', title: 'Elements and JSX' },
+                { file: 'docs/api-rendering.md', title: 'Rendering documents' },
+                { file: 'docs/api-streams.md', title: 'Streams and Fetch' },
+                { file: 'docs/api-utilities.md', title: 'Plugins and utilities' }
+            ] },
             { file: 'faq.md', title: 'FAQ' },
             { file: 'CHANGELOG.md', title: 'Release history' }
         ] }

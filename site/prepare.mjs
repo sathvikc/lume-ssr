@@ -7,7 +7,8 @@ import { fileURLToPath } from 'node:url';
 const site = dirname(fileURLToPath(import.meta.url));
 const root = dirname(site);
 const output = join(site, 'generated-content');
-const shared = ['CHANGELOG.md', 'docs/api-reference.md', 'docs/client-hydration.md',
+const shared = ['CHANGELOG.md', 'docs/api-reference.md', 'docs/api-elements.md', 'docs/api-rendering.md',
+    'docs/api-streams.md', 'docs/api-utilities.md', 'docs/client-hydration.md',
     'docs/extending.md', 'docs/portability.md'];
 const own = ['index.md', 'quickstart.md', 'rendering.md', 'safety.md', 'examples.md', 'faq.md'];
 const expected = new Set([...shared, ...own]);

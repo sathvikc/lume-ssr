@@ -23,10 +23,10 @@ Root strings, including resolved promises of strings, are trusted HTML. Never pu
 - Use `serializeState()` for JSON embedded in a page. Never serialize secrets.
 - Register and remove process-global plugins as application setup, not per request.
 
-The [security model](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/SECURITY.md) and [API reference](docs/api-reference.md) describe these boundaries in more detail.
+The [security model](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/SECURITY.md) and [API reference](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-reference.md) describe these boundaries in more detail.
 
 ## Handle failures before sending headers
 
 When the status depends on successful rendering, await `renderToString` before sending the response. A stream can fail after headers have been sent, so it cannot always change its status.
 
-Forward the caller's abort signal to the renderer and separately to your own cancellable application work. Canceling a stream does not automatically cancel arbitrary promises. See [stream lifecycle](docs/api-reference.md#stream-lifecycle) for the cancellation contract and [runtime portability](docs/portability.md) for host-specific observations.
+Forward the caller's abort signal to the renderer and separately to your own cancellable application work. Canceling a stream does not automatically cancel arbitrary promises. See [stream lifecycle](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-streams.md#stream-lifecycle) for the cancellation contract and [runtime portability](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/portability.md) for host-specific observations.

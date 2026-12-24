@@ -1,0 +1,115 @@
+# Elements and JSX
+
+Create elements, write components and configure JSX. See [API overview](api-reference.md).
+
+## JSX setup
+
+### Automatic runtime (recommended)
+
+No pragma comments needed. Configure your build tool once:
+
+```jsonc
+// tsconfig.json / jsconfig.json
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "lume-ssr"
+  }
+}
+```
+
+```javascript
+// vite.config.js
+export default {
+  esbuild: { jsx: 'automatic', jsxImportSource: 'lume-ssr' }
+};
+```
+
+Some transforms use a named `createElement` import from `lume-ssr` for a `key` after spread props, as in `<Row {...fields} key={id} />`. That compiler fallback delegates to `h` after removing the key. Intrinsic rendering omits key from HTML. A direct `h` call may forward key in component props, but the automatic runtime ignores its separate key argument. Rendering does not need keys; use an ordinary named prop for data the component needs.
+
+### Classic pragma
+
+```javascript
+/** @jsx h */
+/** @jsxFrag Fragment */
+import { h, Fragment } from 'lume-ssr';
+```
+
+Import the factory as a named binding (from `lume-ssr` or `lume-ssr/jsx`) and configure the matching factory and fragment names. TypeScript resolves classic JSX types from `h.JSX` rather than an ambient global namespace.
+
+### Components with children
+
+With either transform, JSX accepts one child or a list for the standard `Component` type. The function receives a flat array with null, undefined and boolean entries removed. Promises remain in the array until rendered. Calling the function directly bypasses this step.
+
+```tsx
+import type { Component } from 'lume-ssr';
+
+const Panel: Component<{ title: string }> = ({ title, children = [] }) =>
+    <section><h2>{title}</h2>{children.map(c => <div>{c}</div>)}</section>;
+
+const example = <Panel title="Stock"><p>Tea &amp; coffee</p></Panel>;
+```
+
+### Using more than one JSX provider
+
+lume-ssr no longer declares a global `JSX` namespace. If your application previously used its global `JSX.Element`, import the type explicitly (`import type { Element } from 'lume-ssr'`). Alternatively use `h.JSX.Element` with a named factory import, or import the automatic runtime's namespace (`import type { JSX as LumeJSX } from 'lume-ssr/jsx-runtime'`).
+
+In an automatic-JSX TypeScript project, separate modules can select their own provider with a file-level directive, for example:
+
+```tsx
+/** @jsxImportSource lume-ssr */
+import { renderToString } from 'lume-ssr';
+export const html = await renderToString(<p>Hello</p>);
+```
+
+Keep each JSX tree and its return values with the chosen provider. This supports coexisting type declarations; it does not make other providers' component or virtual-node values valid lume-ssr children. For classic JSX, use the named `h` factory shown above rather than relying on a global type fallback.
+
+## `h(type, props, ...children)`
+
+Create an HTML element or call a component.
+
+- `type`: HTML tag name (string) or component function.
+- `props`: Object containing attributes/props.
+- `children`: Child elements.
+
+When called without positional children, `h` reads an own `props.children` value. This also applies to classic JSX spreads. Positional children take precedence even when the sole child is `undefined`.
+
+HTML tags return a `SafeString`, or a `Promise<SafeString>` when async. Function components return their own result. Prefer returning elements so they compose the same way as roots and children. Void elements and elements using nonempty `dangerouslySetInnerHTML.__html` ignore their children. The renderer observes discarded native promises without waiting for them or calling lazy thenables' methods. This does not cancel application work. Avoid starting work for ignored children. Components and trusted plugins remain responsible for application work they discard themselves; exotic promises with custom species hooks are also application-owned.
+
+Security behavior:
+- String children and attribute values are HTML-escaped.
+- Attribute names containing characters that could break out of the tag (whitespace, quotes, `=`, `>`, `/`) are dropped. Alpine/Vue-style names (`@click`, `:class`, `x-on:click.prevent`) are allowed.
+- Invalid tag names throw.
+- Choose attributes yourself and validate interpreted values such as URLs, CSS and event code. An iframe's [`srcdoc`](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-srcdoc) is a separate HTML document. The browser decodes the outer attribute before parsing that document, so only supply trusted HTML there.
+
+Attribute handling:
+- `className` → `class`, `htmlFor` → `for`.
+- `style` accepts an object (`{ backgroundColor: 'red' }` → `background-color: red`). Both `WebkitLineClamp` and `webkitLineClamp` produce `-webkit-line-clamp`. You can also write dashed CSS names directly. Custom property names such as `--accentColor` keep their original casing.
+- Boolean props use bare attributes (`disabled`) when true, and are omitted when false, with these HTML and ARIA keyword exceptions:
+  - `aria-*`, `draggable`, `spellcheck`, `contenteditable`: `"true"` / `"false"`.
+  - `translate`: `"yes"` / `"no"`. For example, `h('code', { translate: false }, command)`
+    marks a command as not translatable.
+  - `autocorrect`: `"on"` / `"off"`. Use `false` to override an inherited on state
+    in browsers that support this attribute; it does not turn off autocomplete.
+  String values remain literal. Pass `null` or `undefined` to omit a prop
+  and allow the native default or inheritance.
+- Tag and ordinary attribute case is preserved (SVG `<feGaussianBlur>`, `viewBox` work). HTML event prefixes and boolean ARIA/enumerated attribute names are recognized ASCII case-insensitively.
+- Non-string `on*` props are dropped regardless of ASCII letter case. String values render as classic lowercase `onclick="..."` attributes; their code must be application-controlled.
+
+### Inline SVG and MathML
+
+Use native markup names such as `stroke-width`, `viewBox` and `linearGradient`. The HTML parser assigns namespaces. This renderer does not infer attribute value types from the surrounding namespace or map React-specific SVG names. For keyword attributes such as MathML `displaystyle` and SVG `preserveAlpha`, pass literal strings (`"true"` or `"false"`), not JSX booleans. Do not treat escaped SVG markup as sanitized SVG; names, URLs and interpreted values remain application-controlled. See the [inline report example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md).
+
+### Text in special HTML elements
+
+For normal rendered children of HTML `textarea`, `pre` and `listing`, the renderer inserts a compensating LF if the rendered content starts with a literal CR or LF. The HTML parser ignores its first LF, and normalizes CR/CRLF to LF. This keeps ordinary leading line breaks in the parsed value. Explicit `dangerouslySetInnerHTML` and trusted whole-element markup retain byte-level control and are not compensated.
+
+String children of `script` and `style` are still HTML-escaped. The HTML parser does not decode character references inside these bodies, so escaped text need not be equivalent JavaScript or CSS. Use external scripts or styles, or `raw()` only around audited, fixed code you control (never interpolated input). Use `serializeState` for JSON data. The application must ensure that trusted raw-text code cannot close its enclosing element.
+
+## `Fragment`
+
+Render children without a wrapper. Pass data here for escaped text at the root.
+
+## `renderChildren(children)`
+
+Join an array using child semantics. Strings escape, rendered elements pass through, and booleans, null and undefined disappear. Nested arrays and promises retain input order. Returns a string for synchronous children. If any child is asynchronous, it returns a promise. A rejected child rejects the result.

@@ -1,0 +1,66 @@
+# Plugins and utilities
+
+Extend elements, embed JSON and handle explicit trusted markup. See [API overview](api-reference.md).
+
+## `use(plugin)` / `unuse(name)`
+
+Register a plugin to inspect or change HTML elements during rendering. Returns an unregister function. See [plugins and integrations](extending.md) for the full contract and recipes.
+
+```javascript
+use({
+  name: 'images',
+  element(tag, props) {
+    if (tag === 'img') return { props: { loading: 'lazy', ...props } };
+  }
+});
+```
+
+Use trusted plugins only. They run globally before validation and escaping. Pass request-specific values through component props.
+
+## `enableA11yWarnings(handler?)` / `disableA11yWarnings()`
+
+Enable optional accessibility warnings during rendering. Checks include: `<img>` without `alt`, `<iframe>` without `title`, `<html>` without `lang`, `<a>` without `href`, positive `tabindex`, and click handlers on non-interactive `<div>`/`<span>`.
+
+```javascript
+import { enableA11yWarnings } from 'lume-ssr';
+if (process.env.NODE_ENV !== 'production') enableA11yWarnings();
+```
+
+## `serializeState(state, options)`
+
+Embed data as JSON in a page using a `<script type="application/json">` tag. Escapes `<` inside the JSON payload, so values containing `</script>` cannot break out of the tag.
+
+```javascript
+serializeState({ count: 1 });
+// <script type="application/json" id="__lume_state__">{"count":1}</script>
+
+serializeState(data, { id: 'my-state' });
+```
+
+Undefined state serializes to null. Top-level functions, symbols and values whose toJSON returns undefined throw a TypeError. Native JSON errors such as cyclic values propagate. Read the data using standard DOM APIs.
+
+```javascript
+const state = JSON.parse(document.getElementById('__lume_state__').textContent);
+```
+
+## `formatAttributes(props)` and `formatStyle(style)`
+
+Return serialized attributes (including leading spaces) and serialized CSS for a quoted style attribute, respectively. Both style keys and values are HTML-encoded. Applications must control CSS and URL policy.
+
+## `raw(str)`
+
+Marks a string as trusted HTML so it bypasses escaping. Only use with HTML you control — never with user input.
+
+```javascript
+h('div', null, raw('<strong>Fixed markup</strong>'))
+```
+
+`dangerouslySetInnerHTML={{ __html: ... }}` is also supported for familiarity.
+
+## `escapeHtml(str)`
+
+Escapes `&`, `<`, `>`, `"`, `'`. `SafeString` values pass through unescaped. Non-string values are returned unchanged.
+
+## `SafeString`
+
+A wrapper for HTML that is already rendered or explicitly trusted.

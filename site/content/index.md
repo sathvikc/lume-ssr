@@ -1,9 +1,9 @@
 ---
 layout: home
 title: Render HTML on the server
-description: Lume SSR turns JavaScript functions and typed JSX into HTML without runtime dependencies.
+description: Render HTML from JavaScript or typed JSX.
 hero:
-  tagline: Write functions that return HTML elements. Use them to build a file, respond to a request or render part of a page. No client framework required.
+  tagline: Render a page, a fragment or a Fetch response. No runtime dependencies or client framework.
   actions:
     - text: Try Lume SSR
       link: quickstart.md
@@ -13,13 +13,13 @@ hero:
       link: https://github.com/sathvikc/lume-ssr
 features:
   - title: Plain JavaScript or JSX
-    details: Call h() directly, or use an optional JSX compiler with TypeScript types.
+    details: Use h() without a compiler, or choose typed JSX.
     link: quickstart.md
   - title: HTML, streams and Fetch
-    details: Render a string, a whole document or a response. Stream slow sections when needed.
+    details: Render a file, respond to a request or stream slow sections.
     link: rendering.md
   - title: Explicit trust boundaries
-    details: Text children are escaped. Know when application-controlled HTML is required.
+    details: Text children are escaped; your app controls trusted markup.
     link: safety.md
 ---
 
@@ -38,6 +38,6 @@ The result is `<p>Hello A &amp; B</p>`.
 
 ## When to use it
 
-Use Lume SSR in an existing server, a static generator or a small HTML-over-the-wire application. Your app owns routing, validation, data access and authentication. Ordinary rendering requires neither browser JavaScript nor Lume.js. This is a renderer, not a full-stack framework.
+Use it in an existing server, a static generator or a small app with native links and forms. Your app owns routing, data and authentication. No Lume.js needed.
 
-This site describes the unpublished 0.3.4 development branch. Start with the [local package installation](quickstart.md) or read the [API reference](docs/api-reference.md).
+This is the unpublished 0.3.4 branch. [Try it locally](quickstart.md) or [browse working examples](examples.md).

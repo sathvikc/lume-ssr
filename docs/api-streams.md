@@ -1,0 +1,115 @@
+# Streams and Fetch
+
+Return Fetch responses and stream independent slow regions. See [API overview](api-reference.md).
+
+## `renderToStream(component, props?, options?)`
+
+Return a web stream of HTML bytes (`ReadableStream<Uint8Array>`). Consume it with `new Response(stream)` on tested Fetch runtimes (Node, Deno, Bun), or `Readable.fromWeb(stream)` on Node. See [runtime portability](portability.md). Pass a component **function** so `Suspense` boundaries can register with the render.
+
+### Node HTTP streaming
+
+For a Node HTTP handler with a `Page` component, handle both synchronous render errors and rejected streams. A bare `.pipe(res)` leaves source errors unhandled and can terminate the server.
+
+```javascript
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+import { renderToStream } from 'lume-ssr';
+
+export async function sendPage(req, res) {
+    try {
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        const stream = renderToStream(Page, { url: req.url });
+        await pipeline(Readable.fromWeb(stream), res);
+    } catch (error) {
+        console.error('Page delivery failed', error);
+        if (res.destroyed) return;
+        if (res.headersSent) res.destroy();
+        else res.writeHead(500).end('Rendering failed');
+    }
+}
+```
+
+Node's [pipeline](https://nodejs.org/api/stream.html#streampipelinesource-transforms-destination-callback) tears down the streams on failure or disconnect. The socket may already be closed when the catch block runs. Await `renderToString` before sending a response if you need a reliable error status. To stop your own work on disconnect, also give it an application signal.
+
+## `Suspense`
+
+Show temporary content while a slow component loads. In progressive streaming, the browser receives the fallback first, then an inline script replaces it with the finished HTML.
+
+```jsx
+<Suspense fallback={<p>Loading…</p>} onError={(err) => <p>Failed</p>}>
+  <SlowComponent />
+</Suspense>
+```
+
+- Inside `renderToString` (or with fully sync children) it is transparent — content renders in place.
+- Without `onError`, a failed registered progressive boundary keeps its fallback and the error is logged when read. A buffered or otherwise unregistered boundary instead propagates rejection.
+- The fallback must be synchronous. An `onError` result is rendered like a child. Return an element for markup. Strings are escaped.
+- Boundaries register only during synchronous root evaluation. After an `await`, they resolve in place. The shell waits for all work outside boundaries.
+- Inline swap scripts bypass element plugins. The temporary div must be valid in its parent and be in the ordinary live document DOM. Do not use it directly inside a table, row, select, SVG or an authored inert `<template>`. Use the buffered path for these positions or a script-free page.
+- Reserve `data-lume-boundary`, `data-lume-chunk` and `window.$lume` for the renderer. Use one progressive stream per document. Insert each marker once, unchanged; reusing the same emitted boundary errors the body. A nested result waits until its marker is sent. A failed parent can therefore finish without waiting for hidden children. Swapping a fallback retires boundaries still active inside it.
+- To buffer a subtree inside a stream, pass a function to `renderToString`; markup you evaluated earlier may have registered on the outer stream. The result is trusted serialized HTML, not an element. The recipe below keeps the explicit trust boundary when using it as a child.
+
+### Stream policy
+
+Neither buffered rendering nor progressive Suspense automatically streams rows from an async iterator in order. For a finite cursor whose rows should arrive in order without script swaps, see the [ordered report recipe](../examples/ordered-report/README.md). It composes renderToString per row with a pull-controlled Web Stream and explicit application cancellation.
+
+`renderToStream(Page, props, { progressive: false })` (or `htmlResponse(Page, { props, progressive: false })`) disables progressive boundary registration for the component function. Suspense becomes transparent; the output is one fully resolved chunk, with no renderer-generated scripts or markers. User-authored HTML and scripts remain as authored. A rejected boundary without a recovery rejects the buffered body rather than leaving a fallback. To decide the HTTP status before sending headers, await `renderToString` first.
+
+Use this path for `script-src 'none'`, disabled JavaScript, or when the temporary div would be misplaced or removed by the HTML parser (including table rows, select options and SVG). A browser may move or drop invalid markers even if scripts are allowed. An authored `<template>` has inert contents that are not swap destinations in the live document: put resolved HTML there with buffered rendering if it will be cloned later.
+
+For a mixed page, buffer a restricted subtree and suspend its *whole* valid flow container. The conversion to `raw` below only trusts HTML produced by the escaping renderer, never an input string:
+
+```js
+import { h, raw, renderToString, htmlResponse, Suspense } from 'lume-ssr';
+
+function Inventory({ items }) {
+    const table = Promise.resolve(renderToString(() =>
+        h('table', null, h('tbody', null,
+            items.map(async item => h('tr', null, h('td', null, await item)))
+        ))
+    )).then(raw);
+    return h('main', null,
+        h('h1', null, 'Inventory'),
+        h(Suspense, { fallback: h('p', null, 'Loading inventory') }, table)
+    );
+}
+
+const response = htmlResponse(Inventory, { props: { items: ['A&B', Promise.resolve('<Seasonal>')] } });
+```
+
+The heading and valid fallback arrive first; the entire table follows with its rows already resolved. Use buffered rendering for the complete page when scripts cannot execute.
+
+For a nonce-based CSP, pass the fresh server-generated nonce directly: `htmlResponse(Page, { props, nonce, headers: { 'content-security-policy': "script-src 'nonce-" + nonce + "'" } })`. Every generated swap script gets the escaped nonce attribute. Generate a new unpredictable CSP nonce for each response and choose matching policy headers; the renderer neither creates a nonce nor changes CSP. Never derive the nonce or header from untrusted input. Pass the same request nonce to any of your own scripts separately. A missing or wrong nonce still leaves fallbacks under nonce-restricted CSP. A nonce does not authorize scripts under `script-src 'none'` or make restricted HTML contexts valid. If styles are also prohibited, the temporary div's inline display style may be blocked; use buffering when its layout matters.
+
+### Stream lifecycle
+
+`options.signal` accepts an AbortSignal. The same option goes directly on `htmlResponse` init. The renderer never adds props to the component.
+
+```js
+export function handle(req) {
+    const { signal } = req;
+    return htmlResponse(Stock, { signal, props: { signal } });
+}
+
+async function Stock({ signal }) {
+    const response = await fetch('https://example.org/stock', { signal });
+    return h('p', null, await response.text());
+}
+```
+
+- **Start and failure.** The component function runs immediately. A synchronous throw there still throws to the caller. A rejected root or a throwing or rejected boundary recovery errors the body. Already sent headers and bytes cannot be recalled. Buffer first if HTTP status depends on success.
+- **Stop.** A pre-aborted signal skips the component function. Abort errors outstanding and future reads with `signal.reason`. Use `await reader.cancel()` to close quietly, or `await response.body.cancel()` on an unlocked body. Releasing a lock leaves the stream live. Arrange for your server adapter to forward disconnects. Reader cancellation cannot abort a caller's signal. For a pre-aborted signal, invalid stream options or an unused Suspense fallback, cleanup observes native promises without starting lazy thenables or reading skipped array getters. Already started promises, components and async handlers can keep running.
+- **Demand.** Read to completion or cancel. The source waits for a read before encoding each chunk, invoking a registered progressive boundary's recovery or logging its visible error. One read can start several async recoveries so a slow one cannot block siblings. A Suspense outside that registration window, including a root buffered stream or a nested `renderToString` call, follows the normal promise handling: its `onError` can start before a read or after cancellation or abort. Pass an application signal and check it in the handler when recovery work must stop; the renderer only controls its own output and registered progressive recoveries. Eager component work and resolved strings can still take space proportional to the whole render. There is no byte or concurrency limit. Adapters, tees and clients may buffer further.
+- **Isolation.** Pass request data as props or closures. Register stateless plugins at startup. Nested streams start their own marker sequence. Calling the buffered renderer with a function suspends registration for that call.
+
+## `htmlResponse(component, init?)`
+
+Return a Fetch `Response` with `text/html; charset=utf-8` headers for Fetch-based handlers. Tested directly on Node, Deno and Bun; see [runtime portability](portability.md). Streams Suspense boundaries by default. `init` accepts everything `ResponseInit` does, plus `props`, [`signal`](#stream-lifecycle), [`progressive` and `nonce`](#stream-policy).
+
+```javascript
+export default {
+  fetch: (req) => htmlResponse(Page, { props: { url: req.url } })
+};
+```
+
+Response metadata is validated before the renderer starts the component. The status must be 200–599, and `statusText` must be empty or a valid [HTTP reason phrase](https://www.rfc-editor.org/rfc/rfc9112.html#section-4). A status of 204, 205 or 304 cannot contain HTML; use `new Response(null, { status, headers })` instead. For HEAD, return a bodyless response with the appropriate GET representation headers before calling the renderer. The router owns method handling and cache policy. See the [Hono integration example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fetch-hono/README.md).

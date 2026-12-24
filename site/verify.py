@@ -37,7 +37,7 @@ def audit(base, cli):
     for f in files:
         if f.suffix == '.html':
             docs[route(f)] = Document(f)
-    assert len(docs) == 13, list(docs)
+    assert len(docs) == 17, list(docs)
     assert base + '_search/' in docs
     for url, doc in docs.items():
         if url != base + '_search/':

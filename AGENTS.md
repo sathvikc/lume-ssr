@@ -1,77 +1,92 @@
-# AGENTS.md
+# AGENTS.md: how to work on Lume SSR
 
-Work on `evolution/standalone-ssr`. Read `docs/design/EVOLUTION.md` for the current branch decisions. Use 0.x minor and patch versions for reviewed milestones; tagging and publishing remain with the maintainer. Never write to main, open a PR, or deploy unless asked.
+Instructions for everyone changing this repository. This is the only copy. `CLAUDE.md` imports it; edit this file.
 
-## What this project is
+## What this is
 
-Lume-SSR is a minimal, standards-based JSX-to-HTML rendering primitive. It is **not a framework**: no router, no data layer, no client runtime. It pairs with [lume-js](https://github.com/sathvikc/lume-js) (reactive state via `data-*` attributes) but both work standalone.
+Lume SSR renders ordinary HTML from JavaScript or typed JSX. It is a rendering primitive, not a framework. No routing, data layer, virtual DOM, required browser runtime or runtime dependencies. Lume.js is optional and independent.
 
-Read before making design changes:
-- `docs/design/CORE_PHILOSOPHY.md` — the constitutional law of the codebase
-- `docs/design/VISION.md` — positioning, audience, roadmap
-- `docs/design/DESIGN_DECISIONS.md` — decisions already made; don't relitigate
-- `docs/extending.md` — the extension architecture (plugins, composition, output)
-- `SECURITY.md` — the security model and its non-negotiable invariants
+Before designing a change, read:
+
+1. `docs/design/EVOLUTION.md`: current branch decisions and verification.
+2. `docs/design/VISION.md` and `docs/design/CORE_PHILOSOPHY.md`: direction and constraints.
+3. `docs/ARCHITECTURE.md`: modules and behavior.
+4. `SECURITY.md`: trust boundaries; never weaken them.
+
+Historical decisions are in `docs/design/DESIGN_DECISIONS.md`. Current verified behavior and newer evolution decisions take precedence.
 
 ## Commands
 
-```bash
-npm test                 # node:test suite (no dependencies needed for core)
-npm run build:examples   # build all examples to dist/
-npm run dev:examples     # example Express server
-node bench/index.js      # benchmark vs react/preact/kitajs/hono (cd bench && npm i first)
+```sh
+npm test                  # core tests, no dependencies needed
+npm ci                    # development tools
+npm run build:examples    # build the JSX examples
+npm run dev:examples      # example server
+node examples/standalone.mjs
+node scripts/check-package.mjs /path/to/tsc
 ```
 
-CI runs `node --test` on Node 18/20/22. All of it must stay green.
+CI tests Node 18/20/22. See [site/README.md](site/README.md) for root and subpath site checks; see [portability](docs/portability.md) for native runtime checks. Run `node bench/index.js` from the checkout after installing the benchmark workspace dependencies if you touch the hot path.
 
-## Repository map
+## Hard constraints
+
+- Zero runtime dependencies; `src/core/` uses web APIs, not Node built-ins or DOM APIs.
+- No escaping or tag/attribute-name validation bypass. Root strings are trusted HTML; text children escape by default. Explicit `raw()` and `dangerouslySetInnerHTML` accept trusted HTML only. Attribute escaping does not validate URLs or executable values.
+- Components are plain functions that return HTML values or promises; no classes, lifecycle hooks, proprietary syntax or required client runtime.
+- New capabilities should be separate helpers or plugins when possible. Plugins are trusted, process-global code. Register once, not per request.
+- Keep the no-plugin fast path cheap; compare actual benchmark results when changing `jsx.js` or `utils.js`.
+- Every behavior change needs tests; update handwritten type declarations with signature changes. Test a packed consumer when changing public behavior.
+
+## Don't touch without being asked
+
+- Main, other branches, PRs, tags, publication or deployment. Work on `evolution/standalone-ssr`.
+- Version numbers except for a reviewed 0.x milestone agreed with the maintainer; no 1.0.0. Documentation-only edits need not change the renderer version.
+- Generated examples or site output, lockfiles without a dependency change, or historical decision entries. Append the reason for a new decision; do not rewrite history.
+
+## Directory map
 
 ```
-src/index.js              Public exports
-src/jsx-runtime.js        Automatic JSX runtime (jsxImportSource)
-src/core/jsx.js           h(), Fragment, renderChildren — the renderer
-src/core/render.js        renderToString, renderDocument, serializeState
-src/core/stream.js        renderToStream, Suspense, htmlResponse
-src/core/plugins.js       use()/unuse() element plugin system
-src/core/a11y.js          a11y warnings (implemented as a plugin)
-src/core/utils.js         escapeHtml, formatAttributes, SafeString, raw
-types/                    Hand-written .d.ts (keep in sync with src!)
-test/                     node:test suites — every bug fix needs a regression test
-bench/                    Benchmark workspace (own package.json)
-docs/                     User docs + design docs + AI context
+src/core/jsx.js       h(), Fragment, children and components
+src/core/render.js    renderToString, renderDocument, serializeState
+src/core/stream.js    renderToStream, Suspense, htmlResponse
+src/core/utils.js     escaping, attributes, raw, SafeString
+src/core/plugins.js   use/unuse; a11y.js is an opt-in plugin
+src/jsx*-runtime.js   automatic JSX exports
+types/                handwritten declarations
+test/                 node:test
+bench/                comparisons, own dependencies
+examples/             runnable local applications
+docs/                 API, guides and design decisions
+site/                 Lume Docs inputs and configuration
 ```
 
-## Hard rules (violations break the project's promises)
+## Behavior that is easy to get wrong
 
-1. **Never weaken the security model.** No API, option, flag, or plugin capability that disables escaping or bypasses tag/attribute-name validation. Keep the documented trust boundary: root strings are trusted HTML; element children escape by default, except explicit `raw()` and `dangerouslySetInnerHTML`. See `SECURITY.md`.
-2. **Zero runtime dependencies.** `src/` must import nothing from
-   node_modules. Dev/bench dependencies are fine in their own scopes.
-3. **`src/core/` stays universal.** No `fs`, `path`, `process`, no DOM APIs. Web standards only (`ReadableStream`, `TextEncoder`, `Response` are OK — they exist in Node 18+, Deno, Bun, and Workers).
-4. **No required browser runtime or virtual DOM, no class components, no lifecycle hooks, no proprietary syntax.** Components are pure functions
-   `(props) => SafeString | Promise<SafeString>`.
-5. **Every behavior change needs a test.** Security fixes need a regression
-   test that reproduces the original hole.
-6. **Types ship by hand.** If you change a public signature in `src/`, update `types/*.d.ts` and verify with `tsc --noEmit --strict types/*.d.ts`.
-7. **Don't regress the benchmark.** Run `node bench/index.js` after touching the hot path (`jsx.js`, `utils.js`). The plugin fast path must stay one property access per element when no plugins are registered.
-8. **New capabilities arrive as plugins or new helpers, not as casual changes to existing signatures.** See `docs/extending.md`.
+- Sync rendering returns a string; async rendering returns a promise. Do not force all renders to be async.
+- A progressive stream must receive an unevaluated component function. Suspense registers before the first await; fallbacks must be synchronous. Use resolved mode when scripts or markers are unsuitable.
+- `escapeHtml` returns non-strings unchanged; stringify first. Void elements discard children. Inline event attributes require application-controlled strings; non-strings are dropped.
+- ARIA and enumerated booleans render explicit values. Attribute names allow `@` and `:`; any expansion must prove it cannot terminate an attribute or tag.
+- Generated Suspense swap scripts bypass plugins. Use a fresh request nonce when enabling swaps under nonce-based CSP.
 
-## Things to be careful about (known sharp edges)
+## What each change needs
 
-- `renderToString` returns `string` for sync trees and `Promise<string>` for
-  async ones — deliberate (see DESIGN_DECISIONS #3). Don't "fix" it.
-- Suspense boundaries register during the synchronous JSX evaluation started by `renderToStream(fn)`. Suspense inside an async component body (after the first `await`) degrades to pass-through — that's by design.
-- `escapeHtml` returns non-strings unchanged; callers stringify first.
-- Stream functions must receive an unevaluated component function to register Suspense. Fallbacks must be synchronous. Use resolved rendering where swap scripts or markers are unsuitable.
-- Void tags discard their children. Inline event attributes require application-controlled strings; booleans and non-strings never render as event code. ARIA and enumerated booleans render explicit values.
-- Plugins are process-global. Never make rendering depend on per-request
-  plugin registration.
-- Attribute names allow `@` and `:` (Alpine/Vue shorthands). Any widening of `VALID_ATTR_NAME` or `VALID_TAG_NAME` must prove the added characters cannot terminate an attribute or tag (no whitespace, quotes, `=`, `>`, `/`).
+| Change | Required |
+| --- | --- |
+| Public API | Tests, types, reference, changelog, decision if new design |
+| Behavior or security fix | Regression tests, relevant docs, changelog, types if needed |
+| Runtime or build change | Relevant packed-consumer/portability checks |
+| Docs or example | Run snippets, check links and site, keep historical evidence intact |
+| Hot-path change | Compare benchmarks as well as tests |
 
-## Style
+## Writing
 
-- ES modules, `const` by default, 4-space indent in `src/`, JSDoc on exports.
-- Comments explain constraints the code can't show — not what the next line does.
-- Write docs in the existing voice: direct, honest, no marketing fluff.
-  Claims about performance or security must be backed by `bench/` or `test/`.
-- Use standard JSX and HTML. The only generated executable browser code is the optional Suspense swap script; generated swap scripts bypass plugins. A11y warnings are opt-in. See the API guide.
-- Update docs and test a packed consumer when changing public behavior. Avoid vague promises, redundant sections and claims that are not supported by tests.
+- Never hard-wrap new Markdown prose or commit bodies. One paragraph or list item is one line; break lines for headings, lists, tables and code.
+- Say what the feature does first. Show a small working example and the output. Put setup next, then deeper reference, caveats and related links.
+- Write for a developer who has not read the source. Use ordinary words and descriptive headings. Do not repeat promises across pages, add marketing copy, or invent performance/security claims.
+- Keep guides focused on one task; API details belong in the reference, implementation and historical measurements in design or benchmark docs.
+- Keep existing heading links stable. Screenshots must come from the actual runnable example, with descriptive alt text and reproducible steps. Label non-browser output accurately.
+- Changelog: one user-facing sentence per entry, a clear bold lead, migration guidance for breaking changes. Put test counts and measurement methods in the verification record, not the changelog. Do not alter old entries just to match the new format.
+
+## Code and commits
+
+ES modules, `const` by default, four-space source indentation, JSDoc on exports. Comments explain constraints the code cannot show. Use Conventional Commits; keep each change reversible, with tests and documentation in the same commit. Explain why in the body. No AI model names or tool signatures.

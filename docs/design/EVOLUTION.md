@@ -2409,3 +2409,15 @@ examples or edge hosting. Existing runtime evidence and its version
 limits remain in the canonical guides. The next adopter review should
 check the site in a real browser, including mobile layout, search and the
 light/dark palette; then maintainers can choose hosting independently.
+
+### Documentation layout review (2026-12-24)
+
+**Decision:** Use the entry-point, reference and contributor-writing patterns from Lume.js at `d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd` (2.8.0). Keep one example and its output near the top of the README; use focused reference pages; preserve the old API bookmarks; and keep contributor rules in AGENTS.md, with CLAUDE.md importing it.
+
+**Reasoning:** The previous README was 840 words, and the API reference was 3,680. Readers should not have to work through installation variants, runtime qualifications and internal evidence before finding the first useful example. The revised README is 353 words and the API overview is 288. Precise behavior remains in the four reference pages, historical decisions and benchmark records. The new pages and the docs index are included in the package.
+
+**Alternatives considered:** Keep the monolithic reference with only a table of contents; duplicate a short website-only API guide. Both leave a heavy page or competing documentation copies. The split keeps each contract in one authoritative page and old heading bookmarks link there.
+
+**Tradeoff:** Old API bookmarks now land on a short linked entry rather than the full contract. The package gains five Markdown files; version, source, declarations, exports and dependencies remain unchanged. The example pages show measured Fetch handler results and verified foreign-content report values. Browser screenshots could not be captured in this environment; use the documented local browser steps. No screenshots or visual claims were fabricated.
+
+Verification with Node 24.24.0: 168 tests passed; all original 48 pack paths remained and five documentation paths were added. All runtime and type files matched byte-for-byte, and package metadata changed only in the documentation allowlist. The actual pinned installed Lume Docs CLI checked and built both URL bases: 15 documentation pages, 17 HTML files, 688 local references, 283 fragments and 21 GET/HEAD byte checks plus 404 per base. No deployment, publication or runtime version increment.
