@@ -46,6 +46,7 @@ Run `node demo.mjs`. It prints:
 import { h, renderDocument } from 'lume-ssr';
 
 const page = await renderDocument({
+    htmlAttrs: { 'data-theme': 'light' },
     head: h('title', null, 'My shop'),
     body: h('main', null, h('h1', null, 'My shop'))
 });

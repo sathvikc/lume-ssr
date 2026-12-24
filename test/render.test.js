@@ -189,3 +189,19 @@ test('a sync root error leaves no rejected siblings and does not invoke later co
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(called, false);
 });
+
+test('renderDocument customizes root and body with normal attribute rules', async () => {
+    const attrs = { dir: 'rtl', 'data-theme': 'dark', LANG: 'ignored',
+        'bad" attr': 'ignored', className: 'docs & more' };
+    const bodyAttrs = { id: 'page', title: '"><i>no</i>', 'aria-busy': false,
+        onLoad: () => {}, style: { '--accentColor': 'red' } };
+    const options = { lang: 'ar', htmlAttrs: attrs, bodyAttrs, body: '<p>hello</p>' };
+    const html = renderDocument(options);
+    assert.match(html, /<html lang="ar" dir="rtl" data-theme="dark" class="docs &amp; more">/);
+    assert.match(html, /<body id="page" title="&quot;&gt;&lt;i&gt;no&lt;\/i&gt;" aria-busy="false" style="--accentColor: red">/);
+    assert.doesNotMatch(html, /ignored|onload|<i>no<\/i>/i);
+    assert.equal(await renderDocument({ ...options, body: Promise.resolve(options.body) }), html);
+    assert.equal(attrs.LANG, 'ignored');
+    assert.equal(renderDocument({ htmlAttrs: {}, bodyAttrs: {} }), renderDocument());
+    assert.match(renderDocument({ htmlAttrs: { lang: 'fr', LANG: 'ar' } }), /<html lang="en">/);
+});

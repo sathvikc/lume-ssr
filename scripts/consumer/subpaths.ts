@@ -15,7 +15,7 @@ const output: string | Promise<string> = renderToString(h(Fragment, null, 'a & b
 if (await output !== expected ||
     await renderChildren(['a & b', safe, base]) !== expected ||
     await renderArray([1, 2], n => String(n)) !== '12' ||
-    !(await renderDocument({ body: output })).includes(expected) ||
+    !(await renderDocument({ body: output, htmlAttrs: { dir: "rtl" }, bodyAttrs: { className: "docs" } })).includes(expected) ||
     !String(serializeState({ text: '</script>' })).includes('\\u003c') ||
     escapeHtml('<x>') !== '&lt;x&gt;' ||
     formatAttributes({ title: '"&' }) !== ' title="&quot;&amp;"' ||
@@ -38,3 +38,8 @@ if (false) { const wrong: SafeString = { toString: () => '<p>not trusted</p>' };
 if (false) isSelfClosing(2);
 // @ts-expect-error Async results must not match the sync overload.
 if (false) { const wrong: string = renderToString(Promise.resolve('text')); }
+
+const documentSync: string = renderDocument({ htmlAttrs: { dir: 'rtl' }, bodyAttrs: { id: 'main' } });
+if (!documentSync.includes('<html lang="en" dir="rtl">') || !documentSync.includes('<body id="main">')) throw new Error('Custom document attributes');
+// @ts-expect-error Attribute maps are objects, not serialized HTML.
+if (false) renderDocument({ bodyAttrs: 'class="bad"' });

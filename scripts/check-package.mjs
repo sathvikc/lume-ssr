@@ -53,6 +53,8 @@ try {
     const bundledExample = execFileSync(process.execPath, [join(packageRoot, 'examples/standalone.mjs')],
         { cwd, encoding: 'utf8' });
     assert.match(bundledExample, /&lt;Seasonal&gt;/);
+    assert.match(bundledExample, /<html lang="en" data-theme="light">/);
+    assert.match(bundledExample, /<body class="inventory">/);
     assert.doesNotMatch(bundledExample, /<script|\[object Promise\]/);
     const { startInventoryServer } = await import(pathToFileURL(
         join(cwd, packageRoot, 'examples/inventory/server.mjs')).href);

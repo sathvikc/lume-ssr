@@ -20,6 +20,8 @@ function Navigation({ page, pages, base }: Pick<Site, 'page' | 'pages' | 'base'>
 
 export async function renderPage({ page, pages, base, html }: Site) {
     return renderDocument({
+        htmlAttrs: { dir: "ltr", "data-theme": "light" },
+        bodyAttrs: { class: "docs" },
         head: Fragment({ children: [
             h('title', null, page.title + ' | Field notes'),
             h('meta', { name: 'description', content: page.description }),

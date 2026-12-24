@@ -30,9 +30,15 @@ const body = h('main', null,
     h('select', null, h('option', { id: 'option', value: inert }, inert))
 );
 try {
-    const page = await browser.newPage();
+    const page = await browser.newPage({ javaScriptEnabled: false });
     await page.route('**/*', route => route.abort());
-    await page.setContent(await renderDocument({ head, body, scripts: serializeState({ inert }) }));
+    await page.setContent(await renderDocument({ head, body, scripts: serializeState({ inert }), lang: "ar", htmlAttrs: { dir: "rtl", "data-theme": "dark", LANG: "ignored" }, bodyAttrs: { className: "docs", title: inert, onLoad: privateHandler } }));
+    assert.equal(await page.locator('html').getAttribute('lang'), 'ar');
+    assert.equal(await page.locator('html').getAttribute('dir'), 'rtl');
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+    assert.equal(await page.locator('body').getAttribute('class'), 'docs');
+    assert.equal(await page.locator('body').getAttribute('title'), inert);
+    assert.equal(await page.locator('body').getAttribute('onload'), null);
     for (let index = 0; index < cases.length; index++) {
         assert.equal(await page.locator('#fn-' + index).getAttribute('onclick'), null);
     }

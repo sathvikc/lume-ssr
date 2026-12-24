@@ -108,9 +108,11 @@ interface DocumentOptions<T> {
     body?: T;
     scripts?: T;
     lang?: string;
+    htmlAttrs?: Record<string, unknown>;
+    bodyAttrs?: Record<string, unknown>;
 }
 
-/** Slot strings are trusted HTML. Only lang is attribute-escaped. */
+/** Slot strings are trusted HTML. Root and body attributes follow formatAttributes; lang is separate. */
 export function renderDocument(options?: DocumentOptions<Markup>): string;
 export function renderDocument(options: DocumentOptions<MarkupInput> & (
     { head: PromiseLike<Markup> } |

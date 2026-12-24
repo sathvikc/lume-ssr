@@ -19,6 +19,8 @@ function Table() {
 // The same component can serve a fragment or go into a complete document.
 const partial = await htmlResponse(Table).text();
 const page = await renderDocument({
+    htmlAttrs: { 'data-theme': 'light' },
+    bodyAttrs: { class: 'inventory' },
     head: h('title', null, 'Inventory'),
     body: h('main', null, h(Table))
 });

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.0 · 2026-12-24 · unpublished
+
+- Add optional `htmlAttrs` and `bodyAttrs` to `renderDocument` for direction, themes and layout attributes. Existing output and defaults stay unchanged; the usual attribute escaping applies.
+
 ## 0.1.1 · 2026-12-23 · unpublished
 
 - Add a static documentation-site example that consumes the packed renderer. It validates Markdown links, handles nested paths, and uses typed JSX for the layout.

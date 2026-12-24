@@ -45,7 +45,8 @@ output files.
   correct output URL; repeated headings get distinct IDs.
 - `view.tsx` contains a typed page layout and navigation component. Page
   titles and descriptions are ordinary escaped values. `renderDocument()`
-  supplies the default charset and viewport tags and the full HTML shell.
+  supplies the default charset and viewport tags and the full HTML shell. The optional
+  attribute maps set the document direction, theme hook and body class.
   The sanitized Markdown HTML is the only string passed to `raw()`.
 
 The Markdown conversion uses

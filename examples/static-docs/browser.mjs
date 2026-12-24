@@ -39,6 +39,9 @@ try {
         const origin = 'http://127.0.0.1:' + server.address().port;
         await page.goto(origin + mount + '/');
         assert.equal(await page.title(), 'Overview & goals | Field notes');
+        assert.equal(await page.locator('html').getAttribute('dir'), 'ltr');
+        assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+        assert.equal(await page.locator('body').getAttribute('class'), 'docs');
         assert.equal(await page.locator('h1').textContent(), 'Overview & goals');
         assert.equal(await page.locator('script').count(), 0);
         assert.ok(await page.locator('img').evaluate(img => img.naturalWidth > 0));

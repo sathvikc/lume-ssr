@@ -1974,3 +1974,56 @@ that browsers can resolve relative to an HTTPS page. Require a full HTTP(S)
 URL with authority, parse it without a base, and verify malformed and
 entity-encoded cases. This is a recipe link-validation correction, not a
 renderer defect or an observed XSS exploit.
+
+## 0.2.0: document attributes
+
+The 0.1.1 static docs adopter uses one typed layout, and the separate
+Lume Docs 0.6.0 project uses the same four-file renderer closure for
+its shared shell. Its 0.5.0 theme customization kept a wrapper for layout.
+A localized site or a theme selector at the document level needs
+ordinary `dir`, `data-theme` and body classes, not an extra wrapper.
+The old helper accepted only lang and trusted slots; adding
+`htmlAttrs: { dir: 'rtl' }` and a body class to a JavaScript call was
+silently ignored, and TypeScript rejected these fields. Confirmed on
+the pinned 0.1.1 source. Authors could already compose their own
+complete document with `h('html', ...)` and prepend a doctype, but
+doing so duplicates the useful default charset/viewport shell.
+
+Choose two optional attribute maps, not a theme manager or a layout
+system. Use the existing attribute formatter and preserve the existing
+separate `lang` option; ignore the case-insensitive lang name in the
+HTML map so it cannot create a duplicate. Slots remain trusted HTML,
+ordinary attributes follow normal validation/escaping, and the helper
+continues not to call element plugins for its shell. Other document
+shapes still use ordinary composition. The
+[HTML standard](https://html.spec.whatwg.org/multipage/dom.html#global-attributes)
+describes lang and dir and recommends the semantic direction attribute;
+[Hono's JSX guide](https://hono.dev/docs/guides/jsx) shows normal layouts
+written as HTML elements with explicit metadata. No framework-specific
+provider, metadata hoisting or global theme state is needed.
+
+Evidence: a localized browser fixture verifies `lang=ar`, `dir=rtl`,
+theme and class in parsed HTML with JavaScript disabled. The existing
+static-docs adopter now sets a direction, theme and body class while
+keeping its original trusted-content boundary, validated navigation
+and CSS. Exact previous/current default output matches for sync,
+async and explicit-lang cases. Cases cover invalid attribute names,
+escaped inert attribute text, ignored non-string events, CSS custom
+property, ARIA boolean, conflicting language, and sync/async result
+parity. No changes to the hot JSX path, dependencies or exports.
+
+Verified 159/159 strict runtime tests on Node 18.20.8, 20.20.2,
+22.24.0 and 24.24.0. Actual packed local consumer: six exports,
+TypeScript 5.4.5 and 5.9.3 strict NodeNext/Bundler classic, production
+and development JSX; streaming fixtures across all four Nodes;
+inventory and ordered-report HTTP and bundled standalone/cart fixtures.
+Bun 1.5.0 and Deno 2.9.10 packed ESM/native JSX/HTTP portability passed
+(the latter emitted its already documented deliberate disconnect and
+request-signal warnings). Chromium 158.0.8127.0 parsed the packed
+HTML fixture and the separately installed exact static-docs adopter
+at both root and subpath with JS disabled, restrictive CSP for the
+adopter, navigation and mobile viewport. No managed edge or physical
+mobile verification. No tag/publish. A future concrete adopter should
+drive any change to the renderer, for example integration of custom
+layouts with document metadata and application-owned HTTP policies;
+ordinary composition remains the default escape hatch.

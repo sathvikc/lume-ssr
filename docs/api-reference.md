@@ -473,10 +473,28 @@ const state = JSON.parse(document.getElementById('__lume_state__').textContent);
 
 Create a complete HTML document with a doctype, charset and viewport meta tags.
 
-- `options`: Object with `head`, `body`, `scripts`, `lang`.
-- `lang` is escaped. `head`, `body` and `scripts` accept trusted HTML strings,
+- `options`: Object with `head`, `body`, `scripts`, `lang` (default `en`), and optional `htmlAttrs` and `bodyAttrs`.
+- `lang` is escaped. Both attribute maps use the usual element attribute rules; `lang` is always set by the separate option, not by `htmlAttrs`. `head`, `body` and `scripts` accept trusted HTML strings,
   SafeStrings and promises of either. The result is a string for synchronous
   slots and a Promise of a string otherwise. A rejected slot rejects the document.
+
+For a localized layout with a theme, add ordinary HTML attributes:
+
+```js
+const page = await renderDocument({
+    lang: 'ar',
+    htmlAttrs: { dir: 'rtl', 'data-theme': 'dark' },
+    bodyAttrs: { class: 'docs' },
+    head: h('title', null, 'دليل'),
+    body: h('main', null, 'مرحبا')
+});
+```
+
+Choose attribute names and interpreted values (such as inline styles and
+events) in application code, just as with `h()`. The helper does not run
+element plugins for its document shell. If you need a different viewport,
+doctype or head structure, compose the whole document with `h()` and prepend
+the doctype yourself.
 
 ## `formatAttributes(props)` and `formatStyle(style)`
 

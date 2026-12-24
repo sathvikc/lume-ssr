@@ -17,6 +17,8 @@ assert.match(overview, /&#x3C;p>Hello &#x3C;strong>world&#x3C;\/strong>&#x3C;\/p
 assert.match(root[1].html, /id="user-content-install-1"/);
 assert.match(root[2].html, /href="\/guide\/setup\/#user-content-install-1"/);
 for (const { html } of [...root, ...sub]) {
+    assert.match(html, /<html lang="en" dir="ltr" data-theme="light">/);
+    assert.match(html, /<body class="docs">/);
     assert.doesNotMatch(html, /<script\b|<iframe\b|<object\b|\[object Promise\]/i);
     assert.equal((html.match(/aria-current="page"/g) || []).length, 1);
 }
