@@ -6,7 +6,7 @@ It works with plain JavaScript and JSX. The renderer has no runtime dependencies
 
 ## Install and try
 
-You need Node.js 18 or later. For the version on this branch, which is not yet published, install a local package:
+You need Node.js 18 or later. This branch is not published yet. As of December 24, 2026, `npm install lume-ssr` with default npm settings installs the historical 1.0.0 release, which does not include this branch's typed JSX runtimes. To try the current branch instead, install a local package:
 
 ```sh
 git clone --branch evolution/standalone-ssr --single-branch https://github.com/sathvikc/lume-ssr.git

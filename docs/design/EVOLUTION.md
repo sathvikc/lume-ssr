@@ -2236,3 +2236,62 @@ markup, row headers and the missing-stock fallback. No outside requests
 were made. The existing 168 core tests passed with strict unhandled
 rejections; the installed package retained all six typed exports and
 existing consumer checks. No actual unexpected SQL exception was injected.
+
+
+## Release readiness · 0.3.4 (December 24, 2026)
+
+The public [npm registry](https://registry.npmjs.org/lume-ssr) currently lists
+0.0.0 and 1.0.0, with `latest` pointing to 1.0.0. That older release
+exports four untyped entry points and has no `jsx-runtime` or
+`jsx-dev-runtime` export. Installing it does not exercise this branch.
+The current unpublished 0.3.4 package is MIT-licensed, ESM-only, declares
+Node 18+, has six typed entry points and no runtime dependencies. SQLite
+is only an example and needs Node 22.13+; other example and benchmark
+tooling remains separate. A clean tarball consumer is the supported way
+to try this branch today (see the README). For a reproducible checkout,
+record the reviewed commit before packing; the branch can move.
+
+The published 1.0.0 version is numerically newer than these 0.x versions.
+A release under a separate dist-tag such as `next` is the least surprising
+option if the maintainer wants to keep that historical default. Consumers
+would explicitly select the chosen tag or an exact 0.x version after
+publication. Existing consumers on a 1.x dependency range will not
+upgrade to 0.x via that range. The maintainer must decide whether to
+retain or intentionally change `latest`; neither a plain install nor
+an update is proof that the new branch is being used. npm's
+[dist-tag](https://docs.npmjs.com/cli/dist-tag/) and
+[publish](https://docs.npmjs.com/cli/publish/) reference document the
+tag selection and immutable package name/version pairs. The [npm 11
+changelog](https://docs.npmjs.com/cli/v11/using-npm/changelog/) also notes
+that the CLI rejects an implicit `latest` tag when an existing higher
+version is present. An explicit release tag is required here. The registry
+observation is a dated snapshot; check it again before a release.
+
+The checked-in CI workflow runs `node --test` on Node 18/20/22 for pushes
+to main and pull requests. It does not run for a branch-only push, does
+not test Node 24, and does not publish. The local multi-runtime and packed
+consumer checks documented above are separate evidence, not a passing
+branch CI run. Before manually releasing, the maintainer should:
+
+1. Confirm the reviewed branch commit, package/lockfile version and that
+   the intended version is absent from the registry; choose the dist-tag.
+2. Run the source tests on supported Node versions, plus the installed
+   package check (`node scripts/check-package.mjs /path/to/tsc`) and
+   relevant runtime fixtures in `docs/portability.md`. Inspect `npm pack
+   --json` and the installed package, not just the working tree.
+3. Check the registry again and explicitly choose the intended tag at
+   the time of publishing. After publishing, check the tag and exact
+   version independently, then use a fresh consumer to verify the
+   expected installed version and exports. No tagging, publication,
+   deprecation or registry updates were performed for this readiness
+   check.
+
+The final 0.3.4 documentation-only package was packed with Node 24.24.0
+and npm 11.21.3, installed offline in a fresh ESM directory, and checked
+for its exact installed version, license, Node engine, all six imports
+and corresponding declaration paths, and the README greeting. The
+lockfile contained only the consumer and lume-ssr. All 48 packed files
+matched the installed bytes. Compared with the previous reviewed 0.3.4
+package, only README.md changed within the tarball. No runtime/test
+changes or artificial version increment were needed; this pass did not
+rerun the previous full runtime matrix or publish anything.
