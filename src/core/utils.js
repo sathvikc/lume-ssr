@@ -18,6 +18,8 @@ export function raw(str) {
 }
 
 const ESCAPE_TEST = /[&<>"']/;
+const ESCAPE_NEXT = /[&<>"']/g;
+const ESCAPED = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
 
 /**
  * Escape HTML entities to prevent XSS
@@ -34,6 +36,31 @@ export function escapeHtml(str) {
     if (!ESCAPE_TEST.test(str)) {
         return str;
     }
+    if (str.length >= 256) return escapeLong(str);
+    return escapeDense(str);
+}
+
+function escapeLong(str) {
+    ESCAPE_NEXT.lastIndex = 0;
+    let out = '';
+    let last = 0;
+    let groupStart = 0;
+    let matches = 0;
+    for (let match; (match = ESCAPE_NEXT.exec(str)); ) {
+        const index = match.index;
+        if (index - groupStart >= 64) {
+            groupStart = index;
+            matches = 0;
+        }
+        // A cluster of escaped characters is cheaper to scan one code unit at a time.
+        if (++matches >= 8) return out + escapeDense(str.slice(last));
+        out += str.slice(last, index) + ESCAPED[match[0]];
+        last = index + 1;
+    }
+    return out + str.slice(last);
+}
+
+function escapeDense(str) {
     // Single pass: copy clean spans, splice in entities
     let out = '';
     let last = 0;
