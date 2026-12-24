@@ -18,6 +18,13 @@ const body = h('main', null,
     cases.map((name, index) => h('button', { id: 'fn-' + index, [name]: privateHandler })),
     h('button', { id: 'trusted-event', OnClick: 'return false' }),
     h('i', { id: 'mixed', SPELLCHECK: false, DRAGGABLE: true, 'Aria-hidden': false }),
+    h('code', { id: 'notranslate', TRANSLATE: false }, 'npm install lume-ssr'),
+    h('div', { translate: 'no' },
+        h('span', { id: 'translate-again', translate: true }, 'Translate me')),
+    h('form', { autocorrect: 'on' },
+        h('input', { id: 'no-autocorrect', AutoCorrect: false })),
+    h('form', { autocorrect: 'off' },
+        h('textarea', { id: 'autocorrect-again', autocorrect: true })),
     h('svg', { id: 'vector', viewBox: '0 0 1 1' },
         h('defs', null, h('filter', null, h('feGaussianBlur', { stdDeviation: 2 })))),
     h('TEXTAREA', { id: 'textarea' }, ['\r\n', h(Fragment, null, Promise.resolve('\n' + inert))]),
@@ -46,6 +53,19 @@ try {
     assert.deepEqual(await page.locator('#mixed').evaluate(el => ({
         spellcheck: el.spellcheck, draggable: el.draggable, ariaHidden: el.getAttribute('aria-hidden')
     })), { spellcheck: false, draggable: true, ariaHidden: 'false' });
+    assert.equal(await page.locator('#notranslate').getAttribute('translate'), 'no');
+    assert.equal(await page.locator('#notranslate').evaluate(el => el.translate), false);
+    assert.equal(await page.locator('#translate-again').getAttribute('translate'), 'yes');
+    assert.equal(await page.locator('#translate-again').evaluate(el => el.translate), true);
+    for (const [id, keyword, enabled] of [
+        ['#no-autocorrect', 'off', false], ['#autocorrect-again', 'on', true]
+    ]) {
+        const control = page.locator(id);
+        assert.equal(await control.getAttribute('autocorrect'), keyword);
+        // Some browsers do not yet implement the boolean IDL getter.
+        const reflected = await control.evaluate(el => 'autocorrect' in el ? el.autocorrect : null);
+        if (reflected !== null) assert.equal(reflected, enabled);
+    }
     assert.equal(await page.locator('#vector').getAttribute('viewBox'), '0 0 1 1');
     assert.equal(await page.locator('feGaussianBlur').getAttribute('stdDeviation'), '2');
     assert.equal(await page.locator('#textarea').inputValue(), '\n\n' + inert);

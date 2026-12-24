@@ -2124,3 +2124,35 @@ and the packed stream check. The full packed consumer passed TypeScript
 Fetch example passed with the same packaged renderer on Node 24, Bun and
 Deno using synthetic requests (not a new browser test). No managed edge,
 HTTP/2/3 or physical device test, and no publish or tag.
+
+## 0.3.2: preserve boolean translation and autocorrection choices
+
+A code sample rendered with `translate: false` lost its translation
+attribute in 0.3.1. Chromium 158 reported `element.translate === true`.
+An input with `autocorrect: false` inside a form with `autocorrect="on"`
+also lost the attribute and reflected `input.autocorrect === true`.
+The HTML Standard defines the boolean IDL setters for
+[translate](https://html.spec.whatwg.org/multipage/dom.html#attr-translate)
+with `yes`/`no` keywords and
+[autocorrect](https://html.spec.whatwg.org/multipage/interaction.html#attr-autocorrect)
+with `on`/`off` keywords, not generic boolean presence or absence.
+
+Serialize those two boolean props with their native keywords, preserving
+case-insensitive name handling, string values and null/undefined omission.
+No new API, type signature or runtime dependency; other boolean and string
+attributes retain their existing behavior. This does not control
+`autocomplete`, translate page content or promise a particular browser's
+keyboard or localization behavior. The installed browser fixture tests both
+false and true settings overriding inherited defaults, plus the prior
+raw-text, SVG, form and escaping checks with script execution disabled.
+
+All 164 source tests passed on Node 18.20.8, 20.20.2, 22.24.0 and 24.24.0.
+The packed browser fixture passed in Chromium 158.0.8127 and Firefox 153.0;
+both expose the boolean `autocorrect` getter and return the expected states.
+These are parsed DOM checks, not tests of real translation services or
+keyboard suggestions. The existing 100-row five-renderer benchmark passed with equivalent
+normalized output. Ten alternating before/after Lume-only measurements
+(500 warmups, 4,000 measured pages per sample; Node 24.24.0, Linux x64,
+shared CPU) gave medians 4,159 and 4,529.5 pages/s. The spread was large;
+this is not evidence of an application speedup. The changed boolean branch
+is outside the ordinary string-attribute fast path. No publishing or tags.

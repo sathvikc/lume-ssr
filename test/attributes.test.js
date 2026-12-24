@@ -62,6 +62,18 @@ test('enumerated attributes render explicit true/false', () => {
     assert.equal(html(h('div', { contenteditable: true })), '<div contenteditable="true"></div>');
 });
 
+test('boolean translate and autocorrect reflect their HTML keywords', () => {
+    assert.equal(html(h('code', { translate: false }, 'npm install lume-ssr')),
+        '<code translate="no">npm install lume-ssr</code>');
+    assert.equal(html(h('input', { autocorrect: false })), '<input autocorrect="off" />');
+    assert.equal(html(h('code', { TRANSLATE: true })), '<code TRANSLATE="yes"></code>');
+    assert.equal(html(h('textarea', { AutoCorrect: true })), '<textarea AutoCorrect="on"></textarea>');
+    assert.equal(html(h('form', { autocorrect: 'off', translate: 'no' })),
+        '<form autocorrect="off" translate="no"></form>');
+    assert.equal(html(h('input', { translate: null, autocorrect: undefined, disabled: true })),
+        '<input disabled />');
+});
+
 test('preserves attribute name case (SVG viewBox)', () => {
     assert.equal(
         html(h('svg', { viewBox: '0 0 10 10' })),

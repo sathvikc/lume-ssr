@@ -166,13 +166,18 @@ export function formatAttributes(props) {
         }
 
         // Handle boolean attributes
-        // ARIA and enumerated attributes need explicit "true"/"false" values
-        // (a bare `aria-hidden` or `draggable` is invalid HTML).
+        // ARIA and a few enumerated HTML attributes need explicit keywords.
         // Other booleans use the shorthand: present if true, omitted if false.
         if (typeof value === 'boolean') {
             const lower = key.toLowerCase();
             if (lower.startsWith('aria-') || ENUMERATED_ATTRS.has(lower)) {
                 out += ` ${key}="${value}"`;
+            } else if (lower === 'translate') {
+                // Omitting false would inherit the parent's translation mode.
+                out += ` ${key}="${value ? 'yes' : 'no'}"`;
+            } else if (lower === 'autocorrect') {
+                // The boolean IDL property reflects the on/off keywords.
+                out += ` ${key}="${value ? 'on' : 'off'}"`;
             } else if (value && !event) {
                 out += ` ${key}`;
             }

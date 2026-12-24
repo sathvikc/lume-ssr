@@ -139,9 +139,15 @@ Attribute handling:
 - `className` → `class`, `htmlFor` → `for`.
 - `style` accepts an object (`{ backgroundColor: 'red' }` → `background-color: red`).
   Custom property names such as `--accentColor` keep their original casing.
-- Boolean props render as bare attributes (`disabled`), except `aria-*` and the
-  enumerated attributes `draggable` / `spellcheck` / `contenteditable`, which
-  render explicit `"true"` / `"false"` values as the HTML spec requires.
+- Boolean props use bare attributes (`disabled`) when true, and are omitted
+  when false, with these HTML and ARIA keyword exceptions:
+  - `aria-*`, `draggable`, `spellcheck`, `contenteditable`: `"true"` / `"false"`.
+  - `translate`: `"yes"` / `"no"`. For example, `h('code', { translate: false }, command)`
+    marks a command as not translatable.
+  - `autocorrect`: `"on"` / `"off"`. Use `false` to override an inherited on state
+    in browsers that support this attribute; it does not turn off autocomplete.
+  String values remain literal. Pass `null` or `undefined` to omit a prop
+  and allow the native default or inheritance.
 - Tag and ordinary attribute case is preserved (SVG `<feGaussianBlur>`,
   `viewBox` work). HTML event prefixes and boolean ARIA/enumerated
   attribute names are recognized ASCII case-insensitively.

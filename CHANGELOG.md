@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2 · 2026-12-24 · unpublished
+
+- Serialize boolean `translate` and `autocorrect` with their native HTML keywords, including false values that override inherited defaults.
+
 ## 0.3.1 · 2026-12-24 · unpublished
 
 - Reject invalid Fetch response statuses and reason phrases before invoking a component, including on Bun.
