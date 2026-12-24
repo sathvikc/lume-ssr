@@ -2047,3 +2047,43 @@ and null-body responses. This is a patch to the existing error path,
 not an HTTP framework. A real Hono 5.0.5 packed consumer tests GET, HEAD,
 fragment, 204, missing route, CSP and invalid response behavior. No Hono
 dependency is included in the renderer.
+
+## 0.3.0: compose document slots directly
+
+The 0.2.1 renderer accepted only a single trusted string, SafeString or
+promise in each document slot. The JavaScript expression
+`renderDocument({ head: [h('title', null, 'Docs'), Promise.resolve(h('meta', { name: 'description', content: 'hello' }))] })`
+produced a comma and the literal text `[object Promise]` inside head. Strict
+TypeScript rejected the array; developers had to convert the list with
+`renderToString` first. This matters for the Hono and static-docs adopters:
+a layout owns shared tags, while individual pages can supply async metadata.
+
+Keep the same rendering rules used for lists of trusted markup; accept
+nested arrays and promise-like values for each slot. Preserve order,
+synchronous output for synchronous inputs, escaping through h(), and the
+default charset, viewport, document attributes and whitespace. Do not
+deduplicate or implicitly move metadata: Hono's [JSX guide](https://hono.dev/docs/guides/jsx)
+documents hoisting and duplicate title behavior, which is a distinct policy.
+Preact's [SSR guide](https://preactjs.com/guide/v10/server-side-rendering/)
+instead offers a separate async tree render. Here the existing sync/async
+contract is sufficient. Native [Fetch streams](https://fetch.spec.whatwg.org/)
+and the existing ordered-report recipe already address pull-controlled
+delivery of complete rows. [jsx-async-runtime in Jeasx](https://www.jeasx.dev/async) streams
+in document order, a different model from our eager buffered slots; this change adds no streaming policy or helper.
+
+An independent pass also reproduced a cleanup error: a discarded custom
+thenable getter could replace the original synchronous failure. Reuse the
+existing native-promise cleanup instead of starting skipped lazy work.
+Regressions cover nested slots, rejection identity, skipped getters and
+late rejected native promises.
+
+Verification: all 163 tests passed against the extracted package on Node
+18.20.8, 20.20.2, 22.24.0 and 24.24.0. Packed Fetch tests exercise composed
+head/body, progressive body markers and abort followed by a late metadata
+rejection. Real Hono 5.0.5 Fetch dispatch and a local Chromium HTTP load
+with JS disabled verify one escaped title, real head metadata, no injected
+script and the script-free CSP. Bun and Deno binaries were not available
+for this pass; no universal portability or performance claim is made.
+TypeScript 5.4.5 and 5.9.3 both passed strict checks and executable
+consumers for all six exports, production/development/classic JSX, under
+NodeNext and Bundler resolution.

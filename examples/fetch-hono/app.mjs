@@ -14,10 +14,16 @@ export function createApp({ onRender = () => {} } = {}) {
         onRender();
         return h('main', null, h('h1', null, label), h('a', { href: '/fragment' }, 'Fragment'));
     };
-    app.get('/', c => htmlResponse(() => renderDocument({
-        head: h('title', null, 'Example'),
-        body: h(Panel, { label: c.req.query('label') ?? 'Example' })
-    }), { headers, signal: c.req.raw.signal, progressive: false }));
+    const sharedHead = [h('meta', { name: 'robots', content: 'noindex' })];
+    // In an app this can read a record using the request's AbortSignal.
+    const PageMetadata = async ({ label }) => h('meta', { name: 'description', content: label });
+    app.get('/', c => {
+        const label = c.req.query('label') ?? 'Example';
+        return htmlResponse(() => renderDocument({
+            head: [h('title', null, label), sharedHead, h(PageMetadata, { label })],
+            body: [h(Panel, { label })]
+        }), { headers, signal: c.req.raw.signal, progressive: false });
+    });
 
     app.get('/fragment', c => htmlResponse(Panel, {
         props: { label: 'Fragment' }, headers, signal: c.req.raw.signal, progressive: false

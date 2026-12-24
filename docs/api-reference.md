@@ -482,7 +482,8 @@ Create a complete HTML document with a doctype, charset and viewport meta tags.
 
 - `options`: Object with `head`, `body`, `scripts`, `lang` (default `en`), and optional `htmlAttrs` and `bodyAttrs`.
 - `lang` is escaped. Both attribute maps use the usual element attribute rules; `lang` is always set by the separate option, not by `htmlAttrs`. `head`, `body` and `scripts` accept trusted HTML strings,
-  SafeStrings and promises of either. The result is a string for synchronous
+  SafeStrings, nested arrays of markup and promises of those values. Arrays are
+  joined in input order without separators. The result is a string for synchronous
   slots and a Promise of a string otherwise. A rejected slot rejects the document.
 
 For a localized layout with a theme, add ordinary HTML attributes:
@@ -496,6 +497,26 @@ const page = await renderDocument({
     body: h('main', null, 'مرحبا')
 });
 ```
+
+Combine shared and page-specific head entries without manually joining or
+awaiting them:
+
+```js
+const page = await renderDocument({
+    head: [
+        h('title', null, pageTitle),
+        sharedHead, // array of already rendered tags
+        h(PageMetadata, { id }) // may return a promise
+    ],
+    body: [h(Header, null), h(Page, { id }), h(Footer, null)]
+});
+```
+
+The built-in charset and viewport remain first. The renderer does not
+deduplicate or hoist metadata; choose the title, canonical URL and other
+singleton entries in your application. Slot strings remain trusted HTML;
+use elements for untrusted data. A custom viewport still requires a custom
+document shell.
 
 Choose attribute names and interpreted values (such as inline styles and
 events) in application code, just as with `h()`. The helper does not run

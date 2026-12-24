@@ -103,6 +103,9 @@ export function renderArray<T>(
 /** Serialize JSON into a non-executable script element. */
 export function serializeState(state: unknown, options?: { id?: string }): SafeString;
 
+type SyncDocumentSlot = Markup | readonly SyncDocumentSlot[];
+type DocumentSlot = Markup | readonly DocumentSlot[] | PromiseLike<DocumentSlot>;
+
 interface DocumentOptions<T> {
     head?: T;
     body?: T;
@@ -113,13 +116,13 @@ interface DocumentOptions<T> {
 }
 
 /** Slot strings are trusted HTML. Root and body attributes follow formatAttributes; lang is separate. */
-export function renderDocument(options?: DocumentOptions<Markup>): string;
-export function renderDocument(options: DocumentOptions<MarkupInput> & (
-    { head: PromiseLike<Markup> } |
-    { body: PromiseLike<Markup> } |
-    { scripts: PromiseLike<Markup> }
+export function renderDocument(options?: DocumentOptions<SyncDocumentSlot>): string;
+export function renderDocument(options: DocumentOptions<DocumentSlot> & (
+    { head: PromiseLike<DocumentSlot> } |
+    { body: PromiseLike<DocumentSlot> } |
+    { scripts: PromiseLike<DocumentSlot> }
 )): Promise<string>;
-export function renderDocument(options?: DocumentOptions<MarkupInput>): string | Promise<string>;
+export function renderDocument(options?: DocumentOptions<DocumentSlot>): string | Promise<string>;
 
 /** Mark a string as trusted HTML so it bypasses escaping. */
 export function raw(str: string | SafeString): SafeString;

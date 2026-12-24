@@ -15,7 +15,9 @@ for (const [name, value] of head.headers) assert.equal(page.headers.get(name), v
 const text = await page.text();
 assert.match(text, /<!DOCTYPE html>/i);
 assert.match(text, /&lt;script&gt;&amp;/);
-assert.doesNotMatch(text, /<script/);
+assert.doesNotMatch(text, /<script|\[object Promise\]/);
+assert.match(text, /<title>&lt;script&gt;&amp;<\/title><meta name="robots" content="noindex" \/><meta name="description" content="&lt;script&gt;&amp;" \/>/);
+assert.equal(page.headers.get('content-security-policy'), "default-src 'none'; script-src 'none'");
 assert.equal(calls, 1);
 const fragment = await request('/fragment');
 assert.match(await fragment.text(), /^<main>/);

@@ -43,3 +43,16 @@ const documentSync: string = renderDocument({ htmlAttrs: { dir: 'rtl' }, bodyAtt
 if (!documentSync.includes('<html lang="en" dir="rtl">') || !documentSync.includes('<body id="main">')) throw new Error('Custom document attributes');
 // @ts-expect-error Attribute maps are objects, not serialized HTML.
 if (false) renderDocument({ bodyAttrs: 'class="bad"' });
+
+const composedSync: string = renderDocument({ head: [safe, [base]] as const });
+const composedAsync: Promise<string> = renderDocument({ body: Promise.resolve([safe, Promise.resolve(base)]) });
+const composedMixed: string | Promise<string> = renderDocument({ scripts: [[Promise.resolve(safe)]] });
+if (!composedSync.includes('<b>ok</b><i>ok</i>') ||
+    !(await composedAsync).includes('<b>ok</b><i>ok</i>') ||
+    !(await composedMixed).includes('<b>ok</b>')) throw new Error('Document slots');
+// @ts-expect-error A potentially asynchronous nested slot cannot promise synchronous output.
+if (false) { const wrong: string = renderDocument({ body: [Promise.resolve(safe)] }); }
+// @ts-expect-error Arbitrary objects aren't trusted markup.
+if (false) renderDocument({ head: [{ title: 'no' }] });
+// @ts-expect-error Numeric children are not document markup, use h() to render data.
+if (false) renderDocument({ head: Promise.resolve([42]) });

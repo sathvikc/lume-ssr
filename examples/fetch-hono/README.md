@@ -15,7 +15,7 @@ node verify.mjs
 ```
 
 The test exercises the real Hono Fetch dispatch. For GET the page is rendered
-with a script-free policy; an HTML fragment uses the same component. A HEAD
+with a script-free policy and composes shared head tags with async page metadata. An HTML fragment uses the same component. A HEAD
 request is answered before dispatch for the two routes with known
 representation headers. It does not invoke the component. No content-length
 is supplied because the app does not know it without rendering. An empty GET

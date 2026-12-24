@@ -1,6 +1,6 @@
 import { activeBoundaries, evaluate } from './registration.js';
 import { SafeString, escapeHtml, formatAttributes } from './utils.js';
-import { isThenable, joinAsync, observeUnused } from './async.js';
+import { isThenable, joinAsync, observeDiscardedPromises } from './async.js';
 
 /**
  * Render a component or already serialized HTML. Use h or Fragment for text.
@@ -26,7 +26,7 @@ export function renderToString(component, props = {}) {
         try {
             return renderArray(component, renderToString);
         } catch (error) {
-            observeUnused(component);
+            observeDiscardedPromises(component);
             throw error;
         }
     }
@@ -77,9 +77,9 @@ export function serializeState(state, { id = '__lume_state__' } = {}) {
 /**
  * Create a document from trusted HTML slots and escaped root/body attributes.
  * @param {object} [options]
- * @param {string|SafeString|Promise} [options.head]
- * @param {string|SafeString|Promise} [options.body]
- * @param {string|SafeString|Promise} [options.scripts]
+ * @param {string|SafeString|Promise|Array} [options.head]
+ * @param {string|SafeString|Promise|Array} [options.body]
+ * @param {string|SafeString|Promise|Array} [options.scripts]
  * @param {string} [options.lang='en']
  * @param {object} [options.htmlAttrs] - Other document-element attributes; lang is set separately
  * @param {object} [options.bodyAttrs] - Body element attributes
@@ -87,10 +87,19 @@ export function serializeState(state, { id = '__lume_state__' } = {}) {
  */
 export function renderDocument({ head = '', body = '', scripts = '', lang = 'en', htmlAttrs, bodyAttrs } = {}) {
     const slots = [head, body, scripts];
-    if (slots.some(isThenable)) {
-        return Promise.all(slots).then(parts => documentHtml(lang, parts, htmlAttrs, bodyAttrs));
+    const parts = [];
+    try {
+        for (const slot of slots) parts.push(renderToString(slot));
+        if (parts.some(isThenable)) {
+            return Promise.all(parts).then(resolved => documentHtml(lang, resolved, htmlAttrs, bodyAttrs));
+        }
+        return documentHtml(lang, parts, htmlAttrs, bodyAttrs);
+    } catch (error) {
+        // A later slot can fail synchronously after an earlier one started.
+        observeDiscardedPromises(parts);
+        observeDiscardedPromises(slots);
+        throw error;
     }
-    return documentHtml(lang, slots, htmlAttrs, bodyAttrs);
 }
 
 function documentHtml(lang, [head, body, scripts], htmlAttrs, bodyAttrs) {

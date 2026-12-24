@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0 · 2026-12-24 · unpublished
+
+- Compose nested arrays and promises in document head, body and script slots without separators or promise strings. Existing string slots and document defaults are unchanged. Metadata policy stays with the application.
+
 ## 0.2.1 · 2026-12-24 · unpublished
 
 - Validate HTML response status, status text and headers before invoking a component. Invalid responses no longer start work. Use a native null-body Response for 204, 205 and 304.

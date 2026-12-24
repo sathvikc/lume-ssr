@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { h, htmlResponse, renderToStream, Suspense } from 'lume-ssr';
+import { h, htmlResponse, renderToStream, renderDocument, Suspense } from 'lume-ssr';
 
 for (const path of ['jsx', 'render', 'utils', 'jsx-runtime', 'jsx-dev-runtime']) {
     await import('lume-ssr/' + path);
@@ -39,3 +39,30 @@ const buffered = htmlResponse(page, {
     headers: { 'content-security-policy': "script-src 'none'" }
 });
 assert.equal(await buffered.text(), '<main>&lt;done&gt;</main>');
+
+// A full document with composed slots retains body registration and escaping.
+let finish;
+const pendingBody = new Promise(resolve => { finish = resolve; });
+const documentResponse = htmlResponse(() => renderDocument({
+    head: [h('title', null, '<doc>'), Promise.resolve(h('meta', { name: 'robots', content: 'noindex' }))],
+    body: [h('header', null, 'Header'), h(Suspense, { fallback: 'Loading' }, pendingBody)]
+}), { nonce: 'documentNonce' });
+const documentReader = documentResponse.body.getReader();
+const documentShell = await read(documentReader);
+assert.match(documentShell, /<title>&lt;doc&gt;<\/title><meta name="robots" content="noindex" \/>/);
+assert.match(documentShell, /<header>Header<\/header><div data-lume-boundary="0"/);
+finish('<done>');
+assert.match(await read(documentReader), /&lt;done&gt;/);
+assert.ok((await documentReader.read()).done);
+
+const documentAbort = new AbortController();
+let rejectMetadata;
+const metadata = new Promise((_, reject) => { rejectMetadata = reject; });
+const abortedDocument = htmlResponse(() => renderDocument({
+    head: [metadata], body: h('main', null, 'Buffered')
+}), { signal: documentAbort.signal, progressive: false });
+const abortedBody = abortedDocument.text();
+documentAbort.abort('aborted metadata');
+await assert.rejects(abortedBody, reason => reason === 'aborted metadata');
+rejectMetadata(new Error('late metadata'));
+await new Promise(resolve => setTimeout(resolve, 0));

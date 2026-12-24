@@ -205,3 +205,44 @@ test('renderDocument customizes root and body with normal attribute rules', asyn
     assert.equal(renderDocument({ htmlAttrs: {}, bodyAttrs: {} }), renderDocument());
     assert.match(renderDocument({ htmlAttrs: { lang: 'fr', LANG: 'ar' } }), /<html lang="en">/);
 });
+
+test('document slots compose nested trusted HTML arrays without separators', async () => {
+    const title = h('title', null, '<project>');
+    const meta = h('meta', { name: 'description', content: '"unsafe"' });
+    const body = h('main', null, '<body>');
+    const footer = h('footer', null, 'done');
+    const expected = renderDocument({ head: String(title) + String(meta),
+        body: String(body) + String(footer), scripts: '<!--end-->' });
+    const sync = renderDocument({ head: [title, [meta]], body: [body, [], footer],
+        scripts: ['<!--end-->'] });
+    assert.equal(sync, expected);
+    const asyncDoc = renderDocument({
+        head: [Promise.resolve(title), [Promise.resolve([meta])]],
+        body: Promise.resolve([body, Promise.resolve(footer)]),
+        scripts: [[Promise.resolve('<!--end-->')]]
+    });
+    assert.ok(asyncDoc instanceof Promise);
+    assert.equal(await asyncDoc, expected);
+});
+
+test('document composition observes later rejected slots and preserves original failure', async () => {
+    const reason = new Error('first');
+    const later = new Error('second');
+    await assert.rejects(renderDocument({ head: [Promise.reject(reason)],
+        body: Promise.resolve([Promise.reject(later)]) }), err => err === reason);
+    const badMarkup = { toString() { throw reason; } };
+    assert.throws(() => renderDocument({ head: [Promise.reject(later)], body: badMarkup,
+        scripts: [Promise.resolve([Promise.reject(later)])] }), err => err === reason);
+    await new Promise(resolve => setImmediate(resolve));
+});
+
+test('a failed document slot does not invoke unused thenable getters', async () => {
+    const failure = new Error('original');
+    let reads = 0;
+    const first = { get then() { throw failure; } };
+    const skipped = { get then() { reads++; throw new Error('unexpected'); } };
+    assert.throws(() => renderDocument({ head: [first, skipped,
+        Promise.reject(new Error('unused'))] }), err => err === failure);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(reads, 0);
+});
