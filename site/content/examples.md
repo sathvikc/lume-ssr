@@ -37,6 +37,7 @@ Actual handler results:
 | HTML without compiling JSX | [Standalone JavaScript](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/standalone.mjs) |
 | Native typed GET/POST forms, repeated controls and validation | [Native forms](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/native-forms/README.md) |
 | A list backed by real SQLite | [SQLite list](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/sqlite-list/README.md) |
+| An ordered report on native Bun or Deno | [Native ordered streaming](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/native-sequence/README.md) |
 | A large report streamed row by row | [Ordered report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-report/README.md) |
 | A cart with optional browser behavior | [Selective enhancement](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/selective-enhancement/README.md) |
 | A Node HTTP app with buffered, compressed and streamed routes; native form outside swaps | [Express integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md) |

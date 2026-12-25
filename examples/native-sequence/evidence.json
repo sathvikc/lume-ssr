@@ -1,0 +1,425 @@
+{
+  "nodeClient": "v24.24.0",
+  "chrome": "156.0.8078.4",
+  "playwright": "1.64.1",
+  "results": [
+    {
+      "label": "bun",
+      "version": "1.5.0",
+      "head": {
+        "opens": 0,
+        "next": 0,
+        "returns": 0,
+        "finally": 0,
+        "workAborts": 0,
+        "requestAborts": 0,
+        "completed": 0
+      },
+      "preflightStatus": 503,
+      "notFound": 404,
+      "earlyResponse": {
+        "status": null,
+        "networkError": "ECONNRESET"
+      },
+      "earlyStats": {
+        "opens": 1,
+        "next": 1,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 0,
+        "completed": 0
+      },
+      "buffered": {
+        "bytes": 227,
+        "sha256": "08e330b11bfaaf3796774adfaa3d15ab26e9f1b1a2a48d5880eb34723872f805"
+      },
+      "earlyShell": {
+        "opens": 1,
+        "next": 2,
+        "returns": 0,
+        "finally": 0,
+        "workAborts": 0,
+        "requestAborts": 0,
+        "completed": 0
+      },
+      "complete": {
+        "opens": 1,
+        "next": 6,
+        "returns": 0,
+        "finally": 1,
+        "workAborts": 0,
+        "requestAborts": 0,
+        "completed": 0
+      },
+      "completeWire": {
+        "ended": true,
+        "aborted": false,
+        "error": false,
+        "complete": true
+      },
+      "disconnect": {
+        "opens": 1,
+        "next": 2,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 1,
+        "completed": 0
+      },
+      "disconnectWire": {
+        "ended": false,
+        "aborted": true,
+        "error": true,
+        "complete": false
+      },
+      "noSignalBeforeRelease": {
+        "opens": 1,
+        "next": 2,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 1,
+        "completed": 0
+      },
+      "noSignalAfterRelease": {
+        "opens": 1,
+        "next": 2,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 1,
+        "completed": 0
+      },
+      "browser": {
+        "shellBeforeData": true,
+        "rows": [
+          "Tea & coffee",
+          "<img src=x onerror=alert(1)>",
+          "日本"
+        ],
+        "scriptsAndImages": 0
+      },
+      "lateFailure": {
+        "opens": 1,
+        "next": 3,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 0,
+        "completed": 0
+      },
+      "lateWire": {
+        "ended": false,
+        "aborted": true,
+        "error": true,
+        "complete": false
+      },
+      "stderr": [
+        "38 |         const { stats, gates } = task;",
+        "39 |         stats.opens++;",
+        "40 |         workSignal.addEventListener('abort', () => stats.workAborts++, { once: true });",
+        "41 |         async function* rows() {",
+        "42 |             try {",
+        "43 |                 if (failure==='early-failure') throw Error('controlled early failure');",
+        "                                                          ^",
+        "error: controlled early failure",
+        "      at rows (<fixture>:43:54)",
+        "      at evaluate (<fixture>:9:16)",
+        "      at pull (<fixture>:84:30)",
+        "42 |             try {",
+        "43 |                 if (failure==='early-failure') throw Error('controlled early failure');",
+        "44 |                 yield header;",
+        "45 |                 for (let i=0; i<labels.length; i++) {",
+        "46 |                     await wait(gates[i], workSignal);",
+        "47 |                     if (failure==='late-failure' && i===1) throw Error('controlled late failure');",
+        "                                                                      ^",
+        "error: controlled late failure",
+        "      at rows (<fixture>:47:66)"
+      ]
+    },
+    {
+      "label": "deno-legacy",
+      "version": "2.9.10",
+      "head": {
+        "opens": 0,
+        "next": 0,
+        "returns": 0,
+        "finally": 0,
+        "workAborts": 0,
+        "requestAborts": 1,
+        "completed": 1
+      },
+      "preflightStatus": 503,
+      "notFound": 404,
+      "earlyResponse": {
+        "status": 202,
+        "body": "",
+        "wire": {
+          "ended": false,
+          "aborted": true,
+          "error": true,
+          "complete": false
+        }
+      },
+      "earlyStats": {
+        "opens": 1,
+        "next": 1,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 1,
+        "completed": 1
+      },
+      "buffered": {
+        "bytes": 227,
+        "sha256": "08e330b11bfaaf3796774adfaa3d15ab26e9f1b1a2a48d5880eb34723872f805"
+      },
+      "earlyShell": {
+        "opens": 1,
+        "next": 2,
+        "returns": 0,
+        "finally": 0,
+        "workAborts": 0,
+        "requestAborts": 0,
+        "completed": 0
+      },
+      "complete": {
+        "opens": 1,
+        "next": 6,
+        "returns": 0,
+        "finally": 1,
+        "workAborts": 0,
+        "requestAborts": 1,
+        "completed": 1
+      },
+      "completeWire": {
+        "ended": true,
+        "aborted": false,
+        "error": false,
+        "complete": true
+      },
+      "disconnect": {
+        "opens": 1,
+        "next": 2,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 1,
+        "completed": 1
+      },
+      "disconnectWire": {
+        "ended": false,
+        "aborted": true,
+        "error": true,
+        "complete": false
+      },
+      "noSignalBeforeRelease": {
+        "opens": 1,
+        "next": 2,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 1,
+        "completed": 1
+      },
+      "noSignalAfterRelease": {
+        "opens": 1,
+        "next": 2,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 1,
+        "completed": 1
+      },
+      "browser": {
+        "shellBeforeData": true,
+        "rows": [
+          "Tea & coffee",
+          "<img src=x onerror=alert(1)>",
+          "日本"
+        ],
+        "scriptsAndImages": 0
+      },
+      "lateFailure": {
+        "opens": 1,
+        "next": 3,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 1,
+        "completed": 1
+      },
+      "lateWire": {
+        "ended": false,
+        "aborted": true,
+        "error": true,
+        "complete": false
+      },
+      "stderr": [
+        "Deno.serve: request.signal aborts on successful responses (legacy behavior). To detect when a request has been fully delivered use the `completed` promise on the handler's info argument. Move cleanup to the handler's return path, or opt in to the new behavior with --unstable-no-legacy-abort. See https://docs.deno.com/go/unstable-no-legacy-abort",
+        "Error: controlled early failure",
+        "    at rows (<fixture>:43:54)",
+        "    at rows.next (<anonymous>)",
+        "    at Object.next (<fixture>:57:53)",
+        "    at <fixture>:84:59",
+        "    at evaluate (<fixture>:9:16)",
+        "    at Object.pull (<fixture>:84:30)",
+        "    at Object.invokeCallbackFunction (ext:deno_webidl/00_webidl.js:1:13946)",
+        "    at ReadableStreamDefaultController.underlyingSourcePullDefault (ext:deno_web/06_streams.js:1:45619)",
+        "    at readableStreamDefaultControllerCallPullIfNeeded (ext:deno_web/06_streams.js:1:22897)",
+        "    at ReadableStreamDefaultController.[[[PullSteps]]] (ext:deno_web/06_streams.js:1:80962)",
+        "AbortError: The request has been cancelled.",
+        "    at ext:deno_fetch/23_request.js:1:4962",
+        "    at ext:deno_http/00_serve.ts:1:7112",
+        "AbortError: The request has been cancelled.",
+        "    at ext:deno_fetch/23_request.js:1:4962",
+        "    at ext:deno_http/00_serve.ts:1:7112",
+        "Error: controlled late failure",
+        "    at rows (<fixture>:47:66)",
+        "    at async Object.pull (<fixture>:86:32)"
+      ]
+    },
+    {
+      "label": "deno-no-legacy",
+      "version": "2.9.10",
+      "head": {
+        "opens": 0,
+        "next": 0,
+        "returns": 0,
+        "finally": 0,
+        "workAborts": 0,
+        "requestAborts": 0,
+        "completed": 1
+      },
+      "preflightStatus": 503,
+      "notFound": 404,
+      "earlyResponse": {
+        "status": 202,
+        "body": "",
+        "wire": {
+          "ended": false,
+          "aborted": true,
+          "error": true,
+          "complete": false
+        }
+      },
+      "earlyStats": {
+        "opens": 1,
+        "next": 1,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 0,
+        "completed": 1
+      },
+      "buffered": {
+        "bytes": 227,
+        "sha256": "08e330b11bfaaf3796774adfaa3d15ab26e9f1b1a2a48d5880eb34723872f805"
+      },
+      "earlyShell": {
+        "opens": 1,
+        "next": 2,
+        "returns": 0,
+        "finally": 0,
+        "workAborts": 0,
+        "requestAborts": 0,
+        "completed": 0
+      },
+      "complete": {
+        "opens": 1,
+        "next": 6,
+        "returns": 0,
+        "finally": 1,
+        "workAborts": 0,
+        "requestAborts": 0,
+        "completed": 1
+      },
+      "completeWire": {
+        "ended": true,
+        "aborted": false,
+        "error": false,
+        "complete": true
+      },
+      "disconnect": {
+        "opens": 1,
+        "next": 2,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 1,
+        "completed": 1
+      },
+      "disconnectWire": {
+        "ended": false,
+        "aborted": true,
+        "error": true,
+        "complete": false
+      },
+      "noSignalBeforeRelease": {
+        "opens": 1,
+        "next": 2,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 1,
+        "completed": 1
+      },
+      "noSignalAfterRelease": {
+        "opens": 1,
+        "next": 2,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 1,
+        "completed": 1
+      },
+      "browser": {
+        "shellBeforeData": true,
+        "rows": [
+          "Tea & coffee",
+          "<img src=x onerror=alert(1)>",
+          "日本"
+        ],
+        "scriptsAndImages": 0
+      },
+      "lateFailure": {
+        "opens": 1,
+        "next": 3,
+        "returns": 1,
+        "finally": 1,
+        "workAborts": 1,
+        "requestAborts": 0,
+        "completed": 1
+      },
+      "lateWire": {
+        "ended": false,
+        "aborted": true,
+        "error": true,
+        "complete": false
+      },
+      "stderr": [
+        "Error: controlled early failure",
+        "    at rows (<fixture>:43:54)",
+        "    at rows.next (<anonymous>)",
+        "    at Object.next (<fixture>:57:53)",
+        "    at <fixture>:84:59",
+        "    at evaluate (<fixture>:9:16)",
+        "    at Object.pull (<fixture>:84:30)",
+        "    at Object.invokeCallbackFunction (ext:deno_webidl/00_webidl.js:1:13946)",
+        "    at ReadableStreamDefaultController.underlyingSourcePullDefault (ext:deno_web/06_streams.js:1:45619)",
+        "    at readableStreamDefaultControllerCallPullIfNeeded (ext:deno_web/06_streams.js:1:22897)",
+        "    at ReadableStreamDefaultController.[[[PullSteps]]] (ext:deno_web/06_streams.js:1:80962)",
+        "AbortError: The request has been cancelled.",
+        "    at ext:deno_fetch/23_request.js:1:4962",
+        "    at ext:deno_http/00_serve.ts:1:7108",
+        "AbortError: The request has been cancelled.",
+        "    at ext:deno_fetch/23_request.js:1:4962",
+        "    at ext:deno_http/00_serve.ts:1:7108",
+        "Error: controlled late failure",
+        "    at rows (<fixture>:47:66)",
+        "    at async Object.pull (<fixture>:86:32)"
+      ]
+    }
+  ]
+}
