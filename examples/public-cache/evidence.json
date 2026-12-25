@@ -1,0 +1,421 @@
+{
+  "node": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "playwright": "1.64.1",
+  "versions": {
+    "v1": {
+      "en:identity": {
+        "wireBytes": 355,
+        "decodedBytes": 355,
+        "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\"",
+        "decodedSHA256": "77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d"
+      },
+      "en:gzip": {
+        "wireBytes": 255,
+        "decodedBytes": 355,
+        "etag": "\"3787b2578cb67a94f17aff1b98c8ffb4cea887e2e7f352697b107d5b8edb2286\"",
+        "decodedSHA256": "77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d"
+      },
+      "fr:identity": {
+        "wireBytes": 363,
+        "decodedBytes": 363,
+        "etag": "\"9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745\"",
+        "decodedSHA256": "9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745"
+      },
+      "fr:gzip": {
+        "wireBytes": 259,
+        "decodedBytes": 363,
+        "etag": "\"62652a6fdba1900d5581630fd8c4bb52a8ed7cb868675d52eba7c84047fdfe19\"",
+        "decodedSHA256": "9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745"
+      }
+    },
+    "v2": {
+      "en:identity": {
+        "wireBytes": 355,
+        "decodedBytes": 355,
+        "etag": "\"9a218cc8bfd173798c160fd482d8618d56d79b25d54c18cc5355aeffee38bbd2\"",
+        "decodedSHA256": "9a218cc8bfd173798c160fd482d8618d56d79b25d54c18cc5355aeffee38bbd2"
+      },
+      "en:gzip": {
+        "wireBytes": 256,
+        "decodedBytes": 355,
+        "etag": "\"0afe511eebb4f0e43d225e74969397bb2a576346a8672aa31ebfce4552723b00\"",
+        "decodedSHA256": "9a218cc8bfd173798c160fd482d8618d56d79b25d54c18cc5355aeffee38bbd2"
+      },
+      "fr:identity": {
+        "wireBytes": 363,
+        "decodedBytes": 363,
+        "etag": "\"b0669745a27a544e0f6cb92fc9e5cd162f4ff6369e757565d2d06cfd09fc6806\"",
+        "decodedSHA256": "b0669745a27a544e0f6cb92fc9e5cd162f4ff6369e757565d2d06cfd09fc6806"
+      },
+      "fr:gzip": {
+        "wireBytes": 260,
+        "decodedBytes": 363,
+        "etag": "\"d5fb267ca31698c57e66d53a3cd924eee005966b38d376aed984dafc2efc7b21\"",
+        "decodedSHA256": "b0669745a27a544e0f6cb92fc9e5cd162f4ff6369e757565d2d06cfd09fc6806"
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "en:identity HEAD",
+      "status": 200,
+      "bytes": 0,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "en:identity strong",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "en:identity weak",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "en:identity list",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "en:identity wildcard",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "en:identity HEAD weak",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "en:identity encoding mismatch",
+      "status": 200,
+      "bytes": 355,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "en:identity locale mismatch",
+      "status": 200,
+      "bytes": 355,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "en:identity immutable validation",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "en:gzip HEAD",
+      "status": 200,
+      "bytes": 0,
+      "etag": "\"3787b2578cb67a94f17aff1b98c8ffb4cea887e2e7f352697b107d5b8edb2286\""
+    },
+    {
+      "name": "en:gzip strong",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"3787b2578cb67a94f17aff1b98c8ffb4cea887e2e7f352697b107d5b8edb2286\""
+    },
+    {
+      "name": "en:gzip weak",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"3787b2578cb67a94f17aff1b98c8ffb4cea887e2e7f352697b107d5b8edb2286\""
+    },
+    {
+      "name": "en:gzip list",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"3787b2578cb67a94f17aff1b98c8ffb4cea887e2e7f352697b107d5b8edb2286\""
+    },
+    {
+      "name": "en:gzip wildcard",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"3787b2578cb67a94f17aff1b98c8ffb4cea887e2e7f352697b107d5b8edb2286\""
+    },
+    {
+      "name": "en:gzip HEAD weak",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"3787b2578cb67a94f17aff1b98c8ffb4cea887e2e7f352697b107d5b8edb2286\""
+    },
+    {
+      "name": "en:gzip encoding mismatch",
+      "status": 200,
+      "bytes": 255,
+      "etag": "\"3787b2578cb67a94f17aff1b98c8ffb4cea887e2e7f352697b107d5b8edb2286\""
+    },
+    {
+      "name": "en:gzip locale mismatch",
+      "status": 200,
+      "bytes": 255,
+      "etag": "\"3787b2578cb67a94f17aff1b98c8ffb4cea887e2e7f352697b107d5b8edb2286\""
+    },
+    {
+      "name": "en:gzip immutable validation",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"3787b2578cb67a94f17aff1b98c8ffb4cea887e2e7f352697b107d5b8edb2286\""
+    },
+    {
+      "name": "fr:identity HEAD",
+      "status": 200,
+      "bytes": 0,
+      "etag": "\"9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745\""
+    },
+    {
+      "name": "fr:identity strong",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745\""
+    },
+    {
+      "name": "fr:identity weak",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745\""
+    },
+    {
+      "name": "fr:identity list",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745\""
+    },
+    {
+      "name": "fr:identity wildcard",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745\""
+    },
+    {
+      "name": "fr:identity HEAD weak",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745\""
+    },
+    {
+      "name": "fr:identity encoding mismatch",
+      "status": 200,
+      "bytes": 363,
+      "etag": "\"9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745\""
+    },
+    {
+      "name": "fr:identity locale mismatch",
+      "status": 200,
+      "bytes": 363,
+      "etag": "\"9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745\""
+    },
+    {
+      "name": "fr:identity immutable validation",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745\""
+    },
+    {
+      "name": "fr:gzip HEAD",
+      "status": 200,
+      "bytes": 0,
+      "etag": "\"62652a6fdba1900d5581630fd8c4bb52a8ed7cb868675d52eba7c84047fdfe19\""
+    },
+    {
+      "name": "fr:gzip strong",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"62652a6fdba1900d5581630fd8c4bb52a8ed7cb868675d52eba7c84047fdfe19\""
+    },
+    {
+      "name": "fr:gzip weak",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"62652a6fdba1900d5581630fd8c4bb52a8ed7cb868675d52eba7c84047fdfe19\""
+    },
+    {
+      "name": "fr:gzip list",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"62652a6fdba1900d5581630fd8c4bb52a8ed7cb868675d52eba7c84047fdfe19\""
+    },
+    {
+      "name": "fr:gzip wildcard",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"62652a6fdba1900d5581630fd8c4bb52a8ed7cb868675d52eba7c84047fdfe19\""
+    },
+    {
+      "name": "fr:gzip HEAD weak",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"62652a6fdba1900d5581630fd8c4bb52a8ed7cb868675d52eba7c84047fdfe19\""
+    },
+    {
+      "name": "fr:gzip encoding mismatch",
+      "status": 200,
+      "bytes": 259,
+      "etag": "\"62652a6fdba1900d5581630fd8c4bb52a8ed7cb868675d52eba7c84047fdfe19\""
+    },
+    {
+      "name": "fr:gzip locale mismatch",
+      "status": 200,
+      "bytes": 259,
+      "etag": "\"62652a6fdba1900d5581630fd8c4bb52a8ed7cb868675d52eba7c84047fdfe19\""
+    },
+    {
+      "name": "fr:gzip immutable validation",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"62652a6fdba1900d5581630fd8c4bb52a8ed7cb868675d52eba7c84047fdfe19\""
+    },
+    {
+      "name": "repeated If-None-Match",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "If-Match takes precedence",
+      "status": 412,
+      "bytes": 0,
+      "etag": null
+    },
+    {
+      "name": "empty If-None-Match list",
+      "status": 200,
+      "bytes": 355,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "empty If-Match list",
+      "status": 412,
+      "bytes": 0,
+      "etag": null
+    },
+    {
+      "name": "If-Match requires strong",
+      "status": 412,
+      "bytes": 0,
+      "etag": null
+    },
+    {
+      "name": "If-Match strong",
+      "status": 200,
+      "bytes": 355,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "If-Match wildcard",
+      "status": 200,
+      "bytes": 355,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "date ignored, validator differs",
+      "status": 200,
+      "bytes": 355,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "malformed entity tag",
+      "status": 400,
+      "bytes": 0,
+      "etag": null
+    },
+    {
+      "name": "missing resource",
+      "status": 404,
+      "bytes": 0,
+      "etag": null
+    },
+    {
+      "name": "unsupported method",
+      "status": 405,
+      "bytes": 0,
+      "etag": null
+    },
+    {
+      "name": "no acceptable language",
+      "status": 406,
+      "bytes": 0,
+      "etag": null
+    },
+    {
+      "name": "no acceptable encoding",
+      "status": 406,
+      "bytes": 0,
+      "etag": null
+    },
+    {
+      "name": "private HEAD",
+      "status": 200,
+      "bytes": 0,
+      "etag": null
+    },
+    {
+      "name": "private wildcard",
+      "status": 304,
+      "bytes": 0,
+      "etag": null
+    },
+    {
+      "name": "en:identity stale revision",
+      "status": 200,
+      "bytes": 355,
+      "etag": "\"9a218cc8bfd173798c160fd482d8618d56d79b25d54c18cc5355aeffee38bbd2\""
+    },
+    {
+      "name": "en:identity old immutable still valid",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"77fc96e3f1625b6b356fdaa1e367c6c6721425c6f4b108ed4ad3c1d8814d5e9d\""
+    },
+    {
+      "name": "en:gzip stale revision",
+      "status": 200,
+      "bytes": 256,
+      "etag": "\"0afe511eebb4f0e43d225e74969397bb2a576346a8672aa31ebfce4552723b00\""
+    },
+    {
+      "name": "en:gzip old immutable still valid",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"3787b2578cb67a94f17aff1b98c8ffb4cea887e2e7f352697b107d5b8edb2286\""
+    },
+    {
+      "name": "fr:identity stale revision",
+      "status": 200,
+      "bytes": 363,
+      "etag": "\"b0669745a27a544e0f6cb92fc9e5cd162f4ff6369e757565d2d06cfd09fc6806\""
+    },
+    {
+      "name": "fr:identity old immutable still valid",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"9643e5398bb1db9047da11aee5d7fd904c0181671db96931ab8f360668690745\""
+    },
+    {
+      "name": "fr:gzip stale revision",
+      "status": 200,
+      "bytes": 260,
+      "etag": "\"d5fb267ca31698c57e66d53a3cd924eee005966b38d376aed984dafc2efc7b21\""
+    },
+    {
+      "name": "fr:gzip old immutable still valid",
+      "status": 304,
+      "bytes": 0,
+      "etag": "\"62652a6fdba1900d5581630fd8c4bb52a8ed7cb868675d52eba7c84047fdfe19\""
+    }
+  ],
+  "publicRenders": 4,
+  "privateRenders": 2,
+  "atomicPublication": true,
+  "parallelVariantIsolation": true,
+  "browserNoJS": true,
+  "privateIsolation": true
+}

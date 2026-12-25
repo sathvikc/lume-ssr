@@ -23,7 +23,7 @@ export default {
         externalFiles: [
             'SECURITY.md', 'bench/README.md', 'bench/mixed/README.md', 'bench/sequence/README.md', 'bench/concurrent/README.md', 'docs/design/EVOLUTION.md',
             'examples/standalone.mjs', 'examples/static-docs/README.md',
-            'examples/inventory/README.md', 'examples/native-forms/README.md', 'examples/sqlite-list/README.md',
+            'examples/inventory/README.md', 'examples/public-cache/README.md', 'examples/native-forms/README.md', 'examples/sqlite-list/README.md',
             'examples/shadow-dom/README.md', 'examples/edge-worker/README.md', 'examples/foreign-content/README.md',
             'examples/ordered-report/README.md', 'examples/native-sequence/README.md', 'examples/selective-enhancement/README.md',
             'examples/fetch-hono/README.md', 'examples/express-http/README.md',

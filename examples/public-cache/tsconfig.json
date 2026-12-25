@@ -1,0 +1,1 @@
+{"compilerOptions":{"module":"NodeNext","target":"ES2022","jsx":"react-jsx","jsxImportSource":"lume-ssr","strict":true,"outDir":"build"},"include":["view.tsx"]}
