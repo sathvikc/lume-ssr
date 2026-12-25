@@ -42,7 +42,7 @@ Actual handler results:
 | A Node HTTP app with buffered, compressed and streamed routes; native form outside swaps | [Express integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md) |
 | A Node server that accepts the standard Response directly | [Fastify integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fastify-http/README.md) |
 | Actual proxy buffering, gzip delivery and incremental forwarding | [Caddy reverse proxy](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/proxy.md) |
-| A Fetch server with routing | [Hono integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fetch-hono/README.md) |
+| A Fetch router and real Node middleware/streaming | [Hono integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fetch-hono/README.md#use-hono-middleware-and-a-real-node-server) |
 | A local edge Worker | [Local Worker](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/edge-worker/README.md) |
 | A chart, table and equation | [SVG and MathML report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md) |
 | A static site made from Markdown | [Static docs](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/static-docs/README.md) |
