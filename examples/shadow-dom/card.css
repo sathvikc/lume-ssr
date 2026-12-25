@@ -1,0 +1,8 @@
+:host { display: block; margin: 1rem 0; }
+section { background: white; border: 1px solid #c4d0da; border-radius: .7rem; padding: 1rem; color: #243447; }
+h2 { font-size: 1.2rem; margin: 0 0 .4rem; }
+form { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+input { width: 4rem; padding: .45rem; font: inherit; }
+button { background: #174c74; color: white; border: 0; border-radius: .3rem; padding: .55rem .8rem; font: inherit; }
+details { margin-top: .8rem; }
+output { margin-top: .6rem; color: #174c74; }

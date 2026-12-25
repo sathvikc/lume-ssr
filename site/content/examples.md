@@ -45,6 +45,7 @@ Actual handler results:
 | A Fetch router and real Node middleware/streaming | [Hono integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fetch-hono/README.md#use-hono-middleware-and-a-real-node-server) |
 | A local edge Worker | [Local Worker](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/edge-worker/README.md) |
 | A chart, table and equation | [SVG and MathML report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md) |
+| Native Web Components and shadow DOM without JavaScript | [Native shadow DOM](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/shadow-dom/README.md) |
 | A static site made from Markdown | [Static docs](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/static-docs/README.md) |
 
 The actual SVG report also renders a table, with “Open & ready” at 8 and “Closed <review>” at 5. See the example for its full page output and verification. Reusing inline SVG charts? [Avoid ID collisions](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md#reuse-svg-components-without-id-collisions).
