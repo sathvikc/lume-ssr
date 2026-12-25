@@ -39,6 +39,8 @@ browser JavaScript. Optional out-of-order Suspense swaps use inline scripts.
         a11y (src/core/a11y.js): opt-in warnings, implemented as a plugin
 ```
 
+The separate src/core/sequence.js helper renders an ordered async iterator using the same child renderer and a demand-controlled Web Stream. It does not use Suspense registration or change the existing renderToStream path.
+
 ## Module walkthrough
 
 ### `src/core/utils.js`

@@ -1,0 +1,105 @@
+import { renderChildren } from './jsx.js';
+import { observeDiscardedPromises } from './async.js';
+import { evaluate } from './registration.js';
+
+// Iterator results can carry already-started promises even when their value
+// is discarded. Do not invoke an unused value getter during cleanup.
+function discardValue(result) {
+    if (result == null || (typeof result !== 'object' && typeof result !== 'function')) return;
+    const value = Object.getOwnPropertyDescriptor(result, 'value');
+    if (value && 'value' in value) observeDiscardedPromises(value.value);
+}
+
+function reportCleanup(error) {
+    try { console.error('[lume-ssr] Sequence iterator cleanup failed:', error); } catch { /* preserve primary failure */ }
+}
+
+/**
+ * Render ordered fragments from an async iterator, one per Web Stream pull.
+ * The factory opens on demand and receives a cooperative AbortSignal.
+ * Strings are escaped as children; use raw() for trusted markup.
+ * @returns {ReadableStream<Uint8Array>}
+ */
+export function renderSequence(open, { signal } = {}) {
+    if (typeof open !== 'function') throw new TypeError('renderSequence requires an iterator factory');
+    const work = new AbortController();
+    const encoder = new TextEncoder();
+    let controller, iterator, next, stopped = false, cleanup;
+
+    function stop(reason) {
+        if (stopped) return cleanup;
+        stopped = true;
+        signal?.removeEventListener('abort', abort);
+        controller = null;
+        open = null;
+        // A caller can cancel/abort synchronously during iterator acquisition.
+        // Defer lookup so return() sees the iterator when acquisition finishes.
+        cleanup = Promise.resolve().then(() => {
+            const cursor = iterator;
+            iterator = next = null;
+            return cursor?.return?.();
+        }).then(discardValue);
+        work.abort(reason);
+        return cleanup;
+    }
+
+    function fail(reason) {
+        if (stopped) return;
+        controller.error(reason);
+        stop(reason).catch(reportCleanup);
+    }
+
+    function abort() { fail(signal.reason); }
+
+    return new ReadableStream({
+        start(output) {
+            controller = output;
+            if (signal?.aborted) abort();
+            else signal?.addEventListener('abort', abort, { once: true });
+        },
+        async pull(output) {
+            if (stopped) return;
+            try {
+                if (!iterator) {
+                    const factory = open;
+                    open = null;
+                    iterator = evaluate(null, factory, work.signal);
+                    // Invalid async factories may already have rejected.
+                    if (stopped) {
+                        observeDiscardedPromises(iterator);
+                        return;
+                    }
+                    next = iterator?.next;
+                    if (typeof next !== 'function') {
+                        observeDiscardedPromises(iterator);
+                        throw new TypeError('renderSequence factory must return an async iterator');
+                    }
+                }
+                if (stopped) return;
+                const result = await evaluate(null, () => next.call(iterator));
+                if (stopped) { discardValue(result); return; }
+                if (result == null || (typeof result !== 'object' && typeof result !== 'function')) {
+                    throw new TypeError('Async iterator next() must return an iterator result');
+                }
+                const done = result.done;
+                if (stopped) { discardValue(result); return; }
+                if (done) {
+                    discardValue(result);
+                    iterator = next = null;
+                    stopped = true;
+                    controller = null;
+                    signal?.removeEventListener('abort', abort);
+                    output.close();
+                    return;
+                }
+                const value = result.value;
+                if (stopped) { observeDiscardedPromises(value); return; }
+                const html = await evaluate(null, renderChildren, [value]);
+                if (!stopped) output.enqueue(encoder.encode(html));
+            } catch (error) {
+                fail(error);
+            }
+        },
+        cancel: stop
+    }, { highWaterMark: 0 });
+}

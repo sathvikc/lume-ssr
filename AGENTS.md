@@ -49,6 +49,7 @@ CI tests Node 18/20/22. See [site/README.md](site/README.md) for root and subpat
 src/core/jsx.js       h(), Fragment, children and components
 src/core/render.js    renderToString, renderDocument, serializeState
 src/core/stream.js    renderToStream, Suspense, htmlResponse
+src/core/sequence.js  ordered async iterator fragments and cleanup
 src/core/utils.js     escaping, attributes, raw, SafeString
 src/core/plugins.js   use/unuse; a11y.js is an opt-in plugin
 src/jsx*-runtime.js   automatic JSX exports
@@ -64,6 +65,7 @@ site/                 Lume Docs inputs and configuration
 
 - Sync rendering returns a string; async rendering returns a promise. Do not force all renders to be async.
 - A progressive stream must receive an unevaluated component function. Suspense registers before the first await; fallbacks must be synchronous. Use resolved mode when scripts or markers are unsuitable.
+- Ordered renderSequence yields use child escaping, acquire only on demand, and require a cooperative iterator for timely cleanup. Do not conflate this with progressive Suspense.
 - `escapeHtml` returns non-strings unchanged; stringify first. Void elements discard children. Inline event attributes require application-controlled strings; non-strings are dropped.
 - ARIA and enumerated booleans render explicit values. Attribute names allow `@` and `:`; any expansion must prove it cannot terminate an attribute or tag.
 - Generated Suspense swap scripts bypass plugins. Use a fresh request nonce when enabling swaps under nonce-based CSP.

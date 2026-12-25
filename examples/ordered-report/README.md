@@ -28,10 +28,10 @@ The loopback adapter supplies explicit Content Security Policy with no client sc
 | Case | Choice |
 |---|---|
 | Small result or status must reflect whether every row succeeds | Buffer with renderToString and return the complete document. |
-| Finite cursor, ordered rows, early script-free HTML | Use the explicit pull-controlled recipe in report.mjs. |
+| Finite cursor, ordered rows, early script-free HTML | Use renderSequence with a cooperative async generator, or this explicit pull-controlled recipe for a custom cursor. |
 | Independent slow regions that must resolve out of order | Use progressive Suspense with its documented client swap-script/CSP and markup-placement constraints. |
 
-renderToStream with progressive:false buffers the entire tree and emits it as a single chunk. It does not automatically make an async iterator into ordered streaming markup. This example deliberately keeps cursor policy outside the JSX renderer.
+renderToStream with progressive:false buffers the entire tree and emits it as a single chunk. It does not automatically make an async iterator into ordered streaming markup. This example deliberately keeps cursor policy outside the JSX renderer. For simpler cooperative generators, [renderSequence](../../docs/api-streams.md#rendersequenceopen-options) is an opt-in ordered stream helper; the existing example retains direct custom-cursor cleanup and closes as soon as it sends the tail.
 
 The shell, closing markup and element names are fixed local code. Row values go through h() and renderToString, not raw string interpolation. The shell opens a real table with caption, column headers and tbody; each chunk is a whole tr with a scoped row header and escaped text. The completion marker is outside the table and only emitted after normal iterator completion. It means generation completed, not that a proxy or the browser confirmed all bytes. HTML parsers may repair a truncated DOM; do not interpret a repaired table alone as proof of success.
 

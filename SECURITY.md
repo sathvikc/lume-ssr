@@ -7,7 +7,7 @@ Choose the right position for your data.
 
 | Position | Contract |
 | --- | --- |
-| Element or Fragment children, including nested arrays, promises and Suspense error replacements | Plain text is escaped. Rendered elements pass through. |
+| Element or Fragment children, renderSequence yields, including nested arrays, promises and Suspense error replacements | Plain text is escaped. Rendered elements pass through. |
 | Root strings in renderToString, renderToStream and htmlResponse, including results from functions and arrays | Already serialized HTML. Never pass untrusted strings. |
 | renderArray callback results and renderDocument head, body and scripts | Trusted markup, including after awaiting. Use elements for dynamic data. |
 | Attribute values, style object names and values, document lang and state id | HTML-escaped. Applications must separately validate CSS, URLs and other interpreted values. |

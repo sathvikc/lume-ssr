@@ -164,6 +164,9 @@ export function renderToStream<T>(
     component: NonCallable<T>, props?: Record<string, unknown>, options?: StreamOptions
 ): ReadableStream<Uint8Array>;
 
+/** Render ordered, fully resolved fragments on demand. Plain text is escaped as a child. The synchronous factory receives a cooperative signal and returns an async iterator (an async generator is valid). */
+export function renderSequence(open: (signal: AbortSignal) => AsyncIterator<Child>, options?: { signal?: AbortSignal }): ReadableStream<Uint8Array>;
+
 /**
  * Streams a fallback immediately and swaps in async content when it resolves.
  * Transparent inside renderToString or when children are synchronous.

@@ -6,7 +6,7 @@ Import the renderer from `lume-ssr`. Choose the part of the API you need.
 | --- | --- |
 | [Elements and JSX](api-elements.md) | `h`, `Fragment`, `renderChildren`, JSX setup |
 | [Rendering documents](api-rendering.md) | `renderToString`, `renderArray`, `renderDocument` |
-| [Streams and Fetch](api-streams.md) | `renderToStream`, `Suspense`, `htmlResponse` |
+| [Streams and Fetch](api-streams.md) | `renderToStream`, `renderSequence`, `Suspense`, `htmlResponse` |
 | [Plugins and utilities](api-utilities.md) | `use`, accessibility warnings, `serializeState`, HTML helpers |
 
 Plain JavaScript needs no compiler. See the [standalone example](../examples/standalone.mjs) and [trust boundaries](../SECURITY.md).
@@ -70,6 +70,10 @@ The links below preserve the section names and bookmarks from the former single 
 ### Node HTTP streaming
 
 [Read this section](api-streams.md#node-http-streaming).
+
+## `renderSequence(open, options?)`
+
+[Read this section](api-streams.md#rendersequenceopen-options).
 
 ## `Suspense`
 

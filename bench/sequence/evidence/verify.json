@@ -1,0 +1,105 @@
+{
+  "node": "v24.24.0",
+  "outputs": [
+    {
+      "count": 0,
+      "bytes": 534,
+      "sha256": "3b7d4e6a71df56681b02122a466ce426e4ee950571dbc3e3a2f86890086402f6",
+      "stats": {
+        "opened": 1,
+        "requested": 0,
+        "yielded": 0,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "count": 1,
+      "bytes": 623,
+      "sha256": "123c035a8ec920cf218dd41b3412be66106718b968f61f03a33de3afca188b37",
+      "stats": {
+        "opened": 1,
+        "requested": 1,
+        "yielded": 1,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "count": 4,
+      "bytes": 929,
+      "sha256": "ec0835bb596e7c06cc4d1438b62bff4677ffcbd00428eeeeaa552082ae602615",
+      "stats": {
+        "opened": 1,
+        "requested": 4,
+        "yielded": 4,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    {
+      "count": 50000,
+      "bytes": 5037842,
+      "sha256": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+      "stats": {
+        "opened": 1,
+        "requested": 50000,
+        "yielded": 50000,
+        "released": 1,
+        "aborted": 0
+      }
+    }
+  ],
+  "nativeNextFailureReturns": 0,
+  "sequenceNextFailureReturns": 1,
+  "pausedDirect": {
+    "opened": 1,
+    "requested": 4,
+    "yielded": 4,
+    "released": 1,
+    "aborted": 1
+  },
+  "http": {
+    "head": true,
+    "preflight": 503,
+    "complete": 200,
+    "bufferedFailure": 500,
+    "partialStatus": 200,
+    "partialFooterAbsent": true,
+    "disconnect": {
+      "opened": 1,
+      "requested": 1,
+      "yielded": 0,
+      "released": 1,
+      "aborted": 1
+    }
+  },
+  "browser": {
+    "version": "156.0.8078.4",
+    "javascriptEnabled": false,
+    "heldHeaderRows": 0,
+    "completeRows": [
+      [
+        "1",
+        "Part <1> & café",
+        "1"
+      ],
+      [
+        "2",
+        "<img src=x onerror=alert(1)> & \"sample\" café",
+        "2"
+      ],
+      [
+        "3",
+        "Part <3> & café",
+        "3"
+      ],
+      [
+        "4",
+        "Part <4> & café",
+        "4"
+      ]
+    ],
+    "completeMarker": true
+  }
+}

@@ -50,6 +50,31 @@ export function report(options: HtmlResponseOptions<Props>) {
 
 Call `report({ props: { title: 'Stock' }, progressive: false })`. Omitting required props is still a type error. For a component that accepts an empty object, options and props are optional.
 
+## `renderSequence(open, options?)`
+
+Stream a finite ordered async iterator without client swap scripts. The synchronous factory returns an async iterator (an async generator works directly) and receives a cooperative AbortSignal.
+
+```js
+import { h, raw, renderSequence } from 'lume-ssr';
+
+function report(openRows, signal) {
+    return renderSequence(async function* (work) {
+        yield raw('<table><tbody>');
+        for await (const row of openRows(work)) {
+            yield h('tr', null, h('td', null, row.name));
+        }
+        yield raw('</tbody></table>');
+    }, { signal });
+}
+```
+
+Return the stream in a native Response with your HTML content type and CSP. The factory starts on demand, and each pull awaits at most one iterator result and renders its entire child fragment. Text is escaped like ordinary JSX children; use `raw()` only for trusted HTML, such as the fixed document delimiters above. An async iterable that is not itself an iterator can return its `[Symbol.asyncIterator]()` explicitly. No HTML parser or automatic fragment validation is added.
+
+- Pass the cooperative signal to your data source. Reader cancellation aborts it and waits for the acquired iterator's `return()`; external abort or a rendering error errors the body first, then starts cleanup. Cleanup rejection reaches explicit cancellation; a secondary cleanup error is logged without replacing the primary read error.
+- No prefetch by this helper. It does not bound the size of an individual resolved fragment, an eager producer, or the network/adapter buffers. If a producer ignores its signal or a generator is waiting on an unfinished `next()`, cleanup may not complete promptly.
+- A yielded Suspense element resolves in place rather than generating swaps. Validate status and critical setup before sending a body. Emit a completion footer only after successful exhaustion.
+- Keep the [low-level ordered report](../examples/ordered-report/README.md) for a custom cursor requiring direct return and immediate close upon its final chunk. A generator wrapping another cursor is responsible for its own resource cleanup, including custom next failures. See the [measured generator comparison](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/sequence/README.md).
+
 ## `Suspense`
 
 Show temporary content while a slow component loads. In progressive streaming, the browser receives the fallback first, then an inline script replaces it with the finished HTML.
@@ -99,7 +124,7 @@ Create the bound callback inside the request scope. See the [actual concurrent H
 
 ### Stream policy
 
-Neither buffered rendering nor progressive Suspense automatically streams rows from an async iterator in order. For a finite cursor whose rows should arrive in order without script swaps, see the [ordered report recipe](../examples/ordered-report/README.md). It composes renderToString per row with a pull-controlled Web Stream and explicit application cancellation.
+Neither buffered rendering nor progressive Suspense automatically streams rows from an async iterator in order. Use `renderSequence` for ordered resolved fragments from a cooperative iterator, or the [low-level ordered report recipe](../examples/ordered-report/README.md) for explicit custom-cursor lifetime.
 
 `renderToStream(Page, props, { progressive: false })` (or `htmlResponse(Page, { props, progressive: false })`) disables progressive boundary registration for the component function. Suspense becomes transparent; the output is one fully resolved chunk, with no renderer-generated scripts or markers. User-authored HTML and scripts remain as authored. A rejected boundary without a recovery rejects the buffered body rather than leaving a fallback. To decide the HTTP status before sending headers, await `renderToString` first.
 

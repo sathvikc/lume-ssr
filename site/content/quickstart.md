@@ -4,7 +4,7 @@ Build an HTML greeting. You need Node.js 18+; no compiler is required unless you
 
 ## Install the development package
 
-The 0.4.0 branch is unpublished; npm’s historical 1.0.0 is different. Install the local development package (Git and npm required):
+The 0.5.0 branch is unpublished; npm’s historical 1.0.0 is different. Install the local development package (Git and npm required):
 
 ```sh
 git clone --branch evolution/standalone-ssr --single-branch https://github.com/sathvikc/lume-ssr.git

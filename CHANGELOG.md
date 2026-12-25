@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0 · 2026-12-25 · unpublished
+
+- **Ordered streaming:** Render a cooperative async iterator one fully resolved fragment per Web Stream pull with `renderSequence`, explicit child escaping, and request cancellation. Existing renderToStream and Suspense behavior is unchanged.
+
 ## 0.4.0 · 2026-12-25 · unpublished
 
 - **TypeScript:** Import named stream, response and document options and slot types for reusable helpers, without changing runtime behavior or the existing required-prop checks.

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "buffered-small",
+    "bytes": 185,
+    "sha256": "f796f49574eae2cd19e89eb486a2e3e46066343a152085864d79a46c873ff079"
+  },
+  {
+    "name": "buffered-dense",
+    "bytes": 128353,
+    "sha256": "b321a3e462aafeecc1e417583c5faf010c1eef60b6f2bbd818178d714eaddafc"
+  },
+  {
+    "name": "progressive-no-boundary",
+    "bytes": 7079,
+    "sha256": "7ef4c91247bb9e12e3b2f42f347f1f2e27463e46af86f1cacdeefc49de98e426"
+  },
+  {
+    "name": "progressive-first",
+    "bytes": 7520,
+    "sha256": "10c3a7831d9150de1bb1c4aa1e86ae8c507373a86676724bf2cc827543822337"
+  },
+  {
+    "name": "progressive-last",
+    "bytes": 7520,
+    "sha256": "2ca92f0b2fcc1531148d71e9519ebaa18a1cf08e90d6282cbe1e0ae7a027db87"
+  },
+  {
+    "name": "async-joined",
+    "bytes": 578,
+    "sha256": "212a18eaae3d0db5f46ff3c8b98f15c21cfa4406603159f06af4421cea2fee42"
+  },
+  {
+    "name": "cancel-read",
+    "bytes": 532,
+    "sha256": "f04c8bc05883705c042ecdb7587e04fd66da679bddbba5bc78c50606a7f3e3f4"
+  },
+  {
+    "name": "abort-read",
+    "bytes": 532,
+    "sha256": "f04c8bc05883705c042ecdb7587e04fd66da679bddbba5bc78c50606a7f3e3f4"
+  }
+]

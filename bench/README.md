@@ -1,5 +1,7 @@
 # String rendering benchmark
 
+[Ordered fragment stream comparison](sequence/README.md): actual 50,000-row output and cooperative iterator lifecycle for renderSequence.
+
 See the [new mixed static HTML comparison](mixed/README.md) for current stable competitor versions, independent parsed-tree checks, randomized process rounds, adapter sensitivity and an honest rejected Lume tuning attempt. The original fixed-table fixture below remains useful for historical comparisons.
 
 Run from the project root with the locked adapters.

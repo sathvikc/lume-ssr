@@ -132,17 +132,19 @@ try {
     copyFileSync('scripts/consumer/direct.ts', join(cwd, 'direct.ts'));
     copyFileSync('scripts/consumer/classic.tsx', join(cwd, 'classic.tsx'));
     copyFileSync('scripts/consumer/options.ts', join(cwd, 'options.ts'));
+    copyFileSync('scripts/consumer/sequence.tsx', join(cwd, 'sequence.tsx'));
     for (const resolution of [
         ['--module', 'NodeNext', '--moduleResolution', 'NodeNext'],
         ['--module', 'ESNext', '--moduleResolution', 'Bundler']
     ]) {
         for (const jsx of ['react-jsx', 'react-jsxdev']) {
             run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
-                '--jsx', jsx, '--jsxImportSource', 'lume-ssr', 'page.tsx', 'subpaths.ts', 'direct.ts', 'options.ts']);
+                '--jsx', jsx, '--jsxImportSource', 'lume-ssr', 'page.tsx', 'subpaths.ts', 'direct.ts', 'options.ts', 'sequence.tsx']);
             run(process.execPath, ['page.js']);
             run(process.execPath, ['subpaths.js']);
             run(process.execPath, ['direct.js']);
             run(process.execPath, ['options.js']);
+            run(process.execPath, ['sequence.js']);
         }
         run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
             '--declaration', '--emitDeclarationOnly', '--declarationDir', 'declarations', 'options.ts']);
@@ -152,8 +154,9 @@ try {
         assert.match(declarations, /from 'lume-ssr\/render'/);
         assert.doesNotMatch(declarations, /lume-ssr\/types|call-args|node_modules/);
         run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
-            '--jsx', 'react', '--jsxFactory', 'h', '--jsxFragmentFactory', 'Fragment', 'classic.tsx']);
+            '--jsx', 'react', '--jsxFactory', 'h', '--jsxFragmentFactory', 'Fragment', 'classic.tsx', 'sequence.tsx']);
         run(process.execPath, ['classic.js']);
+        run(process.execPath, ['sequence.js']);
     }
     console.log(filename, 'passed packed resources, ESM and all six typed exports; production, development and classic TSX (NodeNext and Bundler)');
 } finally {
