@@ -52,4 +52,19 @@ A subtle difference from setting `reply.code()` and `reply.header()` before `rep
 
 Fastify does not compress these routes automatically. If you enable compression or put a proxy in front, measure decoded shell arrival separately; see the [actual compression/proxy checks](../express-http/proxy.md).
 
+## Request context
+
+Use explicit props or captured request values for each independent response. Do not rely on an ambient tenant, locale or request ID to be present after the handler returns.
+
+On Node 24, an error recovery that is queued until the next stream read can run in the reader's AsyncLocalStorage scope, not the original handler's scope. Binding the callback alone still lets a returned bare lazy thenable start outside the bound scope. Bind an async callback and await that lazy operation inside it, or pass the values explicitly.
+
+```sh
+npm run build
+npm run verify:context
+```
+
+The probe intentionally uses two fictional tenant contexts and a transport that reads under the other context. It shows the wrong synthetic label for the two unsafe controls, and the correct request label for explicit values and bound-and-awaited recovery. Eager async components, buffered recovery, cancellation and concurrent native Fastify responses are checked separately. It does not imply that Fastify always changes the scope, that a nonce enforces tenant isolation, or that every application has the same lifecycle.
+
+See [Node's AsyncLocalStorage documentation](https://nodejs.org/api/async_context.html#static-method-asynclocalstoragebindfn).
+
 References: [Fastify 5.12 reply](https://fastify.dev/docs/v5.12.x/Reference/Reply/), [request signals and handler timeouts](https://fastify.dev/docs/v5.12.x/Reference/Server/), [Fastify 5.12.10 release](https://github.com/fastify/fastify/releases/tag/v5.12.10).

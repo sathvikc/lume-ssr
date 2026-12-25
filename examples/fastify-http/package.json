@@ -5,7 +5,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node build/server.js",
-    "verify": "node --unhandled-rejections=strict verify.mjs"
+    "verify": "node --unhandled-rejections=strict verify.mjs",
+    "verify:context": "node --unhandled-rejections=strict build/verify-context.js"
   },
   "dependencies": { "fastify": "5.12.10" },
   "devDependencies": { "typescript": "5.9.3", "@types/node": "24.19.5" }

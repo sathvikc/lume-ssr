@@ -69,6 +69,34 @@ Show temporary content while a slow component loads. In progressive streaming, t
 - Reserve `data-lume-boundary`, `data-lume-chunk` and `window.$lume` for the renderer. Use one progressive stream per document. Insert each marker once, unchanged; reusing the same emitted boundary errors the body. A nested result waits until its marker is sent. A failed parent can therefore finish without waiting for hidden children. Swapping a fallback retires boundaries still active inside it.
 - To buffer a subtree inside a stream, pass a function to `renderToString`; markup you evaluated earlier may have registered on the outer stream. The result is trusted serialized HTML, not an element. The recipe below keeps the explicit trust boundary when using it as a child.
 
+### Keep request-specific context explicit
+
+Pass request-specific values (such as the authorized tenant, locale and request ID) through props or a closure, including in error recovery. Registered progressive recovery runs when the body is read; it can run outside the handler's ambient async context.
+
+```tsx
+function Page({ context }: { context: RequestContext }) {
+    return <Suspense fallback={<p>Loading…</p>}
+        onError={() => <p>{messageFor(context.locale)}</p>}>
+        <Report context={context} />
+    </Suspense>;
+}
+```
+
+Pass the same captured context to your data access layer. Do not use ambient context alone to choose tenant-specific data. No Node-specific context mechanism is required by the renderer.
+
+If your existing Node application must use AsyncLocalStorage, bind the recovery callback **and await lazy work inside it**. A bound callback that returns a bare lazy thenable may be unwrapped in the reader's scope instead.
+
+```ts
+import { AsyncLocalStorage } from 'node:async_hooks';
+
+const onError = AsyncLocalStorage.bind(async error => {
+    const text = await loadRecoveryMessage(error);
+    return h('p', null, text);
+});
+```
+
+Create the bound callback inside the request scope. See the [actual concurrent HTTP probe](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fastify-http/README.md#request-context) for the Node 24 behavior and reproduction. This is not a guarantee about every framework or runtime.
+
 ### Stream policy
 
 Neither buffered rendering nor progressive Suspense automatically streams rows from an async iterator in order. For a finite cursor whose rows should arrive in order without script swaps, see the [ordered report recipe](../examples/ordered-report/README.md). It composes renderToString per row with a pull-controlled Web Stream and explicit application cancellation.
