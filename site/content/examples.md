@@ -47,7 +47,7 @@ Actual handler results:
 | A chart, table and equation | [SVG and MathML report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md) |
 | A static site made from Markdown | [Static docs](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/static-docs/README.md) |
 
-The actual SVG report also renders a table, with “Open & ready” at 8 and “Closed <review>” at 5. See the example for its full page output and verification.
+The actual SVG report also renders a table, with “Open & ready” at 8 and “Closed <review>” at 5. See the example for its full page output and verification. Reusing inline SVG charts? [Avoid ID collisions](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md#reuse-svg-components-without-id-collisions).
 
 ## Add optional interactivity
 
