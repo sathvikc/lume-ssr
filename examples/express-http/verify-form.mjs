@@ -42,6 +42,10 @@ function checkForm(tree, { note, topics, notify }) {
 }
 
 try {
+    const css = await get('/form.css');
+    assert.equal(css.status, 200);
+    assert.match(css.headers.get('content-type'), /^text\/css/);
+    assert.match(await css.text(), /\.field label/);
     const head = await get('/form', { method: 'HEAD' });
     assert.equal(head.status, 200);
     assert.equal(await head.text(), '');
@@ -70,7 +74,7 @@ try {
     const form = new URLSearchParams([['note', note], ['topic', 'billing'], ['topic', 'other']]);
     const submitted = await get('/form/preview', { method: 'POST', body: form });
     assert.equal(submitted.status, 200);
-    assert.equal(submitted.headers.get('content-security-policy'), "default-src 'none'; script-src 'none'");
+    assert.equal(submitted.headers.get('content-security-policy'), "default-src 'none'; script-src 'none'; style-src 'self'; form-action 'self'");
     const preview = parse(await submitted.text());
     checkForm(preview, { note, topics: ['billing', 'other'], notify: false });
     assert.equal(all(preview, n => attr(n, 'data-inert') !== undefined).length, 0);
@@ -94,7 +98,7 @@ try {
     release('Available for preview');
     const buffered = await awaiting;
     assert.equal(buffered.status, 200);
-    assert.equal(buffered.headers.get('content-security-policy'), "default-src 'none'; script-src 'none'");
+    assert.equal(buffered.headers.get('content-security-policy'), "default-src 'none'; script-src 'none'; style-src 'self'; form-action 'self'");
     const html = await buffered.text();
     assert.doesNotMatch(html, /data-lume-boundary|<script/);
     checkForm(parse(html), { note: '\nFictional <note> & details', topics: ['stock'], notify: true });

@@ -1,0 +1,222 @@
+{
+  "renderer": "0.3.8",
+  "browser": "156.0.8078.4",
+  "deviceScaleFactor": 1,
+  "screenshots": [
+    {
+      "file": "images/form-pending.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "javaScriptEnabled": true,
+      "state": "Native inputs edited while the independent availability promise remains unresolved.",
+      "bytes": 35864,
+      "sha256": "d16f5dbc5dce5adacca0690d99f7cf33c7208557b9b2d010ea431b7618615588"
+    },
+    {
+      "file": "images/form-complete.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "javaScriptEnabled": true,
+      "state": "Same edited inputs, same nodes and focus after the nonce-authorized availability swap.",
+      "bytes": 35948,
+      "sha256": "d9f085c97a8c4ff7ad8473d37fa44e7eefb317281f99ff8ef657fc7d22c06cf4"
+    },
+    {
+      "file": "images/inventory-search.png",
+      "viewport": {
+        "width": 800,
+        "height": 680
+      },
+      "javaScriptEnabled": false,
+      "state": "Native GET search for coffee, JavaScript disabled.",
+      "bytes": 40431,
+      "sha256": "d982fc0451472c9b1fe0f96e0dc8b9d20618ec25ebf79b544a62b40f60040dad"
+    },
+    {
+      "file": "images/inventory-validation.png",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "javaScriptEnabled": false,
+      "state": "Native POST returns 422, preserving the submitted value and showing a field error.",
+      "bytes": 44729,
+      "sha256": "d1d42491142b1a735c0897a8e9c5d35db7773012848323e664d7c9e88f5dbfe8"
+    },
+    {
+      "file": "images/ordered-report-pending.png",
+      "viewport": {
+        "width": 800,
+        "height": 440
+      },
+      "javaScriptEnabled": false,
+      "state": "First two real ordered rows parsed; third row held and completion note absent.",
+      "bytes": 20720,
+      "sha256": "422877b3f5e81485c471628de1837df13dc0eb3ee8ff43512f08e1a1a2c65719"
+    },
+    {
+      "file": "images/ordered-report-complete.png",
+      "viewport": {
+        "width": 800,
+        "height": 440
+      },
+      "javaScriptEnabled": false,
+      "state": "All four real rows and the completion note, without browser JavaScript.",
+      "bytes": 26114,
+      "sha256": "5b485210c637f50eb3a94889ecdc2470541966bcda1b86a6063869a49b410f96"
+    },
+    {
+      "file": "images/selective-cart.png",
+      "viewport": {
+        "width": 760,
+        "height": 540
+      },
+      "javaScriptEnabled": true,
+      "state": "Opened lazy cart; shared JSX after JSON filters to gloves without navigation.",
+      "bytes": 22873,
+      "sha256": "4523e91babe74e5ec798f612b7626c35c39a204a8bbace22476cd92a016a5f2d"
+    },
+    {
+      "file": "images/svg-mathml.png",
+      "viewport": {
+        "width": 680,
+        "height": 580
+      },
+      "javaScriptEnabled": false,
+      "state": "Actual native SVG chart, HTML table and rendered MathML fraction without scripts.",
+      "bytes": 22800,
+      "sha256": "9dd73dd0f42641f4ff7c09f713343c5e48854e4843fded6bb01243e5c8cfcc5c"
+    }
+  ],
+  "checks": {
+    "form": {
+      "layouts": [
+        {
+          "width": 320,
+          "documentWidth": 320,
+          "noteLabel": {
+            "x": 33,
+            "y": 139,
+            "width": 254,
+            "bottom": 163
+          },
+          "note": {
+            "x": 33,
+            "y": 167,
+            "width": 254,
+            "bottom": 283
+          },
+          "topicsLabel": {
+            "x": 33,
+            "y": 299,
+            "width": 254,
+            "bottom": 323
+          },
+          "topics": {
+            "x": 33,
+            "y": 352,
+            "width": 254,
+            "bottom": 464
+          }
+        },
+        {
+          "width": 800,
+          "documentWidth": 800,
+          "noteLabel": {
+            "x": 81,
+            "y": 139,
+            "width": 638,
+            "bottom": 163
+          },
+          "note": {
+            "x": 81,
+            "y": 167,
+            "width": 638,
+            "bottom": 283
+          },
+          "topicsLabel": {
+            "x": 81,
+            "y": 299,
+            "width": 638,
+            "bottom": 323
+          },
+          "topics": {
+            "x": 81,
+            "y": 352,
+            "width": 638,
+            "bottom": 464
+          }
+        },
+        {
+          "width": 390,
+          "documentWidth": 390,
+          "noteLabel": {
+            "x": 33,
+            "y": 139,
+            "width": 324,
+            "bottom": 163
+          },
+          "note": {
+            "x": 33,
+            "y": 167,
+            "width": 324,
+            "bottom": 283
+          },
+          "topicsLabel": {
+            "x": 33,
+            "y": 299,
+            "width": 324,
+            "bottom": 323
+          },
+          "topics": {
+            "x": 33,
+            "y": 352,
+            "width": 324,
+            "bottom": 464
+          }
+        }
+      ],
+      "editsAndFocusPreserved": true,
+      "nativePostStatus": 200,
+      "scriptFreeBuffered": true
+    },
+    "inventory": {
+      "javascriptDisabled": true,
+      "searchStatus": 200,
+      "invalidStatus": 422,
+      "submittedRedirect": 303,
+      "receiptReload": true
+    },
+    "orderedReport": {
+      "beforeRows": 2,
+      "afterRows": 4,
+      "completion": true,
+      "javascriptDisabled": true
+    },
+    "selectiveCart": {
+      "unopenedRequests": 0,
+      "lazyOpen": true,
+      "filteredWithoutNavigation": true,
+      "noScriptNativeNavigation": true
+    },
+    "foreign": {
+      "svgBars": [
+        144,
+        90
+      ],
+      "counts": [
+        8,
+        5
+      ],
+      "math": {
+        "width": 664,
+        "height": 19.8125
+      },
+      "javascriptDisabled": true
+    }
+  }
+}

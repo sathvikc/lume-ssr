@@ -2,6 +2,14 @@
 
 Run these examples from the repository checkout. They use fictional data and are not hosted demos.
 
+## See real output
+
+![Native request form after its separate availability status finishes](screenshots/form-complete.png)
+
+Actual local Chrome capture, 390 × 844. The form stays editable while the status loads. [While waiting](screenshots/form-pending.png) · [Inventory search](screenshots/inventory-search.png) · [Validation](screenshots/inventory-validation.png) · [Rows arriving](screenshots/ordered-report-pending.png) · [Completed report](screenshots/ordered-report-complete.png) · [Lazy cart](screenshots/selective-cart.png) · [SVG and MathML](screenshots/svg-mathml.png).
+
+[All screenshots and reproduction steps](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/screenshots/README.md).
+
 ## Inventory without JavaScript
 
 Search the inventory, request a supply, and get an ordinary server-rendered receipt. Try it with Node.js 18+:

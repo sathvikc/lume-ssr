@@ -1,5 +1,7 @@
 # A report with inline SVG and MathML
 
+[See actual browser screenshots](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/screenshots/README.md#svg-and-mathml).
+
 Render a chart, table and equation from typed JSX without browser JavaScript or Lume.js. The chart has a name and description, and the table repeats the counts as readable text. The icon is decorative; the equation has a plain-language explanation.
 
 ## Run with the local package

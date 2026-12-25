@@ -1,5 +1,7 @@
 # Stream an ordered report without client scripts
 
+[See actual browser screenshots](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/screenshots/README.md#ordered-report).
+
 Use this when rows arrive from a finite asynchronous cursor and the browser can receive a table row at a time. The renderer still does one job: each complete row is rendered as escaped HTML. A native Web Stream controls when the app asks its cursor for the next row.
 
 ## Try it

@@ -5,7 +5,7 @@ import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import { renderDocument, renderToString, renderToStream, Suspense, type Child } from 'lume-ssr';
 
-import { RequestPage, initialValues, readValues } from './form.js';
+import { RequestPage, initialValues, readValues, formStyles } from './form.js';
 
 type Ticket = { label: string; count: number };
 export type CompressionMode = 'off' | 'default' | 'flush';
@@ -23,12 +23,16 @@ const htmlHeaders = {
     'x-content-type-options': 'nosniff'
 };
 
-const policy = (nonce?: string) => nonce
-    ? `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'`
-    : "default-src 'none'; script-src 'none'";
+function policy(nonce?: string, form = false) {
+    const script = nonce ? `script-src 'nonce-${nonce}'` : "script-src 'none'";
+    const style = form
+        ? nonce ? "; style-src 'self' 'unsafe-inline'" : "; style-src 'self'"
+        : nonce ? "; style-src 'unsafe-inline'" : '';
+    return "default-src 'none'; " + script + style + (form ? "; form-action 'self'" : '');
+}
 
-function headers(res: Response, nonce?: string) {
-    return res.status(200).set({ ...htmlHeaders, 'content-security-policy': policy(nonce) });
+function headers(res: Response, nonce?: string, form = false) {
+    return res.status(200).set({ ...htmlHeaders, 'content-security-policy': policy(nonce, form) });
 }
 
 // This is an application-owned Node HTTP lifecycle, not part of Lume SSR.
@@ -51,13 +55,13 @@ async function withDisconnect(res: Response, work: (signal: AbortSignal) => Prom
     }
 }
 
-async function sendStream(res: Response, stream: ReadableStream<Uint8Array>, signal: AbortSignal, nonce: string, flush: boolean) {
+async function sendStream(res: Response, stream: ReadableStream<Uint8Array>, signal: AbortSignal, nonce: string, flush: boolean, form = false) {
     const reader = stream.getReader();
     try {
         // Read before setting headers. A failed shell can still be a clean 500.
         let part = await reader.read();
         if (signal.aborted || res.destroyed) return;
-        headers(res, nonce);
+        headers(res, nonce, form);
         while (!part.done) {
             const ready = res.write(part.value);
             // Express compression queues a codec flush, not a network guarantee.
@@ -140,26 +144,27 @@ export function createApp({
         });
     });
 
+    app.get('/form.css', (_req, res) => { res.type('text/css').send(formStyles); });
     app.head('/form', (req, res) => {
-        headers(res, req.query.buffered === '1' ? undefined : randomBytes(18).toString('base64')).end();
+        headers(res, req.query.buffered === '1' ? undefined : randomBytes(18).toString('base64'), true).end();
     });
     app.get('/form', async (req, res) => {
         await withDisconnect(res, async signal => {
             const page = () => RequestPage({ values: initialValues, status: formStatus(signal) });
             if (req.query.buffered === '1') {
                 const html = await renderToString(page);
-                if (!signal.aborted && !res.destroyed) headers(res).send(html);
+                if (!signal.aborted && !res.destroyed) headers(res, undefined, true).send(html);
                 return;
             }
             const nonce = randomBytes(18).toString('base64');
-            await sendStream(res, renderToStream(page, {}, { signal, nonce }), signal, nonce, compressionMode === 'flush');
+            await sendStream(res, renderToStream(page, {}, { signal, nonce }), signal, nonce, compressionMode === 'flush', true);
         });
     });
     app.post('/form/preview', express.urlencoded({ extended: false, limit: '4kb', parameterLimit: 10 }), async (req: Request, res: Response) => {
         const values = readValues(req.body);
         if (!values) { res.status(400).type('text').send('Invalid preview'); return; }
         const html = await renderToString(RequestPage, { values, status: 'Preview only; not saved.' });
-        headers(res).send(html);
+        headers(res, undefined, true).send(html);
     }, ((error, _req, res, next) => {
         if (error.status === 413) { res.status(413).type('text').send('Preview too large'); return; }
         if (error.status === 400) { res.status(400).type('text').send('Invalid preview'); return; }
