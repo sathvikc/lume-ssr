@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 · 2026-12-25 · unpublished
+
+- **TypeScript:** Import named stream, response and document options and slot types for reusable helpers, without changing runtime behavior or the existing required-prop checks.
+
 ## 0.3.8 · 2026-12-24 · unpublished
 
 - **Cancellation:** Do not consume unused lazy results when a root component synchronously aborts or a registered recovery aborts or cancels before returning. Already-started application work remains the application’s responsibility.

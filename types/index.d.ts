@@ -8,7 +8,7 @@ export class SafeString {
     toString(): string;
 }
 
-/** Anything that can appear as a JSX child. */
+/** A text, number, boolean, null, undefined, SafeString, nested child array, or a promise-like value resolving to one of these. Text is escaped. */
 export type Child = ResolvedChild | PromiseLike<ResolvedChild>;
 type ResolvedChild =
     | string
@@ -23,7 +23,7 @@ type ResolvedChild =
 export type Element = ComponentResult;
 type RenderedElement = SafeString | Promise<SafeString>;
 
-/** What a component may return. */
+/** A trusted HTML string or SafeString, or a Promise of either. Put dynamic text inside elements or Fragment. */
 export type ComponentResult = Markup | Promise<Markup>;
 
 /** A component is a plain function from props to markup. */
@@ -103,15 +103,24 @@ export function renderArray<T>(
 /** Serialize JSON into a non-executable script element. */
 export function serializeState(state: unknown, options?: { id?: string }): SafeString;
 
-type SyncDocumentSlot = Markup | readonly SyncDocumentSlot[];
-type DocumentSlot = Markup | readonly DocumentSlot[] | PromiseLike<DocumentSlot>;
+/** A trusted HTML string, SafeString, or nested readonly arrays of them. */
+export type SyncDocumentSlot = Markup | readonly SyncDocumentSlot[];
+/** A document slot also accepts promise-like values, including inside arrays. */
+export type DocumentSlot = Markup | readonly DocumentSlot[] | PromiseLike<DocumentSlot>;
 
-interface DocumentOptions<T> {
+/** Document slots and attributes. Use SyncDocumentSlot when a synchronous string is required. */
+export interface DocumentOptions<T extends DocumentSlot = DocumentSlot> {
+    /** Trusted content inside the document head. */
     head?: T;
+    /** Trusted body content. */
     body?: T;
+    /** Trusted markup after body content. */
     scripts?: T;
+    /** Document language; defaults to en. */
     lang?: string;
+    /** Attributes for the html element, excluding lang. */
     htmlAttrs?: Record<string, unknown>;
+    /** Attributes for the body element. */
     bodyAttrs?: Record<string, unknown>;
 }
 
@@ -127,6 +136,16 @@ export function renderDocument(options?: DocumentOptions<DocumentSlot>): string 
 /** Mark a string as trusted HTML so it bypasses escaping. */
 export function raw(str: string | SafeString): SafeString;
 
+/** Options for a streamed render; the caller controls CSP and cooperative application cancellation. */
+export type StreamOptions = {
+    /** Abort body reads with signal.reason. Pass this separately to application work. */
+    signal?: AbortSignal;
+    /** Set false for fully resolved output with no generated swap scripts. */
+    progressive?: boolean;
+    /** Fresh request-specific CSP nonce for generated scripts. */
+    nonce?: string;
+};
+
 /**
  * Render to a web-standard ReadableStream of UTF-8 bytes. Pass a component
  * function to register boundaries. The shell arrives first. Abort errors
@@ -135,7 +154,6 @@ export function raw(str: string | SafeString): SafeString;
  * the renderer-generated swap scripts; CSP headers are the caller's job.
  * Unregistered buffered recovery follows eager application promises.
  */
-type StreamOptions = { signal?: AbortSignal; progressive?: boolean; nonce?: string };
 export function renderToStream<F extends Callable>(
     component: F, ...args: DirectArgs<PropsOf<F>, StreamOptions>
 ): ReadableStream<Uint8Array>;
@@ -181,13 +199,26 @@ export function use(plugin: Plugin): () => void;
 export function unuse(name: string): void;
 
 /**
- * Render a component into a web-standard Response with text/html headers.
- * Streams Suspense boundaries automatically.
+ * Native ResponseInit, stream options and component props.
+ * Props are required when the component does not accept an empty object.
+ * @example
+ * ```ts
+ * const options: HtmlResponseOptions<{ title: string }> = {
+ *     props: { title: 'Stock' }, progressive: false, status: 200
+ * };
+ * ```
  */
-type HtmlInit = ResponseInit & StreamOptions;
+export type HtmlResponseOptions<P = Record<string, unknown>> = ResponseInit & StreamOptions &
+    (OptionalProps<P> extends true ? { props?: P } : { props: Exclude<P, undefined> });
 type ResponseArgs<P> = OptionalProps<P> extends true
-    ? [init?: HtmlInit & { props?: P }]
-    : [init: HtmlInit & { props: Exclude<P, undefined> }];
+    ? [init?: HtmlResponseOptions<P>]
+    : [init: HtmlResponseOptions<P>];
+
+/**
+ * Render a component into a web-standard Response with text/html headers.
+ * Streams Suspense boundaries automatically. See {@link HtmlResponseOptions}
+ * for typed response metadata, stream settings and props.
+ */
 export function htmlResponse<F extends Callable>(
     component: F, ...args: ResponseArgs<PropsOf<F>>
 ): Response;
@@ -195,7 +226,7 @@ export function htmlResponse<P>(
     component: Component<P>, ...args: NoInfer<ResponseArgs<P>>
 ): Response;
 export function htmlResponse<T>(
-    component: NonCallable<T>, init?: HtmlInit & { props?: Record<string, unknown> }
+    component: NonCallable<T>, init?: HtmlResponseOptions
 ): Response;
 
 export function escapeHtml(str: string | SafeString): string;

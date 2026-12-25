@@ -33,6 +33,23 @@ Node's [pipeline](https://nodejs.org/api/stream.html#streampipelinesource-transf
 
 Fastify 5.12 accepts a Fetch Response directly: `reply.send(htmlResponse(Page, { signal: request.signal }))`. See the [Fastify example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fastify-http/README.md) for CSP, response cancellation and hook metadata.
 
+### Reuse typed options
+
+Import `StreamOptions` for shared signal, nonce and progressive settings. `HtmlResponseOptions<Props>` also accepts standard ResponseInit fields and requires props when the component does.
+
+```ts
+import { h, htmlResponse, type HtmlResponseOptions } from 'lume-ssr';
+
+type Props = { title: string };
+const Page = ({ title }: Props) => h('h1', null, title);
+
+export function report(options: HtmlResponseOptions<Props>) {
+    return htmlResponse(Page, options);
+}
+```
+
+Call `report({ props: { title: 'Stock' }, progressive: false })`. Omitting required props is still a type error. For a component that accepts an empty object, options and props are optional.
+
 ## `Suspense`
 
 Show temporary content while a slow component loads. In progressive streaming, the browser receives the fallback first, then an inline script replaces it with the finished HTML.

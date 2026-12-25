@@ -39,6 +39,18 @@ Create a complete HTML document with a doctype, charset and viewport meta tags.
 - `options`: Object with `head`, `body`, `scripts`, `lang` (default `en`), and optional `htmlAttrs` and `bodyAttrs`.
 - `lang` is escaped. Both attribute maps use the usual element attribute rules; `lang` is always set by the separate option, not by `htmlAttrs`. `head`, `body` and `scripts` accept trusted HTML strings, SafeStrings, nested arrays of markup and promises of those values. Arrays are joined in input order without separators. The result is a string for synchronous slots and a Promise of a string otherwise. A rejected slot rejects the document. If an array getter throws after an earlier item has started asynchronous rendering in that list, the result rejects with the getter error.
 
+For a shared typed layout, use `DocumentOptions` (which accepts asynchronous slots) or `DocumentOptions<SyncDocumentSlot>` for a guaranteed synchronous string. The named `DocumentSlot` type also describes an individual asynchronous slot. All three are available from the root or `lume-ssr/render`.
+
+```ts
+import { renderDocument, type DocumentOptions, type SyncDocumentSlot } from 'lume-ssr/render';
+
+export function layout(options: DocumentOptions<SyncDocumentSlot>): string {
+    return renderDocument({ lang: 'en', ...options });
+}
+```
+
+A promise in any slot of this synchronous helper is a type error. Use `DocumentOptions` and await the result when slots can be asynchronous.
+
 For a localized layout with a theme, add ordinary HTML attributes:
 
 ```js

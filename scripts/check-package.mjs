@@ -131,17 +131,26 @@ try {
     copyFileSync('scripts/consumer/subpaths.ts', join(cwd, 'subpaths.ts'));
     copyFileSync('scripts/consumer/direct.ts', join(cwd, 'direct.ts'));
     copyFileSync('scripts/consumer/classic.tsx', join(cwd, 'classic.tsx'));
+    copyFileSync('scripts/consumer/options.ts', join(cwd, 'options.ts'));
     for (const resolution of [
         ['--module', 'NodeNext', '--moduleResolution', 'NodeNext'],
         ['--module', 'ESNext', '--moduleResolution', 'Bundler']
     ]) {
         for (const jsx of ['react-jsx', 'react-jsxdev']) {
             run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
-                '--jsx', jsx, '--jsxImportSource', 'lume-ssr', 'page.tsx', 'subpaths.ts', 'direct.ts']);
+                '--jsx', jsx, '--jsxImportSource', 'lume-ssr', 'page.tsx', 'subpaths.ts', 'direct.ts', 'options.ts']);
             run(process.execPath, ['page.js']);
             run(process.execPath, ['subpaths.js']);
             run(process.execPath, ['direct.js']);
+            run(process.execPath, ['options.js']);
         }
+        run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
+            '--declaration', '--emitDeclarationOnly', '--declarationDir', 'declarations', 'options.ts']);
+        const declarations = readFileSync(join(cwd, 'declarations/options.d.ts'), 'utf8');
+        assert.match(declarations, /report\(init: HtmlResponseOptions<PageProps>\): Response/);
+        assert.match(declarations, /document\(options: DocumentOptions<SyncDocumentSlot>\): string/);
+        assert.match(declarations, /from 'lume-ssr\/render'/);
+        assert.doesNotMatch(declarations, /lume-ssr\/types|call-args|node_modules/);
         run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
             '--jsx', 'react', '--jsxFactory', 'h', '--jsxFragmentFactory', 'Fragment', 'classic.tsx']);
         run(process.execPath, ['classic.js']);

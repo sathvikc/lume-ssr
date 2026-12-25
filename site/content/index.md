@@ -40,4 +40,4 @@ The result is `<p>Hello A &amp; B</p>`.
 
 Use it in an existing server, a static generator or a small app with native links and forms. Your app owns routing, data and authentication. No Lume.js needed.
 
-This is the unpublished 0.3.8 branch. [Try it locally](quickstart.md) or [browse working examples](examples.md).
+This is the unpublished 0.4.0 branch. [Try it locally](quickstart.md) or [browse working examples](examples.md).
