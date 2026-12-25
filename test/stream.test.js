@@ -719,3 +719,56 @@ test('an async list with a failing getter recovers inside its own boundary', asy
     assert.ok(chunks.some(chunk => chunk.includes('data-lume-chunk="1">ready</template>')));
     await turn();
 });
+
+test('registered swaps in restricted element contents reject before emitting a shell', () => {
+    const tags = ['select', 'OPTION', 'optgroup', 'textarea', 'title', 'script', 'style',
+        'template', 'iframe', 'xmp', 'noembed', 'noframes', 'noscript', 'plaintext'];
+    for (const tag of tags) {
+        assert.throws(() => renderToStream(() => h(tag, null,
+            h(Suspense, { fallback: 'Loading' }, Promise.resolve('ready')))),
+        error => error instanceof TypeError && error.message.includes('<' + tag + '>'));
+    }
+});
+
+test('restricted marker check rejects an async joined child without emitting bytes', async () => {
+    const page = () => h('select', null, Promise.resolve(''),
+        h(Suspense, { fallback: h('option', null, 'Loading') },
+            Promise.resolve(h('option', null, 'ready'))));
+    const reader = renderToStream(page).getReader();
+    await assert.rejects(reader.read(), /Suspense.*<select>/);
+});
+
+test('restricted elements accept plain async children and resolved Suspense', async () => {
+    const tags = ['select', 'option', 'optgroup', 'textarea', 'title', 'script', 'style',
+        'template', 'iframe', 'xmp', 'noembed', 'noframes', 'noscript', 'plaintext'];
+    for (const tag of tags) {
+        const page = () => h(tag, null,
+            h(Suspense, { fallback: 'discarded' }, Promise.resolve('A&B')));
+        const expected = '<' + tag + '>A&amp;B</' + tag + '>';
+        assert.deepEqual(await collect(renderToStream(page, {}, { progressive: false })), [expected]);
+        assert.equal(await renderToString(page), expected);
+        assert.deepEqual(await collect(renderToStream(() => h(tag, null, Promise.resolve('A&B')))), [expected]);
+        assert.deepEqual(await collect(renderToStream(() => h(tag, null, h(Suspense, { fallback: 'ignored' }, 'A&B')))), [expected]);
+    }
+});
+
+test('whole restricted element can suspend and unrelated form fields remain outside boundaries', async () => {
+    const chunks = await collect(renderToStream(() => h('main', null,
+        h('form', null, h('textarea', { name: 'note' }, 'Text')),
+        h(Suspense, { fallback: h('p', null, 'Loading choices') },
+            Promise.resolve(h('select', null, h('option', null, 'ready')))))));
+    assert.equal(chunks.length, 2);
+    assert.match(chunks[0], /<textarea name="note">Text<\/textarea><\/form><div data-lume-boundary="0"/);
+    assert.match(chunks[1], /<template data-lume-chunk="0"><select><option>ready<\/option><\/select><\/template>/);
+});
+
+test('literal escaped marker-looking text and trusted whole-element markup retain their contracts', async () => {
+    const text = '<div data-lume-boundary="0" style="display:contents">';
+    const chunks = await collect(renderToStream(() => h('main', null,
+        h(Suspense, { fallback: 'Waiting' }, Promise.resolve('ready')),
+        h('textarea', null, text),
+        h('textarea', { dangerouslySetInnerHTML: { __html: 'trusted &amp; text' } }),
+        raw('<template>trusted</template>'))));
+    assert.match(chunks[0], /<textarea>&lt;div data-lume-boundary=/);
+    assert.match(chunks[0], /<textarea>trusted &amp; text<\/textarea><template>trusted<\/template>/);
+});

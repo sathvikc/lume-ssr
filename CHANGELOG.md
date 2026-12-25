@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.7 · 2026-12-24 · unpublished
+
+- **Progressive rendering:** Reject registered swap markers inside incompatible form, text-only and inert element contents instead of silently emitting an unusable replacement. Move Suspense outside the whole element or render it resolved.
+
 ## 0.3.6 · 2026-12-24 · unpublished
 
 - **HTML attributes:** Preserve explicit writing-suggestion booleans and accept native hidden, editing, dragging and spellcheck keywords in typed JSX.

@@ -1,6 +1,7 @@
 import { isThenable, joinAsync, observeDiscardedPromises } from './async.js';
 import { formatAttributes, isSelfClosing, escapeHtml, SafeString } from './utils.js';
 import { registeredPlugins, applyElementPlugins } from './plugins.js';
+import { activeBoundaries } from './registration.js';
 
 // Tag names must look like real HTML/SVG/custom-element tags. Case is
 // preserved so SVG tags like <feGaussianBlur> render correctly.
@@ -72,6 +73,22 @@ function preserveLeadingLF(content) {
     return first === 10 || first === 13 ? '\n' + content : content;
 }
 
+// These element contents cannot reliably host a live HTML div swap target.
+// The renderer does not track HTML insertion modes or foreign namespaces.
+const UNSAFE_BOUNDARY_CONTENT = new Set([
+    'select', 'option', 'optgroup', 'textarea', 'title', 'script', 'style',
+    'template', 'iframe', 'xmp', 'noembed', 'noframes', 'noscript', 'plaintext'
+]);
+const BOUNDARY_MARKER = /<div data-lume-boundary="[0-9]+" style="display:contents">/;
+const MIN_MARKER_LENGTH = '<div data-lume-boundary="0" style="display:contents">'.length;
+
+function checkedElement(type, attrs, content, preformatted) {
+    if (BOUNDARY_MARKER.test(content)) {
+        throw new TypeError(`Suspense cannot be rendered inside <${type}> in a progressive stream; use a valid flow container or resolve the children before rendering (progressive: false)`);
+    }
+    return new SafeString(`<${type}${attrs}>${preformatted ? preserveLeadingLF(content) : content}</${type}>`);
+}
+
 /**
  * JSX pragma function - converts JSX to HTML strings
  *
@@ -137,7 +154,20 @@ export function h(type, props, ...children) {
             const length = type.length;
             const preformatted = (length === 3 || length === 7 || length === 8) &&
                 /^(?:textarea|pre|listing)$/i.test(type);
-            if (content instanceof Promise) {
+            // Fail before emitting a shell rather than send a swap with no
+            // reliable live target. Only normal children composed during this
+            // progressive registration window are checked. Skip strings too
+            // short for even one marker and avoid normalizing common tags.
+            const asynchronous = typeof content !== 'string';
+            if ((asynchronous || content.length >= MIN_MARKER_LENGTH) &&
+                (length === 3 || (length >= 5 && length <= 9)) && activeBoundaries?.length &&
+                UNSAFE_BOUNDARY_CONTENT.has(type.toLowerCase())) {
+                if (asynchronous) {
+                    return content.then(c => checkedElement(type, attrs, c, preformatted));
+                }
+                return checkedElement(type, attrs, content, preformatted);
+            }
+            if (asynchronous) {
                 return content.then(c => new SafeString(`<${type}${attrs}>${preformatted ? preserveLeadingLF(c) : c}</${type}>`));
             }
             return new SafeString(`<${type}${attrs}>${preformatted ? preserveLeadingLF(content) : content}</${type}>`);

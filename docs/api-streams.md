@@ -46,6 +46,7 @@ Show temporary content while a slow component loads. In progressive streaming, t
 - The fallback must be synchronous. An `onError` result is rendered like a child. Return an element for markup. Strings are escaped.
 - Boundaries register only during synchronous root evaluation. After an `await`, they resolve in place. The shell waits for all work outside boundaries.
 - Inline swap scripts bypass element plugins. The temporary div must be valid in its parent and be in the ordinary live document DOM. Do not use it directly inside a table, row, select, SVG or an authored inert `<template>`. Use the buffered path for these positions or a script-free page.
+- During synchronous progressive composition, normal children of select, option, optgroup, textarea, title, script, style, template, iframe, xmp, noembed, noframes, noscript and plaintext reject a registered swap marker instead of emitting an unusable shell. This is a conservative guard, not an HTML parser. It does not validate raw markup, table/p/foreign-content insertion modes or elements assembled after the registration window. Plain promise children and resolved streams still render normally.
 - Reserve `data-lume-boundary`, `data-lume-chunk` and `window.$lume` for the renderer. Use one progressive stream per document. Insert each marker once, unchanged; reusing the same emitted boundary errors the body. A nested result waits until its marker is sent. A failed parent can therefore finish without waiting for hidden children. Swapping a fallback retires boundaries still active inside it.
 - To buffer a subtree inside a stream, pass a function to `renderToString`; markup you evaluated earlier may have registered on the outer stream. The result is trusted serialized HTML, not an element. The recipe below keeps the explicit trust boundary when using it as a child.
 
@@ -80,6 +81,24 @@ const response = htmlResponse(Inventory, { props: { items: ['A&B', Promise.resol
 The heading and valid fallback arrive first; the entire table follows with its rows already resolved. Use buffered rendering for the complete page when scripts cannot execute.
 
 For a nonce-based CSP, pass the fresh server-generated nonce directly: `htmlResponse(Page, { props, nonce, headers: { 'content-security-policy': "script-src 'nonce-" + nonce + "'" } })`. Every generated swap script gets the escaped nonce attribute. Generate a new unpredictable CSP nonce for each response and choose matching policy headers; the renderer neither creates a nonce nor changes CSP. Never derive the nonce or header from untrusted input. Pass the same request nonce to any of your own scripts separately. A missing or wrong nonce still leaves fallbacks under nonce-restricted CSP. A nonce does not authorize scripts under `script-src 'none'` or make restricted HTML contexts valid. If styles are also prohibited, the temporary div's inline display style may be blocked; use buffering when its layout matters.
+
+### Editable forms
+
+Use native HTML initial values: children for textarea, selected on each option, checked on an input. Unlike React's controlled form props, the renderer does not manage current values. Keep fields out of a pending boundary if users can edit them before its replacement arrives.
+
+```jsx
+<main>
+  <form action="/preview" method="post">
+    <textarea name="note">{note}</textarea>
+    <button type="submit">Preview</button>
+  </form>
+  <Suspense fallback={<p>Checking availability…</p>}>
+    <Availability />
+  </Suspense>
+</main>
+```
+
+If choices themselves must load, suspend the whole select within a valid flow container and show a non-editable fallback, or wait for the choices before sending the form. A swap replaces DOM nodes; it does not preserve their live values or focus. See the [native form example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md#keep-editable-controls-outside-a-pending-swap).
 
 ### Stream lifecycle
 

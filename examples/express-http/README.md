@@ -79,3 +79,16 @@ Run `npm run verify:compression` to test the actual HTTP bytes. The test holds t
 Four local runs with Node 24.24.0, Express 5.3.0, compression 1.8.2 and installed Lume SSR 0.3.6. Byte counts exclude HTTP framing and vary with fresh nonces. Each decoded document matched except for its nonce. The flushed route also passed a paused-reader 256 KiB replacement, safe recovery, fatal late body failure, disconnect cancellation, a pre-shell 500 and bodyless HEAD. These are not browser paint or throughput measurements.
 
 If streaming still appears buffered, compare the public endpoint with the origin using a client that incrementally decodes the body. Codec flushing trades some compression efficiency for earlier output; it cannot force a proxy, CDN or browser to release or paint bytes. For example, [NGINX proxy buffering](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering) is a separate setting; disable it only where needed and verify the end-to-end route. To opt out of this middleware for a sensitive response, its documentation specifies `Cache-Control: no-transform`; that is separate from `no-store`. No reverse proxy, CDN, browser, Brotli or HTTP/2 was tested here.
+
+
+## Keep editable controls outside a pending swap
+
+Open [the local request preview](http://127.0.0.1:8000/form). Its editable form is sent immediately; the availability message has a separate Suspense boundary. The submit button uses a normal POST and returns a script-free preview without storing anything. The same form supports a multiline note, multiple selected topics and a checkbox; only the message is replaced.
+
+Use textarea children and option selected rather than React-style value or defaultValue on these controls. If the choices themselves arrive asynchronously, put Suspense around the **whole** control with a non-editable fallback, or use [the buffered version](http://127.0.0.1:8000/form?buffered=1). Never put a pending swap inside select or textarea.
+
+```sh
+npm run verify:form
+```
+
+This checks actual local HTTP with strict TSX and parse5 8.0.0. It holds the availability promise open, parses the shell, submits edited multiline text and repeated topic values, checks a matching CSP nonce and confirms the later replacement contains no form controls. The buffered view has no generated scripts; invalid or duplicate choices return 400, and an oversized form returns 413. This is parsed markup and direct HTTP submission, not a browser interaction or focus-preservation test. Use fictional values only; there is no persistent state or production authentication.

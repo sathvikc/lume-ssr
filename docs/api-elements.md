@@ -95,6 +95,8 @@ Attribute handling:
 - Tag and ordinary attribute case is preserved (SVG `<feGaussianBlur>`, `viewBox` work). HTML event prefixes and boolean ARIA/enumerated attribute names are recognized ASCII case-insensitively.
 - Non-string `on*` props are dropped regardless of ASCII letter case. String values render as classic lowercase `onclick="..."` attributes; their code must be application-controlled.
 
+Native forms use ordinary HTML: input value, checked, selected on option, and textarea children. React-style controlled/defaultValue props do not provide browser state management. See [editable forms](api-streams.md#editable-forms) for safe progressive placement.
+
 ### Inline SVG and MathML
 
 Use native markup names such as `stroke-width`, `viewBox` and `linearGradient`. The HTML parser assigns namespaces. This renderer does not infer attribute value types from the surrounding namespace or map React-specific SVG names. For keyword attributes such as MathML `displaystyle` and SVG `preserveAlpha`, pass literal strings (`"true"` or `"false"`), not JSX booleans. Do not treat escaped SVG markup as sanitized SVG; names, URLs and interpreted values remain application-controlled. See the [inline report example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md).

@@ -6,7 +6,8 @@
     "build": "tsc -p tsconfig.json",
     "start": "node build/server.js",
     "verify": "node verify.mjs",
-    "verify:compression": "node verify-compression.mjs"
+    "verify:compression": "node verify-compression.mjs",
+    "verify:form": "node verify-form.mjs"
   },
   "dependencies": {
     "compression": "1.8.2",
@@ -16,6 +17,7 @@
     "@types/compression": "1.8.1",
     "@types/express": "5.0.6",
     "@types/node": "24.19.5",
+    "parse5": "8.0.0",
     "typescript": "5.9.3"
   }
 }

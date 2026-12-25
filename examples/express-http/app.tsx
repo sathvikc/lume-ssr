@@ -1,9 +1,11 @@
-import express, { type ErrorRequestHandler, type Response } from 'express';
+import express, { type ErrorRequestHandler, type Request, type Response } from 'express';
 import compression from 'compression';
 import { randomBytes } from 'node:crypto';
 import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import { renderDocument, renderToString, renderToStream, Suspense, type Child } from 'lume-ssr';
+
+import { RequestPage, initialValues, readValues } from './form.js';
 
 type Ticket = { label: string; count: number };
 export type CompressionMode = 'off' | 'default' | 'flush';
@@ -12,6 +14,7 @@ type Options = {
     prepare?: (queue: string, signal: AbortSignal) => string | Promise<string>;
     load?: (queue: string, signal: AbortSignal) => Promise<Ticket[]>;
     recover?: (error: unknown) => Child;
+    formStatus?: (signal: AbortSignal) => Promise<string>;
 };
 
 const htmlHeaders = {
@@ -77,7 +80,11 @@ export function createApp({
         await delay(250, undefined, { signal });
         return [{ label: 'Open & ready', count: 8 }, { label: 'Waiting <review>', count: 5 }];
     },
-    recover = () => <p role="status">Unable to load counts.</p>
+    recover = () => <p role="status">Unable to load counts.</p>,
+    formStatus = async signal => {
+        await delay(250, undefined, { signal });
+        return 'Available for preview';
+    }
 }: Options = {}) {
     const app = express();
     app.disable('x-powered-by');
@@ -132,6 +139,32 @@ export function createApp({
             await sendStream(res, stream, signal, nonce, compressionMode === 'flush');
         });
     });
+
+    app.head('/form', (req, res) => {
+        headers(res, req.query.buffered === '1' ? undefined : randomBytes(18).toString('base64')).end();
+    });
+    app.get('/form', async (req, res) => {
+        await withDisconnect(res, async signal => {
+            const page = () => RequestPage({ values: initialValues, status: formStatus(signal) });
+            if (req.query.buffered === '1') {
+                const html = await renderToString(page);
+                if (!signal.aborted && !res.destroyed) headers(res).send(html);
+                return;
+            }
+            const nonce = randomBytes(18).toString('base64');
+            await sendStream(res, renderToStream(page, {}, { signal, nonce }), signal, nonce, compressionMode === 'flush');
+        });
+    });
+    app.post('/form/preview', express.urlencoded({ extended: false, limit: '4kb', parameterLimit: 10 }), async (req: Request, res: Response) => {
+        const values = readValues(req.body);
+        if (!values) { res.status(400).type('text').send('Invalid preview'); return; }
+        const html = await renderToString(RequestPage, { values, status: 'Preview only; not saved.' });
+        headers(res).send(html);
+    }, ((error, _req, res, next) => {
+        if (error.status === 413) { res.status(413).type('text').send('Preview too large'); return; }
+        if (error.status === 400) { res.status(400).type('text').send('Invalid preview'); return; }
+        next(error);
+    }) satisfies ErrorRequestHandler);
 
     app.get('/empty', (_req, res) => { res.status(204).set('cache-control', 'no-store').end(); });
     app.use((_req, res) => { res.status(404).type('text').send('Not found'); });
