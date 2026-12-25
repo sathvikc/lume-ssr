@@ -2,7 +2,7 @@
 const repo = 'https://github.com/sathvikc/lume-ssr';
 const branch = 'evolution/standalone-ssr';
 // Pin the external examples and design links, not editable local doc content.
-const reference = 'c09d013b72896acc5bafa52f19de59566d5957a2';
+const reference = '063c65ac626d3b926b9c7d1d04724c11ccf9792e';
 const base = process.env.LUME_DOCS_BASE ?? '/';
 const siteUrl = process.env.LUME_DOCS_SITE_URL;
 const shared = new Set(['CHANGELOG.md', 'docs/api-reference.md', 'docs/api-elements.md', 'docs/api-rendering.md',
