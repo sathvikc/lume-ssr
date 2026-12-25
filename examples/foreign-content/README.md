@@ -12,7 +12,7 @@ From this checkout, pack the package and copy the example into a separate consum
 checkout="$(pwd)"
 tarball="$checkout/$(npm pack --silent)"
 demo=$(mktemp -d)
-cp examples/foreign-content/{view.tsx,streamed.tsx,tsconfig.json,verify.mjs} "$demo/"
+cp examples/foreign-content/{view.tsx,streamed.tsx,scoped.tsx,tsconfig.json,verify.mjs} "$demo/"
 cd "$demo"
 npm init -y
 npm pkg set type=module
@@ -63,3 +63,48 @@ node --unhandled-rejections=strict check-stream.mjs /absolute/path/playwright/in
 The check compares the final parsed DOM (including namespaces) with resolved and script-free HTML. It also verifies intermediate states and blocked scripts. This is a local browser test, not a claim about all foreign-content integration points or assistive technology.
 
 References: [HTML foreign content and integration points](https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inforeign), [SVG names and descriptions](https://www.w3.org/TR/SVG2/struct.html), [MathML Core displaystyle](https://www.w3.org/TR/mathml-core/#the-displaystyle-and-scriptlevel-attributes), [SVG preserveAlpha](https://www.w3.org/TR/filter-effects-1/#element-attrdef-feconvolvematrix-preservealpha).
+
+## Reuse SVG components without ID collisions
+
+Two inline SVGs share the document's ID space. If both define `id="paint"`, even the second chart's `fill="url(#paint)"` can use the first chart's gradient. The same problem affects clip paths, filters, `use href`, and accessible names and descriptions.
+
+Give each occurrence a stable unique ID prefix from its parent. Use it for both IDs and references:
+
+```tsx
+function Icon({ scope }: { scope: string }) {
+    const id = scope + '-shape';
+    return <svg viewBox="0 0 16 16" aria-hidden="true">
+        <defs><rect id={id} width={16} height={16} /></defs>
+        <use href={'#' + id} />
+    </svg>;
+}
+
+// Each occurrence needs its own prefix, even for the same data.
+const icons = <>
+    <Icon scope="header-help" />
+    <Icon scope="footer-help" />
+</>;
+```
+
+Use application-controlled simple identifier strings, not arbitrary user input in URL/CSS values. The renderer does not generate or rewrite IDs. No global counter is needed.
+
+The [repeated chart fixture](scoped.tsx) uses two different bar widths and colors. These are unedited real Chromium captures of its native HTML and SVG:
+
+| Duplicate IDs (wrong west chart) | Unique IDs (correct west chart) |
+| --- | --- |
+| ![Both charts incorrectly use east's red, green and short bar](images/scoped-duplicate.png) | ![West now has blue, purple and wider bars](images/scoped-fixed.png) |
+
+The duplicate version's west chart resolves its gradient, clip path, filter, use, title and description to east. Its use width is 30 instead of 80; the computed accessible name is wrong. Unique prefixes produce the intended west chart and distinct names. Its rendered geometry and sampled colors agree in the no-JavaScript static and resolved-stream pages. When a nonce-protected progressive response finishes west before east, west stays correct and the final DOM, IDs and sampled pixels match the resolved page. No requirement for browser-side ID generation.
+
+After the installed-consumer setup above:
+
+```sh
+npm install --save-dev playwright@1.64.1 pngjs@7.0.0
+cp "$checkout/examples/foreign-content/verify-scoped.mjs" .
+node verify-scoped.mjs /absolute/path/chrome-headless-shell
+# Optional second argument: output directory for the two real PNG captures.
+```
+
+The [verified official Chrome setup](https://github.com/sathvikc/lume-docs/tree/4f3298e9fe507486d8da382b5fa39c81ab1e68fb/examples/external-docs/rtl-versions) uses a sandboxed Chrome for Testing 156.0.8078.4. [Evidence](scoped-evidence.json) records actual DOM reference targets, namespaces, use geometry and four RGB samples per chart. The images are 624 × 417, device scale 1, captured within main at 640 × 720 viewport. No claim about every browser or assistive technology.
+
+References: [SVG document structure and use](https://www.w3.org/TR/SVG2/struct.html), [SVG URL references](https://www.w3.org/TR/SVG2/linking.html), [HTML ID uniqueness](https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute).

@@ -7,5 +7,5 @@
     "strict": true,
     "outDir": "build"
   },
-  "include": ["view.tsx", "streamed.tsx"]
+  "include": ["view.tsx", "streamed.tsx", "scoped.tsx"]
 }

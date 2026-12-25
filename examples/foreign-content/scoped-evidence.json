@@ -1,0 +1,334 @@
+{
+  "browser": "156.0.8078.4",
+  "node": "v24.24.0",
+  "playwright": "1.64.1",
+  "duplicate": {
+    "ids": {
+      "count": 14,
+      "duplicates": [
+        "shared-clip",
+        "shared-desc",
+        "shared-filter",
+        "shared-paint",
+        "shared-shape",
+        "shared-title"
+      ]
+    },
+    "east": {
+      "localName": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 160 100",
+      "preserveAspectRatio": "xMidYMid meet",
+      "names": [
+        [
+          "linearGradient",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "clipPath",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "filter",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "feFlood",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "feComposite",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "use",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "foreignObject",
+          "http://www.w3.org/2000/svg"
+        ]
+      ],
+      "htmlNamespace": "http://www.w3.org/1999/xhtml",
+      "title": "East & ready <review>",
+      "description": "Bar width: 30",
+      "localRefs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "useWidth": 30,
+      "urls": [
+        "url(#shared-paint)",
+        "url(#shared-clip)",
+        "url(#shared-filter)",
+        "#shared-shape"
+      ],
+      "pixels": [
+        [
+          209,
+          31,
+          50
+        ],
+        [
+          255,
+          255,
+          255
+        ],
+        [
+          25,
+          135,
+          71
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    "west": {
+      "localName": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 160 100",
+      "preserveAspectRatio": "xMidYMid meet",
+      "names": [
+        [
+          "linearGradient",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "clipPath",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "filter",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "feFlood",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "feComposite",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "use",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "foreignObject",
+          "http://www.w3.org/2000/svg"
+        ]
+      ],
+      "htmlNamespace": "http://www.w3.org/1999/xhtml",
+      "title": "East & ready <review>",
+      "description": "Bar width: 30",
+      "localRefs": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "useWidth": 30,
+      "urls": [
+        "url(#shared-paint)",
+        "url(#shared-clip)",
+        "url(#shared-filter)",
+        "#shared-shape"
+      ],
+      "pixels": [
+        [
+          209,
+          31,
+          50
+        ],
+        [
+          255,
+          255,
+          255
+        ],
+        [
+          25,
+          135,
+          71
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ]
+    }
+  },
+  "fixed": {
+    "ids": {
+      "count": 14,
+      "duplicates": []
+    },
+    "east": {
+      "localName": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 160 100",
+      "preserveAspectRatio": "xMidYMid meet",
+      "names": [
+        [
+          "linearGradient",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "clipPath",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "filter",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "feFlood",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "feComposite",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "use",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "foreignObject",
+          "http://www.w3.org/2000/svg"
+        ]
+      ],
+      "htmlNamespace": "http://www.w3.org/1999/xhtml",
+      "title": "East & ready <review>",
+      "description": "Bar width: 30",
+      "localRefs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "useWidth": 30,
+      "urls": [
+        "url(#east-report-paint)",
+        "url(#east-report-clip)",
+        "url(#east-report-filter)",
+        "#east-report-shape"
+      ],
+      "pixels": [
+        [
+          209,
+          31,
+          50
+        ],
+        [
+          255,
+          255,
+          255
+        ],
+        [
+          25,
+          135,
+          71
+        ],
+        [
+          255,
+          255,
+          255
+        ]
+      ]
+    },
+    "west": {
+      "localName": "svg",
+      "namespace": "http://www.w3.org/2000/svg",
+      "viewBox": "0 0 160 100",
+      "preserveAspectRatio": "xMidYMid meet",
+      "names": [
+        [
+          "linearGradient",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "clipPath",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "filter",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "feFlood",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "feComposite",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "use",
+          "http://www.w3.org/2000/svg"
+        ],
+        [
+          "foreignObject",
+          "http://www.w3.org/2000/svg"
+        ]
+      ],
+      "htmlNamespace": "http://www.w3.org/1999/xhtml",
+      "title": "West \"ready\" &copy;",
+      "description": "Bar width: 80",
+      "localRefs": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "useWidth": 80,
+      "urls": [
+        "url(#west-report-paint)",
+        "url(#west-report-clip)",
+        "url(#west-report-filter)",
+        "#west-report-shape"
+      ],
+      "pixels": [
+        [
+          35,
+          89,
+          212
+        ],
+        [
+          35,
+          89,
+          212
+        ],
+        [
+          134,
+          38,
+          166
+        ],
+        [
+          34,
+          34,
+          34
+        ]
+      ]
+    }
+  },
+  "resolvedExactBytes": true,
+  "progressiveCompletionOrder": [
+    "west",
+    "east"
+  ],
+  "finalDomAndPixelsEqual": true
+}
