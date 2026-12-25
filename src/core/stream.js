@@ -156,16 +156,24 @@ export function renderToStream(component, props = {}, { signal, progressive = tr
         observeDiscardedPromises(component);
         throw new TypeError('Stream nonce must be a string');
     }
-    if (signal?.aborted) {
-        observeDiscardedPromises(component);
-        return new ReadableStream({ start(controller) { controller.error(signal.reason); } });
-    }
+    if (signal?.aborted) return stoppedRoot(component, signal.reason);
     const boundaries = [];
     const root = typeof component === 'function'
         ? evaluate(progressive ? boundaries : null, component, props)
         : component;
+    // A component can synchronously abort before returning work that has not
+    // started. Do not let renderToString assimilate its unused lazy result.
+    if (signal?.aborted) {
+        boundaries.length = 0;
+        return stoppedRoot(root, signal.reason);
+    }
     const scriptOpen = nonce === undefined ? '<script>' : `<script nonce="${escapeHtml(nonce)}">`;
     return streamOutput(root, boundaries, signal, scriptOpen);
+}
+
+function stoppedRoot(root, reason) {
+    observeDiscardedPromises(root);
+    return new ReadableStream({ start(controller) { controller.error(reason); } });
 }
 
 // A never-settling application promise must not retain the source after
@@ -272,7 +280,14 @@ function streamOutput(root, boundaries, signal, scriptOpen) {
                         console.error('[lume-ssr] Suspense boundary failed; fallback left in place:', result.error);
                         continue;
                     }
-                    html = renderChildren([onError(result.error)]);
+                    const recovery = onError(result.error);
+                    // The handler may synchronously abort or cancel this stream.
+                    // Observe eager rejections, but do not render its unused result.
+                    if (!controller) {
+                        observeDiscardedPromises(recovery);
+                        return;
+                    }
+                    html = renderChildren([recovery]);
                     if (html instanceof Promise) {
                         // Don't block ready siblings behind an async replacement.
                         if (controller) watch(item, html.then(success));

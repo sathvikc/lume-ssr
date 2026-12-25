@@ -92,3 +92,14 @@ npm run verify:form
 ```
 
 This checks actual local HTTP with strict TSX and parse5 8.0.0. It holds the availability promise open, parses the shell, submits edited multiline text and repeated topic values, checks a matching CSP nonce and confirms the later replacement contains no form controls. The buffered view has no generated scripts; invalid or duplicate choices return 400, and an oversized form returns 413. This is parsed markup and direct HTTP submission, not a browser interaction or focus-preservation test. Use fictional values only; there is no persistent state or production authentication.
+
+
+## Skip cancelled lazy work
+
+Some query builders return a lazy thenable, which starts a query only when consumed. If a root component aborts synchronously or a registered recovery aborts before returning that result, the renderer should not start the unused query.
+
+```sh
+npm run verify:abort-work
+```
+
+The verifier uses Node's in-memory SQLite database (Node 22.13+; checked on 24.24.0) and actual loopback HTTP. On 0.3.7 it recorded two unwanted SQL reads; on 0.3.8 it recorded none in those two aborted cases. Ordinary lazy reads and successful recovery still work. A pre-shell cancellation returns 503 in this fixture; an already-200 late failure terminates the body. The fixture also verifies actual client disconnect and a healthy follow-up. This does not cancel an SQL statement already running, and it is not a Prisma integration. References: [AbortSignal](https://dom.spec.whatwg.org/#interface-abortsignal), [lazy Prisma queries](https://www.prisma.io/docs/orm/v7/reference/prisma-client-reference), [Node SQLite](https://nodejs.org/download/docs/latest-v24.x/api/sqlite.html).

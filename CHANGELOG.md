@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.8 · 2026-12-24 · unpublished
+
+- **Cancellation:** Do not consume unused lazy results when a root component synchronously aborts or a registered recovery aborts or cancels before returning. Already-started application work remains the application’s responsibility.
+
 ## 0.3.7 · 2026-12-24 · unpublished
 
 - **Progressive rendering:** Reject registered swap markers inside incompatible form, text-only and inert element contents instead of silently emitting an unusable replacement. Move Suspense outside the whole element or render it resolved.

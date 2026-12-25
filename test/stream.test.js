@@ -772,3 +772,98 @@ test('literal escaped marker-looking text and trusted whole-element markup retai
     assert.match(chunks[0], /<textarea>&lt;div data-lume-boundary=/);
     assert.match(chunks[0], /<textarea>trusted &amp; text<\/textarea><template>trusted<\/template>/);
 });
+
+
+test('aborting during root evaluation discards lazy results without reading skipped getters', () =>
+    observeStream(async events => {
+        let thenReads = 0, starts = 0, arrayReads = 0;
+        const lazy = { get then() { thenReads++; return resolve => { starts++; resolve('unused'); }; } };
+        const skipped = { get then() { throw new Error('unused getter'); } };
+        for (const progressive of [true, false]) {
+            const controller = new AbortController();
+            const reason = { progressive };
+            const page = () => {
+                controller.abort(reason);
+                const values = [lazy, skipped, Promise.reject('abandoned')];
+                Object.defineProperty(values, 3, { get() { arrayReads++; return lazy; } });
+                return values;
+            };
+            const reader = htmlResponse(page, { signal: controller.signal, progressive }).body.getReader();
+            await assert.rejects(reader.read(), error => error === reason);
+            await assert.rejects(reader.closed, error => error === reason);
+            assert.equal(getEventListeners(controller.signal, 'abort').length, 0);
+        }
+        await turn();
+        assert.deepEqual({ thenReads, starts, arrayReads }, { thenReads: 0, starts: 0, arrayReads: 0 });
+        assert.equal(events.writes, 0);
+    }));
+
+test('aborting after registering a boundary does not activate its recovery or lazy root work', () =>
+    observeStream(async events => {
+        const controller = new AbortController();
+        const task = deferred();
+        let recoveries = 0, starts = 0;
+        const reader = renderToStream(() => {
+            const boundary = h(Suspense, { onError() { recoveries++; return 'failed'; } }, task.promise);
+            controller.abort('stopped');
+            return [boundary, { then(resolve) { starts++; resolve('unused'); } }];
+        }, {}, { signal: controller.signal }).getReader();
+        await assert.rejects(reader.read(), reason => reason === 'stopped');
+        task.reject('abandoned');
+        await turn();
+        assert.equal(recoveries, 0);
+        assert.equal(starts, 0);
+        assert.equal(events.writes, 0);
+    }));
+
+test('synchronous abort or reader cancellation inside registered recovery skips unused thenables', () =>
+    observeStream(async events => {
+        for (const terminal of ['abort', 'cancel']) {
+            const controller = new AbortController();
+            let reader, cancellation, thenReads = 0, starts = 0, arrayReads = 0;
+            const lazy = { get then() { thenReads++; return resolve => { starts++; resolve('unused'); }; } };
+            const reason = { terminal };
+            reader = renderToStream(() => h(Suspense, {
+                fallback: 'waiting',
+                onError() {
+                    if (terminal === 'abort') controller.abort(reason);
+                    else cancellation = reader.cancel(reason);
+                    const values = [lazy, Promise.reject('already started')];
+                    Object.defineProperty(values, 2, { get() { arrayReads++; return 'unused'; } });
+                    return values;
+                }
+            }, Promise.reject('primary error')), {}, { signal: controller.signal }).getReader();
+            assert.match(await readText(reader), /waiting/);
+            if (terminal === 'abort') {
+                await assert.rejects(reader.read(), error => error === reason);
+                await assert.rejects(reader.closed, error => error === reason);
+            } else {
+                assert.equal((await reader.read()).done, true);
+                await cancellation;
+                await reader.closed;
+                assert.equal(controller.signal.aborted, false);
+            }
+            await turn();
+            assert.deepEqual({ thenReads, starts, arrayReads }, { thenReads: 0, starts: 0, arrayReads: 0 });
+            assert.equal(getEventListeners(controller.signal, 'abort').length, 0);
+        }
+        assert.equal(events.writes, 2);
+    }));
+
+test('ordinary lazy root and recovery still start once; root synchronous throw keeps its contract', async () => {
+    let starts = 0;
+    const lazy = { then(resolve) { starts++; resolve('<value>'); } };
+    assert.equal(await htmlResponse(() => lazy).text(), '<value>');
+    const chunks = await collect(renderToStream(() => h(Suspense, {
+        fallback: 'waiting',
+        onError: () => lazy
+    }, Promise.reject('failure'))));
+    assert.match(chunks[1], /&lt;value&gt;/);
+    assert.equal(starts, 2);
+    const controller = new AbortController();
+    const thrown = new Error('component failed');
+    assert.throws(() => renderToStream(() => {
+        controller.abort('cancelled');
+        throw thrown;
+    }, {}, { signal: controller.signal }), error => error === thrown);
+});
