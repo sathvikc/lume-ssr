@@ -1,0 +1,12 @@
+{
+  "name": "lume-ssr-fastify-http",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node build/server.js",
+    "verify": "node --unhandled-rejections=strict verify.mjs"
+  },
+  "dependencies": { "fastify": "5.12.10" },
+  "devDependencies": { "typescript": "5.9.3", "@types/node": "24.19.5" }
+}

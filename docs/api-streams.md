@@ -31,6 +31,8 @@ export async function sendPage(req, res) {
 
 Node's [pipeline](https://nodejs.org/api/stream.html#streampipelinesource-transforms-destination-callback) tears down the streams on failure or disconnect. The socket may already be closed when the catch block runs. Await `renderToString` before sending a response if you need a reliable error status. To stop your own work on disconnect, also give it an application signal. The [Express example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md) shows an alternative first-chunk reader that preserves a clean error response when the shell fails before output. Its [compression check](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md#streaming-behind-compression) shows why receiving headers or gzip bytes does not prove that a client received the HTML shell. The [real reverse-proxy check](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/proxy.md) also demonstrates intentional buffering and the optional RFC 10036 `Incremental: ?1` response header. This requests incremental forwarding; supporting intermediaries can refuse it, and Lume SSR never adds it automatically.
 
+Fastify 5.12 accepts a Fetch Response directly: `reply.send(htmlResponse(Page, { signal: request.signal }))`. See the [Fastify example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fastify-http/README.md) for CSP, response cancellation and hook metadata.
+
 ## `Suspense`
 
 Show temporary content while a slow component loads. In progressive streaming, the browser receives the fallback first, then an inline script replaces it with the finished HTML.
