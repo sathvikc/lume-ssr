@@ -1,0 +1,238 @@
+{
+  "node": "v24.24.0",
+  "receiveWindow": 16384,
+  "session": {
+    "sessionsOpened": 1,
+    "heads": 1,
+    "bufferedRenders": 1,
+    "active": 0
+  },
+  "paused": {
+    "rowsAtObservation": 16,
+    "rowsBeforeResume": 16,
+    "otherStreamsFinished": true
+  },
+  "receipts": {
+    "head": {
+      "streamId": 1,
+      "status": 200,
+      "rstCode": 0,
+      "error": null,
+      "ended": true,
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "missing": {
+      "streamId": 3,
+      "status": 404,
+      "rstCode": 0,
+      "error": null,
+      "ended": true,
+      "bytes": 9,
+      "sha256": "e3ebaa16dd9d9b9fc107c42183fb6cf9d22927e1af03dbbdfa0ccc38e4e4ac31"
+    },
+    "method": {
+      "streamId": 5,
+      "status": 405,
+      "rstCode": 0,
+      "error": null,
+      "ended": true,
+      "bytes": 18,
+      "sha256": "371b26886bee5e559d5016b17b1479cb7a9154865da5a0f11563580ea99ff033"
+    },
+    "drop": {
+      "streamId": 9,
+      "status": 200,
+      "rstCode": 8,
+      "error": null,
+      "ended": true,
+      "bytes": 115,
+      "sha256": "529dd7cad60dea05ca7210d7a1313f356741a31fe8af0007bd6a563e88239ae8"
+    },
+    "buffered": {
+      "streamId": 15,
+      "status": 200,
+      "rstCode": 0,
+      "error": null,
+      "ended": true,
+      "bytes": 29,
+      "sha256": "7799d07d37f30aa76443906d90863d4bd4a5c23e32de0f5cf79064614b261234"
+    },
+    "fast": {
+      "streamId": 17,
+      "status": 200,
+      "rstCode": 0,
+      "error": null,
+      "ended": true,
+      "bytes": 303,
+      "sha256": "57373d135aab26a70ca8b467a58efb89557ab2fa3c6335fa12066f38e7efd1ae"
+    },
+    "early": {
+      "streamId": 19,
+      "status": 500,
+      "rstCode": 0,
+      "error": null,
+      "ended": true,
+      "bytes": 13,
+      "sha256": "eb73188b91e57f12e025f2c4921589747f6fac3d25b3dc94dcc60ebbc1808007"
+    },
+    "progressive-one": {
+      "streamId": 21,
+      "status": 200,
+      "rstCode": 0,
+      "error": null,
+      "ended": true,
+      "bytes": 903,
+      "normalizedSHA256": "fc21720f691d824d0351f92feb516178f902aeb4f90119cceeebd8890a8a94ff",
+      "nonceIsolated": true,
+      "rightBeforeLeft": true
+    },
+    "progressive-two": {
+      "streamId": 23,
+      "status": 200,
+      "rstCode": 0,
+      "error": null,
+      "ended": true,
+      "bytes": 903,
+      "normalizedSHA256": "62eb2e269723f2464e3b06e1c9b3d4553e368236abde0b915863a6a5ffa17487",
+      "nonceIsolated": true,
+      "rightBeforeLeft": true
+    },
+    "late": {
+      "streamId": 11,
+      "status": 200,
+      "rstCode": 2,
+      "error": "ERR_HTTP2_STREAM_ERROR",
+      "ended": false,
+      "bytes": 164,
+      "sha256": "246caf97fe6bad0deba1794525bbc267c1e60eb638759bb229d42fc51bec703d"
+    },
+    "lateCloseControl": {
+      "streamId": 13,
+      "status": 200,
+      "rstCode": 0,
+      "error": null,
+      "ended": true,
+      "bytes": 176,
+      "sha256": "5d73b423dfc2bbbf57bbfc1dea18d35f0e6360459f45c9236d3ee6fb3ea505d2"
+    },
+    "slow": {
+      "streamId": 7,
+      "status": 200,
+      "rstCode": 0,
+      "error": null,
+      "ended": true,
+      "bytes": 1055300,
+      "sha256": "c524e16698421cdc61ada3e31e9f30b7b3b9865552e20c82bc9ad2cd20a6dfd0"
+    },
+    "ready": {
+      "streamId": 25,
+      "status": 200,
+      "rstCode": 0,
+      "error": null,
+      "ended": true,
+      "bytes": 5,
+      "sha256": "b24d6d33736ecd5604a4b17bc9c6481039fac362bb7df044ef1c10a2bfd21db6"
+    }
+  },
+  "streams": {
+    "slow": {
+      "opens": 1,
+      "next": 131,
+      "yielded": 128,
+      "returns": 0,
+      "finally": 1,
+      "workAborts": 0,
+      "requestAborts": 0,
+      "drainWaits": 16,
+      "ended": true,
+      "reset": 0
+    },
+    "drop": {
+      "opens": 1,
+      "next": 2,
+      "yielded": 0,
+      "returns": 1,
+      "finally": 1,
+      "workAborts": 1,
+      "requestAborts": 1,
+      "drainWaits": 0,
+      "ended": false,
+      "reset": 8
+    },
+    "fast": {
+      "opens": 1,
+      "next": 6,
+      "yielded": 3,
+      "returns": 0,
+      "finally": 1,
+      "workAborts": 0,
+      "requestAborts": 0,
+      "drainWaits": 0,
+      "ended": true,
+      "reset": 0
+    },
+    "early": {
+      "opens": 1,
+      "next": 1,
+      "yielded": 0,
+      "returns": 1,
+      "finally": 1,
+      "workAborts": 1,
+      "requestAborts": 0,
+      "drainWaits": 0,
+      "ended": true,
+      "reset": 0
+    },
+    "late": {
+      "opens": 1,
+      "next": 3,
+      "yielded": 1,
+      "returns": 1,
+      "finally": 1,
+      "workAborts": 1,
+      "requestAborts": 1,
+      "drainWaits": 0,
+      "ended": false,
+      "reset": 2
+    },
+    "late-close": {
+      "opens": 1,
+      "next": 3,
+      "yielded": 1,
+      "returns": 1,
+      "finally": 1,
+      "workAborts": 1,
+      "requestAborts": 1,
+      "drainWaits": 0,
+      "ended": false,
+      "reset": 2
+    },
+    "progressive-one": {
+      "opens": 0,
+      "next": 0,
+      "yielded": 0,
+      "returns": 0,
+      "finally": 0,
+      "workAborts": 0,
+      "requestAborts": 0,
+      "drainWaits": 0,
+      "ended": true,
+      "reset": 0
+    },
+    "progressive-two": {
+      "opens": 0,
+      "next": 0,
+      "yielded": 0,
+      "returns": 0,
+      "finally": 0,
+      "workAborts": 0,
+      "requestAborts": 0,
+      "drainWaits": 0,
+      "ended": true,
+      "reset": 0
+    }
+  },
+  "sessionErrors": 0,
+  "goaways": 0
+}

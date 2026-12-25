@@ -39,6 +39,7 @@ Actual handler results:
 | Native typed GET/POST forms, repeated controls and validation | [Native forms](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/native-forms/README.md) |
 | Public HTML validators and private no-store responses | [Public representation caching](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/public-cache/README.md) |
 | A list backed by real SQLite | [SQLite list](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/sqlite-list/README.md) |
+| Multiple independent streams on one HTTP/2 session | [Native Node HTTP/2](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/http2/README.md) |
 | An ordered report on native Bun or Deno | [Native ordered streaming](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/native-sequence/README.md) |
 | Concurrent ordered reports with slow and disconnected readers | [Loopback benchmark](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/concurrent/README.md) |
 | A large report streamed row by row | [Ordered report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-report/README.md) |
