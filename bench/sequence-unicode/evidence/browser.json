@@ -1,0 +1,131 @@
+{
+  "node": "v24.24.0",
+  "chrome": "156.0.8078.4",
+  "playwright": "1.64.1",
+  "parse5": "8.0.0",
+  "receipts": {
+    "old": {
+      "bytes": 535,
+      "sha256": "0afa90f0a4d5a470648b9bce5e36ec8b848a38d2e1f7f55e31a9a5516da26018",
+      "parser": {
+        "html": {
+          "text": "before �� <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1999/xhtml"
+        },
+        "area": {
+          "text": "before �� <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1999/xhtml"
+        },
+        "svg": {
+          "text": "before �� <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/2000/svg"
+        },
+        "math": {
+          "text": "before �� <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1998/Math/MathML"
+        }
+      },
+      "dom": {
+        "html": {
+          "text": "before �� <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1999/xhtml"
+        },
+        "area": {
+          "text": "before �� <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1999/xhtml"
+        },
+        "svg": {
+          "text": "before �� <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/2000/svg"
+        },
+        "math": {
+          "text": "before �� <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1998/Math/MathML"
+        }
+      },
+      "noScriptOrImage": true
+    },
+    "new": {
+      "bytes": 527,
+      "sha256": "1dc8df862b4b824d098f93092fafd05cd55e7dfd8854028b42dc5b9c463b08e0",
+      "parser": {
+        "html": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1999/xhtml"
+        },
+        "area": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1999/xhtml"
+        },
+        "svg": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/2000/svg"
+        },
+        "math": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1998/Math/MathML"
+        }
+      },
+      "dom": {
+        "html": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1999/xhtml"
+        },
+        "area": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1999/xhtml"
+        },
+        "svg": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/2000/svg"
+        },
+        "math": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1998/Math/MathML"
+        }
+      },
+      "noScriptOrImage": true
+    },
+    "buffered": {
+      "bytes": 527,
+      "sha256": "1dc8df862b4b824d098f93092fafd05cd55e7dfd8854028b42dc5b9c463b08e0",
+      "parser": {
+        "html": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1999/xhtml"
+        },
+        "area": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1999/xhtml"
+        },
+        "svg": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/2000/svg"
+        },
+        "math": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1998/Math/MathML"
+        }
+      },
+      "dom": {
+        "html": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1999/xhtml"
+        },
+        "area": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1999/xhtml"
+        },
+        "svg": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/2000/svg"
+        },
+        "math": {
+          "text": "before 🍵 <img src=x onerror=alert(1)> &copy; café",
+          "namespace": "http://www.w3.org/1998/Math/MathML"
+        }
+      },
+      "noScriptOrImage": true
+    }
+  }
+}

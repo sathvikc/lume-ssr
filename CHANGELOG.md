@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2 · 2026-12-25 · unpublished
+
+- **Ordered streaming:** Preserve Unicode characters split across adjacent rendered fragments without pulling ahead.
+
 ## 0.5.1 · 2026-12-25 · unpublished
 
 - **Ordered streaming:** Preserve the original iterator or cleanup error when discarding an already-started child, handle callable next methods without relying on their call property, and leave normal iterator completion and cancellation intact.

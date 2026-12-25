@@ -191,3 +191,53 @@ test('factory/next/render failure keeps primary error and observes return failur
         await later();
     } finally { console.error = original; }
 });
+
+test('ordered UTF-8 combines surrogate pairs split across yields without pulling ahead', async () => {
+    const values = ['A\ud83c', '', Promise.resolve([null, '\udf75', '<&>']), '\ud83d', '\ud83d', '\ude03', 'Z\ud800'];
+    let nexts = 0;
+    const reader = renderSequence(() => ({
+        next() { const i = nexts++; return Promise.resolve(i === values.length ? { done: true } : { done: false, value: values[i] }); }
+    })).getReader();
+    const expected = ['A', '', '🍵&lt;&amp;&gt;', '', '�', '😃', 'Z', '�'];
+    for (let i = 0; i < expected.length; i++) {
+        const result = await reader.read();
+        assert.equal(result.done, false);
+        assert.equal(decode(result.value), expected[i]);
+        assert.equal(nexts, i + 1);
+        await later();
+        assert.equal(nexts, i + 1);
+    }
+    assert.equal((await reader.read()).done, true);
+    assert.equal(nexts, values.length + 1);
+});
+
+test('ordered UTF-8 discards a held surrogate on cancellation, abort or producer error', async () => {
+    for (const mode of ['cancel', 'abort', 'error']) {
+        const external = new AbortController();
+        const reason = new Error(mode);
+        let nexts = 0, returns = 0, work;
+        const reader = renderSequence(signal => {
+            work = signal;
+            return {
+                next() {
+                    if (++nexts === 1) return { done: false, value: '\ud83c' };
+                    throw reason;
+                },
+                return() { returns++; return { done: true }; }
+            };
+        }, { signal: external.signal }).getReader();
+        const first = await reader.read();
+        assert.equal(first.done, false); assert.equal(first.value.length, 0);
+        if (mode === 'cancel') {
+            await reader.cancel(reason);
+            assert.equal((await reader.read()).done, true);
+        } else {
+            if (mode === 'abort') external.abort(reason);
+            await assert.rejects(reader.read(), error => error === reason);
+        }
+        await later();
+        assert.equal(returns, 1);
+        assert.equal(work.reason, reason);
+        assert.equal(nexts, mode === 'error' ? 2 : 1);
+    }
+});

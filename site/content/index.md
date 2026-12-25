@@ -42,4 +42,4 @@ Use it in an existing server, a static generator or a small app with native link
 
 See the [measured mixed static-rendering comparison](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/mixed/README.md) for actual workloads and limits.
 
-This is the unpublished 0.5.1 branch. [Try it locally](quickstart.md) or [browse working examples](examples.md).
+This is the unpublished 0.5.2 branch. [Try it locally](quickstart.md) or [browse working examples](examples.md).

@@ -21,7 +21,7 @@ export default {
         commit: reference,
         refs: [branch],
         externalFiles: [
-            'SECURITY.md', 'bench/README.md', 'bench/mixed/README.md', 'bench/sequence/README.md', 'bench/concurrent/README.md', 'docs/design/EVOLUTION.md',
+            'SECURITY.md', 'bench/README.md', 'bench/mixed/README.md', 'bench/sequence/README.md', 'bench/sequence-unicode/README.md', 'bench/concurrent/README.md', 'docs/design/EVOLUTION.md',
             'examples/standalone.mjs', 'examples/static-docs/README.md',
             'examples/inventory/README.md', 'examples/public-cache/README.md', 'examples/native-forms/README.md', 'examples/multipart-preview/README.md', 'examples/sqlite-list/README.md',
             'examples/shadow-dom/README.md', 'examples/edge-worker/README.md', 'examples/foreign-content/README.md',
@@ -35,7 +35,7 @@ export default {
         brand: 'Lume SSR',
         css: 'theme.css',
         sourceLink: false,
-        announcement: 'Development branch · 0.5.1 · Not published to npm',
+        announcement: 'Development branch · 0.5.2 · Not published to npm',
         links: [
             { text: 'Quick start', href: '/quickstart/' },
             { text: 'API', href: '/docs/api-reference/' },

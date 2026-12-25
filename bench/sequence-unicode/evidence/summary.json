@@ -1,0 +1,77 @@
+{
+  "baseline": "964de5dfaed451046aeeeebbcba6dd69415feb3b807e1d4b193825e86c93a069",
+  "measuredCandidate": "f97d9e28397f13c15b7314872e2c1d54646ffc98664d413c241d3d0ad174bf7c",
+  "final": "bdc30c7b10bef4fe5319c5ddc5d64918a6d6dcaaff7f6be0a26ba31e122a90c4",
+  "packagePaths": 54,
+  "changedPackagePaths": [
+    "CHANGELOG.md",
+    "docs/api-streams.md",
+    "package.json",
+    "src/core/sequence.js"
+  ],
+  "runtimeSourceMatchesCandidate": true,
+  "originalReportReceiptSHA256": "0b477c822657dfef9cdb52aa50b28a8ee9c4dd9dff0a19cf03629430ed2b8f0d",
+  "http2ReceiptSHA256": "b59657b04306408f263cb9f032b952349372774acb12917f3ae3978f114bd4ab",
+  "originalReportExact": true,
+  "http2Exact": true,
+  "strictCoreTests": {
+    "node18": 192,
+    "node24": 192
+  },
+  "benchmark": [
+    {
+      "sink": "immediate",
+      "round": "patch-1",
+      "oldMedianMs": 174.55964900000004,
+      "candidateMedianMs": 173.905016,
+      "pairedMedianPct": -1.05026391293902,
+      "pairedMinPct": -7.739767707600354,
+      "pairedMaxPct": 22.809097498589193
+    },
+    {
+      "sink": "immediate",
+      "round": "patch-2",
+      "oldMedianMs": 173.421425,
+      "candidateMedianMs": 172.78643799999998,
+      "pairedMedianPct": 3.565730435742598,
+      "pairedMinPct": -12.020961231981708,
+      "pairedMaxPct": 9.95879689557424
+    },
+    {
+      "sink": "immediate",
+      "round": "duplicate-aa",
+      "oldMedianMs": 169.991649,
+      "candidateMedianMs": 179.36418700000002,
+      "pairedMedianPct": 3.0439720673115067,
+      "pairedMinPct": -7.242264893473182,
+      "pairedMaxPct": 15.607370514547036
+    },
+    {
+      "sink": "paused",
+      "round": "patch-1",
+      "oldMedianMs": 229.707946,
+      "candidateMedianMs": 237.302857,
+      "pairedMedianPct": 1.7347312392093084,
+      "pairedMinPct": -2.1553684113618243,
+      "pairedMaxPct": 14.910076574814557
+    },
+    {
+      "sink": "paused",
+      "round": "patch-2",
+      "oldMedianMs": 229.789306,
+      "candidateMedianMs": 229.838707,
+      "pairedMedianPct": 2.0750017556136147,
+      "pairedMinPct": -19.872310182131503,
+      "pairedMaxPct": 10.31495350789391
+    },
+    {
+      "sink": "paused",
+      "round": "duplicate-aa",
+      "oldMedianMs": 219.268957,
+      "candidateMedianMs": 221.88421200000002,
+      "pairedMedianPct": 2.0337087960789146,
+      "pairedMinPct": -2.94513048461984,
+      "pairedMaxPct": 5.759545439351843
+    }
+  ]
+}

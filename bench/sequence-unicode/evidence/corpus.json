@@ -1,0 +1,436 @@
+{
+  "node24Baseline": {
+    "node": "v24.24.0",
+    "cases": 2196,
+    "ordinary": 363,
+    "nativeChecks": 12,
+    "mismatches": 136,
+    "examples": [
+      {
+        "id": "partition-67",
+        "codeUnits": [
+          [
+            "d800"
+          ],
+          [
+            "dc00"
+          ]
+        ],
+        "expected": "f0908080",
+        "actual": "efbfbdefbfbd"
+      },
+      {
+        "id": "partition-69",
+        "codeUnits": [
+          [
+            "d800"
+          ],
+          [
+            "dfff"
+          ]
+        ],
+        "expected": "f0908fbf",
+        "actual": "efbfbdefbfbd"
+      },
+      {
+        "id": "partition-83",
+        "codeUnits": [
+          [
+            "dbff"
+          ],
+          [
+            "dc00"
+          ]
+        ],
+        "expected": "f48fb080",
+        "actual": "efbfbdefbfbd"
+      },
+      {
+        "id": "partition-85",
+        "codeUnits": [
+          [
+            "dbff"
+          ],
+          [
+            "dfff"
+          ]
+        ],
+        "expected": "f48fbfbf",
+        "actual": "efbfbdefbfbd"
+      },
+      {
+        "id": "partition-254",
+        "codeUnits": [
+          [
+            "41",
+            "d800"
+          ],
+          [
+            "dc00"
+          ]
+        ],
+        "expected": "41f0908080",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-255",
+        "codeUnits": [
+          [
+            "41"
+          ],
+          [
+            "d800"
+          ],
+          [
+            "dc00"
+          ]
+        ],
+        "expected": "41f0908080",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-258",
+        "codeUnits": [
+          [
+            "41",
+            "d800"
+          ],
+          [
+            "dfff"
+          ]
+        ],
+        "expected": "41f0908fbf",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-259",
+        "codeUnits": [
+          [
+            "41"
+          ],
+          [
+            "d800"
+          ],
+          [
+            "dfff"
+          ]
+        ],
+        "expected": "41f0908fbf",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-286",
+        "codeUnits": [
+          [
+            "41",
+            "dbff"
+          ],
+          [
+            "dc00"
+          ]
+        ],
+        "expected": "41f48fb080",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-287",
+        "codeUnits": [
+          [
+            "41"
+          ],
+          [
+            "dbff"
+          ],
+          [
+            "dc00"
+          ]
+        ],
+        "expected": "41f48fb080",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-290",
+        "codeUnits": [
+          [
+            "41",
+            "dbff"
+          ],
+          [
+            "dfff"
+          ]
+        ],
+        "expected": "41f48fbfbf",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-291",
+        "codeUnits": [
+          [
+            "41"
+          ],
+          [
+            "dbff"
+          ],
+          [
+            "dfff"
+          ]
+        ],
+        "expected": "41f48fbfbf",
+        "actual": "41efbfbdefbfbd"
+      }
+    ],
+    "combinedSHA256": "7632aee981978f7563a072163e954a70dd81241051d460d7fc796a6459cfe50c",
+    "nested": {
+      "actual": "3c6d61696e2069643d2273616d706c65223e6265666f726520efbfbdefbfbd20266c743b26616d703b2667743b3c2f6d61696e3e",
+      "expected": "3c6d61696e2069643d2273616d706c65223e6265666f726520f09f8db520266c743b26616d703b2667743b3c2f6d61696e3e",
+      "sizes": [
+        18,
+        10,
+        0,
+        17,
+        7
+      ]
+    },
+    "withinYield": "f09f8db5",
+    "bufferedResolvedSHA256": "3168e23d87d51fa660b0e857e15b1f6ffd08057fee2f6fedbe0ecec6a47570db"
+  },
+  "node24Final": {
+    "node": "v24.24.0",
+    "cases": 2196,
+    "ordinary": 363,
+    "nativeChecks": 12,
+    "mismatches": 0,
+    "examples": [],
+    "combinedSHA256": "662e209cc3dd24ab220ed1c66daf5e1712dbca903264fb2cf22d504d32ebdf1b",
+    "nested": {
+      "actual": "3c6d61696e2069643d2273616d706c65223e6265666f726520f09f8db520266c743b26616d703b2667743b3c2f6d61696e3e",
+      "expected": "3c6d61696e2069643d2273616d706c65223e6265666f726520f09f8db520266c743b26616d703b2667743b3c2f6d61696e3e",
+      "sizes": [
+        18,
+        7,
+        0,
+        18,
+        7
+      ]
+    },
+    "withinYield": "f09f8db5",
+    "bufferedResolvedSHA256": "3168e23d87d51fa660b0e857e15b1f6ffd08057fee2f6fedbe0ecec6a47570db"
+  },
+  "node18Baseline": {
+    "node": "v18.20.8",
+    "cases": 2196,
+    "ordinary": 363,
+    "nativeChecks": 12,
+    "mismatches": 136,
+    "examples": [
+      {
+        "id": "partition-67",
+        "codeUnits": [
+          [
+            "d800"
+          ],
+          [
+            "dc00"
+          ]
+        ],
+        "expected": "f0908080",
+        "actual": "efbfbdefbfbd"
+      },
+      {
+        "id": "partition-69",
+        "codeUnits": [
+          [
+            "d800"
+          ],
+          [
+            "dfff"
+          ]
+        ],
+        "expected": "f0908fbf",
+        "actual": "efbfbdefbfbd"
+      },
+      {
+        "id": "partition-83",
+        "codeUnits": [
+          [
+            "dbff"
+          ],
+          [
+            "dc00"
+          ]
+        ],
+        "expected": "f48fb080",
+        "actual": "efbfbdefbfbd"
+      },
+      {
+        "id": "partition-85",
+        "codeUnits": [
+          [
+            "dbff"
+          ],
+          [
+            "dfff"
+          ]
+        ],
+        "expected": "f48fbfbf",
+        "actual": "efbfbdefbfbd"
+      },
+      {
+        "id": "partition-254",
+        "codeUnits": [
+          [
+            "41",
+            "d800"
+          ],
+          [
+            "dc00"
+          ]
+        ],
+        "expected": "41f0908080",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-255",
+        "codeUnits": [
+          [
+            "41"
+          ],
+          [
+            "d800"
+          ],
+          [
+            "dc00"
+          ]
+        ],
+        "expected": "41f0908080",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-258",
+        "codeUnits": [
+          [
+            "41",
+            "d800"
+          ],
+          [
+            "dfff"
+          ]
+        ],
+        "expected": "41f0908fbf",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-259",
+        "codeUnits": [
+          [
+            "41"
+          ],
+          [
+            "d800"
+          ],
+          [
+            "dfff"
+          ]
+        ],
+        "expected": "41f0908fbf",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-286",
+        "codeUnits": [
+          [
+            "41",
+            "dbff"
+          ],
+          [
+            "dc00"
+          ]
+        ],
+        "expected": "41f48fb080",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-287",
+        "codeUnits": [
+          [
+            "41"
+          ],
+          [
+            "dbff"
+          ],
+          [
+            "dc00"
+          ]
+        ],
+        "expected": "41f48fb080",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-290",
+        "codeUnits": [
+          [
+            "41",
+            "dbff"
+          ],
+          [
+            "dfff"
+          ]
+        ],
+        "expected": "41f48fbfbf",
+        "actual": "41efbfbdefbfbd"
+      },
+      {
+        "id": "partition-291",
+        "codeUnits": [
+          [
+            "41"
+          ],
+          [
+            "dbff"
+          ],
+          [
+            "dfff"
+          ]
+        ],
+        "expected": "41f48fbfbf",
+        "actual": "41efbfbdefbfbd"
+      }
+    ],
+    "combinedSHA256": "7632aee981978f7563a072163e954a70dd81241051d460d7fc796a6459cfe50c",
+    "nested": {
+      "actual": "3c6d61696e2069643d2273616d706c65223e6265666f726520efbfbdefbfbd20266c743b26616d703b2667743b3c2f6d61696e3e",
+      "expected": "3c6d61696e2069643d2273616d706c65223e6265666f726520f09f8db520266c743b26616d703b2667743b3c2f6d61696e3e",
+      "sizes": [
+        18,
+        10,
+        0,
+        17,
+        7
+      ]
+    },
+    "withinYield": "f09f8db5",
+    "bufferedResolvedSHA256": "3168e23d87d51fa660b0e857e15b1f6ffd08057fee2f6fedbe0ecec6a47570db"
+  },
+  "node18Final": {
+    "node": "v18.20.8",
+    "cases": 2196,
+    "ordinary": 363,
+    "nativeChecks": 12,
+    "mismatches": 0,
+    "examples": [],
+    "combinedSHA256": "662e209cc3dd24ab220ed1c66daf5e1712dbca903264fb2cf22d504d32ebdf1b",
+    "nested": {
+      "actual": "3c6d61696e2069643d2273616d706c65223e6265666f726520f09f8db520266c743b26616d703b2667743b3c2f6d61696e3e",
+      "expected": "3c6d61696e2069643d2273616d706c65223e6265666f726520f09f8db520266c743b26616d703b2667743b3c2f6d61696e3e",
+      "sizes": [
+        18,
+        7,
+        0,
+        18,
+        7
+      ]
+    },
+    "withinYield": "f09f8db5",
+    "bufferedResolvedSHA256": "3168e23d87d51fa660b0e857e15b1f6ffd08057fee2f6fedbe0ecec6a47570db"
+  }
+}

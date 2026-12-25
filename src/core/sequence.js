@@ -27,6 +27,7 @@ export function renderSequence(open, { signal } = {}) {
     const work = new AbortController();
     const encoder = new TextEncoder();
     let controller, iterator, next, stopped = false, cleanup;
+    let leadingSurrogate = '';
 
     function stop(reason) {
         if (stopped) return cleanup;
@@ -34,6 +35,7 @@ export function renderSequence(open, { signal } = {}) {
         signal?.removeEventListener('abort', abort);
         controller = null;
         open = null;
+        leadingSurrogate = '';
         // A caller can cancel/abort synchronously during iterator acquisition.
         // Defer lookup so return() sees the iterator when acquisition finishes.
         cleanup = Promise.resolve().then(async () => {
@@ -100,13 +102,30 @@ export function renderSequence(open, { signal } = {}) {
                     stopped = true;
                     controller = null;
                     signal?.removeEventListener('abort', abort);
+                    // Flush an unmatched leading surrogate at successful EOF.
+                    // TextEncoder emits U+FFFD, as for the joined string.
+                    if (leadingSurrogate) output.enqueue(encoder.encode(leadingSurrogate));
+                    leadingSurrogate = '';
                     output.close();
                     return;
                 }
                 const value = result.value;
                 if (stopped) { observeDiscardedPromises(value); return; }
-                const html = await evaluate(null, renderChildren, [value]);
-                if (!stopped) output.enqueue(encoder.encode(html));
+                let html = await evaluate(null, renderChildren, [value]);
+                if (stopped) return;
+                // UTF-8 is a continuous byte stream. Preserve a possible
+                // surrogate pair split across adjacent serialized fragments
+                // without pulling ahead, even across empty fragments.
+                if (leadingSurrogate) {
+                    html = leadingSurrogate + html;
+                    leadingSurrogate = '';
+                }
+                const last = html.charCodeAt(html.length - 1);
+                if (last >= 0xd800 && last <= 0xdbff) {
+                    leadingSurrogate = html.slice(-1);
+                    html = html.slice(0, -1);
+                }
+                output.enqueue(encoder.encode(html));
             } catch (error) {
                 fail(error);
             }
