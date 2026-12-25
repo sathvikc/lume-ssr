@@ -1,0 +1,264 @@
+{
+  "normal": {
+    "totalSelfSamples": 14313,
+    "rawProfileSha256": "2fbca33f8634379c4b7bd5012db0e8ab62091a3d56dbf61bf27942c4fbe53dce",
+    "top": [
+      {
+        "name": "h",
+        "file": "jsx.js",
+        "samples": 2788
+      },
+      {
+        "name": "(anonymous)",
+        "file": "",
+        "samples": 2402
+      },
+      {
+        "name": "escapeDense",
+        "file": "utils.js",
+        "samples": 2106
+      },
+      {
+        "name": "escapeHtml",
+        "file": "utils.js",
+        "samples": 1339
+      },
+      {
+        "name": "text",
+        "file": "adapters.mjs",
+        "samples": 794
+      },
+      {
+        "name": "formatAttributes",
+        "file": "utils.js",
+        "samples": 663
+      },
+      {
+        "name": "(anonymous)",
+        "file": "workloads.js",
+        "samples": 585
+      },
+      {
+        "name": "RegExp: [&<>\"']",
+        "file": "",
+        "samples": 572
+      },
+      {
+        "name": "(garbage collector)",
+        "file": "",
+        "samples": 500
+      },
+      {
+        "name": "preserveLeadingLF",
+        "file": "jsx.js",
+        "samples": 442
+      },
+      {
+        "name": "isSelfClosing",
+        "file": "utils.js",
+        "samples": 371
+      },
+      {
+        "name": "el",
+        "file": "adapters.mjs",
+        "samples": 366
+      },
+      {
+        "name": "RegExp: ^[a-zA-Z][a-zA-Z0-9-]*$",
+        "file": "",
+        "samples": 258
+      },
+      {
+        "name": "renderChildren",
+        "file": "jsx.js",
+        "samples": 169
+      },
+      {
+        "name": "(anonymous)",
+        "file": "profile.mjs",
+        "samples": 167
+      },
+      {
+        "name": "isValidAttrName",
+        "file": "utils.js",
+        "samples": 140
+      },
+      {
+        "name": "compileForInternalLoader",
+        "file": "realm",
+        "samples": 91
+      },
+      {
+        "name": "(program)",
+        "file": "",
+        "samples": 77
+      },
+      {
+        "name": "RegExp: ^(?:textarea|pre|listing)$",
+        "file": "",
+        "samples": 70
+      },
+      {
+        "name": "docs",
+        "file": "workloads.js",
+        "samples": 69
+      },
+      {
+        "name": "__require",
+        "file": "undici",
+        "samples": 54
+      },
+      {
+        "name": "formatChild",
+        "file": "jsx.js",
+        "samples": 31
+      },
+      {
+        "name": "lib/core/util.js",
+        "file": "undici",
+        "samples": 19
+      },
+      {
+        "name": "compileSourceTextModule",
+        "file": "utils",
+        "samples": 13
+      },
+      {
+        "name": "resolvePackageTargetString",
+        "file": "resolve",
+        "samples": 11
+      }
+    ]
+  },
+  "no-inline": {
+    "totalSelfSamples": 16299,
+    "rawProfileSha256": "6f2ff0af500b7b3c26656737cbbf88bc17abad7bdf6e82e1cdde656649e59e79",
+    "top": [
+      {
+        "name": "h",
+        "file": "jsx.js",
+        "samples": 3149
+      },
+      {
+        "name": "(anonymous)",
+        "file": "",
+        "samples": 2489
+      },
+      {
+        "name": "escapeDense",
+        "file": "utils.js",
+        "samples": 1997
+      },
+      {
+        "name": "escapeHtml",
+        "file": "utils.js",
+        "samples": 1533
+      },
+      {
+        "name": "formatAttributes",
+        "file": "utils.js",
+        "samples": 796
+      },
+      {
+        "name": "text",
+        "file": "adapters.mjs",
+        "samples": 788
+      },
+      {
+        "name": "isSelfClosing",
+        "file": "utils.js",
+        "samples": 720
+      },
+      {
+        "name": "(anonymous)",
+        "file": "workloads.js",
+        "samples": 683
+      },
+      {
+        "name": "RegExp: [&<>\"']",
+        "file": "",
+        "samples": 569
+      },
+      {
+        "name": "renderChildren",
+        "file": "jsx.js",
+        "samples": 498
+      },
+      {
+        "name": "preserveLeadingLF",
+        "file": "jsx.js",
+        "samples": 473
+      },
+      {
+        "name": "(garbage collector)",
+        "file": "",
+        "samples": 469
+      },
+      {
+        "name": "el",
+        "file": "adapters.mjs",
+        "samples": 385
+      },
+      {
+        "name": "RegExp: ^[a-zA-Z][a-zA-Z0-9-]*$",
+        "file": "",
+        "samples": 362
+      },
+      {
+        "name": "compileForInternalLoader",
+        "file": "realm",
+        "samples": 242
+      },
+      {
+        "name": "formatChild",
+        "file": "jsx.js",
+        "samples": 227
+      },
+      {
+        "name": "isValidAttrName",
+        "file": "utils.js",
+        "samples": 192
+      },
+      {
+        "name": "docs",
+        "file": "workloads.js",
+        "samples": 189
+      },
+      {
+        "name": "SafeString",
+        "file": "utils.js",
+        "samples": 85
+      },
+      {
+        "name": "RegExp: ^(?:textarea|pre|listing)$",
+        "file": "",
+        "samples": 50
+      },
+      {
+        "name": "(anonymous)",
+        "file": "profile.mjs",
+        "samples": 49
+      },
+      {
+        "name": "__require",
+        "file": "undici",
+        "samples": 46
+      },
+      {
+        "name": "compileFunction",
+        "file": "",
+        "samples": 37
+      },
+      {
+        "name": "(program)",
+        "file": "",
+        "samples": 34
+      },
+      {
+        "name": "render",
+        "file": "workloads.js",
+        "samples": 24
+      }
+    ]
+  }
+}

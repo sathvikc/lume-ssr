@@ -1,0 +1,1 @@
+Post-primary, compare only the frozen Kita adapter and a minimal-copy equivalent. Require exact bytes for all 32 variants, seven alternating pairs per workload, 200 warmups and the same fixed batch counts. Repeat in a fresh process with initial pair order reversed. Preserve the primary five-engine results. This estimates adapter sensitivity, not a new cross-engine ranking.

@@ -1,0 +1,1599 @@
+{
+  "primary": {
+    "rawSha256": "da933f2b9abc8c1dc81fd7ad855ac1cfeeb07a2a5c8443511aa69469fd299932",
+    "metadata": {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "6.18.64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "availableParallelism": 1,
+      "memoryBytes": 10451402752,
+      "cpuQuota": null,
+      "memoryLimit": null,
+      "affinity": "2",
+      "npm": "11.21.3",
+      "seed": "0x39f1401d",
+      "packSha256": "ed8117deb263c2f509e8567736cf2992d015d3438b6b43e278f95fc9aa42cae6",
+      "receiptsSha256": "f8d51ac851e76f34fbbfd25db4982f8bc1c5837af532f79f5a964a6ad6cc34aa",
+      "files": {
+        "PROTOCOL.md": "80b3da3c427c03b0d6bdc465df375ffae3af89a3a5bb515ede7a7b57e247c446",
+        "workloads.ts": "ecc2e33969c526efe0fe2e4bc681546990700e12354d2425bd5f84589e6cb5f3",
+        "adapters.mjs": "432672fa514eb820c112e66405565c531fc6a31755ba383a639222b142463e1e",
+        "validate.mjs": "7750c8cbdd2f1493e59f5375864c6bd1906715848885d5dc6cabd3df461fa867",
+        "worker.mjs": "c335c8852d9076a188c22499dd43fb38770abd90c0be5a445a16c721242f76eb",
+        "run.mjs": "580b207fdea4ae6d45480d4fd62b8edc2fd90a8140bcd47e697e751a4012ed8b",
+        "package-lock.json": "61715f7a811edf568c759988f8c0aa35f2bb3ae726003a09d4204f38e39f0d4c"
+      }
+    },
+    "engines": {
+      "lume": {
+        "importMs": 5.44,
+        "firstMixedRenderMicros": 1933.21,
+        "heapAfterImportMiB": 7.67,
+        "peakRssMiB": 80.99,
+        "measurements": {
+          "docs": {
+            "wallMicros": 26.98,
+            "roundP10P90Micros": [
+              24.6,
+              30
+            ],
+            "roundWallMicros": [
+              31.32,
+              26.98,
+              29.12,
+              25.51,
+              24.38,
+              24.75,
+              28.65
+            ],
+            "cpuMicros": 26.99,
+            "pagesPerSecond": 37061,
+            "perPageP50P95Micros": [
+              23.2,
+              43.52
+            ],
+            "bytes": [
+              4103,
+              4103
+            ],
+            "heapAfterGcMiB": 8.24
+          },
+          "inventory": {
+            "wallMicros": 56.29,
+            "roundP10P90Micros": [
+              55.25,
+              57.39
+            ],
+            "roundWallMicros": [
+              56.4,
+              56.18,
+              57.36,
+              57.44,
+              54.79,
+              55.56,
+              56.29
+            ],
+            "cpuMicros": 56.3,
+            "pagesPerSecond": 17765,
+            "perPageP50P95Micros": [
+              51.95,
+              73.1
+            ],
+            "bytes": [
+              7587,
+              7679
+            ],
+            "heapAfterGcMiB": 8.25
+          },
+          "sparse": {
+            "wallMicros": 47.58,
+            "roundP10P90Micros": [
+              46.85,
+              54.26
+            ],
+            "roundWallMicros": [
+              47.04,
+              59.23,
+              50.94,
+              46.56,
+              50.94,
+              47.22,
+              47.58
+            ],
+            "cpuMicros": 47.6,
+            "pagesPerSecond": 21016,
+            "perPageP50P95Micros": [
+              44,
+              65.01
+            ],
+            "bytes": [
+              36888,
+              37434
+            ],
+            "heapAfterGcMiB": 8.29
+          },
+          "dense": {
+            "wallMicros": 247.9,
+            "roundP10P90Micros": [
+              240.43,
+              259.65
+            ],
+            "roundWallMicros": [
+              247.9,
+              244.97,
+              253.34,
+              259.61,
+              259.7,
+              240.12,
+              240.63
+            ],
+            "cpuMicros": 247.98,
+            "pagesPerSecond": 4034,
+            "perPageP50P95Micros": [
+              232.7,
+              287.67
+            ],
+            "bytes": [
+              49955,
+              50508
+            ],
+            "heapAfterGcMiB": 8.3
+          }
+        }
+      },
+      "react": {
+        "importMs": 11.87,
+        "firstMixedRenderMicros": 6302.93,
+        "heapAfterImportMiB": 8.55,
+        "peakRssMiB": 85.05,
+        "measurements": {
+          "docs": {
+            "wallMicros": 33.83,
+            "roundP10P90Micros": [
+              31.88,
+              40.3
+            ],
+            "roundWallMicros": [
+              33.03,
+              43.33,
+              38.28,
+              31.64,
+              36.46,
+              32.04,
+              33.83
+            ],
+            "cpuMicros": 33.84,
+            "pagesPerSecond": 29555,
+            "perPageP50P95Micros": [
+              27.9,
+              43.14
+            ],
+            "bytes": [
+              4103,
+              4103
+            ],
+            "heapAfterGcMiB": 9.52
+          },
+          "inventory": {
+            "wallMicros": 82.92,
+            "roundP10P90Micros": [
+              81.12,
+              86.93
+            ],
+            "roundWallMicros": [
+              82.92,
+              81.01,
+              82.82,
+              89.63,
+              84.62,
+              81.2,
+              85.13
+            ],
+            "cpuMicros": 82.94,
+            "pagesPerSecond": 12060,
+            "perPageP50P95Micros": [
+              76.8,
+              107.42
+            ],
+            "bytes": [
+              7610,
+              7702
+            ],
+            "heapAfterGcMiB": 9.51
+          },
+          "sparse": {
+            "wallMicros": 117.78,
+            "roundP10P90Micros": [
+              113.33,
+              123.32
+            ],
+            "roundWallMicros": [
+              124.48,
+              116.18,
+              121.58,
+              115.06,
+              117.78,
+              122.55,
+              110.72
+            ],
+            "cpuMicros": 117.7,
+            "pagesPerSecond": 8490,
+            "perPageP50P95Micros": [
+              112.3,
+              133.6
+            ],
+            "bytes": [
+              36888,
+              37434
+            ],
+            "heapAfterGcMiB": 9.59
+          },
+          "dense": {
+            "wallMicros": 241.98,
+            "roundP10P90Micros": [
+              229.66,
+              252.9
+            ],
+            "roundWallMicros": [
+              241.98,
+              230.19,
+              243.22,
+              228.86,
+              264.37,
+              240.87,
+              245.25
+            ],
+            "cpuMicros": 242.04,
+            "pagesPerSecond": 4133,
+            "perPageP50P95Micros": [
+              220.9,
+              308.71
+            ],
+            "bytes": [
+              49955,
+              50508
+            ],
+            "heapAfterGcMiB": 9.59
+          }
+        }
+      },
+      "preact": {
+        "importMs": 3.38,
+        "firstMixedRenderMicros": 1995.36,
+        "heapAfterImportMiB": 7.59,
+        "peakRssMiB": 80.82,
+        "measurements": {
+          "docs": {
+            "wallMicros": 24.54,
+            "roundP10P90Micros": [
+              23.08,
+              31.13
+            ],
+            "roundWallMicros": [
+              30.9,
+              23.18,
+              31.49,
+              24.54,
+              23.09,
+              24.57,
+              23.06
+            ],
+            "cpuMicros": 24.56,
+            "pagesPerSecond": 40748,
+            "perPageP50P95Micros": [
+              21.7,
+              32.12
+            ],
+            "bytes": [
+              4037,
+              4037
+            ],
+            "heapAfterGcMiB": 8.18
+          },
+          "inventory": {
+            "wallMicros": 61.5,
+            "roundP10P90Micros": [
+              57.59,
+              65.09
+            ],
+            "roundWallMicros": [
+              61.5,
+              58.73,
+              68.59,
+              62.76,
+              57.23,
+              57.84,
+              62.55
+            ],
+            "cpuMicros": 61.51,
+            "pagesPerSecond": 16261,
+            "perPageP50P95Micros": [
+              55,
+              74.71
+            ],
+            "bytes": [
+              7386,
+              7478
+            ],
+            "heapAfterGcMiB": 8.2
+          },
+          "sparse": {
+            "wallMicros": 114.1,
+            "roundP10P90Micros": [
+              110.62,
+              129.48
+            ],
+            "roundWallMicros": [
+              109.8,
+              133.34,
+              112.55,
+              126.91,
+              114.1,
+              115.81,
+              111.17
+            ],
+            "cpuMicros": 114.11,
+            "pagesPerSecond": 8764,
+            "perPageP50P95Micros": [
+              106.5,
+              138.72
+            ],
+            "bytes": [
+              36872,
+              37418
+            ],
+            "heapAfterGcMiB": 8.25
+          },
+          "dense": {
+            "wallMicros": 155.22,
+            "roundP10P90Micros": [
+              149.91,
+              177.29
+            ],
+            "roundWallMicros": [
+              151.8,
+              149.37,
+              179.63,
+              155.22,
+              175.72,
+              150.27,
+              168.22
+            ],
+            "cpuMicros": 155.27,
+            "pagesPerSecond": 6443,
+            "perPageP50P95Micros": [
+              151.15,
+              225.24
+            ],
+            "bytes": [
+              39867,
+              40308
+            ],
+            "heapAfterGcMiB": 8.24
+          }
+        }
+      },
+      "hono": {
+        "importMs": 18.04,
+        "firstMixedRenderMicros": 4338.35,
+        "heapAfterImportMiB": 7.86,
+        "peakRssMiB": 82.42,
+        "measurements": {
+          "docs": {
+            "wallMicros": 33.97,
+            "roundP10P90Micros": [
+              33.54,
+              38.17
+            ],
+            "roundWallMicros": [
+              33.45,
+              33.97,
+              33.6,
+              33.85,
+              38.08,
+              34.17,
+              38.3
+            ],
+            "cpuMicros": 33.95,
+            "pagesPerSecond": 29442,
+            "perPageP50P95Micros": [
+              31.9,
+              46.91
+            ],
+            "bytes": [
+              4097,
+              4097
+            ],
+            "heapAfterGcMiB": 8.49
+          },
+          "inventory": {
+            "wallMicros": 97.77,
+            "roundP10P90Micros": [
+              95.23,
+              101.09
+            ],
+            "roundWallMicros": [
+              99.43,
+              94.97,
+              96.9,
+              95.4,
+              101.37,
+              100.91,
+              97.77
+            ],
+            "cpuMicros": 97.78,
+            "pagesPerSecond": 10228,
+            "perPageP50P95Micros": [
+              90.8,
+              124.43
+            ],
+            "bytes": [
+              7588,
+              7680
+            ],
+            "heapAfterGcMiB": 8.53
+          },
+          "sparse": {
+            "wallMicros": 121.54,
+            "roundP10P90Micros": [
+              117.39,
+              126.38
+            ],
+            "roundWallMicros": [
+              122.75,
+              118.61,
+              129.63,
+              115.57,
+              124.22,
+              121.54,
+              119.3
+            ],
+            "cpuMicros": 121.52,
+            "pagesPerSecond": 8228,
+            "perPageP50P95Micros": [
+              112.7,
+              138.7
+            ],
+            "bytes": [
+              36886,
+              37432
+            ],
+            "heapAfterGcMiB": 8.53
+          },
+          "dense": {
+            "wallMicros": 242.54,
+            "roundP10P90Micros": [
+              237.18,
+              269.7
+            ],
+            "roundWallMicros": [
+              242.54,
+              238.32,
+              266.92,
+              235.46,
+              264.5,
+              238.89,
+              273.87
+            ],
+            "cpuMicros": 242.59,
+            "pagesPerSecond": 4123,
+            "perPageP50P95Micros": [
+              224.3,
+              287.44
+            ],
+            "bytes": [
+              48694,
+              49233
+            ],
+            "heapAfterGcMiB": 8.54
+          }
+        }
+      },
+      "kita": {
+        "importMs": 2.6,
+        "firstMixedRenderMicros": 1678.12,
+        "heapAfterImportMiB": 7.54,
+        "peakRssMiB": 81.29,
+        "measurements": {
+          "docs": {
+            "wallMicros": 31.02,
+            "roundP10P90Micros": [
+              29.47,
+              33.2
+            ],
+            "roundWallMicros": [
+              29.63,
+              32.53,
+              33.6,
+              30.59,
+              32.94,
+              31.02,
+              29.22
+            ],
+            "cpuMicros": 31.03,
+            "pagesPerSecond": 32237,
+            "perPageP50P95Micros": [
+              27.5,
+              44.71
+            ],
+            "bytes": [
+              4037,
+              4037
+            ],
+            "heapAfterGcMiB": 8.12
+          },
+          "inventory": {
+            "wallMicros": 85.98,
+            "roundP10P90Micros": [
+              84.12,
+              94.58
+            ],
+            "roundWallMicros": [
+              98.03,
+              85.83,
+              92.27,
+              86.77,
+              85.98,
+              83.98,
+              84.21
+            ],
+            "cpuMicros": 86,
+            "pagesPerSecond": 11630,
+            "perPageP50P95Micros": [
+              79.4,
+              99.3
+            ],
+            "bytes": [
+              7329,
+              7421
+            ],
+            "heapAfterGcMiB": 8.13
+          },
+          "sparse": {
+            "wallMicros": 106.6,
+            "roundP10P90Micros": [
+              104.83,
+              107.3
+            ],
+            "roundWallMicros": [
+              106.8,
+              107.27,
+              104.59,
+              107.34,
+              106.6,
+              105.08,
+              104.98
+            ],
+            "cpuMicros": 106.61,
+            "pagesPerSecond": 9381,
+            "perPageP50P95Micros": [
+              101.6,
+              123.41
+            ],
+            "bytes": [
+              36869,
+              37415
+            ],
+            "heapAfterGcMiB": 8.17
+          },
+          "dense": {
+            "wallMicros": 193.07,
+            "roundP10P90Micros": [
+              187.33,
+              197.7
+            ],
+            "roundWallMicros": [
+              193.07,
+              192.33,
+              195.49,
+              189.25,
+              195.79,
+              184.46,
+              200.56
+            ],
+            "cpuMicros": 193.14,
+            "pagesPerSecond": 5179,
+            "perPageP50P95Micros": [
+              172.1,
+              217.61
+            ],
+            "bytes": [
+              43642,
+              44125
+            ],
+            "heapAfterGcMiB": 8.18
+          }
+        }
+      }
+    }
+  },
+  "corrected": {
+    "rawSha256": "232f6f650e576009a7c936e533cfce424dafcce0d3a19a1695d4fce8c8abb3cf",
+    "metadata": {
+      "node": "v24.24.0",
+      "platform": "linux",
+      "arch": "x64",
+      "kernel": "6.18.64",
+      "cpu": "AMD EPYC 9V74 80-Core Processor",
+      "availableParallelism": 1,
+      "memoryBytes": 10451402752,
+      "cpuQuota": null,
+      "memoryLimit": null,
+      "affinity": "2",
+      "npm": "11.21.3",
+      "seed": "0x39f1401d",
+      "packSha256": "ed8117deb263c2f509e8567736cf2992d015d3438b6b43e278f95fc9aa42cae6",
+      "receiptsSha256": "f8d51ac851e76f34fbbfd25db4982f8bc1c5837af532f79f5a964a6ad6cc34aa",
+      "files": {
+        "PROTOCOL.md": "80b3da3c427c03b0d6bdc465df375ffae3af89a3a5bb515ede7a7b57e247c446",
+        "workloads.ts": "ecc2e33969c526efe0fe2e4bc681546990700e12354d2425bd5f84589e6cb5f3",
+        "adapters.mjs": "3cc886db69682545433862ae45d2587ba5b38b11b7ef3126586ea1d5cc1cfba3",
+        "validate.mjs": "7750c8cbdd2f1493e59f5375864c6bd1906715848885d5dc6cabd3df461fa867",
+        "worker.mjs": "c335c8852d9076a188c22499dd43fb38770abd90c0be5a445a16c721242f76eb",
+        "run.mjs": "580b207fdea4ae6d45480d4fd62b8edc2fd90a8140bcd47e697e751a4012ed8b",
+        "package-lock.json": "61715f7a811edf568c759988f8c0aa35f2bb3ae726003a09d4204f38e39f0d4c"
+      }
+    },
+    "engines": {
+      "lume": {
+        "importMs": 5.23,
+        "firstMixedRenderMicros": 1929.7,
+        "heapAfterImportMiB": 7.67,
+        "peakRssMiB": 80.87,
+        "measurements": {
+          "docs": {
+            "wallMicros": 25.4,
+            "roundP10P90Micros": [
+              24.49,
+              29.37
+            ],
+            "roundWallMicros": [
+              24.68,
+              25.4,
+              28.5,
+              27.31,
+              24.86,
+              30.67,
+              24.21
+            ],
+            "cpuMicros": 25.4,
+            "pagesPerSecond": 39377,
+            "perPageP50P95Micros": [
+              23,
+              29.11
+            ],
+            "bytes": [
+              4103,
+              4103
+            ],
+            "heapAfterGcMiB": 8.23
+          },
+          "inventory": {
+            "wallMicros": 56.99,
+            "roundP10P90Micros": [
+              56.55,
+              57.74
+            ],
+            "roundWallMicros": [
+              56.72,
+              57.27,
+              56.59,
+              58.33,
+              56.99,
+              57.35,
+              56.5
+            ],
+            "cpuMicros": 57.01,
+            "pagesPerSecond": 17546,
+            "perPageP50P95Micros": [
+              51.9,
+              72.41
+            ],
+            "bytes": [
+              7587,
+              7679
+            ],
+            "heapAfterGcMiB": 8.25
+          },
+          "sparse": {
+            "wallMicros": 51.5,
+            "roundP10P90Micros": [
+              46.86,
+              52.05
+            ],
+            "roundWallMicros": [
+              46.6,
+              47.03,
+              51.9,
+              51.5,
+              51.52,
+              48.81,
+              52.27
+            ],
+            "cpuMicros": 51.51,
+            "pagesPerSecond": 19417,
+            "perPageP50P95Micros": [
+              44,
+              67.41
+            ],
+            "bytes": [
+              36888,
+              37434
+            ],
+            "heapAfterGcMiB": 8.3
+          },
+          "dense": {
+            "wallMicros": 249.61,
+            "roundP10P90Micros": [
+              242.11,
+              256.57
+            ],
+            "roundWallMicros": [
+              251.67,
+              232.9,
+              249.61,
+              258.17,
+              255.5,
+              248.24,
+              248.5
+            ],
+            "cpuMicros": 249.67,
+            "pagesPerSecond": 4006,
+            "perPageP50P95Micros": [
+              222.65,
+              311.02
+            ],
+            "bytes": [
+              49955,
+              50508
+            ],
+            "heapAfterGcMiB": 8.3
+          }
+        }
+      },
+      "react": {
+        "importMs": 12.48,
+        "firstMixedRenderMicros": 5936.74,
+        "heapAfterImportMiB": 8.55,
+        "peakRssMiB": 84.92,
+        "measurements": {
+          "docs": {
+            "wallMicros": 33.74,
+            "roundP10P90Micros": [
+              32.84,
+              35.79
+            ],
+            "roundWallMicros": [
+              33.74,
+              32.92,
+              36.46,
+              32.73,
+              35.35,
+              33.41,
+              34.85
+            ],
+            "cpuMicros": 33.75,
+            "pagesPerSecond": 29642,
+            "perPageP50P95Micros": [
+              27.7,
+              42.61
+            ],
+            "bytes": [
+              4103,
+              4103
+            ],
+            "heapAfterGcMiB": 9.51
+          },
+          "inventory": {
+            "wallMicros": 85.69,
+            "roundP10P90Micros": [
+              82.88,
+              89.62
+            ],
+            "roundWallMicros": [
+              81.69,
+              83.67,
+              85.67,
+              85.88,
+              85.69,
+              92.55,
+              87.68
+            ],
+            "cpuMicros": 85.68,
+            "pagesPerSecond": 11670,
+            "perPageP50P95Micros": [
+              76.3,
+              111.11
+            ],
+            "bytes": [
+              7610,
+              7702
+            ],
+            "heapAfterGcMiB": 9.51
+          },
+          "sparse": {
+            "wallMicros": 119.25,
+            "roundP10P90Micros": [
+              112.81,
+              123.42
+            ],
+            "roundWallMicros": [
+              120.7,
+              122.25,
+              125.19,
+              112.1,
+              113.28,
+              118.11,
+              119.25
+            ],
+            "cpuMicros": 119.26,
+            "pagesPerSecond": 8386,
+            "perPageP50P95Micros": [
+              108,
+              152.32
+            ],
+            "bytes": [
+              36888,
+              37434
+            ],
+            "heapAfterGcMiB": 9.59
+          },
+          "dense": {
+            "wallMicros": 237.67,
+            "roundP10P90Micros": [
+              234.18,
+              248.63
+            ],
+            "roundWallMicros": [
+              232.26,
+              237.67,
+              245.42,
+              235.45,
+              253.44,
+              244.4,
+              237.09
+            ],
+            "cpuMicros": 237.74,
+            "pagesPerSecond": 4207,
+            "perPageP50P95Micros": [
+              217.8,
+              331.56
+            ],
+            "bytes": [
+              49955,
+              50508
+            ],
+            "heapAfterGcMiB": 9.58
+          }
+        }
+      },
+      "preact": {
+        "importMs": 3.44,
+        "firstMixedRenderMicros": 2024.4,
+        "heapAfterImportMiB": 7.59,
+        "peakRssMiB": 81.65,
+        "measurements": {
+          "docs": {
+            "wallMicros": 23.39,
+            "roundP10P90Micros": [
+              22.94,
+              26.48
+            ],
+            "roundWallMicros": [
+              22.9,
+              23.27,
+              28.99,
+              24.81,
+              22.97,
+              24.81,
+              23.39
+            ],
+            "cpuMicros": 23.4,
+            "pagesPerSecond": 42752,
+            "perPageP50P95Micros": [
+              21.5,
+              25.11
+            ],
+            "bytes": [
+              4037,
+              4037
+            ],
+            "heapAfterGcMiB": 8.18
+          },
+          "inventory": {
+            "wallMicros": 62.96,
+            "roundP10P90Micros": [
+              58.6,
+              66.58
+            ],
+            "roundWallMicros": [
+              63.92,
+              59.46,
+              69.38,
+              62.96,
+              60.34,
+              57.32,
+              64.72
+            ],
+            "cpuMicros": 62.97,
+            "pagesPerSecond": 15884,
+            "perPageP50P95Micros": [
+              54.9,
+              75.62
+            ],
+            "bytes": [
+              7386,
+              7478
+            ],
+            "heapAfterGcMiB": 8.2
+          },
+          "sparse": {
+            "wallMicros": 113.4,
+            "roundP10P90Micros": [
+              109.7,
+              117.82
+            ],
+            "roundWallMicros": [
+              109.59,
+              109.76,
+              113.4,
+              116.3,
+              120.11,
+              109.9,
+              115.02
+            ],
+            "cpuMicros": 113.41,
+            "pagesPerSecond": 8819,
+            "perPageP50P95Micros": [
+              106.2,
+              129.71
+            ],
+            "bytes": [
+              36872,
+              37418
+            ],
+            "heapAfterGcMiB": 8.25
+          },
+          "dense": {
+            "wallMicros": 155.52,
+            "roundP10P90Micros": [
+              151.86,
+              180.25
+            ],
+            "roundWallMicros": [
+              150.49,
+              152.78,
+              183.45,
+              155.52,
+              169.52,
+              154.02,
+              178.13
+            ],
+            "cpuMicros": 155.57,
+            "pagesPerSecond": 6430,
+            "perPageP50P95Micros": [
+              156,
+              235.51
+            ],
+            "bytes": [
+              39867,
+              40308
+            ],
+            "heapAfterGcMiB": 8.24
+          }
+        }
+      },
+      "hono": {
+        "importMs": 13.64,
+        "firstMixedRenderMicros": 2594.17,
+        "heapAfterImportMiB": 7.86,
+        "peakRssMiB": 81.75,
+        "measurements": {
+          "docs": {
+            "wallMicros": 34.25,
+            "roundP10P90Micros": [
+              33.6,
+              35.8
+            ],
+            "roundWallMicros": [
+              34.28,
+              34.25,
+              35.63,
+              33.58,
+              36.06,
+              33.61,
+              34.17
+            ],
+            "cpuMicros": 34.26,
+            "pagesPerSecond": 29195,
+            "perPageP50P95Micros": [
+              32,
+              47.8
+            ],
+            "bytes": [
+              4097,
+              4097
+            ],
+            "heapAfterGcMiB": 8.48
+          },
+          "inventory": {
+            "wallMicros": 101.44,
+            "roundP10P90Micros": [
+              96.34,
+              103.7
+            ],
+            "roundWallMicros": [
+              101.47,
+              96.18,
+              101.44,
+              99.47,
+              104.68,
+              103.05,
+              96.44
+            ],
+            "cpuMicros": 101.47,
+            "pagesPerSecond": 9858,
+            "perPageP50P95Micros": [
+              90.9,
+              144.92
+            ],
+            "bytes": [
+              7588,
+              7680
+            ],
+            "heapAfterGcMiB": 8.53
+          },
+          "sparse": {
+            "wallMicros": 119.93,
+            "roundP10P90Micros": [
+              116.28,
+              120.81
+            ],
+            "roundWallMicros": [
+              115.64,
+              120.07,
+              120.23,
+              117.22,
+              119.93,
+              116.71,
+              121.69
+            ],
+            "cpuMicros": 119.91,
+            "pagesPerSecond": 8338,
+            "perPageP50P95Micros": [
+              113.1,
+              144.81
+            ],
+            "bytes": [
+              36886,
+              37432
+            ],
+            "heapAfterGcMiB": 8.53
+          },
+          "dense": {
+            "wallMicros": 254.56,
+            "roundP10P90Micros": [
+              236.99,
+              264.21
+            ],
+            "roundWallMicros": [
+              236.25,
+              237.81,
+              260.71,
+              259.36,
+              254.56,
+              237.48,
+              269.45
+            ],
+            "cpuMicros": 254.73,
+            "pagesPerSecond": 3928,
+            "perPageP50P95Micros": [
+              226.4,
+              318.64
+            ],
+            "bytes": [
+              48694,
+              49233
+            ],
+            "heapAfterGcMiB": 8.55
+          }
+        }
+      },
+      "kita": {
+        "importMs": 2.62,
+        "firstMixedRenderMicros": 1727.32,
+        "heapAfterImportMiB": 7.53,
+        "peakRssMiB": 80.9,
+        "measurements": {
+          "docs": {
+            "wallMicros": 19.44,
+            "roundP10P90Micros": [
+              17.39,
+              22.45
+            ],
+            "roundWallMicros": [
+              19.05,
+              23.16,
+              21.98,
+              17.91,
+              19.83,
+              16.61,
+              19.44
+            ],
+            "cpuMicros": 19.45,
+            "pagesPerSecond": 51440,
+            "perPageP50P95Micros": [
+              17,
+              18.4
+            ],
+            "bytes": [
+              4037,
+              4037
+            ],
+            "heapAfterGcMiB": 8.13
+          },
+          "inventory": {
+            "wallMicros": 52.19,
+            "roundP10P90Micros": [
+              50.93,
+              57.17
+            ],
+            "roundWallMicros": [
+              57.02,
+              50.2,
+              52.19,
+              57.4,
+              51.93,
+              55.39,
+              51.42
+            ],
+            "cpuMicros": 52.21,
+            "pagesPerSecond": 19161,
+            "perPageP50P95Micros": [
+              47.3,
+              66.81
+            ],
+            "bytes": [
+              7329,
+              7421
+            ],
+            "heapAfterGcMiB": 8.14
+          },
+          "sparse": {
+            "wallMicros": 106.61,
+            "roundP10P90Micros": [
+              104.95,
+              108.97
+            ],
+            "roundWallMicros": [
+              103.79,
+              110.3,
+              106.75,
+              106.61,
+              108.08,
+              105.73,
+              106.43
+            ],
+            "cpuMicros": 106.62,
+            "pagesPerSecond": 9380,
+            "perPageP50P95Micros": [
+              101.1,
+              125.91
+            ],
+            "bytes": [
+              36869,
+              37415
+            ],
+            "heapAfterGcMiB": 8.18
+          },
+          "dense": {
+            "wallMicros": 196.35,
+            "roundP10P90Micros": [
+              186.06,
+              203.47
+            ],
+            "roundWallMicros": [
+              185.6,
+              198.25,
+              190.39,
+              206.02,
+              196.35,
+              186.36,
+              201.77
+            ],
+            "cpuMicros": 196.46,
+            "pagesPerSecond": 5093,
+            "perPageP50P95Micros": [
+              172.65,
+              251.17
+            ],
+            "bytes": [
+              43642,
+              44125
+            ],
+            "heapAfterGcMiB": 8.19
+          }
+        }
+      }
+    }
+  },
+  "semanticCases": 160,
+  "profile": {
+    "normal": {
+      "totalSelfSamples": 14313,
+      "rawProfileSha256": "2fbca33f8634379c4b7bd5012db0e8ab62091a3d56dbf61bf27942c4fbe53dce",
+      "top": [
+        {
+          "name": "h",
+          "file": "jsx.js",
+          "samples": 2788
+        },
+        {
+          "name": "(anonymous)",
+          "file": "",
+          "samples": 2402
+        },
+        {
+          "name": "escapeDense",
+          "file": "utils.js",
+          "samples": 2106
+        },
+        {
+          "name": "escapeHtml",
+          "file": "utils.js",
+          "samples": 1339
+        },
+        {
+          "name": "text",
+          "file": "adapters.mjs",
+          "samples": 794
+        },
+        {
+          "name": "formatAttributes",
+          "file": "utils.js",
+          "samples": 663
+        },
+        {
+          "name": "(anonymous)",
+          "file": "workloads.js",
+          "samples": 585
+        },
+        {
+          "name": "RegExp: [&<>\"']",
+          "file": "",
+          "samples": 572
+        },
+        {
+          "name": "(garbage collector)",
+          "file": "",
+          "samples": 500
+        },
+        {
+          "name": "preserveLeadingLF",
+          "file": "jsx.js",
+          "samples": 442
+        },
+        {
+          "name": "isSelfClosing",
+          "file": "utils.js",
+          "samples": 371
+        },
+        {
+          "name": "el",
+          "file": "adapters.mjs",
+          "samples": 366
+        },
+        {
+          "name": "RegExp: ^[a-zA-Z][a-zA-Z0-9-]*$",
+          "file": "",
+          "samples": 258
+        },
+        {
+          "name": "renderChildren",
+          "file": "jsx.js",
+          "samples": 169
+        },
+        {
+          "name": "(anonymous)",
+          "file": "profile.mjs",
+          "samples": 167
+        },
+        {
+          "name": "isValidAttrName",
+          "file": "utils.js",
+          "samples": 140
+        },
+        {
+          "name": "compileForInternalLoader",
+          "file": "realm",
+          "samples": 91
+        },
+        {
+          "name": "(program)",
+          "file": "",
+          "samples": 77
+        },
+        {
+          "name": "RegExp: ^(?:textarea|pre|listing)$",
+          "file": "",
+          "samples": 70
+        },
+        {
+          "name": "docs",
+          "file": "workloads.js",
+          "samples": 69
+        },
+        {
+          "name": "__require",
+          "file": "undici",
+          "samples": 54
+        },
+        {
+          "name": "formatChild",
+          "file": "jsx.js",
+          "samples": 31
+        },
+        {
+          "name": "lib/core/util.js",
+          "file": "undici",
+          "samples": 19
+        },
+        {
+          "name": "compileSourceTextModule",
+          "file": "utils",
+          "samples": 13
+        },
+        {
+          "name": "resolvePackageTargetString",
+          "file": "resolve",
+          "samples": 11
+        }
+      ]
+    },
+    "no-inline": {
+      "totalSelfSamples": 16299,
+      "rawProfileSha256": "6f2ff0af500b7b3c26656737cbbf88bc17abad7bdf6e82e1cdde656649e59e79",
+      "top": [
+        {
+          "name": "h",
+          "file": "jsx.js",
+          "samples": 3149
+        },
+        {
+          "name": "(anonymous)",
+          "file": "",
+          "samples": 2489
+        },
+        {
+          "name": "escapeDense",
+          "file": "utils.js",
+          "samples": 1997
+        },
+        {
+          "name": "escapeHtml",
+          "file": "utils.js",
+          "samples": 1533
+        },
+        {
+          "name": "formatAttributes",
+          "file": "utils.js",
+          "samples": 796
+        },
+        {
+          "name": "text",
+          "file": "adapters.mjs",
+          "samples": 788
+        },
+        {
+          "name": "isSelfClosing",
+          "file": "utils.js",
+          "samples": 720
+        },
+        {
+          "name": "(anonymous)",
+          "file": "workloads.js",
+          "samples": 683
+        },
+        {
+          "name": "RegExp: [&<>\"']",
+          "file": "",
+          "samples": 569
+        },
+        {
+          "name": "renderChildren",
+          "file": "jsx.js",
+          "samples": 498
+        },
+        {
+          "name": "preserveLeadingLF",
+          "file": "jsx.js",
+          "samples": 473
+        },
+        {
+          "name": "(garbage collector)",
+          "file": "",
+          "samples": 469
+        },
+        {
+          "name": "el",
+          "file": "adapters.mjs",
+          "samples": 385
+        },
+        {
+          "name": "RegExp: ^[a-zA-Z][a-zA-Z0-9-]*$",
+          "file": "",
+          "samples": 362
+        },
+        {
+          "name": "compileForInternalLoader",
+          "file": "realm",
+          "samples": 242
+        },
+        {
+          "name": "formatChild",
+          "file": "jsx.js",
+          "samples": 227
+        },
+        {
+          "name": "isValidAttrName",
+          "file": "utils.js",
+          "samples": 192
+        },
+        {
+          "name": "docs",
+          "file": "workloads.js",
+          "samples": 189
+        },
+        {
+          "name": "SafeString",
+          "file": "utils.js",
+          "samples": 85
+        },
+        {
+          "name": "RegExp: ^(?:textarea|pre|listing)$",
+          "file": "",
+          "samples": 50
+        },
+        {
+          "name": "(anonymous)",
+          "file": "profile.mjs",
+          "samples": 49
+        },
+        {
+          "name": "__require",
+          "file": "undici",
+          "samples": 46
+        },
+        {
+          "name": "compileFunction",
+          "file": "",
+          "samples": 37
+        },
+        {
+          "name": "(program)",
+          "file": "",
+          "samples": 34
+        },
+        {
+          "name": "render",
+          "file": "workloads.js",
+          "samples": 24
+        }
+      ]
+    }
+  },
+  "kitaSensitivity": [
+    {
+      "docs": [
+        22.37,
+        17.03
+      ],
+      "inventory": [
+        69.71,
+        52.41
+      ],
+      "sparse": [
+        112.31,
+        111.54
+      ],
+      "dense": [
+        184.1,
+        185.24
+      ]
+    },
+    {
+      "docs": [
+        23.25,
+        16.58
+      ],
+      "inventory": [
+        69.98,
+        51.31
+      ],
+      "sparse": [
+        108.7,
+        112.65
+      ],
+      "dense": [
+        183.19,
+        191.33
+      ]
+    }
+  ],
+  "lumeTuning": {
+    "aa-same": {
+      "docs": [
+        29.48,
+        29.18
+      ],
+      "inventory": [
+        68.89,
+        71.06
+      ],
+      "sparse": [
+        46.31,
+        47.64
+      ],
+      "dense": [
+        236.19,
+        235.78
+      ]
+    },
+    "aa-duplicate": {
+      "docs": [
+        25.69,
+        25.5
+      ],
+      "inventory": [
+        57.37,
+        55.79
+      ],
+      "sparse": [
+        46.1,
+        48.73
+      ],
+      "dense": [
+        238.48,
+        247.49
+      ]
+    },
+    "prefix1": {
+      "docs": [
+        25.99,
+        23.83
+      ],
+      "inventory": [
+        58.26,
+        63.76
+      ],
+      "sparse": [
+        47.01,
+        46.79
+      ],
+      "dense": [
+        239.81,
+        248.28
+      ]
+    },
+    "prefix2": {
+      "docs": [
+        25.05,
+        23.3
+      ],
+      "inventory": [
+        59.14,
+        57.44
+      ],
+      "sparse": [
+        47.3,
+        46.73
+      ],
+      "dense": [
+        235.93,
+        242.52
+      ]
+    }
+  }
+}

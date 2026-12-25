@@ -1,0 +1,16 @@
+{
+  "name": "lume-ssr-mixed-benchmark",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "tsc -p tsconfig.json" },
+  "dependencies": {
+    "@kitajs/html": "5.0.3",
+    "hono": "5.0.5",
+    "parse5": "8.1.1",
+    "preact": "11.3.0",
+    "preact-render-to-string": "6.8.4",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": { "typescript": "5.9.3" }
+}

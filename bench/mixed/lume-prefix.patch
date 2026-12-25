@@ -1,0 +1,31 @@
+--- src/core/utils.js
++++ src/core/utils.js
+@@ -33,11 +33,10 @@
+     if (typeof str !== 'string') {
+         return str;
+     }
+-    if (!ESCAPE_TEST.test(str)) {
+-        return str;
+-    }
++    const first = str.search(ESCAPE_TEST);
++    if (first === -1) return str;
+     if (str.length >= 256) return escapeLong(str);
+-    return escapeDense(str);
++    return escapeDense(str, first);
+ }
+ 
+ function escapeLong(str) {
+@@ -60,11 +59,11 @@
+     return out + str.slice(last);
+ }
+ 
+-function escapeDense(str) {
++function escapeDense(str, first = 0) {
+     // Single pass: copy clean spans, splice in entities
+     let out = '';
+     let last = 0;
+-    for (let i = 0; i < str.length; i++) {
++    for (let i = first; i < str.length; i++) {
+         let entity;
+         switch (str.charCodeAt(i)) {
+             case 38: entity = '&amp;'; break;   // &
