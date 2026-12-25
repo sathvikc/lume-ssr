@@ -1,0 +1,168 @@
+{
+  "node": "v24.24.0",
+  "chrome": "156.0.8078.4",
+  "playwright": "1.64.1",
+  "cases": [
+    {
+      "name": "raw valid",
+      "status": 200,
+      "parseStarts": 1
+    },
+    {
+      "name": "quoted boundary",
+      "status": 200,
+      "parseStarts": 1
+    },
+    {
+      "name": "wrong media type",
+      "status": 415,
+      "parseStarts": 0
+    },
+    {
+      "name": "encoded body rejected",
+      "status": 415,
+      "parseStarts": 0
+    },
+    {
+      "name": "missing boundary",
+      "status": 400,
+      "parseStarts": 0
+    },
+    {
+      "name": "invalid long boundary",
+      "status": 400,
+      "parseStarts": 0
+    },
+    {
+      "name": "duplicate boundary",
+      "status": 400,
+      "parseStarts": 0
+    },
+    {
+      "name": "wrong boundary body",
+      "status": 400,
+      "parseStarts": 1
+    },
+    {
+      "name": "truncated multipart",
+      "status": 400,
+      "parseStarts": 1
+    },
+    {
+      "name": "file field is text",
+      "status": 422,
+      "parseStarts": 1
+    },
+    {
+      "name": "duplicate file",
+      "status": 400,
+      "parseStarts": 1
+    },
+    {
+      "name": "duplicate note",
+      "status": 400,
+      "parseStarts": 1
+    },
+    {
+      "name": "unknown field",
+      "status": 400,
+      "parseStarts": 1
+    },
+    {
+      "name": "invalid tag",
+      "status": 400,
+      "parseStarts": 1
+    },
+    {
+      "name": "empty file",
+      "status": 422,
+      "parseStarts": 1
+    },
+    {
+      "name": "oversized file",
+      "status": 422,
+      "parseStarts": 1
+    },
+    {
+      "name": "unsupported declared type",
+      "status": 422,
+      "parseStarts": 1
+    },
+    {
+      "name": "malformed UTF-8",
+      "status": 422,
+      "parseStarts": 1
+    },
+    {
+      "name": "NUL file content",
+      "status": 422,
+      "parseStarts": 1
+    },
+    {
+      "name": "exact limit reaches parser",
+      "status": 400,
+      "parseStarts": 1
+    },
+    {
+      "name": "declared limit plus one",
+      "status": 413,
+      "parseStarts": 0
+    },
+    {
+      "name": "chunked overflow after initial read",
+      "status": 413,
+      "parseStarts": 0
+    },
+    {
+      "name": "unsupported method",
+      "status": 405,
+      "parseStarts": 0
+    },
+    {
+      "name": "unknown path",
+      "status": 404,
+      "parseStarts": 0
+    },
+    {
+      "name": "HEAD",
+      "status": 200,
+      "parseStarts": 0
+    },
+    {
+      "name": "partial body timeout",
+      "status": 408,
+      "parseStarts": 0
+    },
+    {
+      "name": "healthy follow-up",
+      "status": 200,
+      "parseStarts": 1
+    }
+  ],
+  "browser": {
+    "nativeAndFetchExactBytes": 1497,
+    "sha256": "40e946cea94fada45ff38c440dc452afbc796775e7e6087b9713cd68b13f2352",
+    "nativeSelectionRetained": false,
+    "enhancedSelectionRetained": true,
+    "enhanced422Retained": true,
+    "native422DraftRetained": true,
+    "nativeAndFetch422ExactBytes": 1162,
+    "fileBytes": 53
+  },
+  "disconnect": {
+    "parserNotStarted": true,
+    "active": 0,
+    "readers": 0,
+    "heldBytes": 0
+  },
+  "final": {
+    "active": 0,
+    "readers": 0,
+    "heldBytes": 0,
+    "parseStarts": 20,
+    "parseSuccess": 18,
+    "aborted": 1,
+    "oversized": 2,
+    "maxHeldBytes": 8192
+  }
+}

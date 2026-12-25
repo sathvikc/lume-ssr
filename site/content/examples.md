@@ -35,6 +35,7 @@ Actual handler results:
 | Want to build… | Start here |
 | --- | --- |
 | HTML without compiling JSX | [Standalone JavaScript](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/standalone.mjs) |
+| Small multipart form preview, native and optionally enhanced | [Multipart preview](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/multipart-preview/README.md) |
 | Native typed GET/POST forms, repeated controls and validation | [Native forms](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/native-forms/README.md) |
 | Public HTML validators and private no-store responses | [Public representation caching](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/public-cache/README.md) |
 | A list backed by real SQLite | [SQLite list](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/sqlite-list/README.md) |
