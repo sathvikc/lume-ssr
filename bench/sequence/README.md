@@ -25,7 +25,7 @@ The candidate is modestly slower here, not faster; individual immediate pairs ra
 
 ## Reproduce
 
-Make separate installed package consumers from the baseline `c497bb605a121f18dbd1a8cffca3d65264796d1c`, current branch and a separate installed copy of baseline. Pack each checkout with `npm pack --ignore-scripts` and install each exact tarball in its own empty ESM project. Baseline tarball SHA256 `ed8117deb263c2f509e8567736cf2992d015d3438b6b43e278f95fc9aa42cae6`; measured candidate tarball (before 0.5.0 metadata/docs) SHA256 `a75e5fe5fe6884ccd9ddd63b4028900e7e835964a44587d130d8c36be151ca54`. The new runtime source is the same in the final 0.5.0 package (SHA256 `797daa2e6ba7cbee917c5217b62e8acec3ceb48364dba16fa48fc2eba6428814`). [Eight existing buffered/progressive/cancellation output receipts](evidence/default-parity.json) match the baseline byte for byte. Pack paths 53 → 54, new sequence.js only; the remaining changes are declared export/type, version and documentation. The actual final package reproduced the browser/HTTP receipt exactly. Then:
+Make separate installed package consumers from the baseline `c497bb605a121f18dbd1a8cffca3d65264796d1c`, the exact 0.5.0 revision `131a22c19f3828fbe5dae29d520d2b46451bc8c1` and a separate installed copy of baseline. Pack each checkout with `npm pack --ignore-scripts` and install each exact tarball in its own empty ESM project. Baseline tarball SHA256 `ed8117deb263c2f509e8567736cf2992d015d3438b6b43e278f95fc9aa42cae6`; measured candidate tarball (before 0.5.0 metadata/docs) SHA256 `a75e5fe5fe6884ccd9ddd63b4028900e7e835964a44587d130d8c36be151ca54`. The new runtime source is the same in the final 0.5.0 package (SHA256 `797daa2e6ba7cbee917c5217b62e8acec3ceb48364dba16fa48fc2eba6428814`). [Eight existing buffered/progressive/cancellation output receipts](evidence/default-parity.json) match the baseline byte for byte. Pack paths 53 → 54, new sequence.js only; the remaining changes are declared export/type, version and documentation. The actual final package reproduced the browser/HTTP receipt exactly. Then:
 
 ```sh
 node bench/sequence/run.mjs /absolute/baseline /absolute/candidate /absolute/duplicate
@@ -33,3 +33,5 @@ node bench/sequence/verify.mjs /absolute/baseline /absolute/candidate /absolute/
 ```
 
 Install only development tooling in the separate tools directory: `npm install --ignore-scripts parse5@8.0.0 playwright@1.64.1`. See [verified official Chrome setup](https://github.com/sathvikc/lume-docs/tree/4f3298e9fe507486d8da382b5fa39c81ab1e68fb/examples/external-docs/rtl-versions). No new runtime dependencies. Core tests passed on actual Node18.20.8 and24.24.0; the browser check is a local Node HTTP response, not proof of running on every browser/runtime.
+
+The 0.5.0 measurements above are historical; see [0.5.1 iterator protocol correction](edge-cases.md) for the independent-review follow-up.

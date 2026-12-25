@@ -6,8 +6,10 @@ import { evaluate } from './registration.js';
 // is discarded. Do not invoke an unused value getter during cleanup.
 function discardValue(result) {
     if (result == null || (typeof result !== 'object' && typeof result !== 'function')) return;
-    const value = Object.getOwnPropertyDescriptor(result, 'value');
-    if (value && 'value' in value) observeDiscardedPromises(value.value);
+    try {
+        const value = Object.getOwnPropertyDescriptor(result, 'value');
+        if (value && 'value' in value) observeDiscardedPromises(value.value);
+    } catch { /* cleanup must not replace the result or primary error */ }
 }
 
 function reportCleanup(error) {
@@ -34,11 +36,13 @@ export function renderSequence(open, { signal } = {}) {
         open = null;
         // A caller can cancel/abort synchronously during iterator acquisition.
         // Defer lookup so return() sees the iterator when acquisition finishes.
-        cleanup = Promise.resolve().then(() => {
+        cleanup = Promise.resolve().then(async () => {
             const cursor = iterator;
             iterator = next = null;
-            return cursor?.return?.();
-        }).then(discardValue);
+            const result = cursor?.return?.();
+            try { discardValue(await result); }
+            catch (error) { discardValue(result); throw error; }
+        });
         work.abort(reason);
         return cleanup;
     }
@@ -69,22 +73,29 @@ export function renderSequence(open, { signal } = {}) {
                         observeDiscardedPromises(iterator);
                         return;
                     }
-                    next = iterator?.next;
+                    try { next = iterator?.next; }
+                    catch (error) { observeDiscardedPromises(iterator); throw error; }
                     if (typeof next !== 'function') {
                         observeDiscardedPromises(iterator);
                         throw new TypeError('renderSequence factory must return an async iterator');
                     }
                 }
                 if (stopped) return;
-                const result = await evaluate(null, () => next.call(iterator));
+                const step = evaluate(null, () => Reflect.apply(next, iterator, []));
+                let result;
+                try { result = await step; }
+                catch (error) { discardValue(step); throw error; }
                 if (stopped) { discardValue(result); return; }
                 if (result == null || (typeof result !== 'object' && typeof result !== 'function')) {
                     throw new TypeError('Async iterator next() must return an iterator result');
                 }
-                const done = result.done;
+                let done;
+                try { done = result.done; }
+                catch (error) { discardValue(result); throw error; }
                 if (stopped) { discardValue(result); return; }
                 if (done) {
                     discardValue(result);
+                    if (stopped) return;
                     iterator = next = null;
                     stopped = true;
                     controller = null;

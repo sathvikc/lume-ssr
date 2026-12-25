@@ -1,0 +1,242 @@
+{
+  "0.5.0": {
+    "18": {
+      "node": "v18.20.8",
+      "results": [
+        {
+          "case": "done-error",
+          "status": 1,
+          "passed": false,
+          "error": "Error: discarded value"
+        },
+        {
+          "case": "next-call",
+          "status": 1,
+          "passed": false,
+          "error": "TypeError: next.call is not a function"
+        },
+        {
+          "case": "done-proxy",
+          "status": 1,
+          "passed": false,
+          "error": "Error: descriptor trap"
+        },
+        {
+          "case": "done-abort",
+          "status": 1,
+          "passed": false,
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+        },
+        {
+          "case": "next-then",
+          "status": 1,
+          "passed": false,
+          "error": "Error: discarded next value"
+        },
+        {
+          "case": "return-then",
+          "status": 1,
+          "passed": false,
+          "error": "Error: discarded return value"
+        },
+        {
+          "case": "return-proxy",
+          "status": 1,
+          "passed": false,
+          "error": "Error: descriptor trap"
+        },
+        {
+          "case": "factory-next",
+          "status": 1,
+          "passed": false,
+          "error": "Error: invalid async factory"
+        },
+        {
+          "case": "discarded-accessor",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        }
+      ]
+    },
+    "24": {
+      "node": "v24.24.0",
+      "results": [
+        {
+          "case": "done-error",
+          "status": 1,
+          "passed": false,
+          "error": "Error: discarded value"
+        },
+        {
+          "case": "next-call",
+          "status": 1,
+          "passed": false,
+          "error": "TypeError: next.call is not a function"
+        },
+        {
+          "case": "done-proxy",
+          "status": 1,
+          "passed": false,
+          "error": "Error: descriptor trap"
+        },
+        {
+          "case": "done-abort",
+          "status": 1,
+          "passed": false,
+          "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:"
+        },
+        {
+          "case": "next-then",
+          "status": 1,
+          "passed": false,
+          "error": "Error: discarded next value"
+        },
+        {
+          "case": "return-then",
+          "status": 1,
+          "passed": false,
+          "error": "Error: discarded return value"
+        },
+        {
+          "case": "return-proxy",
+          "status": 1,
+          "passed": false,
+          "error": "Error: descriptor trap"
+        },
+        {
+          "case": "factory-next",
+          "status": 1,
+          "passed": false,
+          "error": "Error: invalid async factory"
+        },
+        {
+          "case": "discarded-accessor",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        }
+      ]
+    }
+  },
+  "0.5.1": {
+    "18": {
+      "node": "v18.20.8",
+      "results": [
+        {
+          "case": "done-error",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-call",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-abort",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "factory-next",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "discarded-accessor",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        }
+      ]
+    },
+    "24": {
+      "node": "v24.24.0",
+      "results": [
+        {
+          "case": "done-error",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-call",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-abort",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "factory-next",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "discarded-accessor",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        }
+      ]
+    }
+  }
+}
