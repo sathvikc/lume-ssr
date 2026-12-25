@@ -9,9 +9,10 @@ Render a chart, table and equation from typed JSX without browser JavaScript or 
 From this checkout, pack the package and copy the example into a separate consumer. The two development tools below are only for compiling and checking this example; neither is a dependency of Lume-SSR.
 
 ```sh
-tarball="$(pwd)/$(npm pack --silent)"
+checkout="$(pwd)"
+tarball="$checkout/$(npm pack --silent)"
 demo=$(mktemp -d)
-cp examples/foreign-content/{view.tsx,tsconfig.json,verify.mjs} "$demo/"
+cp examples/foreign-content/{view.tsx,streamed.tsx,tsconfig.json,verify.mjs} "$demo/"
 cd "$demo"
 npm init -y
 npm pkg set type=module
@@ -38,6 +39,27 @@ The MathML formula displays 8 divided by 13. Open the generated `report.html` in
 
 Lume-SSR writes HTML, not a namespace-aware virtual DOM. The browser's HTML parser chooses the SVG and MathML namespaces, including the HTML inside `foreignObject`. Use native attribute names, such as `viewBox`, `stroke-width` and `stop-color`, rather than expecting React-specific prop mappings. For foreign-content attributes that require literal keywords (e.g. MathML `displaystyle` and SVG `preserveAlpha`), pass strings `"true"` or `"false"`, not generic JSX booleans. In Lume the latter are normally present/absent HTML attributes; they are not a complete SVG or MathML value conversion system.
 
-Keep SVG tags, paths, URL references, CSS and attributes under application control. Escape dynamic labels as children, not raw markup; the renderer is not a sanitizer for arbitrary SVG or MathML. If an asynchronous component belongs inside foreign content, buffer it with `progressive: false` rather than placing progressive swap markers inside that markup.
+Keep SVG tags, paths, URL references, CSS and attributes under application control. Escape dynamic labels as children, not raw markup; the renderer is not a sanitizer for arbitrary SVG or MathML. For native SVG or MathML children, buffer the subtree or suspend the whole chart/equation from an ordinary HTML container. An HTML integration point, such as an actual HTML div inside SVG `foreignObject`, can host normal flow markup.
+
+## Stream structured content
+
+Keep the table row, list item and other structural parents stable. Put the boundary **inside** a table cell or list item, or around the entire paragraph/chart from a section. Do not put one directly in a paragraph, table row, list or native SVG/MathML element.
+
+```tsx
+<tr><td>Stock</td><td>
+    <Suspense fallback={<span>Waiting</span>}>{loadStock()}</Suspense>
+</td></tr>
+```
+
+The temporary div cannot be a row or a piece of text inside a paragraph. In a browser, a direct paragraph swap can move the result outside the paragraph; a direct MathML swap can produce an HTML element instead of a MathML node. Even a direct list swap that looks correct at the end has an invalid temporary list child.
+
+The [typed dashboard](streamed.tsx) demonstrates stable cell/list parents, complete chart/equation swaps and HTML integration points. It uses fictional data and no client library. To verify it, after the setup above, copy the repository's browser check into the installed consumer and supply a local Playwright and Chrome:
+
+```sh
+cp "$checkout/scripts/check-stream.mjs" "$demo/"
+node --unhandled-rejections=strict check-stream.mjs /absolute/path/playwright/index.mjs /absolute/path/chrome-headless-shell "$demo/build/streamed.js"
+```
+
+The check compares the final parsed DOM (including namespaces) with resolved and script-free HTML. It also verifies intermediate states and blocked scripts. This is a local browser test, not a claim about all foreign-content integration points or assistive technology.
 
 References: [HTML foreign content and integration points](https://html.spec.whatwg.org/multipage/parsing.html#parsing-main-inforeign), [SVG names and descriptions](https://www.w3.org/TR/SVG2/struct.html), [MathML Core displaystyle](https://www.w3.org/TR/mathml-core/#the-displaystyle-and-scriptlevel-attributes), [SVG preserveAlpha](https://www.w3.org/TR/filter-effects-1/#element-attrdef-feconvolvematrix-preservealpha).

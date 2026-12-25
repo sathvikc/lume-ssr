@@ -469,6 +469,127 @@ async function noncePolicy(mode, allowed, supplied) {
     console.log(browser.version(), 'nonce policy', mode, 'passed');
 }
 
+// Valid buffered markup can become malformed when the temporary div is
+// inserted directly into a paragraph or foreign-content element. These are
+// intentionally unsupported positions, not a proposed rendering strategy.
+async function directStructuredControls() {
+    const value = '5';
+    const task = deferred();
+    const tree = () => h('main', null,
+        h('p', { id: 'paragraph' }, 'Before ', h(Suspense, { fallback: 'waiting' }, task.promise), ' after'),
+        h('math', null, h('mfrac', null,
+            h('mn', null, '8'), h(Suspense, { fallback: 'waiting' }, h('mn', null, task.promise)))),
+        h('ul', { id: 'list' }, h(Suspense, { fallback: 'waiting' }, h('li', null, task.promise))));
+    await visit('structured-direct-controls', tree, async (page, chunks) => {
+        await page.locator('#list [data-lume-boundary]').waitFor({ state: 'attached' });
+        assert.equal(await page.locator('#paragraph [data-lume-boundary]').count(), 0);
+        assert.equal(await page.locator('math [data-lume-boundary]').count(), 0);
+        // The list's temporary div survives parsing but is not a valid list child.
+        assert.equal(await page.locator('#list > div').count(), 1);
+        task.resolve(value);
+        await page.waitForLoadState('load');
+        assert.equal(await page.locator('#paragraph').textContent(), 'Before ');
+        assert.equal(await page.locator('math mfrac > mn').count(), 1);
+        assert.equal(await page.locator('main > mn').evaluate(node => node.namespaceURI), 'http://www.w3.org/1999/xhtml');
+        assert.equal(await page.locator('#list > li').textContent(), value);
+        assert.equal(chunks.length, 4);
+        assert.equal(await page.locator('template[data-lume-chunk],[data-lume-boundary]').count(), 0);
+    });
+    await visit('structured-buffered-controls', tree, async (page, chunks) => {
+        await page.waitForLoadState('load');
+        assert.equal(await page.locator('#paragraph').textContent(), 'Before 5 after');
+        assert.deepEqual(await page.locator('math mfrac > mn').allTextContents(), ['8', value]);
+        assert.equal(await page.locator('math mfrac > mn').last().evaluate(node => node.namespaceURI), 'http://www.w3.org/1998/Math/MathML');
+        assert.equal(await page.locator('#list > li').textContent(), value);
+        assert.equal(chunks.length, 1);
+        assert.doesNotMatch(chunks[0], /data-lume-|<script/);
+    }, { progressive: false, javaScriptEnabled: false, csp: "script-src 'none'" });
+    console.log(browser.version(), 'direct paragraph/MathML relocation and invalid transient list child versus valid buffered controls');
+}
+
+// Optional typed fixture compiled from examples/foreign-content/streamed.tsx
+// in the isolated consumer. Compare fully parsed DOM, including namespaces.
+async function structured(Dashboard) {
+    const firstValue = 'Ready <sample> & tea', secondValue = '13';
+    const nonce = 'structuredFixture';
+    const expectedParents = ['cell-a', 'cell-b', 'item-a', 'item-b', 'summary',
+        'graph', 'equation', 'svg-html', 'math-html'];
+    const html = 'http://www.w3.org/1999/xhtml';
+    const svg = 'http://www.w3.org/2000/svg';
+    const math = 'http://www.w3.org/1998/Math/MathML';
+    const snapshot = page => page.locator('#dashboard').evaluate(root => {
+        const read = node => node.nodeType === 3 ? node.data : [
+            node.namespaceURI, node.localName,
+            [...node.attributes].map(attr => [attr.namespaceURI, attr.name, attr.value]),
+            [...node.childNodes].map(read)
+        ];
+        return read(root);
+    });
+    async function shape(page) {
+        assert.deepEqual(await page.locator('#stock tbody > tr').allTextContents(),
+            ['Tea' + firstValue, 'Coffee' + secondValue]);
+        assert.deepEqual(await page.locator('#tasks > li').allTextContents(), [firstValue, secondValue]);
+        assert.equal(await page.locator('#summary > p').textContent(), firstValue);
+        for (const [selector, namespace] of [['#graph svg > text', svg], ['#graph svg > rect', svg],
+            ['#equation math > mfrac > mn', math], ['foreignObject #svg-html strong', html],
+            ['annotation-xml #math-html strong', html]]) {
+            assert.equal(await page.locator(selector).first().evaluate(el => el.namespaceURI), namespace);
+        }
+        assert.equal(await page.locator('#dashboard b, #dashboard sample').count(), 0);
+    }
+    let reference;
+    await visit('structured-resolved', () => Dashboard({ first: firstValue, second: secondValue }),
+        async (page, chunks) => {
+            await page.waitForLoadState('load');
+            await shape(page);
+            reference = await snapshot(page);
+            assert.equal(chunks.length, 1);
+            assert.doesNotMatch(chunks[0], /data-lume-|<script/);
+        });
+    for (const mode of ['progressive', 'blocked', 'disabled', 'buffered']) {
+        const first = deferred(), second = deferred();
+        await visit('structured-' + mode, () => Dashboard({ first: first.promise, second: second.promise }),
+            async (page, chunks) => {
+                if (mode !== 'buffered') {
+                    await page.locator('#dashboard').waitFor({ state: 'attached' });
+                    const parents = await page.locator('[data-lume-boundary]').evaluateAll(
+                        nodes => nodes.map(node => node.parentElement.id));
+                    assert.deepEqual(parents, expectedParents);
+                    assert.equal(await page.locator('[data-lume-boundary]').count(), 9);
+                    assert.equal(await page.locator('#stock tbody > tr').count(), 2);
+                    assert.equal(await page.locator('#tasks > li').count(), 2);
+                    assert.equal(await page.locator('#svg-html').evaluate(el => el.namespaceURI), html);
+                    assert.equal(await page.locator('#math-html').evaluate(el => el.namespaceURI), html);
+                }
+                second.resolve(secondValue);
+                if (mode === 'progressive') {
+                    await page.waitForFunction(() =>
+                        ['cell-b', 'item-b', 'equation', 'math-html'].every(id =>
+                            !document.getElementById(id).querySelector('[data-lume-boundary]')));
+                    assert.equal(await page.locator('[data-lume-boundary]').count(), 5);
+                    assert.equal(chunks.length, 5);
+                }
+                first.resolve(firstValue);
+                await page.waitForLoadState('load');
+                if (mode === 'blocked' || mode === 'disabled') {
+                    assert.equal(await page.locator('[data-lume-boundary]').count(), 9);
+                    assert.equal(await page.locator('template[data-lume-chunk]').count(), 9);
+                } else {
+                    await shape(page);
+                    assert.deepEqual(await snapshot(page), reference);
+                    assert.equal(await page.locator('[data-lume-boundary],template[data-lume-chunk]').count(), 0);
+                    if (mode === 'buffered') assert.equal(await page.locator('script').count(), 0);
+                }
+                assert.equal(chunks.length, mode === 'buffered' ? 1 : 10);
+            }, { progressive: mode !== 'buffered', nonce,
+                javaScriptEnabled: mode !== 'buffered' && mode !== 'disabled',
+                expectScriptBlocked: mode === 'blocked',
+                csp: "default-src 'none'; style-src 'unsafe-inline'; script-src " +
+                    (mode === 'progressive' || mode === 'disabled' ? "'nonce-" + nonce + "'" : "'none'") });
+    }
+    console.log(browser.version(), 'typed structured dashboard: exact DOM and namespace parity, out-of-order, blocked and buffered controls passed');
+}
+
 try {
     await composition();
     await ambiguous();
@@ -487,6 +608,8 @@ try {
     await fallbackRetirement(true);
     await fallbackRetirement(false);
     await retainedFallback();
+    await directStructuredControls();
+    if (process.argv[4]) await structured((await import(process.argv[4])).Dashboard);
 } finally {
     server.closeAllConnections();
     await new Promise(resolve => server.close(resolve));
