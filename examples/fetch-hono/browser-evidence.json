@@ -1,0 +1,26 @@
+{
+  "node": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "playwright": "1.64.1",
+  "progressiveCompletionOrder": [
+    "second",
+    "first"
+  ],
+  "cookies": [
+    {
+      "name": "preview",
+      "value": "demo",
+      "httpOnly": true,
+      "sameSite": "Lax"
+    },
+    {
+      "name": "view",
+      "value": "report",
+      "httpOnly": false,
+      "sameSite": "Lax"
+    }
+  ],
+  "cspErrors": [],
+  "noJsResolved": true,
+  "independentHonoJsx": true
+}

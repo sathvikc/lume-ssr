@@ -1,1 +1,20 @@
-{"name":"lume-ssr-fetch-hono","private":true,"type":"module","dependencies":{"hono":"5.0.5"}}
+{
+  "name": "lume-ssr-fetch-hono",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "hono": "5.0.5"
+  },
+  "devDependencies": {
+    "@hono/node-server": "2.2.0",
+    "@types/node": "24.19.5",
+    "playwright": "1.64.1",
+    "typescript": "5.9.3"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "verify:http": "node --unhandled-rejections=strict verify-http.mjs",
+    "start": "node build/http.js",
+    "verify:browser": "node verify-browser.mjs"
+  }
+}

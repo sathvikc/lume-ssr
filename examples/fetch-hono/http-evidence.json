@@ -1,0 +1,206 @@
+[
+  {
+    "node": "v24.24.0",
+    "hono": "5.0.5",
+    "adapter": "2.2.0",
+    "overrideGlobalObjects": false,
+    "controls": [
+      {
+        "mode": "direct",
+        "rawResponse": {
+          "status": 200,
+          "before": null,
+          "cookies": 1
+        },
+        "correctedStatus": 202,
+        "cookies": [
+          "view=report; Path=/; SameSite=Lax",
+          "preview=demo; Path=/; HttpOnly"
+        ],
+        "headRenderCount": 0,
+        "resolvedExactBuffered": true,
+        "secondBeforeFirst": true,
+        "recovered": true,
+        "bufferedFailure": 500,
+        "preShell": 202,
+        "preBody": "body rejected",
+        "fatalBodyRejected": true,
+        "onErrorCalls": 1,
+        "abortBothLoads": true,
+        "healthyAfterAbort": true
+      },
+      {
+        "mode": "http",
+        "rawResponse": {
+          "status": 200,
+          "before": null,
+          "cookies": 1
+        },
+        "correctedStatus": 202,
+        "cookies": [
+          "view=report; Path=/; SameSite=Lax",
+          "preview=demo; Path=/; HttpOnly"
+        ],
+        "headRenderCount": 0,
+        "resolvedExactBuffered": true,
+        "secondBeforeFirst": true,
+        "recovered": true,
+        "bufferedFailure": 500,
+        "preShell": 500,
+        "preBody": "Internal Server Error",
+        "fatalBodyRejected": true,
+        "onErrorCalls": 1,
+        "abortBothLoads": true,
+        "healthyAfterAbort": true
+      }
+    ],
+    "compression": {
+      "beforeRelease": {
+        "wireBytes": 10,
+        "decodedBytes": 0,
+        "shellVisible": false
+      },
+      "bodyBytes": 523,
+      "decodedBytes": 1088,
+      "identityShellBeforeRelease": true,
+      "sameDecodedMarkupExceptNonce": true,
+      "vary": "Accept-Encoding"
+    }
+  },
+  {
+    "node": "v24.24.0",
+    "hono": "5.0.5",
+    "adapter": "2.2.0",
+    "overrideGlobalObjects": false,
+    "controls": [
+      {
+        "mode": "direct",
+        "rawResponse": {
+          "status": 200,
+          "before": null,
+          "cookies": 1
+        },
+        "correctedStatus": 202,
+        "cookies": [
+          "view=report; Path=/; SameSite=Lax",
+          "preview=demo; Path=/; HttpOnly"
+        ],
+        "headRenderCount": 0,
+        "resolvedExactBuffered": true,
+        "secondBeforeFirst": true,
+        "recovered": true,
+        "bufferedFailure": 500,
+        "preShell": 202,
+        "preBody": "body rejected",
+        "fatalBodyRejected": true,
+        "onErrorCalls": 1,
+        "abortBothLoads": true,
+        "healthyAfterAbort": true
+      },
+      {
+        "mode": "http",
+        "rawResponse": {
+          "status": 200,
+          "before": null,
+          "cookies": 1
+        },
+        "correctedStatus": 202,
+        "cookies": [
+          "view=report; Path=/; SameSite=Lax",
+          "preview=demo; Path=/; HttpOnly"
+        ],
+        "headRenderCount": 0,
+        "resolvedExactBuffered": true,
+        "secondBeforeFirst": true,
+        "recovered": true,
+        "bufferedFailure": 500,
+        "preShell": 500,
+        "preBody": "Internal Server Error",
+        "fatalBodyRejected": true,
+        "onErrorCalls": 1,
+        "abortBothLoads": true,
+        "healthyAfterAbort": true
+      }
+    ],
+    "compression": {
+      "beforeRelease": {
+        "wireBytes": 10,
+        "decodedBytes": 0,
+        "shellVisible": false
+      },
+      "bodyBytes": 524,
+      "decodedBytes": 1088,
+      "identityShellBeforeRelease": true,
+      "sameDecodedMarkupExceptNonce": true,
+      "vary": "Accept-Encoding"
+    }
+  },
+  {
+    "node": "v24.24.0",
+    "hono": "5.0.5",
+    "adapter": "2.2.0",
+    "overrideGlobalObjects": false,
+    "controls": [
+      {
+        "mode": "direct",
+        "rawResponse": {
+          "status": 200,
+          "before": null,
+          "cookies": 1
+        },
+        "correctedStatus": 202,
+        "cookies": [
+          "view=report; Path=/; SameSite=Lax",
+          "preview=demo; Path=/; HttpOnly"
+        ],
+        "headRenderCount": 0,
+        "resolvedExactBuffered": true,
+        "secondBeforeFirst": true,
+        "recovered": true,
+        "bufferedFailure": 500,
+        "preShell": 202,
+        "preBody": "body rejected",
+        "fatalBodyRejected": true,
+        "onErrorCalls": 1,
+        "abortBothLoads": true,
+        "healthyAfterAbort": true
+      },
+      {
+        "mode": "http",
+        "rawResponse": {
+          "status": 200,
+          "before": null,
+          "cookies": 1
+        },
+        "correctedStatus": 202,
+        "cookies": [
+          "view=report; Path=/; SameSite=Lax",
+          "preview=demo; Path=/; HttpOnly"
+        ],
+        "headRenderCount": 0,
+        "resolvedExactBuffered": true,
+        "secondBeforeFirst": true,
+        "recovered": true,
+        "bufferedFailure": 500,
+        "preShell": 500,
+        "preBody": "Internal Server Error",
+        "fatalBodyRejected": true,
+        "onErrorCalls": 1,
+        "abortBothLoads": true,
+        "healthyAfterAbort": true
+      }
+    ],
+    "compression": {
+      "beforeRelease": {
+        "wireBytes": 10,
+        "decodedBytes": 0,
+        "shellVisible": false
+      },
+      "bodyBytes": 524,
+      "decodedBytes": 1088,
+      "identityShellBeforeRelease": true,
+      "sameDecodedMarkupExceptNonce": true,
+      "vary": "Accept-Encoding"
+    }
+  }
+]
