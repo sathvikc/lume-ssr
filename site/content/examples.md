@@ -30,7 +30,7 @@ Actual handler results:
 | A list backed by real SQLite | [SQLite list](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/sqlite-list/README.md) |
 | A large report streamed row by row | [Ordered report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-report/README.md) |
 | A cart with optional browser behavior | [Selective enhancement](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/selective-enhancement/README.md) |
-| A Node HTTP app with buffered and streamed routes | [Express integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md) |
+| A Node HTTP app with buffered, streamed and compressed routes | [Express integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md) |
 | A Fetch server with routing | [Hono integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fetch-hono/README.md) |
 | A local edge Worker | [Local Worker](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/edge-worker/README.md) |
 | A chart, table and equation | [SVG and MathML report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md) |

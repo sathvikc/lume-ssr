@@ -8,7 +8,7 @@ From the checkout root, run:
 tarball="$(npm pack --silent)"
 cd examples/express-http
 npm ci --ignore-scripts
-npm install --no-save --package-lock=false --offline --ignore-scripts "../../$tarball"
+npm install --no-save --offline --ignore-scripts "../../$tarball"
 npm run build
 npm start
 ```
@@ -50,6 +50,32 @@ The verification also sends a 256 KiB replacement intact and checks that the nex
 - Explicit HEAD handlers precede GET routes and avoid unnecessary data work. A late failure cannot change the HTTP status; the custom error handler delegates to Express after headers are sent.
 - The example uses no-store, a script-free buffered route, and fresh server-side nonces for progressive swaps. Its progressive CSP also permits the renderer's inline fallback style. The buffered route is the choice when scripts or inline styles are not allowed.
 
-Checked with Node 24.24.0, Express [5.3.0](https://github.com/expressjs/express/releases/tag/v5.3.0), TypeScript 5.9.3 and the locally packed Lume SSR 0.3.4. The example's lockfile is separate; Express is not a renderer dependency. No browser, proxy buffering, hosted server, throughput or assistive-technology claim is made.
+Checked with Node 24.24.0, Express [5.3.0](https://github.com/expressjs/express/releases/tag/v5.3.0), TypeScript 5.9.3 and the locally packed Lume SSR 0.3.4. The example's lockfile is separate; Express is not a renderer dependency. The direct HTTP tests do not establish browser rendering, proxy buffering, hosted-server throughput or accessibility.
 
 References: [Express routing and HEAD](https://expressjs.com/en/5x/api/application/#app.METHOD), [response methods](https://expressjs.com/en/5x/api/response/), [Express error handling](https://expressjs.com/en/5x/guide/error-handling/), [Node response lifecycle](https://nodejs.org/docs/latest-v24.x/api/http.html#event-close_2), [Node streams](https://nodejs.org/api/stream.html#streampipelinesource-transforms-destination-callback).
+
+
+## Streaming behind compression
+
+An early HTML chunk is not necessarily an early decoded chunk. Try the same progressive route with Express's [compression middleware](https://expressjs.com/en/resources/middleware/compression/):
+
+```sh
+npm start -- default  # middleware buffers compressed output
+# alternatively: npm start -- flush
+curl --compressed --no-buffer http://127.0.0.1:8000/report
+```
+
+Stop the first server before starting the alternative. The default example mode without arguments still has compression off. In flush mode the reader calls `res.flush()` after each write; it still waits for `drain` if the write reports backpressure.
+
+Run `npm run verify:compression` to test the actual HTTP bytes. The test holds the data promise open until the decoded shell is observed (or waits 200 ms in the unflushed control).
+
+| Mode | Shell before data? | Example body bytes |
+| --- | --- | ---: |
+| No compression | Yes | 896 |
+| Gzip, default | No | 562–565 |
+| Gzip, explicit flush | Yes | 643–647 |
+| Identity negotiated with middleware | Yes | 896 |
+
+Four local runs with Node 24.24.0, Express 5.3.0, compression 1.8.2 and installed Lume SSR 0.3.6. Byte counts exclude HTTP framing and vary with fresh nonces. Each decoded document matched except for its nonce. The flushed route also passed a paused-reader 256 KiB replacement, safe recovery, fatal late body failure, disconnect cancellation, a pre-shell 500 and bodyless HEAD. These are not browser paint or throughput measurements.
+
+If streaming still appears buffered, compare the public endpoint with the origin using a client that incrementally decodes the body. Codec flushing trades some compression efficiency for earlier output; it cannot force a proxy, CDN or browser to release or paint bytes. For example, [NGINX proxy buffering](https://nginx.org/en/docs/http/ngx_http_proxy_module.html#proxy_buffering) is a separate setting; disable it only where needed and verify the end-to-end route. To opt out of this middleware for a sensitive response, its documentation specifies `Cache-Control: no-transform`; that is separate from `no-store`. No reverse proxy, CDN, browser, Brotli or HTTP/2 was tested here.

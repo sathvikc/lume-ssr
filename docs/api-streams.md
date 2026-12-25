@@ -29,7 +29,7 @@ export async function sendPage(req, res) {
 }
 ```
 
-Node's [pipeline](https://nodejs.org/api/stream.html#streampipelinesource-transforms-destination-callback) tears down the streams on failure or disconnect. The socket may already be closed when the catch block runs. Await `renderToString` before sending a response if you need a reliable error status. To stop your own work on disconnect, also give it an application signal. The [Express example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md) shows an alternative first-chunk reader that preserves a clean error response when the shell fails before output.
+Node's [pipeline](https://nodejs.org/api/stream.html#streampipelinesource-transforms-destination-callback) tears down the streams on failure or disconnect. The socket may already be closed when the catch block runs. Await `renderToString` before sending a response if you need a reliable error status. To stop your own work on disconnect, also give it an application signal. The [Express example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md) shows an alternative first-chunk reader that preserves a clean error response when the shell fails before output. Its [compression check](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md#streaming-behind-compression) shows why receiving headers or gzip bytes does not prove that a client received the HTML shell.
 
 ## `Suspense`
 

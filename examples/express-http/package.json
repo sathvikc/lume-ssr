@@ -5,12 +5,15 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "start": "node build/server.js",
-    "verify": "node verify.mjs"
+    "verify": "node verify.mjs",
+    "verify:compression": "node verify-compression.mjs"
   },
   "dependencies": {
+    "compression": "1.8.2",
     "express": "5.3.0"
   },
   "devDependencies": {
+    "@types/compression": "1.8.1",
     "@types/express": "5.0.6",
     "@types/node": "24.19.5",
     "typescript": "5.9.3"

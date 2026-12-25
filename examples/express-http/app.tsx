@@ -1,11 +1,14 @@
 import express, { type ErrorRequestHandler, type Response } from 'express';
+import compression from 'compression';
 import { randomBytes } from 'node:crypto';
 import { once } from 'node:events';
 import { setTimeout as delay } from 'node:timers/promises';
 import { renderDocument, renderToString, renderToStream, Suspense, type Child } from 'lume-ssr';
 
 type Ticket = { label: string; count: number };
+export type CompressionMode = 'off' | 'default' | 'flush';
 type Options = {
+    compressionMode?: CompressionMode;
     prepare?: (queue: string, signal: AbortSignal) => string | Promise<string>;
     load?: (queue: string, signal: AbortSignal) => Promise<Ticket[]>;
     recover?: (error: unknown) => Child;
@@ -45,7 +48,7 @@ async function withDisconnect(res: Response, work: (signal: AbortSignal) => Prom
     }
 }
 
-async function sendStream(res: Response, stream: ReadableStream<Uint8Array>, signal: AbortSignal, nonce: string) {
+async function sendStream(res: Response, stream: ReadableStream<Uint8Array>, signal: AbortSignal, nonce: string, flush: boolean) {
     const reader = stream.getReader();
     try {
         // Read before setting headers. A failed shell can still be a clean 500.
@@ -53,7 +56,10 @@ async function sendStream(res: Response, stream: ReadableStream<Uint8Array>, sig
         if (signal.aborted || res.destroyed) return;
         headers(res, nonce);
         while (!part.done) {
-            if (!res.write(part.value)) await once(res, 'drain', { signal });
+            const ready = res.write(part.value);
+            // Express compression queues a codec flush, not a network guarantee.
+            if (flush) res.flush();
+            if (!ready) await once(res, 'drain', { signal });
             part = await reader.read();
             if (signal.aborted || res.destroyed) return;
         }
@@ -65,6 +71,7 @@ async function sendStream(res: Response, stream: ReadableStream<Uint8Array>, sig
 }
 
 export function createApp({
+    compressionMode = 'off',
     prepare = queue => queue,
     load = async (_queue, signal) => {
         await delay(250, undefined, { signal });
@@ -75,6 +82,7 @@ export function createApp({
     const app = express();
     app.disable('x-powered-by');
     app.disable('etag');
+    if (compressionMode !== 'off') app.use(compression());
     app.use((_req, res, next) => { res.set('cache-control', 'no-store'); next(); });
     const Counts = async ({ queue, signal }: { queue: string; signal: AbortSignal }) => {
         const tickets = await load(queue, signal);
@@ -121,7 +129,7 @@ export function createApp({
             const nonce = randomBytes(18).toString('base64');
             // A function, not an evaluated Page, lets Suspense register its work.
             const stream = renderToStream(Page, { queue, signal }, { signal, nonce });
-            await sendStream(res, stream, signal, nonce);
+            await sendStream(res, stream, signal, nonce, compressionMode === 'flush');
         });
     });
 
