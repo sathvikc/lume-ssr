@@ -2,7 +2,7 @@
 const repo = 'https://github.com/sathvikc/lume-ssr';
 const branch = 'evolution/standalone-ssr';
 // Pin the external examples and design links, not editable local doc content.
-const reference = 'ce513a2c6b78aed212c266e3bf208cd1d4f97971';
+const reference = '775f73cf36f32c2adb37677002e8da3428393572';
 const base = process.env.LUME_DOCS_BASE ?? '/';
 const siteUrl = process.env.LUME_DOCS_SITE_URL;
 const shared = new Set(['CHANGELOG.md', 'docs/api-reference.md', 'docs/api-elements.md', 'docs/api-rendering.md',
@@ -27,7 +27,7 @@ export default {
             'examples/edge-worker/README.md', 'examples/foreign-content/README.md',
             'examples/ordered-report/README.md', 'examples/selective-enhancement/README.md',
             'examples/fetch-hono/README.md', 'examples/express-http/README.md',
-            'examples/express-http/proxy.md'
+            'examples/express-http/proxy.md', 'examples/screenshots/README.md'
         ],
         localRoutes: { 'README.md': '/' }
     },
@@ -35,7 +35,7 @@ export default {
         brand: 'Lume SSR',
         css: 'theme.css',
         sourceLink: false,
-        announcement: 'Development branch · 0.3.6 · Not published to npm',
+        announcement: 'Development branch · 0.3.8 · Not published to npm',
         links: [
             { text: 'Quick start', href: '/quickstart/' },
             { text: 'API', href: '/docs/api-reference/' },
