@@ -21,7 +21,7 @@ export default {
         commit: reference,
         refs: [branch],
         externalFiles: [
-            'SECURITY.md', 'bench/README.md', 'bench/mixed/README.md', 'bench/sequence/README.md', 'docs/design/EVOLUTION.md',
+            'SECURITY.md', 'bench/README.md', 'bench/mixed/README.md', 'bench/sequence/README.md', 'bench/concurrent/README.md', 'docs/design/EVOLUTION.md',
             'examples/standalone.mjs', 'examples/static-docs/README.md',
             'examples/inventory/README.md', 'examples/native-forms/README.md', 'examples/sqlite-list/README.md',
             'examples/shadow-dom/README.md', 'examples/edge-worker/README.md', 'examples/foreign-content/README.md',
