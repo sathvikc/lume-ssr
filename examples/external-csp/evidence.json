@@ -1,0 +1,140 @@
+{
+  "browser": "156.0.8078.4",
+  "metrics": [
+    {
+      "path": "nonce",
+      "mode": "nonce",
+      "bodyBytes": 1625,
+      "driverRequests": 0,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 0,
+      "chunks": 4
+    },
+    {
+      "path": "external",
+      "mode": "external",
+      "bodyBytes": 1257,
+      "driverRequests": 1,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 532,
+      "chunks": 4
+    },
+    {
+      "path": "late",
+      "mode": "late",
+      "bodyBytes": 1245,
+      "driverRequests": 1,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 532,
+      "chunks": 4
+    },
+    {
+      "path": "external-no-style",
+      "mode": "external-no-style",
+      "bodyBytes": 1284,
+      "driverRequests": 1,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 532,
+      "chunks": 4
+    },
+    {
+      "path": "inline-self",
+      "mode": "inline-self",
+      "bodyBytes": 1625,
+      "driverRequests": 0,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 0,
+      "chunks": 4
+    },
+    {
+      "path": "blocked",
+      "mode": "blocked",
+      "bodyBytes": 1254,
+      "driverRequests": 0,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 0,
+      "chunks": 4
+    },
+    {
+      "path": "disabled",
+      "mode": "disabled",
+      "bodyBytes": 1257,
+      "driverRequests": 0,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 0,
+      "chunks": 4
+    },
+    {
+      "path": "missing-driver",
+      "mode": "missing-driver",
+      "bodyBytes": 1275,
+      "driverRequests": 3,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 0,
+      "chunks": 4
+    },
+    {
+      "path": "buffered",
+      "mode": "buffered",
+      "bodyBytes": 610,
+      "driverRequests": 0,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 0,
+      "chunks": 1
+    },
+    {
+      "path": "recovery",
+      "mode": "external",
+      "bodyBytes": 932,
+      "driverRequests": 1,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 532,
+      "chunks": 3
+    },
+    {
+      "path": "duplicate",
+      "mode": "external",
+      "bodyBytes": 496,
+      "driverRequests": 1,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 532,
+      "chunks": 2
+    },
+    {
+      "path": "missing",
+      "mode": "external",
+      "bodyBytes": 436,
+      "driverRequests": 1,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 532,
+      "chunks": 2
+    },
+    {
+      "path": "fatal",
+      "mode": "external",
+      "bodyBytes": 688,
+      "driverRequests": 0,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 0,
+      "chunks": 1
+    },
+    {
+      "path": "cancelled",
+      "mode": "external",
+      "bodyBytes": 688,
+      "driverRequests": 0,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 0,
+      "chunks": 1
+    },
+    {
+      "path": "late-cancel",
+      "mode": "late",
+      "bodyBytes": 813,
+      "driverRequests": 1,
+      "driverFileBytes": 532,
+      "driverBodyBytesWritten": 532,
+      "chunks": 2
+    }
+  ]
+}

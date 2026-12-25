@@ -129,6 +129,8 @@ The heading and valid fallback arrive first; the entire table follows with its r
 
 For a nonce-based CSP, pass the fresh server-generated nonce directly: `htmlResponse(Page, { props, nonce, headers: { 'content-security-policy': "script-src 'nonce-" + nonce + "'" } })`. Every generated swap script gets the escaped nonce attribute. Generate a new unpredictable CSP nonce for each response and choose matching policy headers; the renderer neither creates a nonce nor changes CSP. Never derive the nonce or header from untrusted input. Pass the same request nonce to any of your own scripts separately. A missing or wrong nonce still leaves fallbacks under nonce-restricted CSP. A nonce does not authorize scripts under `script-src 'none'` or make restricted HTML contexts valid. If styles are also prohibited, the temporary div's inline display style may be blocked; use buffering when its layout matters.
 
+A policy such as `script-src 'self'` also blocks the renderer's inline swap scripts unless the policy separately authorizes them. Use `progressive: false` if inline scripts cannot be allowed. An [external swap script experiment](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/external-csp/README.md) worked under that policy in one browser, but is not a supported API; a delayed external asset can hold up subsequent parsing.
+
 ### Editable forms
 
 Use native HTML initial values: children for textarea, selected on each option, checked on an input. Unlike React's controlled form props, the renderer does not manage current values. Keep fields out of a pending boundary if users can edit them before its replacement arrives.
