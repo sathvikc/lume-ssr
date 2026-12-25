@@ -56,6 +56,19 @@ async function request(origin, path, encoding = 'gzip', method = 'GET') {
     return { response, shell, receivedRaw, done, sawShell: () => shellSeen };
 }
 
+function hasVaryToken(value, token) {
+    return typeof value === 'string'
+        && value.split(',').some(item => item.trim().toLowerCase() === token.toLowerCase());
+}
+
+for (const value of ['Accept-Encoding', 'Origin, Accept-Encoding', 'Origin,Accept-Encoding',
+    'Origin,\tAccept-Encoding', 'accept-encoding, Origin', 'ORIGIN, ACCEPT-ENCODING']) {
+    assert.equal(hasVaryToken(value, 'Accept-Encoding'), true, value);
+}
+for (const value of [undefined, '', 'Origin', 'X-Accept-Encoding', 'Accept-Encoding-Extra', 'Accept-Encoding;foo']) {
+    assert.equal(hasVaryToken(value, 'Accept-Encoding'), false, value);
+}
+
 function expectHeaders(client, gzip) {
     const { statusCode, headers } = client.response;
     assert.equal(statusCode, 200);
@@ -64,7 +77,7 @@ function expectHeaders(client, gzip) {
     assert.equal(headers['x-content-type-options'], 'nosniff');
     assert.equal(headers['content-length'], undefined);
     assert.equal(headers['content-encoding'], gzip ? 'gzip' : undefined);
-    if (gzip) assert.match(headers.vary, /(?:^|,\\s*)Accept-Encoding(?:,|$)/i);
+    if (gzip) assert(hasVaryToken(headers.vary, 'Accept-Encoding'), 'missing Accept-Encoding Vary token');
     const nonce = /script-src 'nonce-([^']+)'/.exec(headers['content-security-policy'])?.[1];
     assert(nonce);
     assert.equal(headers['content-security-policy'], `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'`);
