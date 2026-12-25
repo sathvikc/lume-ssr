@@ -2,7 +2,7 @@
 const repo = 'https://github.com/sathvikc/lume-ssr';
 const branch = 'evolution/standalone-ssr';
 // Pin the external examples and design links, not editable local doc content.
-const reference = 'b3f83ee188553d86dddd8a836b18113ec7858a56';
+const reference = '454295ab2f856a496dd44d1c0cc45b99b252b5b7';
 const base = process.env.LUME_DOCS_BASE ?? '/';
 const siteUrl = process.env.LUME_DOCS_SITE_URL;
 const shared = new Set(['CHANGELOG.md', 'docs/api-reference.md', 'docs/api-elements.md', 'docs/api-rendering.md',
@@ -27,7 +27,7 @@ export default {
             'examples/edge-worker/README.md', 'examples/foreign-content/README.md',
             'examples/ordered-report/README.md', 'examples/selective-enhancement/README.md',
             'examples/fetch-hono/README.md', 'examples/express-http/README.md',
-            'examples/express-http/proxy.md', 'examples/screenshots/README.md'
+            'examples/express-http/proxy.md', 'examples/screenshots/README.md', 'examples/fastify-http/README.md'
         ],
         localRoutes: { 'README.md': '/' }
     },
