@@ -1,0 +1,444 @@
+{
+  "node": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "playwright": "1.64.1",
+  "javascriptEnabled": false,
+  "checks": {
+    "initial": {
+      "status": 200,
+      "bytes": 2372,
+      "sha256": "dfa24dd9fc45436c010e07a0157c15f98c3ae70a358c3ce09b077ef9030ef0b3"
+    },
+    "get": {
+      "status": 200,
+      "bytes": 2894,
+      "sha256": "84d542ed7bb17ce5af801c0bde97e227a336ee680e7ac3607e6ea8217545cbab"
+    },
+    "invalid": {
+      "status": 422,
+      "bytes": 3127,
+      "sha256": "2c771d99513a482c0faf2a60337081bbba28fab9813c59249868fbfab2e5f225"
+    },
+    "corrected": {
+      "status": 200,
+      "bytes": 3024,
+      "sha256": "01a31217a64b400db9eaa250fe3bd52aba9666f2a003f8445999ac84b50fbd1a"
+    }
+  },
+  "received": [
+    {
+      "mode": "/buffered",
+      "formData": [
+        [
+          "name",
+          "Workshop"
+        ],
+        [
+          "delivery",
+          "pickup"
+        ],
+        [
+          "tag",
+          "manual"
+        ],
+        [
+          "tag",
+          "support"
+        ],
+        [
+          "topic",
+          "&copy;"
+        ],
+        [
+          "topic",
+          "<fast>"
+        ],
+        [
+          "locale",
+          "es"
+        ],
+        [
+          "notify",
+          "on"
+        ],
+        [
+          "note",
+          "\nBring & review <notes>"
+        ],
+        [
+          "workshop",
+          "W-1"
+        ],
+        [
+          "reference",
+          "R-1"
+        ],
+        [
+          "source",
+          "workshop"
+        ]
+      ],
+      "get": [
+        [
+          "name",
+          "Workshop"
+        ],
+        [
+          "delivery",
+          "pickup"
+        ],
+        [
+          "tag",
+          "manual"
+        ],
+        [
+          "tag",
+          "support"
+        ],
+        [
+          "topic",
+          "&copy;"
+        ],
+        [
+          "topic",
+          "<fast>"
+        ],
+        [
+          "locale",
+          "es"
+        ],
+        [
+          "notify",
+          "on"
+        ],
+        [
+          "note",
+          "\r\nBring & review <notes>"
+        ],
+        [
+          "workshop",
+          "W-1"
+        ],
+        [
+          "reference",
+          "R-1"
+        ],
+        [
+          "intent",
+          "preview"
+        ],
+        [
+          "source",
+          "workshop"
+        ]
+      ],
+      "validation": [
+        [
+          "name",
+          "\"<img src=x onerror=alert(1)> &copy;"
+        ],
+        [
+          "delivery",
+          "remote"
+        ],
+        [
+          "tag",
+          "support"
+        ],
+        [
+          "tag",
+          "training"
+        ],
+        [
+          "topic",
+          "&copy;"
+        ],
+        [
+          "topic",
+          "accessibility"
+        ],
+        [
+          "locale",
+          "en"
+        ],
+        [
+          "note",
+          "<"
+        ],
+        [
+          "workshop",
+          "W-1"
+        ],
+        [
+          "reference",
+          "R-1"
+        ],
+        [
+          "intent",
+          "check"
+        ],
+        [
+          "source",
+          "workshop"
+        ]
+      ],
+      "correctedPost": [
+        [
+          "name",
+          "\"<img src=x onerror=alert(1)> &copy;"
+        ],
+        [
+          "delivery",
+          "remote"
+        ],
+        [
+          "tag",
+          "support"
+        ],
+        [
+          "tag",
+          "training"
+        ],
+        [
+          "topic",
+          "&copy;"
+        ],
+        [
+          "topic",
+          "accessibility"
+        ],
+        [
+          "locale",
+          "en"
+        ],
+        [
+          "note",
+          "\r\n</textarea><script>alert(1)</script> &copy;\r\nlast"
+        ],
+        [
+          "workshop",
+          "W-1"
+        ],
+        [
+          "reference",
+          "R-1"
+        ],
+        [
+          "intent",
+          "check"
+        ],
+        [
+          "source",
+          "workshop"
+        ]
+      ]
+    },
+    {
+      "mode": "/streamed",
+      "formData": [
+        [
+          "name",
+          "Workshop"
+        ],
+        [
+          "delivery",
+          "pickup"
+        ],
+        [
+          "tag",
+          "manual"
+        ],
+        [
+          "tag",
+          "support"
+        ],
+        [
+          "topic",
+          "&copy;"
+        ],
+        [
+          "topic",
+          "<fast>"
+        ],
+        [
+          "locale",
+          "es"
+        ],
+        [
+          "notify",
+          "on"
+        ],
+        [
+          "note",
+          "\nBring & review <notes>"
+        ],
+        [
+          "workshop",
+          "W-1"
+        ],
+        [
+          "reference",
+          "R-1"
+        ],
+        [
+          "source",
+          "workshop"
+        ]
+      ],
+      "get": [
+        [
+          "name",
+          "Workshop"
+        ],
+        [
+          "delivery",
+          "pickup"
+        ],
+        [
+          "tag",
+          "manual"
+        ],
+        [
+          "tag",
+          "support"
+        ],
+        [
+          "topic",
+          "&copy;"
+        ],
+        [
+          "topic",
+          "<fast>"
+        ],
+        [
+          "locale",
+          "es"
+        ],
+        [
+          "notify",
+          "on"
+        ],
+        [
+          "note",
+          "\r\nBring & review <notes>"
+        ],
+        [
+          "workshop",
+          "W-1"
+        ],
+        [
+          "reference",
+          "R-1"
+        ],
+        [
+          "intent",
+          "preview"
+        ],
+        [
+          "source",
+          "workshop"
+        ]
+      ],
+      "validation": [
+        [
+          "name",
+          "\"<img src=x onerror=alert(1)> &copy;"
+        ],
+        [
+          "delivery",
+          "remote"
+        ],
+        [
+          "tag",
+          "support"
+        ],
+        [
+          "tag",
+          "training"
+        ],
+        [
+          "topic",
+          "&copy;"
+        ],
+        [
+          "topic",
+          "accessibility"
+        ],
+        [
+          "locale",
+          "en"
+        ],
+        [
+          "note",
+          "<"
+        ],
+        [
+          "workshop",
+          "W-1"
+        ],
+        [
+          "reference",
+          "R-1"
+        ],
+        [
+          "intent",
+          "check"
+        ],
+        [
+          "source",
+          "workshop"
+        ]
+      ],
+      "correctedPost": [
+        [
+          "name",
+          "\"<img src=x onerror=alert(1)> &copy;"
+        ],
+        [
+          "delivery",
+          "remote"
+        ],
+        [
+          "tag",
+          "support"
+        ],
+        [
+          "tag",
+          "training"
+        ],
+        [
+          "topic",
+          "&copy;"
+        ],
+        [
+          "topic",
+          "accessibility"
+        ],
+        [
+          "locale",
+          "en"
+        ],
+        [
+          "note",
+          "\r\n</textarea><script>alert(1)</script> &copy;\r\nlast"
+        ],
+        [
+          "workshop",
+          "W-1"
+        ],
+        [
+          "reference",
+          "R-1"
+        ],
+        [
+          "intent",
+          "check"
+        ],
+        [
+          "source",
+          "workshop"
+        ]
+      ]
+    }
+  ]
+}
