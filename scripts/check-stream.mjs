@@ -26,32 +26,67 @@ const url = 'http://127.0.0.1:' + server.address().port;
 
 async function visit(mode, render, inspect, {
     progressive, nonce, csp = mode === 'csp' ? "script-src 'none'" : undefined,
-    javaScriptEnabled = mode !== 'disabled'
+    javaScriptEnabled = mode !== 'disabled', expectedRefusal, expectScriptBlocked = false
 } = {}) {
     const page = await browser.newPage({ javaScriptEnabled });
+    const blocked = [];
+    await page.context().route('**/*', route => {
+        if (new URL(route.request().url()).origin === url) return route.continue();
+        blocked.push(route.request().url());
+        return route.abort();
+    });
     page.setDefaultTimeout(8000);
-    const errors = [], chunks = [], cancelled = deferred();
+    const errors = [], chunks = [], cancelled = deferred(), failures = [], policyMessages = [];
     page.on('pageerror', error => errors.push(error.message));
+    page.on('console', message => {
+        if (message.type() === 'error' && /Content[- ]Security[- ]Policy|\bCSP\b/i.test(message.text()) &&
+            /script-src|inline script/i.test(message.text())) policyMessages.push(message.text());
+    });
+    // A refused reader can already be errored when the fixture socket closes.
+    // Only the explicit disconnect case awaits this, but all failures are observed.
+    cancelled.promise.catch(() => {});
     const path = '/' + mode;
     routes.set(path, async res => {
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         if (csp) res.setHeader('Content-Security-Policy', csp);
-        const reader = renderToStream(render, {}, { progressive, nonce }).getReader();
-        res.on('close', () => reader.cancel().then(cancelled.resolve, cancelled.reject));
-        // Commit the navigation even when the renderer is waiting for every row.
-        res.write('<!doctype html><title>Inventory</title>');
-        while (true) {
-            const { value, done } = await reader.read();
-            if (done) break;
-            chunks.push(new TextDecoder().decode(value));
-            res.write(value);
+        let reader;
+        try {
+            reader = renderToStream(render, {}, { progressive, nonce }).getReader();
+            // Commit the navigation even when the renderer is waiting for every row.
+            // For expected refusals, first read before committing headers.
+            res.on('close', () => reader.cancel().then(cancelled.resolve, cancelled.reject));
+            let part = expectedRefusal ? await reader.read() : undefined;
+            if (res.destroyed) return;
+            res.write('<!doctype html><title>Inventory</title>');
+            while (true) {
+                const { value, done } = part ?? await reader.read();
+                part = undefined;
+                if (done) break;
+                chunks.push(new TextDecoder().decode(value));
+                // These are small, bounded fixture chunks. No production backpressure claim.
+                if (res.destroyed) break;
+                res.write(value);
+            }
+            res.end();
+        } catch (error) {
+            failures.push(error);
+            if (!res.headersSent) res.writeHead(500).end('Rendering refused');
+            else res.destroy(error);
         }
-        res.end();
     });
     try {
-        await page.goto(url + path, { waitUntil: 'commit' });
-        await inspect(page, chunks, cancelled);
+        const response = await page.goto(url + path, { waitUntil: 'commit' });
+        assert.equal(response.status(), expectedRefusal ? 500 : 200);
+        await inspect(page, chunks, cancelled, failures);
+        if (expectedRefusal) {
+            assert.equal(failures.length, 1);
+            assert.match(failures[0].message, expectedRefusal);
+            assert.deepEqual(chunks, []);
+        } else assert.deepEqual(failures, []);
         assert.deepEqual(errors, []);
+        assert.deepEqual(blocked, []);
+        if (expectScriptBlocked) assert(policyMessages.length > 0, 'expected CSP script refusal');
+        else assert.deepEqual(policyMessages, []);
     } finally {
         routes.delete(path);
         if (!page.isClosed()) await page.close();
@@ -66,6 +101,7 @@ async function nested(mode) {
     );
     await visit(mode, render, async (page, chunks, cancelled) => {
         const main = page.locator('main');
+        await main.waitFor({ state: 'attached' });
         assert.equal(await main.textContent(), 'parent');
         assert.equal(chunks.length, 1);
         if (mode === 'disconnect') {
@@ -86,6 +122,7 @@ async function nested(mode) {
         if (mode === 'failed') parent.reject('parent');
         else parent.resolve('done');
         if (mode === 'parent-first') {
+            await page.locator('section').waitFor({ state: 'attached' });
             assert.equal(await page.locator('section').textContent(), 'child/done');
             assert.equal(chunks.length, 2);
         }
@@ -107,11 +144,112 @@ async function nested(mode) {
             assert.equal(await main.innerHTML(), '<section>done/done</section>');
         }
         assert.equal(await page.locator('template,[data-lume-boundary]').count(), 0);
-    });
+    }, { expectScriptBlocked: mode === 'csp' });
     console.log(browser.version(), 'nested', mode, 'passed');
 }
 
-function inventory(first, second) {
+// Keep stable form state outside replaceable regions. A fallback can itself
+// contain boundaries, including one introduced by an earlier fallback swap.
+async function fallbackRetirement(childFirst) {
+    const parent = deferred(), child = deferred(), grandchild = deferred(), sibling = deferred();
+    const recovery = deferred(), recoveryStarted = deferred();
+    let retiredRecoveryCalls = 0;
+    const nonce = childFirst ? 'retireChild' : 'retireParent';
+    const mode = childFirst ? 'retire-child-first' : 'retire-parent-first';
+    const value = '<edited> & untouched';
+    await visit(mode, () => h('main', null,
+        h('label', { htmlFor: 'outside' }, 'Outside'),
+        h('input', { id: 'outside', value: 'initial' }),
+        h('section', { id: 'parent' },
+            h(Suspense, {
+                fallback: h('article', null,
+                    h(Suspense, {
+                        fallback: h('p', { id: 'child-wait' }, 'child waiting'),
+                        onError: () => { retiredRecoveryCalls++; return 'unexpected'; }
+                    }, h('div', null, h(Suspense, {
+                        fallback: h('p', { id: 'grandchild-wait' }, 'grandchild waiting'),
+                        onError: () => { retiredRecoveryCalls++; return 'unexpected'; }
+                    }, grandchild.promise), child.promise))),
+                onError: () => { recoveryStarted.resolve(); return recovery.promise; }
+            }, parent.promise)),
+        h('section', { id: 'sibling' },
+            h(Suspense, { fallback: 'sibling waiting' }, sibling.promise))
+    ), async (page, chunks) => {
+        await page.locator('#child-wait').waitFor();
+        const input = page.locator('#outside'), handle = await input.elementHandle();
+        await input.fill(value);
+        await input.focus();
+        if (childFirst) {
+            child.resolve('child ready');
+            await page.locator('#grandchild-wait').waitFor();
+            assert.equal(await page.locator('#child-wait').count(), 0);
+            assert.equal(chunks.length, 2);
+        }
+        parent.reject(new Error('parent failed'));
+        const timeout = setTimeout(() => recoveryStarted.reject(Error('missing parent recovery')), 8000);
+        try { await recoveryStarted.promise; }
+        finally { clearTimeout(timeout); }
+        sibling.resolve('sibling ready');
+        await page.waitForFunction(() => document.querySelector('#sibling')?.textContent === 'sibling ready');
+        assert.equal(chunks.length, childFirst ? 3 : 2);
+        // The parent is still pending while a sibling has visibly completed.
+        assert.equal(await page.locator(childFirst ? '#grandchild-wait' : '#child-wait').count(), 1);
+        recovery.resolve(h('p', { id: 'parent-recovered' }, 'parent recovered'));
+        await page.locator('#parent-recovered').waitFor();
+        await page.waitForLoadState('load');
+        // These promises never settled before the stream closed. Their
+        // subsequent failure must not send another chunk or run recovery.
+        if (!childFirst) child.reject('discarded child');
+        grandchild.reject('discarded grandchild');
+        await new Promise(resolve => setImmediate(resolve));
+        assert.equal(retiredRecoveryCalls, 0);
+        assert.equal(chunks.length, childFirst ? 4 : 3);
+        assert.equal(await page.locator('#parent').textContent(), 'parent recovered');
+        assert.equal(await page.locator('#sibling').textContent(), 'sibling ready');
+        assert.equal(await page.locator('template,[data-lume-boundary]').count(), 0);
+        assert.equal(await input.inputValue(), value);
+        assert(await handle.evaluate(node => node.isConnected && node === document.activeElement));
+        assert.deepEqual(await page.locator('script').evaluateAll(nodes => nodes.map(node => node.nonce)),
+            Array(chunks.length).fill(nonce));
+    }, { nonce, csp: "default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-" + nonce + "'" });
+    console.log(browser.version(), mode, 'late async recovery, independent sibling and stable input passed');
+}
+
+// Without recovery, a failed visible boundary keeps its fallback; a
+// still-live descendant of that fallback can finish normally.
+async function retainedFallback() {
+    const parent = deferred(), child = deferred();
+    const expected = new Error('expected parent failure');
+    const logged = deferred();
+    const previous = console.error;
+    console.error = (...args) => {
+        if (args[1] === expected) logged.resolve(args[0]);
+        else previous(...args);
+    };
+    try {
+        await visit('retained-fallback', () => h('main', null,
+            h(Suspense, { fallback: h('section', { id: 'kept' },
+                h(Suspense, { fallback: 'waiting' }, child.promise)) }, parent.promise)
+        ), async (page, chunks) => {
+            await page.locator('#kept').waitFor();
+            parent.reject(expected);
+            const timeout = setTimeout(() => logged.reject(Error('missing boundary failure log')), 8000);
+            try { assert.match(await logged.promise, /fallback left in place/); }
+            finally { clearTimeout(timeout); }
+            child.resolve('child ready');
+            await page.waitForLoadState('load');
+            assert.equal(await page.locator('#kept').textContent(), 'child ready');
+            assert.equal(await page.locator('[data-lume-boundary]').count(), 1);
+            assert.equal(await page.locator('template[data-lume-chunk]').count(), 0);
+            assert.equal(chunks.length, 2);
+        });
+    } finally {
+        console.error = previous;
+    }
+    console.log(browser.version(), 'failed parent retains fallback and live descendant finishes');
+}
+
+function inventory(first, second, includeSelect = true) {
     const region = tag => h(Suspense, { fallback: 'pending' },
         [first, second].map(value => tag === 'tr'
             ? h('tr', null, h('td', null, value))
@@ -120,7 +258,7 @@ function inventory(first, second) {
         h('article', null, region('p')),
         h('table', null, h('tbody', null, region('tr'))),
         h('table', null, h('tbody', null, h('tr', null, region('td')))),
-        h('select', null, region('option')),
+        includeSelect ? h('select', null, region('option')) : null,
         h('svg', null, region('text')));
 }
 
@@ -140,12 +278,12 @@ async function verifyInventory(page, expected) {
 
 async function contexts(mode) {
     const first = deferred(), second = deferred();
-    const tree = () => inventory(first.promise, second.promise);
+    const tree = () => inventory(first.promise, second.promise, mode !== 'direct');
     await visit(mode, tree, async (page, chunks) => {
         if (mode === 'direct') {
             await page.locator('svg').waitFor({ state: 'attached' });
             assert.equal(await page.locator('section > [data-lume-boundary]').count(), 3);
-            assert.equal(await page.locator('section').textContent(), 'pending'.repeat(5));
+            assert.equal(await page.locator('section').textContent(), 'pending'.repeat(4));
         } else {
             assert.equal(chunks.length, 0);
         }
@@ -158,16 +296,7 @@ async function contexts(mode) {
             for (const selector of ['section > tr', 'section > td', 'section > text']) {
                 assert.deepEqual(await page.locator(selector).allTextContents(), names, selector);
             }
-            // Select parsing differs across engines. Record either observed outcome.
-            if (await page.locator('select > option').count()) {
-                assert.deepEqual(await page.locator('select > option').allTextContents(), names);
-                assert.equal(await page.locator('template').count(), 0);
-                console.log('direct select replaced');
-            } else {
-                assert.equal(await page.locator('select').textContent(), 'pending');
-                assert.equal(await page.locator('template[data-lume-chunk="3"]').count(), 1);
-                console.log('direct select stuck');
-            }
+            assert.equal(await page.locator('template').count(), 0);
             return;
         }
         await verifyInventory(page, names);
@@ -189,31 +318,48 @@ async function inertTemplate(progressive) {
         h('template', { id: 'authored' },
             h(Suspense, { fallback: 'waiting' }, h('span', null, late.promise)))
     ), async (page, chunks) => {
-        const template = page.locator('#authored');
         if (progressive) {
-            await template.waitFor({ state: 'attached' });
-            assert.equal(await template.evaluate(el => el.content.textContent), 'waiting');
-            assert.equal(chunks.length, 1);
+            assert.equal(await page.locator('body').textContent(), 'Rendering refused');
+            assert.equal(await page.locator('template,[data-lume-boundary],script').count(), 0);
+            late.resolve(name);
         } else {
             assert.equal(chunks.length, 0);
-        }
-        late.resolve(name);
-        await page.waitForLoadState('load');
-        assert.equal(await page.locator('main').textContent(), '');
-        assert.equal(await page.locator('template').count(), 1);
-        if (progressive) {
-            // Characterize an unsupported position, not a successful swap.
-            assert.equal(await template.evaluate(el => el.content.textContent), 'waiting');
-            assert.equal(await template.evaluate(el => el.content.querySelectorAll('[data-lume-boundary]').length), 1);
-            assert.equal(chunks.length, 2);
-        } else {
+            late.resolve(name);
+            await page.waitForLoadState('load');
+            const template = page.locator('#authored');
             assert.equal(await template.evaluate(el => el.content.querySelector('span').textContent), name);
             assert.equal(await template.evaluate(el => el.content.querySelectorAll('[data-lume-boundary],script').length), 0);
             assert.equal(chunks.length, 1);
             assert.doesNotMatch(chunks[0], /data-lume-|<script/);
         }
-    }, { progressive });
+    }, { progressive, expectedRefusal: progressive ? /Suspense cannot be rendered inside <template>/ : undefined });
     console.log(browser.version(), mode, 'passed');
+}
+
+// The current renderer intentionally refuses these contexts before writing
+// any renderer output. Assert real HTTP status/DOM, not a socket reset.
+async function guardedContexts() {
+    const tags = ['select', 'option', 'optgroup', 'textarea', 'title', 'script', 'style',
+        'template', 'iframe', 'xmp', 'noembed', 'noframes', 'noscript', 'plaintext'];
+    for (const tag of tags) {
+        const task = deferred();
+        await visit('guard-' + tag, () =>
+            h(tag, null, h(Suspense, { fallback: 'wait' }, task.promise)),
+        async page => {
+            assert.equal(await page.locator('body').textContent(), 'Rendering refused');
+            assert.equal(await page.locator('script,template,[data-lume-boundary]').count(), 0);
+            task.resolve('done');
+        }, { expectedRefusal: new RegExp('Suspense cannot be rendered inside <' + tag + '>') });
+    }
+    const task = deferred();
+    await visit('guard-joined', () => {
+        const boundary = h(Suspense, { fallback: 'wait' }, task.promise);
+        return h('select', null, Promise.resolve([boundary]));
+    }, async page => {
+        assert.equal(await page.locator('body').textContent(), 'Rendering refused');
+        task.resolve('done');
+    }, { expectedRefusal: /Suspense cannot be rendered inside <select>/ });
+    console.log(browser.version(), '14 restricted contexts and joined async child rejected before output');
 }
 
 async function composition() {
@@ -302,6 +448,10 @@ async function noncePolicy(mode, allowed, supplied) {
     ), async (page, chunks) => {
         assert.equal(await page.locator('main').textContent(), 'onetwo');
         second.resolve('B');
+        if (allowed === supplied) {
+            await page.waitForFunction(() => document.querySelector('main')?.textContent === 'oneB');
+            assert.equal(chunks.length, 2);
+        }
         first.resolve('A');
         await page.waitForLoadState('load');
         assert.equal(chunks.length, 3);
@@ -315,13 +465,14 @@ async function noncePolicy(mode, allowed, supplied) {
             assert.equal(await page.locator('main').textContent(), 'onetwo');
             assert.equal(await page.locator('template[data-lume-chunk]').count(), 2);
         }
-    }, { nonce: supplied, csp: "default-src 'none'; style-src 'none'; script-src 'nonce-" + allowed + "'" });
+    }, { nonce: supplied, expectScriptBlocked: allowed !== supplied, csp: "default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-" + allowed + "'" });
     console.log(browser.version(), 'nonce policy', mode, 'passed');
 }
 
 try {
     await composition();
     await ambiguous();
+    await guardedContexts();
     await inertTemplate(true);
     await inertTemplate(false);
     await mixed();
@@ -333,7 +484,11 @@ try {
     ]);
     for (const mode of ['direct', 'csp', 'disabled']) await contexts(mode);
     for (const mode of ['child-first', 'parent-first', 'failed', 'disconnect', 'csp', 'disabled']) await nested(mode);
+    await fallbackRetirement(true);
+    await fallbackRetirement(false);
+    await retainedFallback();
 } finally {
-    server.close();
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
     await browser.close();
 }

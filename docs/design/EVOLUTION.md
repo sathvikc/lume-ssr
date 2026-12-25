@@ -2509,3 +2509,16 @@ All 180 strict core tests, actual installed parser (fourteen guarded contexts), 
 **Decision:** Add a small [visual gallery](../../examples/screenshots/README.md) of real output, not mock-ups. In the original 320px Express form, the Note label aligned near the bottom of its textarea and the Topics label wrapped away from its select. Grouping each native field and using a local stylesheet fixes that without changing the renderer or adding client code. The form route permits its own CSS; report CSP is unchanged.
 
 **Verification:** Installed 0.3.8 with the pinned Express/TypeScript example; actual Chrome for Testing 156.0.8078.4 with its sandbox enabled and Playwright 1.64.1. Eight unedited PNGs record deterministic held/released data, actual native form editing, same nodes/values/focus after the status swap, native inventory search and 422/303 POST, two then four ordered rows without JavaScript, lazy cart and its no-script fallback, and actual SVG/MathML layout. All requests were local; the [capture manifest](../../examples/screenshots/manifest.json) records exact viewports, assertions and PNG hashes. No physical Safari or production timing claim. The gallery stays out of the npm package.
+
+### Run the current browser stream checks (0.3.8, test-only)
+
+**Decision:** Keep the renderer unchanged. The existing browser regression still expected progressive markers inside authored templates and select elements, even after 0.3.7 began refusing them. In the installed 0.3.8, the original harness passed its first two cases and then failed at the authored template with `net::ERR_EMPTY_RESPONSE`. The updated fixture asserts refusal before renderer output (a fixture-owned 500 response), including the fourteen guarded contexts and an asynchronously joined child. It retains the deliberately unsupported table/row/SVG examples as parser-behavior controls, not successful streaming guarantees. See the HTML Standard's [tree construction and foster parenting rules](https://html.spec.whatwg.org/multipage/parsing.html#creating-and-inserting-nodes).
+
+**Verification:** 36 loopback browser cases using the actual installed 0.3.8, Node 24.24.0, Playwright 1.64.1 and sandboxed Chrome for Testing 156.0.8078.4. Parent-first and child-first fallback retirement, asynchronous recovery while an independent sibling settles, a failed parent retaining a still-live fallback child, and edited input identity/value/focus outside the replaced region all passed. Confirmed correct nonce policies, actual CSP refusals, disabled scripts with fallback left visible, correct buffered output, and reader cancellation on disconnect. A fallback swap replaces its nodes; this is not a claim that editing within a fallback is preserved. No external browser requests, physical Safari, Firefox re-run or production claim. 180 strict core tests passed. No runtime, version or packaged output change.
+
+Reproduce with an installed package and separately supplied browser tools, after the Express fixture setup in [the capture guide](../../examples/screenshots/README.md):
+
+```sh
+cp scripts/check-stream.mjs examples/express-http/build/check-stream.mjs
+node --unhandled-rejections=strict examples/express-http/build/check-stream.mjs /absolute/path/playwright/index.mjs /absolute/path/chrome-headless-shell
+```
