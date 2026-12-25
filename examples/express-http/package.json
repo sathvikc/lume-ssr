@@ -8,7 +8,8 @@
     "verify": "node verify.mjs",
     "verify:compression": "node verify-compression.mjs",
     "verify:form": "node verify-form.mjs",
-    "verify:abort-work": "node --unhandled-rejections=strict build/verify-abort-work.js"
+    "verify:abort-work": "node --unhandled-rejections=strict build/verify-abort-work.js",
+    "verify:proxy": "node verify-proxy.mjs"
   },
   "dependencies": {
     "compression": "1.8.2",
