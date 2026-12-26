@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { h, enableA11yWarnings, disableA11yWarnings } from '../src/index.js';
+import { h, enableA11yWarnings, disableA11yWarnings, use } from '../src/index.js';
 
 function captureWarnings(fn) {
     const warnings = [];
@@ -66,4 +66,44 @@ test('no warnings and no cost when disabled', () => {
     disableA11yWarnings();
     h('img', { src: 'x.png' });
     assert.deepEqual(warnings, []);
+});
+
+test('missing alt, title and href diagnostics follow emitted attribute presence', () => {
+    for (const [tag, attr] of [['img', 'alt'], ['iframe', 'title'], ['a', 'href']]) {
+        for (const props of [{}, { [attr]: undefined }, { [attr]: null }, { [attr]: false },
+            Object.create({ [attr]: 'inherited' }), Object.defineProperty({}, attr, { value: 'hidden' })]) {
+            const warnings = captureWarnings(() => h(tag, props));
+            assert.equal(warnings.length, 1, tag + ' ' + attr);
+            assert.match(warnings[0], new RegExp(attr));
+            assert.doesNotMatch(String(h(tag, props)), new RegExp(' ' + attr + '(?:=|[ >])', 'i'));
+        }
+        for (const props of [{ [attr]: '' }, { [attr]: 'present' }, { [attr]: true },
+            { [attr.toUpperCase()]: 'present' }, { [attr]: false, [attr.toUpperCase()]: 'present' }]) {
+            assert.deepEqual(captureWarnings(() => h(tag, props)), []);
+            assert.match(String(h(tag, props)), new RegExp(' ' + attr + '(?:=|[ >])', 'i'));
+        }
+        assert.equal(captureWarnings(() => h(tag.toUpperCase(), {})).length, 1);
+        assert.deepEqual(captureWarnings(() => h(tag.toUpperCase(), { [attr.toUpperCase()]: '' })), []);
+    }
+});
+
+test('presence diagnostics do not read an attribute accessor before serialization', () => {
+    let reads = 0;
+    const props = { get alt() { reads++; return reads === 1 ? 'first value' : undefined; } };
+    let rendered;
+    assert.deepEqual(captureWarnings(() => { rendered = String(h('img', props)); }), []);
+    assert.equal(reads, 1);
+    assert.equal(rendered, '<img alt="first value" />');
+});
+
+test('presence checks see earlier element plugin transforms without changing output', () => {
+    const remove = use({ name: 'a11y-test-dynamic-alt', element(tag, props) {
+        if (tag === 'img') return { props: { ...props, alt: undefined } };
+    } });
+    try {
+        let rendered;
+        const warnings = captureWarnings(() => { rendered = String(h('img', { alt: 'before', src: 'x' })); });
+        assert.equal(warnings.length, 1);
+        assert.equal(rendered, '<img src="x" />');
+    } finally { remove(); }
 });

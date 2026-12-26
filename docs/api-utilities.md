@@ -19,7 +19,7 @@ Use trusted plugins only. They run globally before validation and escaping. Pass
 
 ## `enableA11yWarnings(handler?)` / `disableA11yWarnings()`
 
-Enable optional accessibility warnings during rendering. Checks include: `<img>` without `alt`, `<iframe>` without `title`, `<html>` without `lang`, `<a>` without `href`, positive `tabindex`, and click handlers on non-interactive `<div>`/`<span>`.
+Enable optional accessibility warnings during rendering. Checks include: `<img>` without `alt`, `<iframe>` without `title`, `<html>` without `lang`, `<a>` without `href`, positive `tabindex`, and click handlers on non-interactive `<div>`/`<span>`. For image, frame and anchor attributes, plain props containing null, undefined or false count as absent, just as in the output. HTML tag and attribute case does not affect these three checks. An empty alt is intentional for decorative images. Attribute accessors are not evaluated by these checks; their eventual values are unknown. A href-less anchor can be a valid non-interactive placeholder, so treat that warning as a prompt to check author intent, not a conformance failure. These are element-level heuristics, not an accessibility audit; they do not check the quality of labels, URL validity or subsequent plugin transformations. Register the warning plugin after attribute-transforming plugins if you want it to see their changes.
 
 ```javascript
 import { enableA11yWarnings } from 'lume-ssr';

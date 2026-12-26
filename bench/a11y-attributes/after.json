@@ -1,0 +1,122 @@
+{
+  "chrome": "156.0.8078.4",
+  "bytes": 1673,
+  "sha256": "2395d60457fd76725e6167724fbe3e87fc1eedf3c9f3bf0b2eddeb417ca8800c",
+  "missing": [
+    "img-undefined",
+    "img-null",
+    "img-false",
+    "img-inherited",
+    "img-hidden-prop",
+    "img-upper-tag",
+    "frame-undefined",
+    "frame-null",
+    "frame-false",
+    "frame-upper-tag",
+    "link-undefined",
+    "link-null",
+    "link-false",
+    "link-upper-tag"
+  ],
+  "unexpected": [],
+  "warnings": {
+    "img-undefined": [
+      "<img> is missing an alt attribute. Use alt=\"\" for decorative images."
+    ],
+    "img-null": [
+      "<img> is missing an alt attribute. Use alt=\"\" for decorative images."
+    ],
+    "img-false": [
+      "<img> is missing an alt attribute. Use alt=\"\" for decorative images."
+    ],
+    "img-inherited": [
+      "<img> is missing an alt attribute. Use alt=\"\" for decorative images."
+    ],
+    "img-hidden-prop": [
+      "<img> is missing an alt attribute. Use alt=\"\" for decorative images."
+    ],
+    "img-upper-tag": [
+      "<img> is missing an alt attribute. Use alt=\"\" for decorative images."
+    ],
+    "img-upper-attr": [],
+    "img-empty": [],
+    "img-label": [],
+    "frame-undefined": [
+      "<iframe> is missing a title attribute describing its content."
+    ],
+    "frame-null": [
+      "<iframe> is missing a title attribute describing its content."
+    ],
+    "frame-false": [
+      "<iframe> is missing a title attribute describing its content."
+    ],
+    "frame-upper-tag": [
+      "<iframe> is missing a title attribute describing its content."
+    ],
+    "frame-upper-attr": [],
+    "link-undefined": [
+      "<a> without href is not keyboard-accessible. Use <button> for actions."
+    ],
+    "link-null": [
+      "<a> without href is not keyboard-accessible. Use <button> for actions."
+    ],
+    "link-false": [
+      "<a> without href is not keyboard-accessible. Use <button> for actions."
+    ],
+    "link-upper-tag": [
+      "<a> without href is not keyboard-accessible. Use <button> for actions."
+    ],
+    "link-upper-attr": [],
+    "link-empty": []
+  },
+  "parsed": {
+    "img-undefined": null,
+    "img-null": null,
+    "img-false": null,
+    "img-inherited": null,
+    "img-hidden-prop": null,
+    "img-upper-tag": null,
+    "img-upper-attr": "Uppercase label",
+    "img-empty": "",
+    "img-label": "Tea & <coffee>",
+    "frame-undefined": null,
+    "frame-null": null,
+    "frame-false": null,
+    "frame-upper-tag": null,
+    "frame-upper-attr": "Stock chart",
+    "link-undefined": null,
+    "link-null": null,
+    "link-false": null,
+    "link-upper-tag": null,
+    "link-upper-attr": "#target",
+    "link-empty": ""
+  },
+  "links": [
+    "Real link",
+    "Empty URL link"
+  ],
+  "tabOrder": [
+    "link-upper-attr",
+    "link-empty",
+    "end"
+  ],
+  "accessibility": {
+    "links": [
+      true,
+      true
+    ],
+    "images": [
+      true,
+      true
+    ],
+    "pressed": "false",
+    "checked": "mixed"
+  },
+  "native": {
+    "detailsOpened": true,
+    "popoverOpenedAndClosed": true,
+    "ariaPressed": "false",
+    "ariaChecked": "mixed",
+    "svgHidden": "true"
+  }
+}

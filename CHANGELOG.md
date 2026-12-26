@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.1 · 2026-12-26 · unpublished
+
+- **Accessibility warnings:** Detect omitted alt, title and href values in dynamic props and respect HTML name casing without changing rendered markup.
+
 ## 0.7.0 · 2026-12-26 · unpublished
 
 - **Native JSX form attributes:** Accept empty strings and canonical attribute-name strings for checked, disabled, required, readonly and selected, in addition to existing boolean props; rendering is unchanged. Code reading these attributes from HTMLAttributes must now handle strings, including the empty string (which means present).
