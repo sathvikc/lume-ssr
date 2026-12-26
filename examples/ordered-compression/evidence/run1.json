@@ -1,0 +1,134 @@
+{
+  "node": "v24.24.0",
+  "small": [
+    {
+      "mode": "identity",
+      "early": {
+        "wire": 164,
+        "decoded": 164,
+        "rows": 0
+      },
+      "wire": 2064,
+      "decoded": 2064,
+      "sha256": "286db3a8783354d48c0c592092238d960f2aeb4346c077c93da69175382f5182"
+    },
+    {
+      "mode": "gzip-default",
+      "early": {
+        "wire": 10,
+        "decoded": 0,
+        "rows": 0
+      },
+      "wire": 354,
+      "decoded": 2064,
+      "sha256": "286db3a8783354d48c0c592092238d960f2aeb4346c077c93da69175382f5182"
+    },
+    {
+      "mode": "gzip-flush",
+      "early": {
+        "wire": 133,
+        "decoded": 164,
+        "rows": 0
+      },
+      "wire": 641,
+      "decoded": 2064,
+      "sha256": "286db3a8783354d48c0c592092238d960f2aeb4346c077c93da69175382f5182"
+    }
+  ],
+  "browser": [
+    {
+      "mode": "identity",
+      "visibleWhileHeld": true,
+      "rows": 32,
+      "js": false,
+      "browser": "156.0.8078.4"
+    },
+    {
+      "mode": "gzip-flush",
+      "visibleWhileHeld": true,
+      "rows": 32,
+      "js": false,
+      "browser": "156.0.8078.4"
+    }
+  ],
+  "paused": [
+    {
+      "mode": "identity",
+      "pulledWhilePaused": 47,
+      "rows": 256,
+      "drains": 256,
+      "wire": 22385548,
+      "decoded": 22385548,
+      "sha256": "3e505c5c1384d116230258487b98558f3e9d8b1925675eee10ccfcead0c54402"
+    },
+    {
+      "mode": "gzip-default",
+      "pulledWhilePaused": 94,
+      "rows": 256,
+      "drains": 2,
+      "wire": 16867758,
+      "decoded": 22385548,
+      "sha256": "3e505c5c1384d116230258487b98558f3e9d8b1925675eee10ccfcead0c54402"
+    },
+    {
+      "mode": "gzip-flush",
+      "pulledWhilePaused": 94,
+      "rows": 256,
+      "drains": 2,
+      "wire": 16873357,
+      "decoded": 22385548,
+      "sha256": "3e505c5c1384d116230258487b98558f3e9d8b1925675eee10ccfcead0c54402"
+    }
+  ],
+  "disconnect": [
+    {
+      "mode": "identity",
+      "opened": 1,
+      "next": 1,
+      "yielded": 0,
+      "returned": 1,
+      "released": 1,
+      "aborted": 1,
+      "finished": false
+    },
+    {
+      "mode": "gzip-default",
+      "opened": 1,
+      "next": 1,
+      "yielded": 0,
+      "returned": 1,
+      "released": 1,
+      "aborted": 1,
+      "finished": false
+    },
+    {
+      "mode": "gzip-flush",
+      "opened": 1,
+      "next": 1,
+      "yielded": 0,
+      "returned": 1,
+      "released": 1,
+      "aborted": 1,
+      "finished": false
+    }
+  ],
+  "late": [
+    {
+      "mode": "identity",
+      "status": 200,
+      "complete": false,
+      "footer": false,
+      "returned": 1
+    },
+    {
+      "mode": "gzip-flush",
+      "status": 200,
+      "complete": false,
+      "footer": false,
+      "returned": 1
+    }
+  ],
+  "preflight": 503,
+  "head": 200,
+  "unsupportedEncoding": 406
+}
