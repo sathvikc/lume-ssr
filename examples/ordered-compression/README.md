@@ -50,12 +50,12 @@ A separate 256-row response uses deterministic synthetic poorly compressible tex
 | Encoding | Rows generated while paused | Response drain events | Complete coded bytes |
 | --- | ---: | ---: | ---: |
 | Identity | 47/256 | 256 | 22,385,548 |
-| Default gzip | 75–94/256 | 2 | 16,867,758 |
-| Gzip with sync flush | 75–94/256 | 2 | 16,873,357 |
+| Default gzip | 85–94/256 | 2 | 16,867,758 |
+| Gzip with sync flush | 85–94/256 | 2 | 16,873,357 |
 
 All three trials matched the expected decoded digest; compressed pull counts varied between trials. Gzip uses other buffering layers, and the smaller encoded bytes let more rows arrive in those buffers. A pause therefore does not stop the source immediately. These observations are not a fixed pull limit, memory bound, throughput comparison or guarantee under compression of more repetitive content. For real data, bound individual rows/pages and the source's own eager work.
 
-Actual client disconnect while the cursor waited for its first row returned and released the direct cursor once in each mode. The work signal aborted, no row or completion footer was emitted and the adapter did not report success. Identity and flushed gzip late failures preserved the already-committed 200, terminated the body and omitted the completion marker. HEAD and preflight failure started no cursor. A browser can repair incomplete HTML, so a visible table alone does not mean success.
+Actual client disconnect while the cursor waited for its first row returned and released the direct cursor once in each mode. The work signal aborted, no row or completion footer was emitted and the adapter did not report success. Identity and flushed gzip late failures preserved the already-committed 200, terminated the body and omitted the completion marker. HEAD follows the same deterministic status and representation decisions as GET, then skips the cursor. In each mode the verifier performs HEAD before GET and checks matching 200 success, 503 preflight and fixture-full responses (including preflight at capacity), identical applicable metadata, zero HEAD task/acquisition and zero body bytes even on an independent raw HTTP/1.1 socket. Successful gzip HEAD includes the gzip content-encoding; the identity 503 error representation does not. A full 128-task fixture stays full; no failed request opens a cursor. Unsupported gzip negotiation returns 406 for GET/HEAD and invalid methods return 405. See [RFC 9110 §9.3.2](https://www.rfc-editor.org/rfc/rfc9110.html#section-9.3.2). A browser can repair incomplete HTML, so a visible table alone does not mean success.
 
 Explicit flushing improves incremental delivery in this direct connection. It does not force a proxy, CDN or browser to release bytes; the [earlier Caddy proxy example](../express-http/proxy.md) deliberately buffers an already flushed origin. Use an end-to-end decoder or real browser against your intended deployment. See [Node24.24.0 zlib flushing](https://nodejs.org/download/release/v24.24.0/docs/api/zlib.html#flushing) and [stream pipeline](https://nodejs.org/download/release/v24.24.0/docs/api/stream.html#streampipelinesource-transforms-destination-callback).
 
@@ -82,4 +82,4 @@ npm install --ignore-scripts playwright@1.64.1
 node --unhandled-rejections=strict verify.mjs /absolute/chrome-headless-shell
 ```
 
-[Trial 1](evidence/run1.json) · [Trial 2](evidence/run2.json) · [Trial 3](evidence/run3.json). No Brotli, TLS/HTTP2, remote proxy, bandwidth, browser paint or production performance guarantee. Runtime, package, dependencies and version unchanged.
+The [pre-review status receipt](evidence/head-before-review.txt) recorded the original mismatch; columns are case, mode, method, status, encoding, decoded body length and task count. The corrected full receipts include the raw-wire HEAD controls. [Trial 1](evidence/run1.json) · [Trial 2](evidence/run2.json) · [Trial 3](evidence/run3.json). No Brotli, TLS/HTTP2, remote proxy, bandwidth, browser paint or production performance guarantee. Runtime, package, dependencies and version unchanged.

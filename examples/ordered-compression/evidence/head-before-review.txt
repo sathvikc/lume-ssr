@@ -1,0 +1,12 @@
+preflight identity GET 503 null 18 0
+preflight identity HEAD 200 null 0 0
+preflight gzip-default GET 503 null 18 0
+preflight gzip-default HEAD 200 gzip 0 0
+preflight gzip-flush GET 503 null 18 0
+preflight gzip-flush HEAD 200 gzip 0 0
+full identity GET 503 null 12 128
+full identity HEAD 200 null 0 128
+full gzip-default GET 503 null 12 128
+full gzip-default HEAD 200 gzip 0 128
+full gzip-flush GET 503 null 12 128
+full gzip-flush HEAD 200 gzip 0 128

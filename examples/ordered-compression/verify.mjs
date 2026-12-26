@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { get } from 'node:http';
+import { connect } from 'node:net';
 import { createGunzip } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -126,16 +127,90 @@ try {
         assert.ok(!client.body.toString().includes('id="complete"'));
         evidence.late.push({mode,status:200,complete:false,footer:false,returned:tasks.get(id).stats.returned});
     }
-    const rejected=await fetch(origin+'/gzip-flush?id=rejected',{headers:{'accept-encoding':'gzip;q=0'}});
-    assert.equal(rejected.status,406);assert.ok(!tasks.has('rejected'));
-    const head=await fetch(origin+'/gzip-flush?id=head',{method:'HEAD',headers:{'accept-encoding':'gzip'}});
-    assert.equal(head.status,200);
-    assert.equal(await head.text(),'');
-    assert.ok(!tasks.has('head'));
-    const preflight=await fetch(origin+'/gzip-flush?id=preflight&preflight=1',{headers:{'accept-encoding':'gzip'}});
-    assert.equal(preflight.status,503);
-    assert.ok(!tasks.has('preflight'));
-    evidence.preflight=503;evidence.head=200;evidence.unsupportedEncoding=406;
+    // Verify real HTTP method/status parity, including at capacity.
+    // Snapshot task keys and acquisitions, not mutable transport counters.
+    const snapshot=()=>({tasks:[...tasks.keys()],opened:[...tasks.values()].reduce((n,t)=>n+t.stats.opened,0)});
+    const metadata=response=>Object.fromEntries(['content-type','content-encoding','content-security-policy','cache-control','vary'].map(name=>[name,response.headers.get(name)]));
+    // Fetch discards HEAD response bodies by definition. Independently
+    // inspect actual HTTP/1.1 bytes to prove there is no payload on the wire.
+    async function wireHead(path, coding='gzip') {
+        const endpoint=new URL(origin+path);
+        const bytes=await new Promise((resolve,reject)=>{
+            const socket=connect(Number(endpoint.port),'127.0.0.1');
+            const chunks=[];
+            socket.setTimeout(5000,()=>socket.destroy(Error('HEAD wire timeout')));
+            socket.once('error',reject);
+            socket.on('data',chunk=>chunks.push(chunk));
+            socket.once('end',()=>resolve(Buffer.concat(chunks)));
+            socket.once('connect',()=>socket.write('HEAD '+endpoint.pathname+endpoint.search+' HTTP/1.1\r\nHost: '+endpoint.host+'\r\nAccept-Encoding: '+coding+'\r\nConnection: close\r\n\r\n'));
+        });
+        const split=bytes.indexOf('\r\n\r\n');
+        assert.ok(split>=0);
+        assert.equal(bytes.length,split+4,'HEAD wire payload must be empty');
+        const [line,...fields]=bytes.subarray(0,split).toString('latin1').split('\r\n');
+        const match=/^HTTP\/1\.1 (\d{3}) /.exec(line);
+        assert.ok(match);
+        return {status:Number(match[1]),headers:new Headers(fields.map(field=>{
+            const colon=field.indexOf(':');
+            return [field.slice(0,colon),field.slice(colon+1).trim()];
+        }))};
+    }
+    async function parity(mode,query,status,expectedBody) {
+        const before=snapshot();
+        const headers={'accept-encoding':'gzip'};
+        const head=await fetch(origin+'/'+mode+'?'+query,{method:'HEAD',headers});
+        assert.equal(head.status,status);
+        assert.equal(await head.text(),'');
+        const wire=await wireHead('/'+mode+'?'+query);
+        assert.equal(wire.status,status);
+        assert.deepEqual(metadata(wire),metadata(head));
+        const afterHead=snapshot();
+        assert.deepEqual(afterHead,before);
+        const get=await fetch(origin+'/'+mode+'?'+query,{headers});
+        const text=await get.text();
+        assert.equal(get.status,status);
+        assert.deepEqual(metadata(head),metadata(get));
+        if(status===200)assert.equal(text,expected(32,0));
+        else assert.equal(text,expectedBody);
+        const afterGet=snapshot();
+        if(status===200){
+            assert.equal(afterGet.tasks.length,before.tasks.length+1);
+            assert.equal(afterGet.opened,before.opened+1);
+        }else assert.deepEqual(afterGet,before);
+        return {mode,status,metadata:metadata(head),headBytes:0,wireHeadBytes:0,headNewTasks:0,headNewOpens:0,getNewTasks:afterGet.tasks.length-before.tasks.length,getNewOpens:afterGet.opened-before.opened};
+    }
+    evidence.methods={success:[],preflight:[],full:[],fullPreflight:[],unsupported:[],invalidMethod:[]};
+    for(const mode of modes){
+        evidence.methods.success.push(await parity(mode,'id=head-'+mode,200));
+        evidence.methods.preflight.push(await parity(mode,'id=preflight-'+mode+'&preflight=1',503,'Report unavailable'));
+        const before=snapshot();
+        const post=await fetch(origin+'/'+mode+'?id=post-'+mode+'&preflight=1',{method:'POST',headers:{'accept-encoding':'gzip;q=0'}});
+        assert.equal(post.status,405);assert.equal(post.headers.get('allow'),'GET, HEAD');
+        assert.equal(await post.text(),'');assert.deepEqual(snapshot(),before);
+        evidence.methods.invalidMethod.push({mode,status:405,newTasks:0,newOpens:0});
+        if(mode!=='identity'){
+            const get=await fetch(origin+'/'+mode+'?id=rejected-'+mode,{headers:{'accept-encoding':'gzip;q=0'}});
+            const head=await fetch(origin+'/'+mode+'?id=rejected-'+mode,{method:'HEAD',headers:{'accept-encoding':'gzip;q=0'}});
+            assert.equal(get.status,406);assert.equal(head.status,406);
+            assert.deepEqual(metadata(head),metadata(get));
+            const wire=await wireHead('/'+mode+'?id=rejected-'+mode,'gzip;q=0');
+            assert.equal(wire.status,406);assert.deepEqual(metadata(wire),metadata(head));
+            assert.equal(await get.text(),'');assert.equal(await head.text(),'');
+            assert.deepEqual(snapshot(),before);
+            evidence.methods.unsupported.push({mode,status:406,headBytes:0,wireHeadBytes:0,newTasks:0,newOpens:0});
+        }
+    }
+    for(let n=tasks.size;n<128;n++){
+        const response=await fetch(origin+'/identity?id=capacity-'+n);
+        assert.equal(response.status,200);assert.equal(await response.text(),expected(32,0));
+    }
+    assert.equal(tasks.size,128);
+    for(const mode of modes){
+        evidence.methods.full.push(await parity(mode,'id=full-'+mode,503,'Fixture full'));
+        // Preflight failure remains the same even with a full fixture.
+        evidence.methods.fullPreflight.push(await parity(mode,'id=full-preflight-'+mode+'&preflight=1',503,'Report unavailable'));
+    }
+    evidence.methods.capacity=tasks.size;
     console.log(JSON.stringify(evidence,null,2));
 }finally{
     await browser?.close();

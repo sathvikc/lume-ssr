@@ -63,7 +63,7 @@
     },
     {
       "mode": "gzip-default",
-      "pulledWhilePaused": 75,
+      "pulledWhilePaused": 94,
       "rows": 256,
       "drains": 2,
       "wire": 16867758,
@@ -72,7 +72,7 @@
     },
     {
       "mode": "gzip-flush",
-      "pulledWhilePaused": 75,
+      "pulledWhilePaused": 94,
       "rows": 256,
       "drains": 2,
       "wire": 16873357,
@@ -128,7 +128,257 @@
       "returned": 1
     }
   ],
-  "preflight": 503,
-  "head": 200,
-  "unsupportedEncoding": 406
+  "methods": {
+    "success": [
+      {
+        "mode": "identity",
+        "status": 200,
+        "metadata": {
+          "content-type": "text/html; charset=utf-8",
+          "content-encoding": null,
+          "content-security-policy": "default-src 'none'; script-src 'none'",
+          "cache-control": "no-store",
+          "vary": "Accept-Encoding"
+        },
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "headNewTasks": 0,
+        "headNewOpens": 0,
+        "getNewTasks": 1,
+        "getNewOpens": 1
+      },
+      {
+        "mode": "gzip-default",
+        "status": 200,
+        "metadata": {
+          "content-type": "text/html; charset=utf-8",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; script-src 'none'",
+          "cache-control": "no-store",
+          "vary": "Accept-Encoding"
+        },
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "headNewTasks": 0,
+        "headNewOpens": 0,
+        "getNewTasks": 1,
+        "getNewOpens": 1
+      },
+      {
+        "mode": "gzip-flush",
+        "status": 200,
+        "metadata": {
+          "content-type": "text/html; charset=utf-8",
+          "content-encoding": "gzip",
+          "content-security-policy": "default-src 'none'; script-src 'none'",
+          "cache-control": "no-store",
+          "vary": "Accept-Encoding"
+        },
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "headNewTasks": 0,
+        "headNewOpens": 0,
+        "getNewTasks": 1,
+        "getNewOpens": 1
+      }
+    ],
+    "preflight": [
+      {
+        "mode": "identity",
+        "status": 503,
+        "metadata": {
+          "content-type": "text/html; charset=utf-8",
+          "content-encoding": null,
+          "content-security-policy": "default-src 'none'; script-src 'none'",
+          "cache-control": "no-store",
+          "vary": "Accept-Encoding"
+        },
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "headNewTasks": 0,
+        "headNewOpens": 0,
+        "getNewTasks": 0,
+        "getNewOpens": 0
+      },
+      {
+        "mode": "gzip-default",
+        "status": 503,
+        "metadata": {
+          "content-type": "text/html; charset=utf-8",
+          "content-encoding": null,
+          "content-security-policy": "default-src 'none'; script-src 'none'",
+          "cache-control": "no-store",
+          "vary": "Accept-Encoding"
+        },
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "headNewTasks": 0,
+        "headNewOpens": 0,
+        "getNewTasks": 0,
+        "getNewOpens": 0
+      },
+      {
+        "mode": "gzip-flush",
+        "status": 503,
+        "metadata": {
+          "content-type": "text/html; charset=utf-8",
+          "content-encoding": null,
+          "content-security-policy": "default-src 'none'; script-src 'none'",
+          "cache-control": "no-store",
+          "vary": "Accept-Encoding"
+        },
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "headNewTasks": 0,
+        "headNewOpens": 0,
+        "getNewTasks": 0,
+        "getNewOpens": 0
+      }
+    ],
+    "full": [
+      {
+        "mode": "identity",
+        "status": 503,
+        "metadata": {
+          "content-type": "text/html; charset=utf-8",
+          "content-encoding": null,
+          "content-security-policy": "default-src 'none'; script-src 'none'",
+          "cache-control": "no-store",
+          "vary": "Accept-Encoding"
+        },
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "headNewTasks": 0,
+        "headNewOpens": 0,
+        "getNewTasks": 0,
+        "getNewOpens": 0
+      },
+      {
+        "mode": "gzip-default",
+        "status": 503,
+        "metadata": {
+          "content-type": "text/html; charset=utf-8",
+          "content-encoding": null,
+          "content-security-policy": "default-src 'none'; script-src 'none'",
+          "cache-control": "no-store",
+          "vary": "Accept-Encoding"
+        },
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "headNewTasks": 0,
+        "headNewOpens": 0,
+        "getNewTasks": 0,
+        "getNewOpens": 0
+      },
+      {
+        "mode": "gzip-flush",
+        "status": 503,
+        "metadata": {
+          "content-type": "text/html; charset=utf-8",
+          "content-encoding": null,
+          "content-security-policy": "default-src 'none'; script-src 'none'",
+          "cache-control": "no-store",
+          "vary": "Accept-Encoding"
+        },
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "headNewTasks": 0,
+        "headNewOpens": 0,
+        "getNewTasks": 0,
+        "getNewOpens": 0
+      }
+    ],
+    "fullPreflight": [
+      {
+        "mode": "identity",
+        "status": 503,
+        "metadata": {
+          "content-type": "text/html; charset=utf-8",
+          "content-encoding": null,
+          "content-security-policy": "default-src 'none'; script-src 'none'",
+          "cache-control": "no-store",
+          "vary": "Accept-Encoding"
+        },
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "headNewTasks": 0,
+        "headNewOpens": 0,
+        "getNewTasks": 0,
+        "getNewOpens": 0
+      },
+      {
+        "mode": "gzip-default",
+        "status": 503,
+        "metadata": {
+          "content-type": "text/html; charset=utf-8",
+          "content-encoding": null,
+          "content-security-policy": "default-src 'none'; script-src 'none'",
+          "cache-control": "no-store",
+          "vary": "Accept-Encoding"
+        },
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "headNewTasks": 0,
+        "headNewOpens": 0,
+        "getNewTasks": 0,
+        "getNewOpens": 0
+      },
+      {
+        "mode": "gzip-flush",
+        "status": 503,
+        "metadata": {
+          "content-type": "text/html; charset=utf-8",
+          "content-encoding": null,
+          "content-security-policy": "default-src 'none'; script-src 'none'",
+          "cache-control": "no-store",
+          "vary": "Accept-Encoding"
+        },
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "headNewTasks": 0,
+        "headNewOpens": 0,
+        "getNewTasks": 0,
+        "getNewOpens": 0
+      }
+    ],
+    "unsupported": [
+      {
+        "mode": "gzip-default",
+        "status": 406,
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "newTasks": 0,
+        "newOpens": 0
+      },
+      {
+        "mode": "gzip-flush",
+        "status": 406,
+        "headBytes": 0,
+        "wireHeadBytes": 0,
+        "newTasks": 0,
+        "newOpens": 0
+      }
+    ],
+    "invalidMethod": [
+      {
+        "mode": "identity",
+        "status": 405,
+        "newTasks": 0,
+        "newOpens": 0
+      },
+      {
+        "mode": "gzip-default",
+        "status": 405,
+        "newTasks": 0,
+        "newOpens": 0
+      },
+      {
+        "mode": "gzip-flush",
+        "status": 405,
+        "newTasks": 0,
+        "newOpens": 0
+      }
+    ],
+    "capacity": 128
+  }
 }

@@ -66,16 +66,22 @@ export async function startServer() {
     const server = createServer(async (req,res)=>{
         const url=new URL(req.url,'http://localhost');
         const mode=url.pathname.slice(1);
-        if(!modes.includes(mode)){res.writeHead(404);return res.end();}
+        const finish=(status,meta,body)=>{
+            res.writeHead(status,meta);
+            res.end(req.method==='HEAD'?undefined:body);
+        };
+        if(!modes.includes(mode))return finish(404,{});
+        if(req.method!=='GET'&&req.method!=='HEAD')return finish(405,{...headers,allow:'GET, HEAD'});
         // Explicit fixture routes, not general HTTP content negotiation.
         const coded=mode!=='identity';
-        if(coded && !(req.headers['accept-encoding']??'').split(',').some(value=>value.trim().toLowerCase()==='gzip')){res.writeHead(406,headers);return res.end();}
+        if(coded && !(req.headers['accept-encoding']??'').split(',').some(value=>value.trim().toLowerCase()==='gzip'))return finish(406,headers);
         const meta={...headers,...(coded?{'content-encoding':'gzip'}:{})};
-        if(req.method==='HEAD'){res.writeHead(200,meta);return res.end();}
-        if(req.method!=='GET'){res.writeHead(405,{...headers,allow:'GET, HEAD'});return res.end();}
-        if(url.searchParams.has('preflight')){res.writeHead(503,headers);return res.end('Report unavailable');}
+        if(url.searchParams.has('preflight'))return finish(503,headers,'Report unavailable');
         const id=url.searchParams.get('id')??'demo';
-        if(tasks.size>=128){res.writeHead(503,headers);return res.end('Fixture full');}
+        if(tasks.size>=128)return finish(503,headers,'Fixture full');
+        // HEAD follows the same deterministic status and representation
+        // choices as GET, but never acquires or creates a cursor.
+        if(req.method==='HEAD')return finish(200,meta);
         const large=url.searchParams.has('large');
         const task=source({count:large?256:32,size:large?65536:0,held:url.searchParams.has('hold'),fail:url.searchParams.has('fail')?0:-1});
         tasks.set(id,task);
