@@ -1,0 +1,13 @@
+pack version: 0.6.0
+probe.tsx(9,23): error TS2745: This JSX tag's 'children' prop expects type 'string[]' which requires multiple children, but only a single child was provided.
+scalar TypeError: children.trim is not a function
+optional TypeError: children?.trim is not a function
+single <p>hello</p>
+direct <p>hello</p>
+pack version: 0.6.1
+probe.tsx(7,23): error TS2745: This JSX tag's 'children' prop expects type 'never' which requires multiple children, but only a single child was provided.
+probe.tsx(8,25): error TS2322: Type '{}' is not assignable to type 'never'.
+scalar TypeError: children.trim is not a function
+optional TypeError: children?.trim is not a function
+single <p>hello</p>
+direct <p>hello</p>

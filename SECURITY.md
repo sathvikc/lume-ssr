@@ -18,6 +18,8 @@ explicitly trust markup. Keep those operations local and auditable. Never
 mutate a rendered value. `escapeHtml` passes SafeString through and leaves
 other non-string inputs unchanged. Attribute serialization stringifies first.
 
+For an untrusted text value at a trusted-markup boundary, wrap it in `Fragment({ children: value })`; nested strings and promises are escaped without adding a DOM element. See the [safe text recipe](docs/api-rendering.md#render-untrusted-text-without-a-wrapper). This is ordinary child encoding, not HTML sanitization.
+
 Control tag and prop selection. Invalid tag names throw and unsafe attribute
 names are dropped, including after plugin transforms. **Do not spread arbitrary
 input as props.** Valid names can still select handlers, directives, srcdoc,

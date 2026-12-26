@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 · 2026-12-26 · unpublished
+
+- **JSX children types:** Reject scalar-only component children declarations in JSX and accept a single compatible member of ordinary typed arrays; use array-based children or a named scalar prop when migrating. Rendering behavior is unchanged.
+
 ## 0.6.0 · 2026-12-26 · unpublished
 
 - **Ordered responses:** Compose a Fetch response or Web Stream directly from a typed data cursor with lazy opening, row and completion callbacks, preserving demand, child escaping and cooperative cancellation.

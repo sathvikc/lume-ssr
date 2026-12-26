@@ -1,0 +1,57 @@
+{
+  "node": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "safe": [
+    {
+      "label": "root",
+      "bytes": 134,
+      "sha256": "86f89d3a72d4a84985da1ad5a72bcf6454767246c9d3240371f68b320267acb2"
+    },
+    {
+      "label": "root-array",
+      "bytes": 134,
+      "sha256": "86f89d3a72d4a84985da1ad5a72bcf6454767246c9d3240371f68b320267acb2"
+    },
+    {
+      "label": "array",
+      "bytes": 134,
+      "sha256": "86f89d3a72d4a84985da1ad5a72bcf6454767246c9d3240371f68b320267acb2"
+    },
+    {
+      "label": "buffered-stream",
+      "bytes": 134,
+      "sha256": "86f89d3a72d4a84985da1ad5a72bcf6454767246c9d3240371f68b320267acb2"
+    },
+    {
+      "label": "progressive-no-boundary-stream",
+      "bytes": 134,
+      "sha256": "86f89d3a72d4a84985da1ad5a72bcf6454767246c9d3240371f68b320267acb2"
+    },
+    {
+      "label": "response",
+      "bytes": 134,
+      "sha256": "86f89d3a72d4a84985da1ad5a72bcf6454767246c9d3240371f68b320267acb2"
+    },
+    {
+      "label": "response-buffered",
+      "bytes": 134,
+      "sha256": "86f89d3a72d4a84985da1ad5a72bcf6454767246c9d3240371f68b320267acb2"
+    },
+    {
+      "label": "sequence",
+      "bytes": 134,
+      "sha256": "86f89d3a72d4a84985da1ad5a72bcf6454767246c9d3240371f68b320267acb2"
+    },
+    {
+      "label": "sequence-response",
+      "bytes": 134,
+      "sha256": "86f89d3a72d4a84985da1ad5a72bcf6454767246c9d3240371f68b320267acb2"
+    }
+  ],
+  "documentBytes": 438,
+  "legacyTrustedRootPreserved": true,
+  "pluginEscaping": true,
+  "abortAndError": true,
+  "progressiveChildEscaping": true,
+  "js": false
+}

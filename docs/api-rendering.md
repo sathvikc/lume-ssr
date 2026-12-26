@@ -10,6 +10,25 @@ Convert a component or element to an HTML string. Plain strings are **trusted HT
 - `props`: Props object, required for a typed component with required props. Omit it only if the component accepts an empty object.
 - **Returns**: `string` (if sync) or `Promise<string>` (if async) — just `await` it.
 
+### Render untrusted text without a wrapper
+
+Use Fragment when a rendering boundary accepts already serialized markup but your value is data. Its ordinary child rules escape nested strings and promises; only explicitly trusted rendered markup passes through.
+
+```js
+import { Fragment, h, htmlResponse, renderDocument, renderToString } from 'lume-ssr';
+
+const label = '<Seasonal>';
+const content = () => Fragment({ children: [label, Promise.resolve(' A & B')] });
+
+console.log(await renderToString(content)); // &lt;Seasonal&gt; A &amp; B
+const response = htmlResponse(content, { progressive: false });
+const document = await renderDocument({ body: h('main', null, content()) });
+```
+
+The same fragment can be returned from a renderArray callback or used in another element. Ordered renderSequence and sequenceResponse already use child escaping on each yield or callback. Do not turn the finished fragment back into a plain string before passing it as a child, because that would escape its markup again.
+
+These rules cover ordinary HTML text only, not interpreted URLs, CSS, inline scripts, event handlers or iframe srcdoc. Raw HTML and plugin transformations are trusted application code. Do not pass untrusted strings directly to the trusted-root APIs or to raw().
+
 ### Direct calls in TypeScript
 
 Annotate the component's props once; direct rendering calls and JSX both check the declared shape. For example:
@@ -21,7 +40,7 @@ const response = htmlResponse(Ticket, { props: { id: 42 } });
 // renderToString(Ticket) and h(Ticket, { id: '42' }) are type errors.
 ```
 
-The direct render helpers pass props unchanged (or `{}` when omitted). They do not create a children array. A component that requires children needs them in those props. In contrast, `h`, `createElement` and the JSX runtimes always supply a normalized children array. Direct factory calls require a children array type such as `Child[]`, not a scalar. Check narrower element types or tuple lengths inside the component. Direct factories cannot prove the number or content of children after flattening/filtering. JSX syntax retains its existing child checks and does not change that runtime contract. The compiler fallback `createElement` removes the key before calling the component. Use a normal named prop for required identifiers; a required `key` prop is not accepted. An entire-parameter default containing required fields is not a substitute for passing those fields: the renderer passes an empty object rather than undefined.
+The direct render helpers pass props unchanged (or `{}` when omitted). They do not create a children array. A component that requires children needs them in those props. In contrast, `h`, `createElement` and the JSX runtimes always supply a normalized children array. Factory calls and JSX require a component children type compatible with an array, not a scalar-only declaration. JSX additionally accepts a single compatible member of an ordinary typed array; see [components with children](api-elements.md#components-with-children). Check narrower element types or tuple lengths when input is dynamic. Types cannot prove the number or content of children after flattening/filtering. The compiler fallback `createElement` removes the key before calling the component. Use a normal named prop for required identifiers; a required `key` prop is not accepted. An entire-parameter default containing required fields is not a substitute for passing those fields: the renderer passes an empty object rather than undefined.
 
 A union of possible component functions needs props valid for each function, or narrow to the selected component first. Explicit props type arguments to the render helpers remain supported. For generic or overloaded components, prefer a specialized wrapper if relationships between props must be inferred together (TypeScript's `Parameters` exposes the generic bound or last overload). Pre-rendered strings, SafeString, arrays, promises and unknown non-component data remain supported. Unknown or any values lose static guarantees; this does not validate trusted HTML at runtime. TypeScript 5.4 or newer is required by these declarations; the runtime does not require TypeScript.
 

@@ -50,6 +50,18 @@ const Panel: Component<{ title: string }> = ({ title, children = [] }) =>
 const example = <Panel title="Stock"><p>Tea &amp; coffee</p></Panel>;
 ```
 
+For a component that accepts only text children, declare an array of strings; a single compatible text child is accepted by JSX:
+
+```tsx
+const Labels = ({ children }: { children: readonly string[] }) =>
+    <ul>{children.map(label => <li>{label}</li>)}</ul>;
+
+const one = <Labels>Tea &amp; coffee</Labels>;
+const many = <Labels>Tea{'Coffee'}</Labels>;
+```
+
+A scalar-only declaration such as `children: string` or `children?: string` is rejected in JSX, because the factory passes an array even for one or zero children. Change it to `children: string[]`, or use a named scalar prop such as `label`. Direct calls with explicitly supplied props still work as declared. Fixed and required variadic tuples retain their declared shape in JSX. Arrays of arrays are not treated as a single child because the factory flattens them; flattening and filtering happen at runtime, so check narrower tuple lengths and element types when the input comes from dynamic data. This is a component-prop type check, not an HTML validator or sanitizer.
+
 ### Using more than one JSX provider
 
 lume-ssr no longer declares a global `JSX` namespace. If your application previously used its global `JSX.Element`, import the type explicitly (`import type { Element } from 'lume-ssr'`). Alternatively use `h.JSX.Element` with a named factory import, or import the automatic runtime's namespace (`import type { JSX as LumeJSX } from 'lume-ssr/jsx-runtime'`).

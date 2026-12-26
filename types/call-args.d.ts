@@ -19,7 +19,7 @@ export type NonCallable<T> = T & (Extract<T, Function> extends never ? unknown :
 
 // Factories always supply an array; scalar-only children cannot be satisfied.
 // Narrow array elements and tuple lengths remain caller responsibilities.
-type FactoryProps<P> = P extends unknown
+export type FactoryProps<P> = P extends unknown
     ? 'children' extends keyof P
         ? Child[] extends P['children'] ? P
             : [Extract<P['children'], readonly unknown[]>] extends [never] ? never : P

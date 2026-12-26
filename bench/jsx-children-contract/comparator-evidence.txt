@@ -1,0 +1,4 @@
+preact scalar <p>hello</p>
+preact escaped <p>&lt;img src=x> &amp;copy;</p>
+kita default <p><img src=x> &copy;</p>
+kita safe <p>&lt;img src=x> &amp;copy;</p>

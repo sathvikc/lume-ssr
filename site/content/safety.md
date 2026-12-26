@@ -14,7 +14,7 @@ console.log(await renderToString(h(Fragment, null, text)));
 
 Both render the supplied text as text rather than HTML. Use the fragment form when no wrapper is needed.
 
-Root strings, including resolved promises of strings, are trusted HTML. Never put untrusted input directly there. The same rule applies to `raw()`, `dangerouslySetInnerHTML` and string slots in `renderDocument`.
+Root strings, including resolved promises of strings, are trusted HTML. Never put untrusted input directly there. The same rule applies to `raw()`, `dangerouslySetInnerHTML` and string slots in `renderDocument`. The [wrapper-free text recipe](docs/api-rendering.md#render-untrusted-text-without-a-wrapper) shows how Fragment works with async text, HTML responses and document slots. Ordered sequence yields already escape plain text.
 
 ## What the application must validate
 

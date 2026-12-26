@@ -63,7 +63,7 @@ export interface HTMLAttributes {
     [attr: string]: unknown;
 }
 
-import type { Callable, PropsOf, OptionalProps, DirectArgs, NonCallable, JSXPropsArgs, KeylessProps } from './call-args.js';
+import type { Callable, PropsOf, OptionalProps, DirectArgs, NonCallable, JSXPropsArgs, KeylessProps, FactoryProps } from './call-args.js';
 
 export function h<F extends Component<any>>(type: F, ...args: JSXPropsArgs<PropsOf<F>, Child[]>): ReturnType<F>;
 export function h(type: string, props?: Record<string, unknown> | null, ...children: Child[]): RenderedElement;
@@ -264,18 +264,21 @@ declare const _default: {
 };
 export default _default;
 
-// JSX can supply one child before h normalizes it to an array. Only
-// adapt the general Child[] contract, preserving narrower declarations.
-type JSXChildren<T> = [T] extends [Child[] | undefined]
-    ? Child[] extends T ? T | Child : T
+// JSX can supply one child before h normalizes it to an array. Preserve
+// tuple cardinality but accept a single compatible non-array member. Nested
+// arrays are flattened, not passed as one member.
+type JSXChildren<T> = T extends readonly (infer Item)[]
+    ? Item[] extends T ? T | Exclude<Item, readonly unknown[]> : T
     : T;
+
+type ManagedFactoryProps<P> = P extends unknown ? {
+    [K in keyof P]: K extends 'children' ? JSXChildren<P[K]> : P[K];
+} : never;
 
 export namespace h {
     namespace JSX {
         type Element = import('./index.js').Element;
-        type LibraryManagedAttributes<C, P> = {
-            [K in keyof P]: K extends 'children' ? JSXChildren<P[K]> : P[K];
-        };
+        type LibraryManagedAttributes<C, P> = ManagedFactoryProps<FactoryProps<P>>;
         interface ElementChildrenAttribute {
             children: {};
         }
