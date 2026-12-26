@@ -1,0 +1,24 @@
+=== Version 5.4.5 NodeNext react
+compile + Node24/18 pass
+=== Version 5.4.5 NodeNext react-jsx
+compile + Node24/18 pass
+=== Version 5.4.5 NodeNext react-jsxdev
+compile + Node24/18 pass
+=== Version 5.4.5 Bundler react
+compile + Node24/18 pass
+=== Version 5.4.5 Bundler react-jsx
+compile + Node24/18 pass
+=== Version 5.4.5 Bundler react-jsxdev
+compile + Node24/18 pass
+=== Version 5.9.3 NodeNext react
+compile + Node24/18 pass
+=== Version 5.9.3 NodeNext react-jsx
+compile + Node24/18 pass
+=== Version 5.9.3 NodeNext react-jsxdev
+compile + Node24/18 pass
+=== Version 5.9.3 Bundler react
+compile + Node24/18 pass
+=== Version 5.9.3 Bundler react-jsx
+compile + Node24/18 pass
+=== Version 5.9.3 Bundler react-jsxdev
+compile + Node24/18 pass

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.3 · 2026-12-26 · unpublished
+
+- **Native JSX form attributes:** Accept empty strings and canonical attribute-name strings for checked, disabled, required, readonly and selected, in addition to existing boolean props; rendering is unchanged.
+
 ## 0.6.2 · 2026-12-26 · unpublished
 
 - **Automatic JSX keys:** Reject components that require the special key prop in automatic JSX; use an ordinary named data prop. Classic and direct calls and renderer output are unchanged.

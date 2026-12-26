@@ -109,7 +109,7 @@ Attribute handling:
 - Tag and ordinary attribute case is preserved (SVG `<feGaussianBlur>`, `viewBox` work). HTML event prefixes and boolean ARIA/enumerated attribute names are recognized ASCII case-insensitively.
 - Non-string `on*` props are dropped regardless of ASCII letter case. String values render as classic lowercase `onclick="..."` attributes; their code must be application-controlled.
 
-Native forms use ordinary HTML: input value, checked, selected on option, and textarea children. React-style controlled/defaultValue props do not provide browser state management. See [editable forms](api-streams.md#editable-forms) for safe progressive placement.
+Native forms use ordinary HTML: input value, checked, selected on option, and textarea children. For the five explicitly typed boolean form attributes (checked, disabled, required, readonly and selected), use a boolean or the native empty-string or lowercase attribute-name spelling, such as `<input required="" />` or `<option selected="selected">A</option>`. Both string spellings mean true because the attribute is present. Use `false` (not `"false"`) to omit it. Code reading these five fields from `HTMLAttributes` must account for the string spellings; use presence semantics rather than JavaScript truthiness, since an empty string also enables the attribute. React-style controlled/defaultValue props do not provide browser state management. See [editable forms](api-streams.md#editable-forms) for safe progressive placement.
 
 ### Inline SVG and MathML
 

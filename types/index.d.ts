@@ -49,11 +49,11 @@ export interface HTMLAttributes {
     name?: string;
     value?: string | number;
     placeholder?: string;
-    disabled?: boolean;
-    checked?: boolean;
-    required?: boolean;
-    readonly?: boolean;
-    selected?: boolean;
+    disabled?: boolean | '' | 'disabled';
+    checked?: boolean | '' | 'checked';
+    required?: boolean | '' | 'required';
+    readonly?: boolean | '' | 'readonly';
+    selected?: boolean | '' | 'selected';
     draggable?: boolean | 'true' | 'false';
     spellcheck?: boolean | '' | 'true' | 'false';
     contenteditable?: boolean | '' | 'true' | 'false' | 'plaintext-only';

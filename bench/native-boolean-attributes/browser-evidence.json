@@ -1,0 +1,112 @@
+{
+  "chrome": "156.0.8078.4",
+  "literal": {
+    "bytes": 674,
+    "sha256": "54d245e3e3a82fcbccc951c13261c04952726d1f4753ba1e886d2b0689363c42"
+  },
+  "shorthand": {
+    "bytes": 636,
+    "sha256": "50ce5f503b0fdd87b9c606180a9dd395afcb542331dec8a9742e32122b74953b"
+  },
+  "parser": "identical tree after normalizing boolean spelling",
+  "states": [
+    {
+      "required": true,
+      "disabled": true,
+      "checked": true,
+      "readonly": true,
+      "readonlyValue": "\"<marker> &copy;",
+      "choice": "b",
+      "optional": [
+        false,
+        false,
+        false
+      ],
+      "unchecked": false,
+      "other": "b",
+      "note": "\n<marker> &copy;",
+      "valid": false,
+      "unexpected": 0
+    },
+    {
+      "required": true,
+      "disabled": true,
+      "checked": true,
+      "readonly": true,
+      "readonlyValue": "\"<marker> &copy;",
+      "choice": "b",
+      "optional": [
+        false,
+        false,
+        false
+      ],
+      "unchecked": false,
+      "other": "b",
+      "note": "\n<marker> &copy;",
+      "valid": false,
+      "unexpected": 0
+    }
+  ],
+  "received": [
+    [
+      [
+        "required",
+        "filled <&>"
+      ],
+      [
+        "checked",
+        "yes"
+      ],
+      [
+        "readonly",
+        "\"<marker> &copy;"
+      ],
+      [
+        "choice",
+        "b"
+      ],
+      [
+        "optional",
+        "edited"
+      ],
+      [
+        "other",
+        "b"
+      ],
+      [
+        "note",
+        "\r\n<marker> &copy;"
+      ]
+    ],
+    [
+      [
+        "required",
+        "filled <&>"
+      ],
+      [
+        "checked",
+        "yes"
+      ],
+      [
+        "readonly",
+        "\"<marker> &copy;"
+      ],
+      [
+        "choice",
+        "b"
+      ],
+      [
+        "optional",
+        "edited"
+      ],
+      [
+        "other",
+        "b"
+      ],
+      [
+        "note",
+        "\r\n<marker> &copy;"
+      ]
+    ]
+  ]
+}

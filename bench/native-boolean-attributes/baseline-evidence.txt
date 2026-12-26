@@ -1,0 +1,132 @@
+=== Version 5.4.5 NodeNext react
+native-boolean.tsx(6,32): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(7,45): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(8,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(9,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(10,77): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,16): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,36): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,48): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(37,17): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+=== Version 5.4.5 NodeNext react-jsx
+native-boolean.tsx(6,32): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(7,45): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(8,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(9,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(10,77): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,16): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,36): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,48): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(37,17): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+=== Version 5.4.5 NodeNext react-jsxdev
+native-boolean.tsx(6,32): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(7,45): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(8,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(9,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(10,77): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,16): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,36): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,48): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(37,17): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+=== Version 5.4.5 Bundler react
+native-boolean.tsx(6,32): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(7,45): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(8,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(9,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(10,77): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,16): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,36): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,48): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(37,17): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+=== Version 5.4.5 Bundler react-jsx
+native-boolean.tsx(6,32): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(7,45): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(8,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(9,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(10,77): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,16): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,36): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,48): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(37,17): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+=== Version 5.4.5 Bundler react-jsxdev
+native-boolean.tsx(6,32): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(7,45): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(8,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(9,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(10,77): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,16): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,36): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,48): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(37,17): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+=== Version 5.9.3 NodeNext react
+native-boolean.tsx(6,32): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(7,45): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(8,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(9,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(10,77): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,16): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,36): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,48): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(37,17): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+=== Version 5.9.3 NodeNext react-jsx
+native-boolean.tsx(6,32): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(7,45): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(8,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(9,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(10,77): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,16): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,36): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,48): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(37,17): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+=== Version 5.9.3 NodeNext react-jsxdev
+native-boolean.tsx(6,32): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(7,45): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(8,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(9,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(10,77): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,16): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,36): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,48): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(37,17): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+=== Version 5.9.3 Bundler react
+native-boolean.tsx(6,32): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(7,45): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(8,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(9,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(10,77): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,16): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,36): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,48): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(37,17): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+=== Version 5.9.3 Bundler react-jsx
+native-boolean.tsx(6,32): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(7,45): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(8,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(9,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(10,77): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,16): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,36): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,48): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(37,17): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+=== Version 5.9.3 Bundler react-jsxdev
+native-boolean.tsx(6,32): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(7,45): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(8,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(9,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(10,77): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,16): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,36): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,48): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(36,59): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
+native-boolean.tsx(37,17): error TS2322: Type 'string' is not assignable to type 'boolean | undefined'.
