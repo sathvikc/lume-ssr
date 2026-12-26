@@ -118,6 +118,8 @@ export interface DocumentOptions<T extends DocumentSlot = DocumentSlot> {
     scripts?: T;
     /** Document language; defaults to en. */
     lang?: string;
+    /** Viewport meta content; false omits the generated tag. Defaults to width=device-width, initial-scale=1.0. */
+    viewport?: string | false;
     /** Attributes for the html element, excluding lang. */
     htmlAttrs?: Record<string, unknown>;
     /** Attributes for the body element. */

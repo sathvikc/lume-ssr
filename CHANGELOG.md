@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.0 · 2026-12-26 · unpublished
+
+- **Document viewport:** Override or omit the generated viewport meta tag without replacing the document shell; the default markup is unchanged.
+
 ## 0.7.2 · 2026-12-26 · unpublished
 
 - **Style objects:** Serialize the CSSOM cssFloat alias as the native float declaration; other CSS names and value handling remain unchanged.

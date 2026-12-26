@@ -89,7 +89,7 @@ Joins callback results in input order. Return a string of trusted HTML, a SafeSt
 
 Create a complete HTML document with a doctype, charset and viewport meta tags.
 
-- `options`: Object with `head`, `body`, `scripts`, `lang` (default `en`), and optional `htmlAttrs` and `bodyAttrs`.
+- `options`: Object with `head`, `body`, `scripts`, `lang` (default `en`), and optional `viewport`, `htmlAttrs` and `bodyAttrs`.
 - `lang` is escaped. Both attribute maps use the usual element attribute rules; `lang` is always set by the separate option, not by `htmlAttrs`. `head`, `body` and `scripts` accept trusted HTML strings, SafeStrings, nested arrays of markup and promises of those values. Arrays are joined in input order without separators. The result is a string for synchronous slots and a Promise of a string otherwise. A rejected slot rejects the document. If an array getter throws after an earlier item has started asynchronous rendering in that list, the result rejects with the getter error.
 
 For a shared typed layout, use `DocumentOptions` (which accepts asynchronous slots) or `DocumentOptions<SyncDocumentSlot>` for a guaranteed synchronous string. The named `DocumentSlot` type also describes an individual asynchronous slot. All three are available from the root or `lume-ssr/render`.
@@ -129,6 +129,17 @@ const page = await renderDocument({
 });
 ```
 
-The built-in charset and viewport remain first. The renderer does not deduplicate or hoist metadata; choose the title, canonical URL and other singleton entries in your application. Slot strings remain trusted HTML; use elements for untrusted data. A custom viewport still requires a custom document shell.
+The built-in charset and generated viewport (when enabled) remain first. The renderer does not deduplicate or hoist metadata; choose the title, canonical URL and other singleton entries in your application. Slot strings remain trusted HTML; use elements for untrusted data.
 
-Choose attribute names and interpreted values (such as inline styles and events) in application code, just as with `h()`. The helper does not run element plugins for its document shell. If you need a different viewport, doctype or head structure, compose the whole document with `h()` and prepend the doctype yourself.
+Override the viewport content for an edge-to-edge mobile layout, or use `viewport: false` to omit the generated tag. With neither option the default remains `width=device-width, initial-scale=1.0`.
+
+```js
+const page = renderDocument({
+    viewport: 'width=device-width, initial-scale=1.0, viewport-fit=cover',
+    body: h('main', null, 'Hello')
+});
+```
+
+Use CSS `env(safe-area-inset-*)` to keep important content away from display cutouts, and leave zoom enabled. The viewport string is attribute-escaped, not interpreted or validated by Lume SSR. If you supply your own viewport meta tag in `head`, set `viewport: false` to avoid duplicating it.
+
+Choose attribute names and interpreted values (such as inline styles and events) in application code, just as with `h()`. The helper does not run element plugins for its document shell. If you need a different doctype, charset or head structure, compose the whole document with `h()` and prepend the doctype yourself.

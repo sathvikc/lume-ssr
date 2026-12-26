@@ -1,0 +1,334 @@
+{
+  "browser": "156.0.8078.4",
+  "node": "v24.24.0",
+  "receipt": {
+    "mobile": {
+      "default": {
+        "metas": [
+          "width=device-width, initial-scale=1.0"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 402
+      },
+      "baseline": {
+        "metas": [
+          "width=device-width, initial-scale=1.0"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 402
+      },
+      "duplicate": {
+        "metas": [
+          "width=device-width, initial-scale=1.0",
+          "width=device-width, initial-scale=1.0, viewport-fit=cover"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 494
+      },
+      "cover": {
+        "metas": [
+          "width=device-width, initial-scale=1.0, viewport-fit=cover"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 422
+      },
+      "nativeCover": {
+        "metas": [
+          "width=device-width, initial-scale=1.0, viewport-fit=cover"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 385
+      },
+      "omit": {
+        "metas": [],
+        "first": [
+          "META:UTF-8",
+          "TITLE:"
+        ],
+        "width": 980,
+        "scale": 0.3979591727256775,
+        "color": "rgb(0, 0, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 327
+      },
+      "nativeOmit": {
+        "metas": [],
+        "first": [
+          "META:UTF-8",
+          "TITLE:"
+        ],
+        "width": 980,
+        "scale": 0.3979591727256775,
+        "color": "rgb(0, 0, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 293
+      },
+      "custom": {
+        "metas": [
+          "width=device-width, initial-scale=1.0, viewport-fit=cover"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 419
+      },
+      "malformed": {
+        "metas": [
+          "width=bogus, mystery=yes"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 980,
+        "scale": 0.3979591727256775,
+        "color": "rgb(0, 0, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 389
+      },
+      "nativeMalformed": {
+        "metas": [
+          "width=bogus, mystery=yes"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 980,
+        "scale": 0.3979591727256775,
+        "color": "rgb(0, 0, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 352
+      },
+      "hostile": {
+        "metas": [
+          "\"><script>alert(1)</script>&'\n�"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 980,
+        "scale": 0.3979591727256775,
+        "color": "rgb(0, 0, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 426
+      }
+    },
+    "desktop": {
+      "default": {
+        "metas": [
+          "width=device-width, initial-scale=1.0"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 402
+      },
+      "baseline": {
+        "metas": [
+          "width=device-width, initial-scale=1.0"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 402
+      },
+      "duplicate": {
+        "metas": [
+          "width=device-width, initial-scale=1.0",
+          "width=device-width, initial-scale=1.0, viewport-fit=cover"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 494
+      },
+      "cover": {
+        "metas": [
+          "width=device-width, initial-scale=1.0, viewport-fit=cover"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 422
+      },
+      "nativeCover": {
+        "metas": [
+          "width=device-width, initial-scale=1.0, viewport-fit=cover"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 385
+      },
+      "omit": {
+        "metas": [],
+        "first": [
+          "META:UTF-8",
+          "TITLE:"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 327
+      },
+      "nativeOmit": {
+        "metas": [],
+        "first": [
+          "META:UTF-8",
+          "TITLE:"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 293
+      },
+      "custom": {
+        "metas": [
+          "width=device-width, initial-scale=1.0, viewport-fit=cover"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 419
+      },
+      "malformed": {
+        "metas": [
+          "width=bogus, mystery=yes"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 389
+      },
+      "nativeMalformed": {
+        "metas": [
+          "width=bogus, mystery=yes"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 352
+      },
+      "hostile": {
+        "metas": [
+          "\"><script>alert(1)</script>&'\n�"
+        ],
+        "first": [
+          "META:UTF-8",
+          "META:viewport"
+        ],
+        "width": 390,
+        "scale": 1,
+        "color": "rgb(0, 128, 0)",
+        "safeArea": "0px",
+        "scripts": 0,
+        "bytes": 426
+      }
+    }
+  }
+}

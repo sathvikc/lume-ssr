@@ -262,3 +262,27 @@ test('a failing array getter after async work rejects without orphaning eager si
     await new Promise(resolve => setImmediate(resolve));
     assert.equal(reads, 1);
 });
+
+test('document viewport overrides or omits only the generated tag', async () => {
+    const defaultViewport = 'width=device-width, initial-scale=1.0';
+    const tag = `\n    <meta name="viewport" content="${defaultViewport}">`;
+    const baseline = renderDocument();
+    assert.ok(baseline.includes(tag));
+    assert.equal(renderDocument({ viewport: undefined }), baseline);
+    assert.equal(renderDocument({ viewport: defaultViewport }), baseline);
+    assert.equal(renderDocument({ viewport: false }), baseline.replace(tag, ''));
+    assert.equal(renderDocument({ viewport: '' }), baseline.replace(defaultViewport, ''));
+    const viewport = `${defaultViewport}, viewport-fit=cover`;
+    assert.equal(renderDocument({ viewport }), baseline.replace(defaultViewport, viewport));
+    const head = h('meta', { name: 'viewport', content: viewport });
+    const options = { viewport: false, head, body: '<main>ok</main>', scripts: '<!-- end -->' };
+    const sync = renderDocument(options);
+    assert.equal(sync.match(/name="viewport"/g).length, 1);
+    assert.equal(await renderDocument({ ...options, head: [Promise.resolve(head)], body: Promise.resolve(options.body) }), sync);
+    const failure = new Error('body failed');
+    await assert.rejects(renderDocument({ viewport, body: Promise.reject(failure) }), error => error === failure);
+    const hostile = '\"><script>bad</script>&\'\n\u0000';
+    const escaped = renderDocument({ viewport: hostile });
+    assert.ok(escaped.includes('content="&quot;&gt;&lt;script&gt;bad&lt;/script&gt;&amp;&#039;\n\u0000"'));
+    assert.equal(renderDocument({ viewport: raw(hostile) }), escaped);
+});

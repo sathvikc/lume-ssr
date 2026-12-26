@@ -81,19 +81,20 @@ export function serializeState(state, { id = '__lume_state__' } = {}) {
  * @param {string|SafeString|Promise|Array} [options.body]
  * @param {string|SafeString|Promise|Array} [options.scripts]
  * @param {string} [options.lang='en']
+ * @param {string|false} [options.viewport] - Viewport content; false omits the generated tag
  * @param {object} [options.htmlAttrs] - Other document-element attributes; lang is set separately
  * @param {object} [options.bodyAttrs] - Body element attributes
  * @returns {string|Promise<string>}
  */
-export function renderDocument({ head = '', body = '', scripts = '', lang = 'en', htmlAttrs, bodyAttrs } = {}) {
+export function renderDocument({ head = '', body = '', scripts = '', lang = 'en', htmlAttrs, bodyAttrs, viewport } = {}) {
     const slots = [head, body, scripts];
     const parts = [];
     try {
         for (const slot of slots) parts.push(renderToString(slot));
         if (parts.some(isThenable)) {
-            return Promise.all(parts).then(resolved => documentHtml(lang, resolved, htmlAttrs, bodyAttrs));
+            return Promise.all(parts).then(resolved => documentHtml(lang, resolved, htmlAttrs, bodyAttrs, viewport));
         }
-        return documentHtml(lang, parts, htmlAttrs, bodyAttrs);
+        return documentHtml(lang, parts, htmlAttrs, bodyAttrs, viewport);
     } catch (error) {
         // A later slot can fail synchronously after an earlier one started.
         observeDiscardedPromises(parts);
@@ -102,7 +103,7 @@ export function renderDocument({ head = '', body = '', scripts = '', lang = 'en'
     }
 }
 
-function documentHtml(lang, [head, body, scripts], htmlAttrs, bodyAttrs) {
+function documentHtml(lang, [head, body, scripts], htmlAttrs, bodyAttrs, viewport) {
     // Keep a single lang attribute, including mixed-case names.
     const otherAttrs = Object.create(null);
     if (htmlAttrs && typeof htmlAttrs === 'object') {
@@ -110,11 +111,12 @@ function documentHtml(lang, [head, body, scripts], htmlAttrs, bodyAttrs) {
             if (key.toLowerCase() !== 'lang') otherAttrs[key] = htmlAttrs[key];
         }
     }
+    const viewportTag = viewport === undefined ? '\n    <meta name="viewport" content="width=device-width, initial-scale=1.0">' : viewport === false ? '' : `
+    <meta name="viewport" content="${escapeHtml(String(viewport))}">`;
     return `<!DOCTYPE html>
 <html lang="${escapeHtml(String(lang))}"${formatAttributes(otherAttrs)}>
   <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">${viewportTag}
     ${head}
   </head>
   <body${formatAttributes(bodyAttrs)}>

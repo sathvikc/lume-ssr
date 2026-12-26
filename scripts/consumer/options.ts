@@ -64,3 +64,16 @@ function negatives() {
     // @ts-expect-error Generic document options are restricted to document slots.
     const wrongDocument: DocumentOptions<number> = { body: 1 };
 }
+
+const viewportDoc: string = document({ viewport: 'width=device-width, viewport-fit=cover' });
+if (!viewportDoc.includes('viewport-fit=cover') || document({ viewport: false }).includes('name="viewport"')) throw Error('viewport options');
+const viewportAsync: Promise<string> = renderDocument({ viewport: false, body: Promise.resolve('ready') });
+if (!(await viewportAsync).includes('ready')) throw Error('async viewport');
+function invalidViewport() {
+    // @ts-expect-error Only a string or false is accepted.
+    document({ viewport: true });
+    // @ts-expect-error Viewport is not an asynchronous document slot.
+    asyncDocument({ viewport: Promise.resolve('width=device-width') });
+    // @ts-expect-error Viewport content is not trusted markup.
+    document({ viewport: raw('width=device-width') });
+}
