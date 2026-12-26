@@ -98,7 +98,7 @@ Security behavior:
 
 Attribute handling:
 - `className` → `class`, `htmlFor` → `for`.
-- `style` accepts an object (`{ backgroundColor: 'red' }` → `background-color: red`). Both `WebkitLineClamp` and `webkitLineClamp` produce `-webkit-line-clamp`. You can also write dashed CSS names directly. Custom property names such as `--accentColor` keep their original casing.
+- `style` accepts an object (`{ backgroundColor: 'red' }` → `background-color: red`). Both `WebkitLineClamp` and `webkitLineClamp` produce `-webkit-line-clamp`; the CSSOM alias `cssFloat` produces `float`. Prefer `float` in new declarations. You can also write dashed CSS names directly, especially for other browser-specific names. Custom property names such as `--accentColor` keep their original casing. Use strings for values with units (such as `"20px"`); numbers are serialized as plain numbers, without automatic units. Style object values are typed as strings or numbers; omit optional keys rather than passing null or undefined as a value. A style string is escaped as an attribute but otherwise passed through.
 - Boolean props use bare attributes (`disabled`) when true, and are omitted when false, with these HTML and ARIA keyword exceptions:
   - `aria-*`, `draggable`, `spellcheck`, `contenteditable`, `writingsuggestions`: `"true"` / `"false"`.
   - `translate`: `"yes"` / `"no"`. For example, `h('code', { translate: false }, command)`

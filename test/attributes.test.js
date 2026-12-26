@@ -227,3 +227,14 @@ test('style objects serialize both WebKit CSSOM spellings with the leading dash'
         '-webkit-line-clamp: 3; --WebkitColor: red; webkit: x');
     assert.equal(formatStyle({ 'WebkitFoo"': '"&' }), '-webkit-foo&quot;: &quot;&amp;');
 });
+
+test('style objects serialize the explicit cssFloat CSSOM alias as float', () => {
+    assert.equal(formatStyle({ cssFloat: 'right', float: 'left' }), 'float: right; float: left');
+    assert.equal(formatStyle({ float: 'right', cssFloat: 'left' }), 'float: right; float: left');
+    assert.equal(html(h('div', { style: { cssFloat: 'right', marginTop: 0 } })),
+        '<div style="float: right; margin-top: 0"></div>');
+    assert.equal(formatStyle({ '--cssFloat': 'left', cssfloat: 'right', cssFloatOther: 'left' }),
+        '--cssFloat: left; cssfloat: right; css-float-other: left');
+    assert.equal(formatStyle({ cssFloat: '"&' }), 'float: &quot;&amp;');
+    assert.equal(html(h('div', { style: 'cssFloat: right' })), '<div style="cssFloat: right"></div>');
+});

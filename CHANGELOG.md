@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.7.2 · 2026-12-26 · unpublished
+
+- **Style objects:** Serialize the CSSOM cssFloat alias as the native float declaration; other CSS names and value handling remain unchanged.
+
 ## 0.7.1 · 2026-12-26 · unpublished
 
 - **Accessibility warnings:** Detect omitted alt, title and href values in dynamic props and respect HTML name casing without changing rendered markup.

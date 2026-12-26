@@ -1,0 +1,103 @@
+{
+  "chrome": "156.0.8078.4",
+  "html": {
+    "bytes": 2497,
+    "sha256": "c9a738413d7767be7c0e383e72aeb9bc7b52746029946a24671c4b1164f38129"
+  },
+  "layout": {
+    "alias-right": {
+      "float": "none",
+      "x": 0,
+      "width": 60,
+      "height": 30,
+      "inline": ""
+    },
+    "literal-right": {
+      "float": "right",
+      "x": 180,
+      "width": 60,
+      "height": 30,
+      "inline": "right"
+    },
+    "native-right": {
+      "float": "none",
+      "x": 0,
+      "width": 60,
+      "height": 30,
+      "inline": ""
+    },
+    "string-right": {
+      "float": "right",
+      "x": 180,
+      "width": 60,
+      "height": 30,
+      "inline": "right"
+    },
+    "alias-left": {
+      "float": "none",
+      "x": 0,
+      "width": 60,
+      "height": 30,
+      "inline": ""
+    },
+    "literal-left": {
+      "float": "left",
+      "x": 0,
+      "width": 60,
+      "height": 30,
+      "inline": "left"
+    },
+    "factory": {
+      "float": "none",
+      "x": 0,
+      "width": 60,
+      "height": 30,
+      "inline": ""
+    },
+    "ordered-aliases": {
+      "float": "right",
+      "x": 180,
+      "width": 60,
+      "height": 30,
+      "inline": "right"
+    },
+    "ordered-literal": {
+      "float": "left",
+      "x": 0,
+      "width": 60,
+      "height": 30,
+      "inline": "left"
+    }
+  },
+  "cssom": {
+    "float": "right",
+    "x": 180,
+    "width": 60,
+    "height": 30,
+    "inline": "right"
+  },
+  "theme": {
+    "upper": "red",
+    "lower": "blue",
+    "color": "rgb(255, 0, 0)",
+    "opacity": "0.5",
+    "margin": "0px",
+    "width": "60px"
+  },
+  "numeric": {
+    "width": "",
+    "opacity": "0.5"
+  },
+  "clamp": {
+    "height": 40,
+    "clamp": "2"
+  },
+  "format": {
+    "alias": "css-float: right",
+    "literal": "float: right",
+    "custom": "--cssFloat: left; --CssFloat: right",
+    "invalidName": "css-float&quot; data-extra=&quot;x: right&quot;&amp;",
+    "invalidValues": "color: null; width: undefined",
+    "helper": "css-float"
+  }
+}

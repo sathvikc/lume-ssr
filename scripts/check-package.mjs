@@ -140,13 +140,15 @@ try {
     copyFileSync('scripts/consumer/native-boolean.tsx', join(cwd, 'native-boolean.tsx'));
     copyFileSync('scripts/consumer/a11y-attributes.tsx', join(cwd, 'a11y-attributes.tsx'));
     copyFileSync('scripts/consumer/a11y-attributes-check.mjs', join(cwd, 'a11y-attributes-check.mjs'));
+    copyFileSync('scripts/consumer/cssom-style.tsx', join(cwd, 'cssom-style.tsx'));
+    copyFileSync('scripts/consumer/cssom-style-check.mjs', join(cwd, 'cssom-style-check.mjs'));
     for (const resolution of [
         ['--module', 'NodeNext', '--moduleResolution', 'NodeNext'],
         ['--module', 'ESNext', '--moduleResolution', 'Bundler']
     ]) {
         for (const jsx of ['react-jsx', 'react-jsxdev']) {
             run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
-                '--jsx', jsx, '--jsxImportSource', 'lume-ssr', 'page.tsx', 'subpaths.ts', 'direct.ts', 'options.ts', 'sequence.tsx', 'jsx-children.tsx', 'key-auto.tsx', 'native-boolean.tsx', 'a11y-attributes.tsx']);
+                '--jsx', jsx, '--jsxImportSource', 'lume-ssr', 'page.tsx', 'subpaths.ts', 'direct.ts', 'options.ts', 'sequence.tsx', 'jsx-children.tsx', 'key-auto.tsx', 'native-boolean.tsx', 'a11y-attributes.tsx', 'cssom-style.tsx']);
             run(process.execPath, ['page.js']);
             run(process.execPath, ['subpaths.js']);
             run(process.execPath, ['direct.js']);
@@ -157,6 +159,7 @@ try {
                 run(node, ['key-auto.js']);
                 run(node, ['native-boolean.js']);
                 run(node, ['a11y-attributes-check.mjs']);
+                run(node, ['cssom-style-check.mjs']);
             }
         }
         run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
@@ -167,13 +170,14 @@ try {
         assert.match(declarations, /from 'lume-ssr\/render'/);
         assert.doesNotMatch(declarations, /lume-ssr\/types|call-args|node_modules/);
         run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
-            '--jsx', 'react', '--jsxFactory', 'h', '--jsxFragmentFactory', 'Fragment', 'classic.tsx', 'sequence.tsx', 'jsx-children.tsx', 'native-boolean.tsx', 'a11y-attributes.tsx']);
+            '--jsx', 'react', '--jsxFactory', 'h', '--jsxFragmentFactory', 'Fragment', 'classic.tsx', 'sequence.tsx', 'jsx-children.tsx', 'native-boolean.tsx', 'a11y-attributes.tsx', 'cssom-style.tsx']);
         run(process.execPath, ['classic.js']);
         run(process.execPath, ['sequence.js']);
         for (const node of [process.execPath, ...process.argv.slice(3)]) {
             run(node, ['jsx-children.js']);
             run(node, ['native-boolean.js']);
             run(node, ['a11y-attributes-check.mjs']);
+            run(node, ['cssom-style-check.mjs']);
         }
     }
     console.log(filename, 'passed packed resources, ESM and all six typed exports; production, development and classic TSX (NodeNext and Bundler)');

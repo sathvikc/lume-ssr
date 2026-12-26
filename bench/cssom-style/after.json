@@ -1,0 +1,103 @@
+{
+  "chrome": "156.0.8078.4",
+  "html": {
+    "bytes": 2477,
+    "sha256": "b5a7ea98da1d78b46c7cf694f06a754403732e19c48c98fcb3cefc7d8608a791"
+  },
+  "layout": {
+    "alias-right": {
+      "float": "right",
+      "x": 180,
+      "width": 60,
+      "height": 30,
+      "inline": "right"
+    },
+    "literal-right": {
+      "float": "right",
+      "x": 180,
+      "width": 60,
+      "height": 30,
+      "inline": "right"
+    },
+    "native-right": {
+      "float": "none",
+      "x": 0,
+      "width": 60,
+      "height": 30,
+      "inline": ""
+    },
+    "string-right": {
+      "float": "right",
+      "x": 180,
+      "width": 60,
+      "height": 30,
+      "inline": "right"
+    },
+    "alias-left": {
+      "float": "left",
+      "x": 0,
+      "width": 60,
+      "height": 30,
+      "inline": "left"
+    },
+    "literal-left": {
+      "float": "left",
+      "x": 0,
+      "width": 60,
+      "height": 30,
+      "inline": "left"
+    },
+    "factory": {
+      "float": "right",
+      "x": 180,
+      "width": 60,
+      "height": 30,
+      "inline": "right"
+    },
+    "ordered-aliases": {
+      "float": "right",
+      "x": 180,
+      "width": 60,
+      "height": 30,
+      "inline": "right"
+    },
+    "ordered-literal": {
+      "float": "right",
+      "x": 180,
+      "width": 60,
+      "height": 30,
+      "inline": "right"
+    }
+  },
+  "cssom": {
+    "float": "right",
+    "x": 180,
+    "width": 60,
+    "height": 30,
+    "inline": "right"
+  },
+  "theme": {
+    "upper": "red",
+    "lower": "blue",
+    "color": "rgb(255, 0, 0)",
+    "opacity": "0.5",
+    "margin": "0px",
+    "width": "60px"
+  },
+  "numeric": {
+    "width": "",
+    "opacity": "0.5"
+  },
+  "clamp": {
+    "height": 40,
+    "clamp": "2"
+  },
+  "format": {
+    "alias": "float: right",
+    "literal": "float: right",
+    "custom": "--cssFloat: left; --CssFloat: right",
+    "invalidName": "css-float&quot; data-extra=&quot;x: right&quot;&amp;",
+    "invalidValues": "color: null; width: undefined",
+    "helper": "css-float"
+  }
+}
