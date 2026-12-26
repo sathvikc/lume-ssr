@@ -1,0 +1,902 @@
+{
+  "nodeClient": "v24.24.0",
+  "chrome": "156.0.8078.4",
+  "results": [
+    {
+      "host": "node",
+      "version": "v24.24.0",
+      "bytes": 194,
+      "sha256": "d6d3b1e414f5339a1ea8c1e9d2cf7c90d1de00520e4aee466a33a993a8b3bde7",
+      "results": [
+        {
+          "mode": "direct",
+          "held": {
+            "before": 1,
+            "opens": 1,
+            "next": 1,
+            "rows": 0,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "middle": {
+            "before": 1,
+            "opens": 1,
+            "next": 3,
+            "rows": 2,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "terminal": {
+            "before": 1,
+            "opens": 1,
+            "next": 4,
+            "rows": 3,
+            "returns": 0,
+            "released": 1,
+            "aborts": 0,
+            "after": 1,
+            "pending": 0,
+            "requestAborts": 0
+          },
+          "backpressure": {
+            "pausedRows": 63,
+            "completeRows": 256,
+            "bytes": 16779631,
+            "sha256": "c2dd6ed74a95a75cfd539c8cdef9a38e06bb6642d1feb09ad3333ac5a3227388"
+          },
+          "disconnect": [
+            {
+              "name": "disconnect",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            },
+            {
+              "name": "disconnect-no-signal",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            }
+          ],
+          "late": {
+            "failure": {
+              "before": 1,
+              "opens": 1,
+              "next": 2,
+              "rows": 1,
+              "returns": 1,
+              "released": 1,
+              "aborts": 1,
+              "after": 0,
+              "pending": 0,
+              "requestAborts": 1
+            },
+            "wire": {
+              "ended": false,
+              "aborted": true,
+              "error": true,
+              "complete": false
+            }
+          },
+          "browser": {
+            "shellBeforeData": true,
+            "rows": [
+              "Tea & coffee",
+              "<img src=x onerror=alert(1)>",
+              "日本"
+            ],
+            "scriptsAndImages": 0
+          }
+        },
+        {
+          "mode": "native",
+          "held": {
+            "before": 1,
+            "opens": 1,
+            "next": 1,
+            "rows": 0,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "middle": {
+            "before": 1,
+            "opens": 1,
+            "next": 3,
+            "rows": 2,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "terminal": {
+            "before": 1,
+            "opens": 1,
+            "next": 4,
+            "rows": 3,
+            "returns": 0,
+            "released": 1,
+            "aborts": 0,
+            "after": 1,
+            "pending": 0,
+            "requestAborts": 0
+          },
+          "backpressure": {
+            "pausedRows": 65,
+            "completeRows": 256,
+            "bytes": 16779631,
+            "sha256": "c2dd6ed74a95a75cfd539c8cdef9a38e06bb6642d1feb09ad3333ac5a3227388"
+          },
+          "disconnect": [
+            {
+              "name": "disconnect",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            },
+            {
+              "name": "disconnect-no-signal",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            }
+          ],
+          "late": {
+            "failure": {
+              "before": 1,
+              "opens": 1,
+              "next": 2,
+              "rows": 1,
+              "returns": 1,
+              "released": 1,
+              "aborts": 1,
+              "after": 0,
+              "pending": 0,
+              "requestAborts": 1
+            },
+            "wire": {
+              "ended": false,
+              "aborted": true,
+              "error": true,
+              "complete": false
+            }
+          },
+          "browser": {
+            "shellBeforeData": true,
+            "rows": [
+              "Tea & coffee",
+              "<img src=x onerror=alert(1)>",
+              "日本"
+            ],
+            "scriptsAndImages": 0
+          }
+        }
+      ]
+    },
+    {
+      "host": "bun",
+      "version": "1.5.0",
+      "bytes": 194,
+      "sha256": "d6d3b1e414f5339a1ea8c1e9d2cf7c90d1de00520e4aee466a33a993a8b3bde7",
+      "results": [
+        {
+          "mode": "direct",
+          "held": {
+            "before": 1,
+            "opens": 1,
+            "next": 1,
+            "rows": 0,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "middle": {
+            "before": 1,
+            "opens": 1,
+            "next": 3,
+            "rows": 2,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "terminal": {
+            "before": 1,
+            "opens": 1,
+            "next": 4,
+            "rows": 3,
+            "returns": 0,
+            "released": 1,
+            "aborts": 0,
+            "after": 1,
+            "pending": 0,
+            "requestAborts": 0
+          },
+          "backpressure": {
+            "pausedRows": 94,
+            "completeRows": 256,
+            "bytes": 16779631,
+            "sha256": "c2dd6ed74a95a75cfd539c8cdef9a38e06bb6642d1feb09ad3333ac5a3227388"
+          },
+          "disconnect": [
+            {
+              "name": "disconnect",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            },
+            {
+              "name": "disconnect-no-signal",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            }
+          ],
+          "late": {
+            "failure": {
+              "before": 1,
+              "opens": 1,
+              "next": 2,
+              "rows": 1,
+              "returns": 1,
+              "released": 1,
+              "aborts": 1,
+              "after": 0,
+              "pending": 0,
+              "requestAborts": 0
+            },
+            "wire": {
+              "ended": false,
+              "aborted": true,
+              "error": true,
+              "complete": false
+            }
+          },
+          "browser": {
+            "shellBeforeData": true,
+            "rows": [
+              "Tea & coffee",
+              "<img src=x onerror=alert(1)>",
+              "日本"
+            ],
+            "scriptsAndImages": 0
+          }
+        },
+        {
+          "mode": "native",
+          "held": {
+            "before": 1,
+            "opens": 1,
+            "next": 1,
+            "rows": 0,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "middle": {
+            "before": 1,
+            "opens": 1,
+            "next": 3,
+            "rows": 2,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "terminal": {
+            "before": 1,
+            "opens": 1,
+            "next": 4,
+            "rows": 3,
+            "returns": 0,
+            "released": 1,
+            "aborts": 0,
+            "after": 1,
+            "pending": 0,
+            "requestAborts": 0
+          },
+          "backpressure": {
+            "pausedRows": 94,
+            "completeRows": 256,
+            "bytes": 16779631,
+            "sha256": "c2dd6ed74a95a75cfd539c8cdef9a38e06bb6642d1feb09ad3333ac5a3227388"
+          },
+          "disconnect": [
+            {
+              "name": "disconnect",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            },
+            {
+              "name": "disconnect-no-signal",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            }
+          ],
+          "late": {
+            "failure": {
+              "before": 1,
+              "opens": 1,
+              "next": 2,
+              "rows": 1,
+              "returns": 1,
+              "released": 1,
+              "aborts": 1,
+              "after": 0,
+              "pending": 0,
+              "requestAborts": 0
+            },
+            "wire": {
+              "ended": false,
+              "aborted": true,
+              "error": true,
+              "complete": false
+            }
+          },
+          "browser": {
+            "shellBeforeData": true,
+            "rows": [
+              "Tea & coffee",
+              "<img src=x onerror=alert(1)>",
+              "日本"
+            ],
+            "scriptsAndImages": 0
+          }
+        }
+      ]
+    },
+    {
+      "host": "deno-legacy",
+      "version": "2.9.10",
+      "bytes": 194,
+      "sha256": "d6d3b1e414f5339a1ea8c1e9d2cf7c90d1de00520e4aee466a33a993a8b3bde7",
+      "results": [
+        {
+          "mode": "direct",
+          "held": {
+            "before": 1,
+            "opens": 1,
+            "next": 1,
+            "rows": 0,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "middle": {
+            "before": 1,
+            "opens": 1,
+            "next": 3,
+            "rows": 2,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "terminal": {
+            "before": 1,
+            "opens": 1,
+            "next": 4,
+            "rows": 3,
+            "returns": 0,
+            "released": 1,
+            "aborts": 0,
+            "after": 1,
+            "pending": 0,
+            "requestAborts": 1
+          },
+          "backpressure": {
+            "pausedRows": 64,
+            "completeRows": 256,
+            "bytes": 16779631,
+            "sha256": "c2dd6ed74a95a75cfd539c8cdef9a38e06bb6642d1feb09ad3333ac5a3227388"
+          },
+          "disconnect": [
+            {
+              "name": "disconnect",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            },
+            {
+              "name": "disconnect-no-signal",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            }
+          ],
+          "late": {
+            "failure": {
+              "before": 1,
+              "opens": 1,
+              "next": 2,
+              "rows": 1,
+              "returns": 1,
+              "released": 1,
+              "aborts": 1,
+              "after": 0,
+              "pending": 0,
+              "requestAborts": 1
+            },
+            "wire": {
+              "ended": false,
+              "aborted": true,
+              "error": true,
+              "complete": false
+            }
+          },
+          "browser": {
+            "shellBeforeData": true,
+            "rows": [
+              "Tea & coffee",
+              "<img src=x onerror=alert(1)>",
+              "日本"
+            ],
+            "scriptsAndImages": 0
+          }
+        },
+        {
+          "mode": "native",
+          "held": {
+            "before": 1,
+            "opens": 1,
+            "next": 1,
+            "rows": 0,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "middle": {
+            "before": 1,
+            "opens": 1,
+            "next": 3,
+            "rows": 2,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "terminal": {
+            "before": 1,
+            "opens": 1,
+            "next": 4,
+            "rows": 3,
+            "returns": 0,
+            "released": 1,
+            "aborts": 0,
+            "after": 1,
+            "pending": 0,
+            "requestAborts": 1
+          },
+          "backpressure": {
+            "pausedRows": 65,
+            "completeRows": 256,
+            "bytes": 16779631,
+            "sha256": "c2dd6ed74a95a75cfd539c8cdef9a38e06bb6642d1feb09ad3333ac5a3227388"
+          },
+          "disconnect": [
+            {
+              "name": "disconnect",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            },
+            {
+              "name": "disconnect-no-signal",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            }
+          ],
+          "late": {
+            "failure": {
+              "before": 1,
+              "opens": 1,
+              "next": 2,
+              "rows": 1,
+              "returns": 1,
+              "released": 1,
+              "aborts": 1,
+              "after": 0,
+              "pending": 0,
+              "requestAborts": 1
+            },
+            "wire": {
+              "ended": false,
+              "aborted": true,
+              "error": true,
+              "complete": false
+            }
+          },
+          "browser": {
+            "shellBeforeData": true,
+            "rows": [
+              "Tea & coffee",
+              "<img src=x onerror=alert(1)>",
+              "日本"
+            ],
+            "scriptsAndImages": 0
+          }
+        }
+      ]
+    },
+    {
+      "host": "deno-no-legacy",
+      "version": "2.9.10",
+      "bytes": 194,
+      "sha256": "d6d3b1e414f5339a1ea8c1e9d2cf7c90d1de00520e4aee466a33a993a8b3bde7",
+      "results": [
+        {
+          "mode": "direct",
+          "held": {
+            "before": 1,
+            "opens": 1,
+            "next": 1,
+            "rows": 0,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "middle": {
+            "before": 1,
+            "opens": 1,
+            "next": 3,
+            "rows": 2,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "terminal": {
+            "before": 1,
+            "opens": 1,
+            "next": 4,
+            "rows": 3,
+            "returns": 0,
+            "released": 1,
+            "aborts": 0,
+            "after": 1,
+            "pending": 0,
+            "requestAborts": 0
+          },
+          "backpressure": {
+            "pausedRows": 64,
+            "completeRows": 256,
+            "bytes": 16779631,
+            "sha256": "c2dd6ed74a95a75cfd539c8cdef9a38e06bb6642d1feb09ad3333ac5a3227388"
+          },
+          "disconnect": [
+            {
+              "name": "disconnect",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            },
+            {
+              "name": "disconnect-no-signal",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            }
+          ],
+          "late": {
+            "failure": {
+              "before": 1,
+              "opens": 1,
+              "next": 2,
+              "rows": 1,
+              "returns": 1,
+              "released": 1,
+              "aborts": 1,
+              "after": 0,
+              "pending": 0,
+              "requestAborts": 0
+            },
+            "wire": {
+              "ended": false,
+              "aborted": true,
+              "error": true,
+              "complete": false
+            }
+          },
+          "browser": {
+            "shellBeforeData": true,
+            "rows": [
+              "Tea & coffee",
+              "<img src=x onerror=alert(1)>",
+              "日本"
+            ],
+            "scriptsAndImages": 0
+          }
+        },
+        {
+          "mode": "native",
+          "held": {
+            "before": 1,
+            "opens": 1,
+            "next": 1,
+            "rows": 0,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "middle": {
+            "before": 1,
+            "opens": 1,
+            "next": 3,
+            "rows": 2,
+            "returns": 0,
+            "released": 0,
+            "aborts": 0,
+            "after": 0,
+            "pending": 1,
+            "requestAborts": 0
+          },
+          "terminal": {
+            "before": 1,
+            "opens": 1,
+            "next": 4,
+            "rows": 3,
+            "returns": 0,
+            "released": 1,
+            "aborts": 0,
+            "after": 1,
+            "pending": 0,
+            "requestAborts": 0
+          },
+          "backpressure": {
+            "pausedRows": 96,
+            "completeRows": 256,
+            "bytes": 16779631,
+            "sha256": "c2dd6ed74a95a75cfd539c8cdef9a38e06bb6642d1feb09ad3333ac5a3227388"
+          },
+          "disconnect": [
+            {
+              "name": "disconnect",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            },
+            {
+              "name": "disconnect-no-signal",
+              "heldCleanup": true,
+              "stopped": {
+                "before": 1,
+                "opens": 1,
+                "next": 1,
+                "rows": 0,
+                "returns": 1,
+                "released": 1,
+                "aborts": 1,
+                "after": 0,
+                "pending": 0,
+                "requestAborts": 1
+              }
+            }
+          ],
+          "late": {
+            "failure": {
+              "before": 1,
+              "opens": 1,
+              "next": 2,
+              "rows": 1,
+              "returns": 1,
+              "released": 1,
+              "aborts": 1,
+              "after": 0,
+              "pending": 0,
+              "requestAborts": 0
+            },
+            "wire": {
+              "ended": false,
+              "aborted": true,
+              "error": true,
+              "complete": false
+            }
+          },
+          "browser": {
+            "shellBeforeData": true,
+            "rows": [
+              "Tea & coffee",
+              "<img src=x onerror=alert(1)>",
+              "日本"
+            ],
+            "scriptsAndImages": 0
+          }
+        }
+      ]
+    }
+  ]
+}
