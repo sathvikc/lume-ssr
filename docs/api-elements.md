@@ -53,7 +53,9 @@ const example = <Panel title="Stock"><p>Tea &amp; coffee</p></Panel>;
 For a component that accepts only text children, declare an array of strings; a single compatible text child is accepted by JSX:
 
 ```tsx
-const Labels = ({ children }: { children: readonly string[] }) =>
+import type { Component } from 'lume-ssr';
+
+const Labels: Component<{ children: readonly string[] }> = ({ children }) =>
     <ul>{children.map(label => <li>{label}</li>)}</ul>;
 
 const one = <Labels>Tea &amp; coffee</Labels>;

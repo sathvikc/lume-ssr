@@ -1,0 +1,12 @@
+installed package SHA256: 1887eeab425c615cfe7de944d76c1f0339c9e1246da6d34b8bd1a72f2a48f3ef
+TypeScript 5.9.3:
+annotated-probe.tsx(4,14): error TS2745: This JSX tag's 'children' prop expects type 'string[] & Child[]' which requires multiple children, but only a single child was provided.
+annotated-probe.tsx(5,23): error TS2747: 'Readonly' components don't accept text as child elements. Text in JSX has the type 'string', but the expected type of 'children' is '(readonly string[] & Child[]) | undefined'.
+  Type 'string' is not assignable to type 'readonly string[]'.
+TypeScript 5.4.5:
+annotated-probe.tsx(4,14): error TS2745: This JSX tag's 'children' prop expects type 'string[] & Child[]' which requires multiple children, but only a single child was provided.
+annotated-probe.tsx(5,23): error TS2747: 'Readonly' components don't accept text as child elements. Text in JSX has the type 'string', but the expected type of 'children' is '(readonly string[] & Child[]) | undefined'.
+  Type 'string' is not assignable to type 'readonly string[]'.
+installed package SHA256: 13d8362fa3e99fbcbd3ef36b1ba6603fa1bb5bfb12e98b0c6267948276667297
+TypeScript 5.9.3 passed
+TypeScript 5.4.5 passed

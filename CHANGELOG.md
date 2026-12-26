@@ -2,7 +2,7 @@
 
 ## 0.6.1 · 2026-12-26 · unpublished
 
-- **JSX children types:** Reject scalar-only component children declarations in JSX and accept a single compatible member of ordinary typed arrays; use array-based children or a named scalar prop when migrating. Rendering behavior is unchanged.
+- **JSX children types:** Reject scalar-only component children declarations in JSX and accept a single compatible member of ordinary typed arrays, including array props declared through Component; use array-based children or a named scalar prop when migrating. Rendering behavior is unchanged.
 
 ## 0.6.0 · 2026-12-26 · unpublished
 

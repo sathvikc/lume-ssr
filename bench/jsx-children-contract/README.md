@@ -19,6 +19,8 @@ Actual installed 0.6.0 and 0.6.1, TypeScript 5.9.3:
 
 The fix shares the existing factory compatibility check. For ordinary arrays, the JSX input type also accepts one compatible non-array member. Nested arrays are flattened, not delivered as a single member. A mutable member array must be assignable to the declared type before that adaptation; thus required fixed and variadic tuples are not widened just because their length is numeric.
 
+Independent review also tested the public Component annotation, whose declared array type intersects Child[]. Inferring an array member from that intersection rejected valid single text children in both compiler versions. The corrected indexed access takes the actual intersected member, rather than inferring a wider Child. The [annotated diagnostic probe](annotated-probe.tsx) and [before/after receipt](annotated-probe-evidence.txt) show TS2745/TS2747 before the correction and successful compilation in both TypeScript 5.4.5 and 5.9.3 afterward. Packed fixture coverage includes required/optional mutable/readonly Component arrays, single members and spread, mismatches, fixed and variadic tuples, nested arrays and broad children.
+
 [Preact's JSX API](https://preactjs.com/guide/v11/api-reference/#tochildarray) documents that children may be a scalar. Actual Preact11.3.0 + preact-render-to-string6.8.4 renders the scalar component as `<p>hello</p>`. The [LibraryManagedAttributes mechanism](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-3-0.html#support-for-defaultprops-in-jsx) lets each JSX provider express its own prop transformations. This is provider-local typing, not a global change or a claim of drop-in component compatibility.
 
 ## Existing trust model, no new API
@@ -31,7 +33,7 @@ The same standards-only principle is reflected in [OWASP's context-sensitive enc
 
 ## Reproduce
 
-Pack the baseline branch tip 4a1ba45bad48ca07f1ddae4762004778d3ffd828 (0.6.0) and 0.6.1 separately, then install each tarball into an empty ESM project. Baseline pack SHA256 2b166b86d4ea878e7e55362fb0201b5dc2916bc377de601aa5555d89fafdd750; candidate pack SHA256 1887eeab425c615cfe7de944d76c1f0339c9e1246da6d34b8bd1a72f2a48f3ef. No runtime source changes.
+Pack the baseline branch tip 4a1ba45bad48ca07f1ddae4762004778d3ffd828 (0.6.0) and 0.6.1 separately, then install each tarball into an empty ESM project. Baseline pack SHA256 2b166b86d4ea878e7e55362fb0201b5dc2916bc377de601aa5555d89fafdd750; candidate pack SHA256 13d8362fa3e99fbcbd3ef36b1ba6603fa1bb5bfb12e98b0c6267948276667297. No runtime source changes.
 
 Copy probe.tsx into each separate consumer. For this intentionally invalid diagnostic only, use the actual TypeScript5.9.3 compiler:
 

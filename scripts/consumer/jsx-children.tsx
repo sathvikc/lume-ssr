@@ -10,6 +10,13 @@ const Numbers = ({ children }: { children: number[] }) => <p>{children.join(',')
 const Pair = ({ children }: { children: [string, string] }) => <p>{children.join(',')}</p>;
 const Variadic = ({ children }: { children: [string, string, ...string[]] }) => <p>{children.join(',')}</p>;
 const Tail = ({ children }: { children: [...string[], number] }) => <p>{children.join(',')}</p>;
+const Annotated: Component<{ children: string[] }> = ({ children }) => <p>{children.join(',')}</p>;
+const AnnotatedOptional: Component<{ children?: string[] }> = ({ children = [] }) => <p>{children.join(',')}</p>;
+const AnnotatedReadonly: Component<{ children: readonly string[] }> = ({ children }) => <p>{children.join(',')}</p>;
+const AnnotatedOptionalReadonly: Component<{ children?: readonly string[] }> = ({ children = [] }) => <p>{children.join(',')}</p>;
+const AnnotatedPair: Component<{ children: [string, string] }> = ({ children }) => <p>{children.join(',')}</p>;
+const AnnotatedVariadic: Component<{ children: [string, string, ...string[]] }> = ({ children }) => <p>{children.join(',')}</p>;
+const AnnotatedNested: Component<{ children: string[][] }> = () => <p>nested</p>;
 const Broad: Component<{ title: string }> = ({ title, children = [] }) =>
     <section title={title}>{children.map(child => <p>{child}</p>)}</section>;
 const Union = (props: { mode: 'text'; children: string[] } | { mode: 'number'; children: number[] }) =>
@@ -30,7 +37,16 @@ const values = [
     <Tail>{['one', 2]}</Tail>,
     <Union mode="text">{input}</Union>,
     <Union mode="number">{42}</Union>,
-    <Unknown>{input}</Unknown>
+    <Unknown>{input}</Unknown>,
+    <Annotated>{input}</Annotated>,
+    <Annotated {...spread} key="annotated" />,
+    <AnnotatedOptional>one</AnnotatedOptional>,
+    <AnnotatedOptional />,
+    <AnnotatedReadonly>one</AnnotatedReadonly>,
+    <AnnotatedOptionalReadonly>one</AnnotatedOptionalReadonly>,
+    <AnnotatedOptionalReadonly />,
+    <AnnotatedPair>one{'two'}</AnnotatedPair>,
+    <AnnotatedVariadic>one{'two'}{'three'}</AnnotatedVariadic>
 ];
 const expected = [
     '<p>&lt;img src=x&gt; &amp;copy;</p>',
@@ -38,7 +54,10 @@ const expected = [
     '<p>&lt;img src=x&gt; &amp;copy;</p>',
     '<p>&lt;img src=x&gt; &amp;copy;</p>',
     '<p></p>', '<p>42</p>', '<p>one,two</p>', '<p>one,two,three</p>',
-    '<p>one,2</p>', '<p>&lt;img src=x&gt; &amp;copy;</p>', '<p>42</p>', '<p>1</p>'
+    '<p>one,2</p>', '<p>&lt;img src=x&gt; &amp;copy;</p>', '<p>42</p>', '<p>1</p>',
+    '<p>&lt;img src=x&gt; &amp;copy;</p>', '<p>&lt;img src=x&gt; &amp;copy;</p>',
+    '<p>one</p>', '<p></p>', '<p>one</p>', '<p>one</p>', '<p></p>',
+    '<p>one,two</p>', '<p>one,two,three</p>'
 ];
 for (let i = 0; i < values.length; i++) {
     if (await renderToString(values[i]) !== expected[i]) throw Error('Normalized children ' + i);
@@ -75,12 +94,28 @@ function invalid() {
     const shortVariadic = <Variadic>hello</Variadic>;
     // @ts-expect-error A variadic tuple must end in a number.
     const shortTail = <Tail>hello</Tail>;
+    // @ts-expect-error Annotated Component intersections still require a string.
+    const wrongAnnotated = <Annotated>{42}</Annotated>;
+    // @ts-expect-error Required annotated children cannot be omitted.
+    const missingAnnotated = <Annotated />;
+    // @ts-expect-error Optional mutable annotated arrays retain the member type.
+    const wrongOptionalAnnotated = <AnnotatedOptional>{42}</AnnotatedOptional>;
+    // @ts-expect-error Required readonly annotated arrays retain the member type.
+    const wrongReadonlyAnnotated = <AnnotatedReadonly>{42}</AnnotatedReadonly>;
+    // @ts-expect-error Optional readonly annotated arrays reject a rendered element.
+    const wrongOptionalReadonlyAnnotated = <AnnotatedOptionalReadonly><b>text</b></AnnotatedOptionalReadonly>;
+    // @ts-expect-error Required tuple shape survives Component's Child[] intersection.
+    const shortAnnotatedPair = <AnnotatedPair>one</AnnotatedPair>;
+    // @ts-expect-error Required variadic tuple shape survives the intersection too.
+    const shortAnnotatedVariadic = <AnnotatedVariadic>one</AnnotatedVariadic>;
+    // @ts-expect-error A nested array is not passed as one normalized child.
+    const narrowAnnotatedNested = <AnnotatedNested>{['hello']}</AnnotatedNested>;
     // @ts-expect-error Discriminants remain linked to their member types.
     const wrongUnion = <Union mode="number">text</Union>;
     // @ts-expect-error Other required props remain required.
     const missingTitle = <Broad>hello</Broad>;
     // @ts-expect-error Existing native attribute types remain checked.
     const badNative = <div draggable="invalid" />;
-    void [scalar, spreadScalar, optionalScalar, missing, wrong, element, narrowNested, short, shortVariadic, shortTail, wrongUnion, missingTitle, badNative];
+    void [scalar, spreadScalar, optionalScalar, missing, wrong, element, narrowNested, short, shortVariadic, shortTail, wrongAnnotated, missingAnnotated, wrongOptionalAnnotated, wrongReadonlyAnnotated, wrongOptionalReadonlyAnnotated, shortAnnotatedPair, shortAnnotatedVariadic, narrowAnnotatedNested, wrongUnion, missingTitle, badNative];
 }
 void invalid;

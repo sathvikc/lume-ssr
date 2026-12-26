@@ -266,9 +266,10 @@ export default _default;
 
 // JSX can supply one child before h normalizes it to an array. Preserve
 // tuple cardinality but accept a single compatible non-array member. Nested
-// arrays are flattened, not passed as one member.
-type JSXChildren<T> = T extends readonly (infer Item)[]
-    ? Item[] extends T ? T | Exclude<Item, readonly unknown[]> : T
+// arrays are flattened, not passed as one member. Indexed access preserves
+// the element of intersections such as string[] & Child[] from Component.
+type JSXChildren<T> = T extends readonly unknown[]
+    ? T[number][] extends T ? T | Exclude<T[number], readonly unknown[]> : T
     : T;
 
 type ManagedFactoryProps<P> = P extends unknown ? {
