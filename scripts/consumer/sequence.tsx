@@ -1,4 +1,4 @@
-import { h, renderSequence, raw, type Child } from 'lume-ssr';
+import { h, renderSequence, sequenceResponse, raw, type Child, type SequenceResponseOptions } from 'lume-ssr';
 
 async function* report(signal: AbortSignal): AsyncGenerator<Child> {
     if (signal.aborted) throw signal.reason;
@@ -24,3 +24,51 @@ function typeOnly() {
     renderSequence(report, { progressive: true });
 }
 void typeOnly;
+
+type Row = { name: string };
+async function* openRows(signal: AbortSignal): AsyncGenerator<Row> {
+    signal.throwIfAborted();
+    yield { name: '<unsafe>' };
+}
+const options: SequenceResponseOptions<Row> = {
+    before: () => raw('<ul>'),
+    render: (row, signal) => {
+        signal.throwIfAborted();
+        return <li>{row.name}</li>;
+    },
+    after: () => raw('</ul>'),
+    status: 202
+};
+const response: Response = sequenceResponse(openRows, options);
+if (response.status !== 202 || await response.text() !== '<ul><li>&lt;unsafe&gt;</li></ul>') {
+    throw new Error('Invalid composed response');
+}
+if (await sequenceResponse(openRows, { render: row => <p>{row.name}</p> }).text() !== '<p>&lt;unsafe&gt;</p>') {
+    throw new Error('Invalid inferred row type');
+}
+const textOptions: SequenceResponseOptions<string> = {
+    render: (value) => <p>{value}</p>
+};
+if (await sequenceResponse(async function* () { yield 'test'; }, textOptions).text() !== '<p>test</p>') {
+    throw new Error('Invalid reusable child options');
+}
+function compositionTypes() {
+    // @ts-expect-error A mapper is required for object rows.
+    sequenceResponse(openRows);
+    // @ts-expect-error Required mapper must be included in named options.
+    const missing: SequenceResponseOptions<Row> = { status: 200 };
+    // @ts-expect-error Wrong row type.
+    sequenceResponse(openRows, { render: (row: { id: number }) => row.id });
+    // @ts-expect-error Mapper result must be a child.
+    renderSequence(openRows, { render: row => ({ name: row.name }) });
+    // @ts-expect-error Shell callback cannot be eager.
+    sequenceResponse(report, { before: '<p>bad</p>' });
+    // @ts-expect-error Completion callback must return a child.
+    sequenceResponse(report, { after: () => ({ bad: true }) });
+    // @ts-expect-error Native response wrapper has no progressive swaps.
+    sequenceResponse(report, { progressive: true });
+    // @ts-expect-error Explicit factory required.
+    sequenceResponse(report(new AbortController().signal));
+    void missing;
+}
+void compositionTypes;

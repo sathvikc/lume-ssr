@@ -1,0 +1,257 @@
+{
+  "node": "v24.24.0",
+  "outputs": [
+    {
+      "engine": "legacy",
+      "count": 0,
+      "bytes": 238,
+      "sha256": "69e8eb9347faf9bcdad85ce6cb4dac902d68719c63b820b21314807cdcc32949"
+    },
+    {
+      "engine": "legacy",
+      "count": 1,
+      "bytes": 306,
+      "sha256": "296fe738d6c3af7355234dfdb302cd70bb96f78b2f7fdff742e30212466c9054"
+    },
+    {
+      "engine": "legacy",
+      "count": 3,
+      "bytes": 364,
+      "sha256": "aa423e9f0be78ab481cef89e00c9e671825c82b5fb9f001a84c2bb55b4bfbacb"
+    },
+    {
+      "engine": "composed",
+      "count": 0,
+      "bytes": 238,
+      "sha256": "69e8eb9347faf9bcdad85ce6cb4dac902d68719c63b820b21314807cdcc32949"
+    },
+    {
+      "engine": "composed",
+      "count": 1,
+      "bytes": 306,
+      "sha256": "296fe738d6c3af7355234dfdb302cd70bb96f78b2f7fdff742e30212466c9054"
+    },
+    {
+      "engine": "composed",
+      "count": 3,
+      "bytes": 364,
+      "sha256": "aa423e9f0be78ab481cef89e00c9e671825c82b5fb9f001a84c2bb55b4bfbacb"
+    },
+    {
+      "engine": "native",
+      "count": 0,
+      "bytes": 238,
+      "sha256": "69e8eb9347faf9bcdad85ce6cb4dac902d68719c63b820b21314807cdcc32949"
+    },
+    {
+      "engine": "native",
+      "count": 1,
+      "bytes": 306,
+      "sha256": "296fe738d6c3af7355234dfdb302cd70bb96f78b2f7fdff742e30212466c9054"
+    },
+    {
+      "engine": "native",
+      "count": 3,
+      "bytes": 364,
+      "sha256": "aa423e9f0be78ab481cef89e00c9e671825c82b5fb9f001a84c2bb55b4bfbacb"
+    },
+    {
+      "engine": "jar",
+      "count": 0,
+      "bytes": 238,
+      "sha256": "69e8eb9347faf9bcdad85ce6cb4dac902d68719c63b820b21314807cdcc32949"
+    },
+    {
+      "engine": "jar",
+      "count": 1,
+      "bytes": 306,
+      "sha256": "296fe738d6c3af7355234dfdb302cd70bb96f78b2f7fdff742e30212466c9054"
+    },
+    {
+      "engine": "jar",
+      "count": 3,
+      "bytes": 364,
+      "sha256": "aa423e9f0be78ab481cef89e00c9e671825c82b5fb9f001a84c2bb55b4bfbacb"
+    }
+  ],
+  "demand": {
+    "legacy": {
+      "unread": {
+        "opened": 0,
+        "next": 0,
+        "returned": 0,
+        "released": 0,
+        "aborted": 0
+      },
+      "firstRead": {
+        "opened": 0,
+        "next": 0,
+        "returned": 0,
+        "released": 0,
+        "aborted": 0
+      },
+      "final": {
+        "opened": 1,
+        "next": 4,
+        "returned": 0,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    "composed": {
+      "unread": {
+        "opened": 0,
+        "next": 0,
+        "returned": 0,
+        "released": 0,
+        "aborted": 0
+      },
+      "firstRead": {
+        "opened": 0,
+        "next": 0,
+        "returned": 0,
+        "released": 0,
+        "aborted": 0
+      },
+      "final": {
+        "opened": 1,
+        "next": 4,
+        "returned": 0,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    "native": {
+      "unread": {
+        "opened": 0,
+        "next": 0,
+        "returned": 0,
+        "released": 0,
+        "aborted": 0
+      },
+      "firstRead": {
+        "opened": 1,
+        "next": 1,
+        "returned": 0,
+        "released": 0,
+        "aborted": 0
+      },
+      "final": {
+        "opened": 1,
+        "next": 4,
+        "returned": 0,
+        "released": 1,
+        "aborted": 0
+      }
+    },
+    "jar": {
+      "unread": {
+        "opened": 1,
+        "next": 4,
+        "returned": 0,
+        "released": 1,
+        "aborted": 0
+      },
+      "firstRead": {
+        "opened": 1,
+        "next": 4,
+        "returned": 0,
+        "released": 1,
+        "aborted": 0
+      },
+      "final": {
+        "opened": 1,
+        "next": 4,
+        "returned": 0,
+        "released": 1,
+        "aborted": 0
+      }
+    }
+  },
+  "http": [
+    {
+      "engine": "legacy",
+      "complete": "aa423e9f0be78ab481cef89e00c9e671825c82b5fb9f001a84c2bb55b4bfbacb",
+      "late": {
+        "bytes": 232,
+        "clean": false,
+        "stats": {
+          "opened": 1,
+          "next": 2,
+          "returned": 1,
+          "released": 1,
+          "aborted": 1
+        }
+      }
+    },
+    {
+      "engine": "composed",
+      "complete": "aa423e9f0be78ab481cef89e00c9e671825c82b5fb9f001a84c2bb55b4bfbacb",
+      "late": {
+        "bytes": 232,
+        "clean": false,
+        "stats": {
+          "opened": 1,
+          "next": 2,
+          "returned": 1,
+          "released": 1,
+          "aborted": 1
+        }
+      }
+    },
+    {
+      "engine": "native",
+      "complete": "aa423e9f0be78ab481cef89e00c9e671825c82b5fb9f001a84c2bb55b4bfbacb",
+      "late": {
+        "bytes": 232,
+        "clean": false,
+        "stats": {
+          "opened": 1,
+          "next": 2,
+          "returned": 1,
+          "released": 1,
+          "aborted": 0
+        }
+      }
+    },
+    {
+      "engine": "jar",
+      "complete": "aa423e9f0be78ab481cef89e00c9e671825c82b5fb9f001a84c2bb55b4bfbacb",
+      "late": {
+        "bytes": 232,
+        "clean": false,
+        "stats": {
+          "opened": 1,
+          "next": 2,
+          "returned": 1,
+          "released": 1,
+          "aborted": 0
+        }
+      }
+    }
+  ],
+  "pendingReturn": {
+    "generator": {
+      "returnedBeforeNextSettled": 0,
+      "canceledBeforeNextSettled": false
+    },
+    "direct": {
+      "returnedBeforeNextSettled": 1,
+      "canceledBeforeNextSettled": true
+    }
+  },
+  "disconnect": {
+    "opened": 1,
+    "next": 1,
+    "returned": 1,
+    "released": 1,
+    "aborted": 1
+  },
+  "browser": {
+    "version": "156.0.8078.4",
+    "js": false,
+    "heldRows": 0,
+    "finalRows": 3,
+    "complete": true
+  }
+}

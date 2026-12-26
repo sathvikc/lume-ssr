@@ -68,13 +68,49 @@ function report(openRows, signal) {
 }
 ```
 
-Return the stream in a native Response with your HTML content type and CSP. The factory starts on demand, and each pull awaits at most one iterator result and renders its entire child fragment. Text is escaped like ordinary JSX children; use `raw()` only for trusted HTML, such as the fixed document delimiters above. An async iterable that is not itself an iterator can return its `[Symbol.asyncIterator]()` explicitly. No HTML parser or automatic fragment validation is added.
+Return the stream in a native Response with your HTML content type and CSP, or use [sequenceResponse](#sequenceresponseopen-init). The factory starts on demand, and each pull awaits at most one iterator result and renders its entire child fragment. Text is escaped like ordinary JSX children; use `raw()` only for trusted HTML, such as the fixed document delimiters above. An async iterable that is not itself an iterator can return its `[Symbol.asyncIterator]()` explicitly. No HTML parser or automatic fragment validation is added.
 
 - Pass the cooperative signal to your data source. Reader cancellation aborts it and waits for the acquired iterator's `return()`; external abort or a rendering error errors the body first, then starts cleanup. Cleanup rejection reaches explicit cancellation; a secondary cleanup error is logged without replacing the primary read error. Discarded native promises in accessible own data values are observed on a best-effort basis without invoking an unused value accessor.
 - UTF-8 encoding follows the concatenated fragments: a trailing UTF-16 leading surrogate is held until the next nonempty rendered fragment or normal exhaustion. Ordinary fragments keep their chunk boundaries; a high-surrogate-only fragment can emit an empty chunk, and an unmatched surrogate at successful EOF emits a final replacement character. Abort/error/cancel discards it. This does not validate HTML or grapheme boundaries.
 - No prefetch by this helper. It does not bound the size of an individual resolved fragment, an eager producer, or the network/adapter buffers. If a producer ignores its signal or a generator is waiting on an unfinished `next()`, cleanup may not complete promptly.
 - A yielded Suspense element resolves in place rather than generating swaps. Validate status and critical setup before sending a body. Emit a completion footer only after successful exhaustion.
-- Keep the [low-level ordered report](../examples/ordered-report/README.md) for a custom cursor requiring direct return and immediate close upon its final chunk. A generator wrapping another cursor is responsible for its own resource cleanup, including custom next failures. See the [measured generator comparison](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/sequence/README.md).
+- To map data records without a wrapping generator, supply `render(value, signal)`. A lazy `before(signal)` renders an opening fragment on the first read, before acquiring the iterator. A lazy `after(signal)` renders a closing fragment only after normal iterator exhaustion. All three callbacks use the same child escaping and cooperative signal. They can return promises, arrays, elements or text; use `raw()` only for fixed trusted delimiters. The source is directly returned on premature stop; an exhausted iterator is not returned if the closing fragment fails. No callback is evaluated for an unread or pre-aborted stream.
+- A generator wrapping another cursor is responsible for its own resource cleanup, including custom next failures. See the [measured generator comparison](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/sequence/README.md) and the [low-level ordered report](../examples/ordered-report/README.md) for explicit stream control.
+
+## `sequenceResponse(open, init?)`
+
+Return an ordered stream as a native Fetch Response, with a default HTML content type. A data cursor can stay independent of the view:
+
+```tsx
+import { raw, sequenceResponse } from 'lume-ssr';
+
+type Row = { name: string };
+
+export function report(request: Request, openRows: (signal: AbortSignal) => AsyncIterator<Row>) {
+    const headers = {
+        'content-type': 'text/html; charset=utf-8',
+        'cache-control': 'no-store',
+        'content-security-policy': "default-src 'none'"
+    };
+    // Validate inputs, permission and status-critical setup before this point.
+    if (request.method === 'HEAD') return new Response(null, { headers });
+    if (request.method !== 'GET') return new Response(null, { status: 405 });
+
+    return sequenceResponse(openRows, {
+        before: () => raw('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Stock</title></head><body><ul>'),
+        render: row => <li>{row.name}</li>,
+        after: () => raw('</ul><p>Report complete.</p></body></html>'),
+        signal: request.signal,
+        headers
+    });
+}
+```
+
+The mapper's row type is inferred from the iterator factory. `SequenceOptions<Row>` and `SequenceResponseOptions<Row>` are available to type reusable options; a mapper is required for source values that aren't renderable children. Omit it when the iterator already yields elements or text. For a custom cursor, the factory returns an AsyncIterator directly (or retrieves it from an AsyncIterable via its async-iterator method).
+
+Like [htmlResponse](#htmlresponsecomponent-init), the helper validates native Response metadata before creating the stream, preserves an explicit content type, and rejects statuses 204, 205 and 304. Use a bodyless native Response for those statuses or HEAD. The request method, status, CSP, routing and transport remain your responsibility. There are no progressive swaps, generated scripts or automatic HTML parser checks.
+
+The source is opened only after the opening fragment has been demanded and the next read arrives. The completion callback runs once when the cursor returns done, not on cancel, failure or an abort while reading. If the completion callback itself fails, the body fails; the cursor was already exhausted. A late failure cannot change a committed status. A finite report should include a visible completion marker, and the adapter must propagate errors and disconnects. Output demand is not a guarantee about network buffering.
 
 ## `Suspense`
 
@@ -125,7 +161,7 @@ Create the bound callback inside the request scope. See the [actual concurrent H
 
 ### Stream policy
 
-Neither buffered rendering nor progressive Suspense automatically streams rows from an async iterator in order. Use `renderSequence` for ordered resolved fragments from a cooperative iterator, or the [low-level ordered report recipe](../examples/ordered-report/README.md) for explicit custom-cursor lifetime.
+Neither buffered rendering nor progressive Suspense automatically streams rows from an async iterator in order. Use `sequenceResponse` for a Fetch response or `renderSequence` for ordered resolved fragments from a cooperative iterator, or the [low-level ordered report recipe](../examples/ordered-report/README.md) for explicit custom-cursor lifetime.
 
 `renderToStream(Page, props, { progressive: false })` (or `htmlResponse(Page, { props, progressive: false })`) disables progressive boundary registration for the component function. Suspense becomes transparent; the output is one fully resolved chunk, with no renderer-generated scripts or markers. User-authored HTML and scripts remain as authored. A rejected boundary without a recovery rejects the buffered body rather than leaving a fallback. To decide the HTTP status before sending headers, await `renderToString` first.
 

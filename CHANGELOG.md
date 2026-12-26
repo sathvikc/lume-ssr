@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.0 · 2026-12-26 · unpublished
+
+- **Ordered responses:** Compose a Fetch response or Web Stream directly from a typed data cursor with lazy opening, row and completion callbacks, preserving demand, child escaping and cooperative cancellation.
+
 ## 0.5.2 · 2026-12-25 · unpublished
 
 - **Ordered streaming:** Preserve Unicode characters split across adjacent rendered fragments without pulling ahead.

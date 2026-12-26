@@ -4,7 +4,7 @@
 
 export { h, Fragment, renderChildren } from './core/jsx.js';
 export { renderToStream, Suspense, htmlResponse } from './core/stream.js';
-export { renderSequence } from './core/sequence.js';
+export { renderSequence, sequenceResponse } from './core/sequence.js';
 export { use, unuse } from './core/plugins.js';
 export { enableA11yWarnings, disableA11yWarnings } from './core/a11y.js';
 export {

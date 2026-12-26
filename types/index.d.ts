@@ -164,8 +164,28 @@ export function renderToStream<T>(
     component: NonCallable<T>, props?: Record<string, unknown>, options?: StreamOptions
 ): ReadableStream<Uint8Array>;
 
-/** Render ordered, fully resolved fragments on demand. Plain text is escaped as a child. The synchronous factory receives a cooperative signal and returns an async iterator (an async generator is valid). */
-export function renderSequence(open: (signal: AbortSignal) => AsyncIterator<Child>, options?: { signal?: AbortSignal }): ReadableStream<Uint8Array>;
+/** Lazy fragments and request cancellation for an ordered sequence. */
+interface SequenceCallbacks<T> {
+    signal?: AbortSignal;
+    before?: (signal: AbortSignal) => Child;
+    render?: (value: T, signal: AbortSignal) => Child;
+    after?: (signal: AbortSignal) => Child;
+}
+
+/** A mapper is required when the source produces values other than children. */
+export type SequenceOptions<T = Child> = SequenceCallbacks<T> &
+    ([T] extends [Child] ? {} : { render: (value: T, signal: AbortSignal) => Child });
+
+/** Native Response metadata and ordered sequence callbacks. */
+export type SequenceResponseOptions<T = Child> = ResponseInit & SequenceOptions<T>;
+
+/** Render ordered, fully resolved fragments on demand. A mapper is required for non-child values. */
+export function renderSequence<T>(open: (signal: AbortSignal) => AsyncIterator<T>, options: SequenceCallbacks<T> & { render: (value: T, signal: AbortSignal) => Child }): ReadableStream<Uint8Array>;
+export function renderSequence<T extends Child>(open: (signal: AbortSignal) => AsyncIterator<T>, options?: SequenceCallbacks<T>): ReadableStream<Uint8Array>;
+
+/** Like renderSequence, with native Fetch response metadata and a default HTML content type. */
+export function sequenceResponse<T>(open: (signal: AbortSignal) => AsyncIterator<T>, init: ResponseInit & SequenceCallbacks<T> & { render: (value: T, signal: AbortSignal) => Child }): Response;
+export function sequenceResponse<T extends Child>(open: (signal: AbortSignal) => AsyncIterator<T>, init?: ResponseInit & SequenceCallbacks<T>): Response;
 
 /**
  * Streams a fallback immediately and swaps in async content when it resolves.

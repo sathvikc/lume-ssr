@@ -31,7 +31,7 @@ To use the renderer in another project, see [local package installation](https:/
 | --- | --- |
 | [Inventory](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/inventory/README.md) | Search, forms and validation without browser scripts. |
 | [SQLite list](examples/sqlite-list/README.md) | Server-rendered data with missing-stock fallback. |
-| [Ordered report](examples/ordered-report/README.md) | Stream complete table rows as data arrives with `renderSequence` or a native cursor adapter. |
+| [Ordered report](examples/ordered-report/README.md) | Stream complete table rows as data arrives with `sequenceResponse`, `renderSequence` or a native cursor adapter. |
 | [Cart](examples/selective-enhancement/README.md) | Optional client enhancement over a native form. |
 | [Static docs](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/static-docs/README.md) | Markdown pages with shared navigation. |
 

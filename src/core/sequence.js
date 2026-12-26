@@ -1,3 +1,4 @@
+import { validateHtmlResponse, responseWithBody } from './response.js';
 import { renderChildren } from './jsx.js';
 import { observeDiscardedPromises } from './async.js';
 import { evaluate } from './registration.js';
@@ -22,8 +23,13 @@ function reportCleanup(error) {
  * Strings are escaped as children; use raw() for trusted markup.
  * @returns {ReadableStream<Uint8Array>}
  */
-export function renderSequence(open, { signal } = {}) {
+export function renderSequence(open, { signal, before, render, after } = {}) {
     if (typeof open !== 'function') throw new TypeError('renderSequence requires an iterator factory');
+    for (const callback of [before, render, after]) {
+        if (callback !== undefined && typeof callback !== 'function') {
+            throw new TypeError('Sequence before, render and after must be functions');
+        }
+    }
     const work = new AbortController();
     const encoder = new TextEncoder();
     let controller, iterator, next, stopped = false, cleanup;
@@ -34,7 +40,7 @@ export function renderSequence(open, { signal } = {}) {
         stopped = true;
         signal?.removeEventListener('abort', abort);
         controller = null;
-        open = null;
+        open = before = render = after = null;
         leadingSurrogate = '';
         // A caller can cancel/abort synchronously during iterator acquisition.
         // Defer lookup so return() sees the iterator when acquisition finishes.
@@ -57,6 +63,16 @@ export function renderSequence(open, { signal } = {}) {
 
     function abort() { fail(signal.reason); }
 
+    function finish(output) {
+        stopped = true;
+        controller = null;
+        signal?.removeEventListener('abort', abort);
+        // Flush an unmatched leading surrogate at successful EOF.
+        if (leadingSurrogate) output.enqueue(encoder.encode(leadingSurrogate));
+        leadingSurrogate = '';
+        output.close();
+    }
+
     return new ReadableStream({
         start(output) {
             controller = output;
@@ -66,50 +82,63 @@ export function renderSequence(open, { signal } = {}) {
         async pull(output) {
             if (stopped) return;
             try {
-                if (!iterator) {
-                    const factory = open;
-                    open = null;
-                    iterator = evaluate(null, factory, work.signal);
-                    // Invalid async factories may already have rejected.
-                    if (stopped) {
-                        observeDiscardedPromises(iterator);
-                        return;
+                let value, finished = false;
+                if (before) {
+                    const shell = before;
+                    before = null;
+                    value = evaluate(null, shell, work.signal);
+                } else {
+                    if (!iterator) {
+                        const factory = open;
+                        open = null;
+                        iterator = evaluate(null, factory, work.signal);
+                        // Invalid async factories may already have rejected.
+                        if (stopped) {
+                            observeDiscardedPromises(iterator);
+                            return;
+                        }
+                        try { next = iterator?.next; }
+                        catch (error) { observeDiscardedPromises(iterator); throw error; }
+                        if (typeof next !== 'function') {
+                            observeDiscardedPromises(iterator);
+                            throw new TypeError('renderSequence factory must return an async iterator');
+                        }
                     }
-                    try { next = iterator?.next; }
-                    catch (error) { observeDiscardedPromises(iterator); throw error; }
-                    if (typeof next !== 'function') {
-                        observeDiscardedPromises(iterator);
-                        throw new TypeError('renderSequence factory must return an async iterator');
-                    }
-                }
-                if (stopped) return;
-                const step = evaluate(null, () => Reflect.apply(next, iterator, []));
-                let result;
-                try { result = await step; }
-                catch (error) { discardValue(step); throw error; }
-                if (stopped) { discardValue(result); return; }
-                if (result == null || (typeof result !== 'object' && typeof result !== 'function')) {
-                    throw new TypeError('Async iterator next() must return an iterator result');
-                }
-                let done;
-                try { done = result.done; }
-                catch (error) { discardValue(result); throw error; }
-                if (stopped) { discardValue(result); return; }
-                if (done) {
-                    discardValue(result);
                     if (stopped) return;
-                    iterator = next = null;
-                    stopped = true;
-                    controller = null;
-                    signal?.removeEventListener('abort', abort);
-                    // Flush an unmatched leading surrogate at successful EOF.
-                    // TextEncoder emits U+FFFD, as for the joined string.
-                    if (leadingSurrogate) output.enqueue(encoder.encode(leadingSurrogate));
-                    leadingSurrogate = '';
-                    output.close();
-                    return;
+                    const step = evaluate(null, () => Reflect.apply(next, iterator, []));
+                    let result;
+                    try { result = await step; }
+                    catch (error) { discardValue(step); throw error; }
+                    if (stopped) { discardValue(result); return; }
+                    if (result == null || (typeof result !== 'object' && typeof result !== 'function')) {
+                        throw new TypeError('Async iterator next() must return an iterator result');
+                    }
+                    let done;
+                    try { done = result.done; }
+                    catch (error) { discardValue(result); throw error; }
+                    if (stopped) { discardValue(result); return; }
+                    if (done) {
+                        discardValue(result);
+                        if (stopped) return;
+                        iterator = next = render = null;
+                        finished = true;
+                        if (after) {
+                            const footer = after;
+                            after = null;
+                            value = evaluate(null, footer, work.signal);
+                        } else {
+                            finish(output);
+                            return;
+                        }
+                    } else {
+                        value = result.value;
+                        if (stopped) { observeDiscardedPromises(value); return; }
+                        if (render) {
+                            try { value = evaluate(null, render, value, work.signal); }
+                            catch (error) { observeDiscardedPromises(value); throw error; }
+                        }
+                    }
                 }
-                const value = result.value;
                 if (stopped) { observeDiscardedPromises(value); return; }
                 let html = await evaluate(null, renderChildren, [value]);
                 if (stopped) return;
@@ -126,10 +155,20 @@ export function renderSequence(open, { signal } = {}) {
                     html = html.slice(0, -1);
                 }
                 output.enqueue(encoder.encode(html));
+                if (finished) finish(output);
             } catch (error) {
                 fail(error);
             }
         },
         cancel: stop
     }, { highWaterMark: 0 });
+}
+
+/** Render an ordered sequence as a native HTML Response. Applications own status
+ * decisions, request methods, CSP and any transport-level error handling. */
+export function sequenceResponse(open, init = {}) {
+    const { signal, before, render, after, ...responseInit } = init;
+    const validated = validateHtmlResponse(responseInit, 'sequenceResponse');
+    const body = renderSequence(open, { signal, before, render, after });
+    return responseWithBody(body, validated);
 }
