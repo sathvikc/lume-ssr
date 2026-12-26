@@ -42,7 +42,41 @@ const response = htmlResponse(Ticket, { props: { id: 42 } });
 
 The direct render helpers pass props unchanged (or `{}` when omitted). They do not create a children array. A component that requires children needs them in those props. In contrast, `h`, `createElement` and the JSX runtimes always supply a normalized children array. Factory calls and JSX require a component children type compatible with an array, not a scalar-only declaration. JSX additionally accepts a single compatible member of an ordinary typed array; see [components with children](api-elements.md#components-with-children). Check narrower element types or tuple lengths when input is dynamic. Types cannot prove the number or content of children after flattening/filtering. The compiler fallback `createElement` removes the key before calling the component. Use a normal named prop for required identifiers; a required `key` prop is not accepted by automatic JSX or its createElement fallback. Classic h and direct component calls can still receive a key in their props. An entire-parameter default containing required fields is not a substitute for passing those fields: the renderer passes an empty object rather than undefined.
 
-A union of possible component functions needs props valid for each function, or narrow to the selected component first. Explicit props type arguments to the render helpers remain supported. For generic or overloaded components, prefer a specialized wrapper if relationships between props must be inferred together (TypeScript's `Parameters` exposes the generic bound or last overload). Pre-rendered strings, SafeString, arrays, promises and unknown non-component data remain supported. Unknown or any values lose static guarantees; this does not validate trusted HTML at runtime. TypeScript 5.4 or newer is required by these declarations; the runtime does not require TypeScript.
+A union of possible component functions needs props valid for each function, or narrow to the selected component first. Explicit props type arguments to the render helpers remain supported. For generic or overloaded components, specialize the component when prop types depend on each other (see below). Pre-rendered strings, SafeString, arrays, promises and unknown non-component data remain supported. Unknown or any values lose static guarantees; this does not validate trusted HTML at runtime. TypeScript 5.4 or newer is required by these declarations; the runtime does not require TypeScript.
+
+### Generic components
+
+JSX can infer a row type from the rows and use it for a callback. Direct rendering helpers instead extract the component's declared parameter type. For a generic function this may be the bound, not the row type you intended. It can reject a valid callback or accept mismatched dependent props.
+
+For example, in a TSX file:
+
+```tsx
+import { h, renderToString, htmlResponse } from 'lume-ssr';
+
+type Row = { id: number };
+type Product = Row & { name: string };
+
+function List<T extends Row>({ rows, cell }: {
+    rows: readonly T[];
+    cell: (row: T) => string;
+}) {
+    return <ul>{rows.map(row => <li>{cell(row)}</li>)}</ul>;
+}
+
+const rows: Product[] = [{ id: 1, name: 'Tea & coffee' }];
+const element = <List rows={rows} cell={row => row.name} />;
+
+// Specialize once for direct calls: no wrapper or type assertion needed.
+const ProductList = List<Product>;
+const props = { rows, cell: (row: Product) => row.name };
+const html = await renderToString(ProductList, props);
+const response = htmlResponse(ProductList, { props, progressive: false });
+// Both render <ul><li>Tea &amp; coffee</li></ul>.
+```
+
+The same alias works with h, renderToStream and JSX. You can write `<List<Product> ... />` for an explicit JSX type argument, or pass a callback such as `() => <List {...props} />` to renderToString, renderToStream or htmlResponse to defer evaluation. In an ordered response, the mapper can return ordinary inferred JSX from its typed row.
+
+This is a TypeScript [instantiation expression](https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-7.html#instantiation-expressions), not a new Lume API. Specialization matters when one prop selects another's type (for example a numeric field and its value); the unspecialized direct calls may only check the union of the possible values. For overloaded components, a typed wrapper is useful when [Parameters](https://www.typescriptlang.org/docs/handbook/utility-types.html#parameterstype) exposes only the last signature. Validate external data separately; specialization is compile-time only.
 
 ## `renderArray(items, renderFn)`
 

@@ -1,0 +1,84 @@
+probe.tsx(13,5): error TS2769
+probe.tsx(14,11): error TS2769
+probe.tsx(15,24): error TS2769
+probe.tsx(16,11): error TS2769
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+typescript NodeNext react: 4 false rejections, 4 runtime failures; specialized fixture passed both Node versions.
+probe.tsx(13,5): error TS2769
+probe.tsx(14,11): error TS2769
+probe.tsx(15,24): error TS2769
+probe.tsx(16,11): error TS2769
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+typescript NodeNext react-jsx: 4 false rejections, 4 runtime failures; specialized fixture passed both Node versions.
+probe.tsx(13,5): error TS2769
+probe.tsx(14,11): error TS2769
+probe.tsx(15,24): error TS2769
+probe.tsx(16,11): error TS2769
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+typescript NodeNext react-jsxdev: 4 false rejections, 4 runtime failures; specialized fixture passed both Node versions.
+probe.tsx(13,5): error TS2769
+probe.tsx(14,11): error TS2769
+probe.tsx(15,24): error TS2769
+probe.tsx(16,11): error TS2769
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+typescript ESNext react: 4 false rejections, 4 runtime failures; specialized fixture passed both Node versions.
+probe.tsx(13,5): error TS2769
+probe.tsx(14,11): error TS2769
+probe.tsx(15,24): error TS2769
+probe.tsx(16,11): error TS2769
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+typescript ESNext react-jsx: 4 false rejections, 4 runtime failures; specialized fixture passed both Node versions.
+probe.tsx(13,5): error TS2769
+probe.tsx(14,11): error TS2769
+probe.tsx(15,24): error TS2769
+probe.tsx(16,11): error TS2769
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+typescript ESNext react-jsxdev: 4 false rejections, 4 runtime failures; specialized fixture passed both Node versions.
+probe.tsx(13,5): error TS2769
+probe.tsx(14,11): error TS2769
+probe.tsx(15,24): error TS2769
+probe.tsx(16,11): error TS2769
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+ts54 NodeNext react: 4 false rejections, 4 runtime failures; specialized fixture passed both Node versions.
+probe.tsx(13,5): error TS2769
+probe.tsx(14,11): error TS2769
+probe.tsx(15,24): error TS2769
+probe.tsx(16,11): error TS2769
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+ts54 NodeNext react-jsx: 4 false rejections, 4 runtime failures; specialized fixture passed both Node versions.
+probe.tsx(13,5): error TS2769
+probe.tsx(14,11): error TS2769
+probe.tsx(15,24): error TS2769
+probe.tsx(16,11): error TS2769
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+ts54 NodeNext react-jsxdev: 4 false rejections, 4 runtime failures; specialized fixture passed both Node versions.
+probe.tsx(13,5): error TS2769
+probe.tsx(14,11): error TS2769
+probe.tsx(15,24): error TS2769
+probe.tsx(16,11): error TS2769
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+ts54 ESNext react: 4 false rejections, 4 runtime failures; specialized fixture passed both Node versions.
+probe.tsx(13,5): error TS2769
+probe.tsx(14,11): error TS2769
+probe.tsx(15,24): error TS2769
+probe.tsx(16,11): error TS2769
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+ts54 ESNext react-jsx: 4 false rejections, 4 runtime failures; specialized fixture passed both Node versions.
+probe.tsx(13,5): error TS2769
+probe.tsx(14,11): error TS2769
+probe.tsx(15,24): error TS2769
+probe.tsx(16,11): error TS2769
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+4 valid calls rendered exact HTML; 4 incorrectly accepted calls failed with TypeError
+ts54 ESNext react-jsxdev: 4 false rejections, 4 runtime failures; specialized fixture passed both Node versions.
