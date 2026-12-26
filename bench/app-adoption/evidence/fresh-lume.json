@@ -1,0 +1,54 @@
+{
+  "node": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "engines": {
+    "lume": {
+      "shellBytes": 321,
+      "small": {
+        "bytes": 709,
+        "sha256": "7ccac02b7ee90a20a69abc6db4b83eaf5e30abb51c73029851ed1b5d3c3f9e4e",
+        "firstSemanticBytesBeforeRow": true
+      },
+      "late": {
+        "complete": false,
+        "bytes": 507,
+        "rows": 2
+      },
+      "cancel": {
+        "released": 1,
+        "aborted": 1,
+        "rows": 0
+      },
+      "slow": {
+        "count": 128,
+        "stoppedBeforeExhaustion": true,
+        "pausedRows": 120,
+        "afterSibling": 120,
+        "bytes": 4203245,
+        "sha256": "c2076e0ea38ce2b39f54fec127f0fc83385d7578c4b4d11bece64cad48848272",
+        "drains": 64,
+        "peakWritable": 33469,
+        "sampledHeap": 63586736,
+        "sampledRSS": 123580416
+      },
+      "browser": [
+        {
+          "javaScriptEnabled": false,
+          "formValue": true,
+          "visibleShellBeforeRows": true,
+          "rows": 4,
+          "viewport": 390,
+          "bodyScrollWidth": 374
+        },
+        {
+          "javaScriptEnabled": true,
+          "formValue": true,
+          "visibleShellBeforeRows": true,
+          "rows": 4,
+          "viewport": 390,
+          "bodyScrollWidth": 374
+        }
+      ]
+    }
+  }
+}

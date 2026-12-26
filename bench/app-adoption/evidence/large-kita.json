@@ -1,0 +1,36 @@
+{
+  "node": "v24.24.0",
+  "browser": null,
+  "engines": {
+    "kita": {
+      "shellBytes": 321,
+      "small": {
+        "bytes": 704,
+        "sha256": "0af37f093bee37dc05adfd11f897fc114d5dd796e55592ac9530032c4629cb16",
+        "firstSemanticBytesBeforeRow": true
+      },
+      "late": {
+        "complete": false,
+        "bytes": 502,
+        "rows": 2
+      },
+      "cancel": {
+        "released": 1,
+        "aborted": 1,
+        "rows": 0
+      },
+      "slow": {
+        "count": 512,
+        "stoppedBeforeExhaustion": true,
+        "pausedRows": 122,
+        "afterSibling": 122,
+        "bytes": 16812264,
+        "sha256": "3c7b3a3d49c9660172b4e15ce7110cb7ada0284d5390fc4abf5d76df75f15689",
+        "drains": 256,
+        "peakWritable": 33464,
+        "sampledHeap": 71729608,
+        "sampledRSS": 145481728
+      }
+    }
+  }
+}
