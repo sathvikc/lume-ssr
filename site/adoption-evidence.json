@@ -1,0 +1,2098 @@
+{
+  "node": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "builds": [
+    {"base":"/","variant":"old","check":"check: 15 pages, 9 assets","build":"build: 15 pages, 9 assets"},
+    {"base":"/","variant":"pure","check":"check: 15 pages, 9 assets","build":"build: 15 pages, 9 assets"},
+    {"base":"/","variant":"new","check":"check: 15 pages, 9 assets","build":"build: 15 pages, 9 assets"},
+    {"base":"/","variant":"packed","check":"check: 15 pages, 9 assets","build":"build: 15 pages, 9 assets"},
+    {"base":"/lume-ssr/","variant":"old","check":"check: 15 pages, 9 assets","build":"build: 15 pages, 9 assets"},
+    {"base":"/lume-ssr/","variant":"pure","check":"check: 15 pages, 9 assets","build":"build: 15 pages, 9 assets"},
+    {"base":"/lume-ssr/","variant":"new","check":"check: 15 pages, 9 assets","build":"build: 15 pages, 9 assets"},
+    {"base":"/lume-ssr/","variant":"packed","check":"check: 15 pages, 9 assets","build":"build: 15 pages, 9 assets"}
+  ],
+  "previews": [
+    {"base":"/","variant":"old","receipt":"/: 17 HTML files; 759 local links/assets; 346 fragments; 29 GET and HEAD byte checks; 404 verified"},
+    {"base":"/","variant":"new","receipt":"/: 17 HTML files; 761 local links/assets; 346 fragments; 31 GET and HEAD byte checks; 404 verified"},
+    {"base":"/","variant":"packed","receipt":"/: 17 HTML files; 761 local links/assets; 346 fragments; 31 GET and HEAD byte checks; 404 verified"},
+    {"base":"/lume-ssr/","variant":"old","receipt":"/lume-ssr/: 17 HTML files; 759 local links/assets; 346 fragments; 29 GET and HEAD byte checks; 404 verified"},
+    {"base":"/lume-ssr/","variant":"new","receipt":"/lume-ssr/: 17 HTML files; 761 local links/assets; 346 fragments; 31 GET and HEAD byte checks; 404 verified"},
+    {"base":"/lume-ssr/","variant":"packed","receipt":"/lume-ssr/: 17 HTML files; 761 local links/assets; 346 fragments; 31 GET and HEAD byte checks; 404 verified"}
+  ],
+  "outputs": {
+    "root": {
+      "generator": {
+        "oldFiles": 31,
+        "newFiles": 33,
+        "removed": [
+
+        ],
+        "added": [
+          "_lume/lume-license.txt",
+          "_lume/lume.global.js"
+        ],
+        "changed": [
+          "404.html",
+          "_lume/search-body.js",
+          "_lume/site.css",
+          "_search/index.html"
+        ]
+      },
+      "siteEdits": {
+        "oldFiles": 33,
+        "newFiles": 33,
+        "removed": [
+
+        ],
+        "added": [
+
+        ],
+        "changed": [
+          "_search/index.html",
+          "faq/index.html",
+          "index.html",
+          "quickstart/index.html"
+        ]
+      },
+      "final": {
+        "oldFiles": 31,
+        "newFiles": 33,
+        "removed": [
+
+        ],
+        "added": [
+          "_lume/lume-license.txt",
+          "_lume/lume.global.js"
+        ],
+        "changed": [
+          "404.html",
+          "_lume/search-body.js",
+          "_lume/site.css",
+          "_search/index.html",
+          "faq/index.html",
+          "index.html",
+          "quickstart/index.html"
+        ]
+      },
+      "wholeSite": {
+        "old": {"identity":550216,"gzip":343447,"br":342688},
+        "new": {"identity":572030,"gzip":352245,"br":351723}
+      },
+      "canonical": {
+        "old": {"urls":["https://example.test/","https://example.test/CHANGELOG/","https://example.test/docs/api-elements/","https://example.test/docs/api-reference/","https://example.test/docs/api-rendering/","https://example.test/docs/api-streams/","https://example.test/docs/api-utilities/","https://example.test/docs/client-hydration/","https://example.test/docs/extending/","https://example.test/docs/portability/","https://example.test/examples/","https://example.test/faq/","https://example.test/quickstart/","https://example.test/rendering/","https://example.test/safety/"]},
+        "new": {"urls":["https://example.test/","https://example.test/CHANGELOG/","https://example.test/docs/api-elements/","https://example.test/docs/api-reference/","https://example.test/docs/api-rendering/","https://example.test/docs/api-streams/","https://example.test/docs/api-utilities/","https://example.test/docs/client-hydration/","https://example.test/docs/extending/","https://example.test/docs/portability/","https://example.test/examples/","https://example.test/faq/","https://example.test/quickstart/","https://example.test/rendering/","https://example.test/safety/"]}
+      },
+      "packedExact": true
+    },
+    "sub": {
+      "generator": {
+        "oldFiles": 31,
+        "newFiles": 33,
+        "removed": [
+
+        ],
+        "added": [
+          "_lume/lume-license.txt",
+          "_lume/lume.global.js"
+        ],
+        "changed": [
+          "404.html",
+          "_lume/search-body.js",
+          "_lume/site.css",
+          "_search/index.html"
+        ]
+      },
+      "siteEdits": {
+        "oldFiles": 33,
+        "newFiles": 33,
+        "removed": [
+
+        ],
+        "added": [
+
+        ],
+        "changed": [
+          "_search/index.html",
+          "faq/index.html",
+          "index.html",
+          "quickstart/index.html"
+        ]
+      },
+      "final": {
+        "oldFiles": 31,
+        "newFiles": 33,
+        "removed": [
+
+        ],
+        "added": [
+          "_lume/lume-license.txt",
+          "_lume/lume.global.js"
+        ],
+        "changed": [
+          "404.html",
+          "_lume/search-body.js",
+          "_lume/site.css",
+          "_search/index.html",
+          "faq/index.html",
+          "index.html",
+          "quickstart/index.html"
+        ]
+      },
+      "wholeSite": {
+        "old": {"identity":555661,"gzip":343617,"br":343083},
+        "new": {"identity":577493,"gzip":352415,"br":352080}
+      },
+      "canonical": {
+        "old": {"urls":["https://example.test/lume-ssr/","https://example.test/lume-ssr/CHANGELOG/","https://example.test/lume-ssr/docs/api-elements/","https://example.test/lume-ssr/docs/api-reference/","https://example.test/lume-ssr/docs/api-rendering/","https://example.test/lume-ssr/docs/api-streams/","https://example.test/lume-ssr/docs/api-utilities/","https://example.test/lume-ssr/docs/client-hydration/","https://example.test/lume-ssr/docs/extending/","https://example.test/lume-ssr/docs/portability/","https://example.test/lume-ssr/examples/","https://example.test/lume-ssr/faq/","https://example.test/lume-ssr/quickstart/","https://example.test/lume-ssr/rendering/","https://example.test/lume-ssr/safety/"]},
+        "new": {"urls":["https://example.test/lume-ssr/","https://example.test/lume-ssr/CHANGELOG/","https://example.test/lume-ssr/docs/api-elements/","https://example.test/lume-ssr/docs/api-reference/","https://example.test/lume-ssr/docs/api-rendering/","https://example.test/lume-ssr/docs/api-streams/","https://example.test/lume-ssr/docs/api-utilities/","https://example.test/lume-ssr/docs/client-hydration/","https://example.test/lume-ssr/docs/extending/","https://example.test/lume-ssr/docs/portability/","https://example.test/lume-ssr/examples/","https://example.test/lume-ssr/faq/","https://example.test/lume-ssr/quickstart/","https://example.test/lume-ssr/rendering/","https://example.test/lume-ssr/safety/"]}
+      },
+      "packedExact": true
+    }
+  },
+  "dom": {
+    "old-root": {
+      "404.html": {
+        "ids": [
+
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+
+        ],
+        "images": [
+
+        ]
+      },
+      "CHANGELOG/index.html": {
+        "ids": [
+          "content",
+          "user-content-010--2026-12-23--unpublished",
+          "user-content-010-alpha1--2026-12-23--unpublished",
+          "user-content-010-alpha10--2026-12-23--unpublished",
+          "user-content-010-alpha11--2026-12-23--unpublished",
+          "user-content-010-alpha12--2026-12-23--unpublished",
+          "user-content-010-alpha2--2026-12-23--unpublished",
+          "user-content-010-alpha3--2026-12-23--unpublished",
+          "user-content-010-alpha4--2026-12-23--unpublished",
+          "user-content-010-alpha5--2026-12-23--unpublished",
+          "user-content-010-alpha6--2026-12-23--unpublished",
+          "user-content-010-alpha7--2026-12-23--unpublished",
+          "user-content-010-alpha8--2026-12-23--unpublished",
+          "user-content-010-alpha9--2026-12-23--unpublished",
+          "user-content-011--2026-12-23--unpublished",
+          "user-content-020--2026-12-24--unpublished",
+          "user-content-021--2026-12-24--unpublished",
+          "user-content-030--2026-12-24--unpublished",
+          "user-content-031--2026-12-24--unpublished",
+          "user-content-032--2026-12-24--unpublished",
+          "user-content-033--2026-12-24--unpublished",
+          "user-content-034--2026-12-24--unpublished",
+          "user-content-035--2026-12-24--unpublished",
+          "user-content-036--2026-12-24--unpublished",
+          "user-content-037--2026-12-24--unpublished",
+          "user-content-038--2026-12-24--unpublished",
+          "user-content-040--2026-12-25--unpublished",
+          "user-content-050--2026-12-25--unpublished",
+          "user-content-051--2026-12-25--unpublished",
+          "user-content-052--2026-12-25--unpublished",
+          "user-content-060--2026-12-26--unpublished",
+          "user-content-061--2026-12-26--unpublished",
+          "user-content-062--2026-12-26--unpublished",
+          "user-content-070--2026-12-26--unpublished",
+          "user-content-071--2026-12-26--unpublished",
+          "user-content-072--2026-12-26--unpublished",
+          "user-content-changelog",
+          "user-content-compatibility",
+          "user-content-compatibility-1",
+          "user-content-compatibility-2"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/CHANGELOG.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "_search/index.html": {
+        "ids": [
+          "search-clear",
+          "search-controls",
+          "search-query",
+          "search-results",
+          "search-status"
+        ],
+        "scripts": [
+          "/_lume/search-body.js"
+        ],
+        "source": [
+
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-elements/index.html": {
+        "ids": [
+          "content",
+          "user-content-automatic-runtime-recommended",
+          "user-content-classic-pragma",
+          "user-content-components-with-children",
+          "user-content-elements-and-jsx",
+          "user-content-fragment",
+          "user-content-htype-props-children",
+          "user-content-inline-svg-and-mathml",
+          "user-content-jsx-setup",
+          "user-content-renderchildrenchildren",
+          "user-content-text-in-special-html-elements",
+          "user-content-using-more-than-one-jsx-provider"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-elements.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-reference/index.html": {
+        "ids": [
+          "content",
+          "user-content-api-reference",
+          "user-content-automatic-runtime-recommended",
+          "user-content-classic-pragma",
+          "user-content-components-with-children",
+          "user-content-direct-calls-in-typescript",
+          "user-content-enablea11ywarningshandler--disablea11ywarnings",
+          "user-content-escapehtmlstr",
+          "user-content-formatattributesprops-and-formatstylestyle",
+          "user-content-fragment",
+          "user-content-htmlresponsecomponent-init",
+          "user-content-htype-props-children",
+          "user-content-inline-svg-and-mathml",
+          "user-content-jsx-setup",
+          "user-content-node-http-streaming",
+          "user-content-rawstr",
+          "user-content-renderarrayitems-renderfn",
+          "user-content-renderchildrenchildren",
+          "user-content-renderdocumentoptions",
+          "user-content-rendersequenceopen-options",
+          "user-content-rendertostreamcomponent-props-options",
+          "user-content-rendertostringcomponent-props",
+          "user-content-safestring",
+          "user-content-sequenceresponseopen-init",
+          "user-content-serializestatestate-options",
+          "user-content-stream-lifecycle",
+          "user-content-stream-policy",
+          "user-content-suspense",
+          "user-content-text-in-special-html-elements",
+          "user-content-useplugin--unusename",
+          "user-content-using-more-than-one-jsx-provider"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-reference.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-rendering/index.html": {
+        "ids": [
+          "content",
+          "user-content-direct-calls-in-typescript",
+          "user-content-generic-components",
+          "user-content-render-untrusted-text-without-a-wrapper",
+          "user-content-renderarrayitems-renderfn",
+          "user-content-renderdocumentoptions",
+          "user-content-rendering-documents",
+          "user-content-rendertostringcomponent-props"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-rendering.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-streams/index.html": {
+        "ids": [
+          "content",
+          "user-content-editable-forms",
+          "user-content-htmlresponsecomponent-init",
+          "user-content-keep-request-specific-context-explicit",
+          "user-content-node-http-streaming",
+          "user-content-prepare-a-few-rows-concurrently",
+          "user-content-preserve-repeated-set-cookie-fields",
+          "user-content-rendersequenceopen-options",
+          "user-content-rendertostreamcomponent-props-options",
+          "user-content-reuse-typed-options",
+          "user-content-sequenceresponseopen-init",
+          "user-content-stream-lifecycle",
+          "user-content-stream-policy",
+          "user-content-streams-and-fetch",
+          "user-content-suspense"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-streams.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-utilities/index.html": {
+        "ids": [
+          "content",
+          "user-content-enablea11ywarningshandler--disablea11ywarnings",
+          "user-content-escapehtmlstr",
+          "user-content-formatattributesprops-and-formatstylestyle",
+          "user-content-plugins-and-utilities",
+          "user-content-rawstr",
+          "user-content-safestring",
+          "user-content-serializestatestate-options",
+          "user-content-useplugin--unusename"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-utilities.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/client-hydration/index.html": {
+        "ids": [
+          "content",
+          "user-content-add-browser-behavior",
+          "user-content-pass-data-to-the-browser",
+          "user-content-use-alpinejs-optional",
+          "user-content-use-lumejs-optional",
+          "user-content-use-ordinary-javascript"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/client-hydration.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/extending/index.html": {
+        "ids": [
+          "content",
+          "user-content-compatibility",
+          "user-content-compose-components",
+          "user-content-element-plugins",
+          "user-content-per-request-customization",
+          "user-content-plugins-and-server-integrations",
+          "user-content-server-integration"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/extending.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/portability/index.html": {
+        "ids": [
+          "content",
+          "user-content-local-workers",
+          "user-content-native-fetch-servers",
+          "user-content-reproduce-the-checks",
+          "user-content-runtime-portability",
+          "user-content-try-a-local-package"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/portability.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "examples/index.html": {
+        "ids": [
+          "content",
+          "user-content-add-optional-interactivity",
+          "user-content-examples",
+          "user-content-inventory-without-javascript",
+          "user-content-more-examples",
+          "user-content-runtime-evidence",
+          "user-content-see-real-output"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/examples.md"
+        ],
+        "images": [
+          {"src":"/screenshots/form-complete.png","alt":"Native request form after its separate availability status finishes","loaded":true}
+        ]
+      },
+      "faq/index.html": {
+        "ids": [
+          "content",
+          "user-content-do-i-need-lumejs-or-lume-docs",
+          "user-content-faq",
+          "user-content-is-lume-ssr-a-framework",
+          "user-content-where-is-the-package-on-npm",
+          "user-content-which-runtimes-are-supported",
+          "user-content-why-does-my-output-contain-escaped-markup",
+          "user-content-why-does-suspense-not-replace-a-fallback",
+          "user-content-why-is-my-component-result-a-promise"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/faq.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "index.html": {
+        "ids": [
+          "content",
+          "user-content-a-reusable-component",
+          "user-content-when-to-use-it"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/index.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "quickstart/index.html": {
+        "ids": [
+          "content",
+          "user-content-install-the-development-package",
+          "user-content-quick-start",
+          "user-content-render-an-element",
+          "user-content-use-typed-jsx-instead"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/quickstart.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "rendering/index.html": {
+        "ids": [
+          "content",
+          "user-content-read-asynchronous-data",
+          "user-content-render-a-full-page",
+          "user-content-rendering-html",
+          "user-content-return-a-fetch-response",
+          "user-content-stream-or-wait",
+          "user-content-svg-and-mathml"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/rendering.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "safety/index.html": {
+        "ids": [
+          "content",
+          "user-content-handle-failures-before-sending-headers",
+          "user-content-safety-and-errors",
+          "user-content-what-the-application-must-validate",
+          "user-content-where-text-is-safe"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/safety.md"
+        ],
+        "images": [
+
+        ]
+      }
+    },
+    "new-root": {
+      "404.html": {
+        "ids": [
+
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+
+        ],
+        "images": [
+
+        ]
+      },
+      "CHANGELOG/index.html": {
+        "ids": [
+          "content",
+          "user-content-010--2026-12-23--unpublished",
+          "user-content-010-alpha1--2026-12-23--unpublished",
+          "user-content-010-alpha10--2026-12-23--unpublished",
+          "user-content-010-alpha11--2026-12-23--unpublished",
+          "user-content-010-alpha12--2026-12-23--unpublished",
+          "user-content-010-alpha2--2026-12-23--unpublished",
+          "user-content-010-alpha3--2026-12-23--unpublished",
+          "user-content-010-alpha4--2026-12-23--unpublished",
+          "user-content-010-alpha5--2026-12-23--unpublished",
+          "user-content-010-alpha6--2026-12-23--unpublished",
+          "user-content-010-alpha7--2026-12-23--unpublished",
+          "user-content-010-alpha8--2026-12-23--unpublished",
+          "user-content-010-alpha9--2026-12-23--unpublished",
+          "user-content-011--2026-12-23--unpublished",
+          "user-content-020--2026-12-24--unpublished",
+          "user-content-021--2026-12-24--unpublished",
+          "user-content-030--2026-12-24--unpublished",
+          "user-content-031--2026-12-24--unpublished",
+          "user-content-032--2026-12-24--unpublished",
+          "user-content-033--2026-12-24--unpublished",
+          "user-content-034--2026-12-24--unpublished",
+          "user-content-035--2026-12-24--unpublished",
+          "user-content-036--2026-12-24--unpublished",
+          "user-content-037--2026-12-24--unpublished",
+          "user-content-038--2026-12-24--unpublished",
+          "user-content-040--2026-12-25--unpublished",
+          "user-content-050--2026-12-25--unpublished",
+          "user-content-051--2026-12-25--unpublished",
+          "user-content-052--2026-12-25--unpublished",
+          "user-content-060--2026-12-26--unpublished",
+          "user-content-061--2026-12-26--unpublished",
+          "user-content-062--2026-12-26--unpublished",
+          "user-content-070--2026-12-26--unpublished",
+          "user-content-071--2026-12-26--unpublished",
+          "user-content-072--2026-12-26--unpublished",
+          "user-content-changelog",
+          "user-content-compatibility",
+          "user-content-compatibility-1",
+          "user-content-compatibility-2"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/CHANGELOG.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "_search/index.html": {
+        "ids": [
+          "search-clear",
+          "search-controls",
+          "search-query",
+          "search-results",
+          "search-status"
+        ],
+        "scripts": [
+          "/_lume/lume.global.js",
+          "/_lume/search-body.js"
+        ],
+        "source": [
+
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-elements/index.html": {
+        "ids": [
+          "content",
+          "user-content-automatic-runtime-recommended",
+          "user-content-classic-pragma",
+          "user-content-components-with-children",
+          "user-content-elements-and-jsx",
+          "user-content-fragment",
+          "user-content-htype-props-children",
+          "user-content-inline-svg-and-mathml",
+          "user-content-jsx-setup",
+          "user-content-renderchildrenchildren",
+          "user-content-text-in-special-html-elements",
+          "user-content-using-more-than-one-jsx-provider"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-elements.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-reference/index.html": {
+        "ids": [
+          "content",
+          "user-content-api-reference",
+          "user-content-automatic-runtime-recommended",
+          "user-content-classic-pragma",
+          "user-content-components-with-children",
+          "user-content-direct-calls-in-typescript",
+          "user-content-enablea11ywarningshandler--disablea11ywarnings",
+          "user-content-escapehtmlstr",
+          "user-content-formatattributesprops-and-formatstylestyle",
+          "user-content-fragment",
+          "user-content-htmlresponsecomponent-init",
+          "user-content-htype-props-children",
+          "user-content-inline-svg-and-mathml",
+          "user-content-jsx-setup",
+          "user-content-node-http-streaming",
+          "user-content-rawstr",
+          "user-content-renderarrayitems-renderfn",
+          "user-content-renderchildrenchildren",
+          "user-content-renderdocumentoptions",
+          "user-content-rendersequenceopen-options",
+          "user-content-rendertostreamcomponent-props-options",
+          "user-content-rendertostringcomponent-props",
+          "user-content-safestring",
+          "user-content-sequenceresponseopen-init",
+          "user-content-serializestatestate-options",
+          "user-content-stream-lifecycle",
+          "user-content-stream-policy",
+          "user-content-suspense",
+          "user-content-text-in-special-html-elements",
+          "user-content-useplugin--unusename",
+          "user-content-using-more-than-one-jsx-provider"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-reference.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-rendering/index.html": {
+        "ids": [
+          "content",
+          "user-content-direct-calls-in-typescript",
+          "user-content-generic-components",
+          "user-content-render-untrusted-text-without-a-wrapper",
+          "user-content-renderarrayitems-renderfn",
+          "user-content-renderdocumentoptions",
+          "user-content-rendering-documents",
+          "user-content-rendertostringcomponent-props"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-rendering.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-streams/index.html": {
+        "ids": [
+          "content",
+          "user-content-editable-forms",
+          "user-content-htmlresponsecomponent-init",
+          "user-content-keep-request-specific-context-explicit",
+          "user-content-node-http-streaming",
+          "user-content-prepare-a-few-rows-concurrently",
+          "user-content-preserve-repeated-set-cookie-fields",
+          "user-content-rendersequenceopen-options",
+          "user-content-rendertostreamcomponent-props-options",
+          "user-content-reuse-typed-options",
+          "user-content-sequenceresponseopen-init",
+          "user-content-stream-lifecycle",
+          "user-content-stream-policy",
+          "user-content-streams-and-fetch",
+          "user-content-suspense"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-streams.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-utilities/index.html": {
+        "ids": [
+          "content",
+          "user-content-enablea11ywarningshandler--disablea11ywarnings",
+          "user-content-escapehtmlstr",
+          "user-content-formatattributesprops-and-formatstylestyle",
+          "user-content-plugins-and-utilities",
+          "user-content-rawstr",
+          "user-content-safestring",
+          "user-content-serializestatestate-options",
+          "user-content-useplugin--unusename"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-utilities.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/client-hydration/index.html": {
+        "ids": [
+          "content",
+          "user-content-add-browser-behavior",
+          "user-content-pass-data-to-the-browser",
+          "user-content-use-alpinejs-optional",
+          "user-content-use-lumejs-optional",
+          "user-content-use-ordinary-javascript"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/client-hydration.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/extending/index.html": {
+        "ids": [
+          "content",
+          "user-content-compatibility",
+          "user-content-compose-components",
+          "user-content-element-plugins",
+          "user-content-per-request-customization",
+          "user-content-plugins-and-server-integrations",
+          "user-content-server-integration"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/extending.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/portability/index.html": {
+        "ids": [
+          "content",
+          "user-content-local-workers",
+          "user-content-native-fetch-servers",
+          "user-content-reproduce-the-checks",
+          "user-content-runtime-portability",
+          "user-content-try-a-local-package"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/portability.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "examples/index.html": {
+        "ids": [
+          "content",
+          "user-content-add-optional-interactivity",
+          "user-content-examples",
+          "user-content-inventory-without-javascript",
+          "user-content-more-examples",
+          "user-content-runtime-evidence",
+          "user-content-see-real-output"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/examples.md"
+        ],
+        "images": [
+          {"src":"/screenshots/form-complete.png","alt":"Native request form after its separate availability status finishes","loaded":true}
+        ]
+      },
+      "faq/index.html": {
+        "ids": [
+          "content",
+          "user-content-do-i-need-lumejs-or-lume-docs",
+          "user-content-faq",
+          "user-content-is-lume-ssr-a-framework",
+          "user-content-where-is-the-package-on-npm",
+          "user-content-which-runtimes-are-supported",
+          "user-content-why-does-my-output-contain-escaped-markup",
+          "user-content-why-does-suspense-not-replace-a-fallback",
+          "user-content-why-is-my-component-result-a-promise"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/faq.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "index.html": {
+        "ids": [
+          "content",
+          "user-content-a-reusable-component",
+          "user-content-when-to-use-it"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/index.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "quickstart/index.html": {
+        "ids": [
+          "content",
+          "user-content-install-the-development-package",
+          "user-content-quick-start",
+          "user-content-render-an-element",
+          "user-content-use-typed-jsx-instead"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/quickstart.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "rendering/index.html": {
+        "ids": [
+          "content",
+          "user-content-read-asynchronous-data",
+          "user-content-render-a-full-page",
+          "user-content-rendering-html",
+          "user-content-return-a-fetch-response",
+          "user-content-stream-or-wait",
+          "user-content-svg-and-mathml"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/rendering.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "safety/index.html": {
+        "ids": [
+          "content",
+          "user-content-handle-failures-before-sending-headers",
+          "user-content-safety-and-errors",
+          "user-content-what-the-application-must-validate",
+          "user-content-where-text-is-safe"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/safety.md"
+        ],
+        "images": [
+
+        ]
+      }
+    },
+    "old-sub": {
+      "404.html": {
+        "ids": [
+
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+
+        ],
+        "images": [
+
+        ]
+      },
+      "CHANGELOG/index.html": {
+        "ids": [
+          "content",
+          "user-content-010--2026-12-23--unpublished",
+          "user-content-010-alpha1--2026-12-23--unpublished",
+          "user-content-010-alpha10--2026-12-23--unpublished",
+          "user-content-010-alpha11--2026-12-23--unpublished",
+          "user-content-010-alpha12--2026-12-23--unpublished",
+          "user-content-010-alpha2--2026-12-23--unpublished",
+          "user-content-010-alpha3--2026-12-23--unpublished",
+          "user-content-010-alpha4--2026-12-23--unpublished",
+          "user-content-010-alpha5--2026-12-23--unpublished",
+          "user-content-010-alpha6--2026-12-23--unpublished",
+          "user-content-010-alpha7--2026-12-23--unpublished",
+          "user-content-010-alpha8--2026-12-23--unpublished",
+          "user-content-010-alpha9--2026-12-23--unpublished",
+          "user-content-011--2026-12-23--unpublished",
+          "user-content-020--2026-12-24--unpublished",
+          "user-content-021--2026-12-24--unpublished",
+          "user-content-030--2026-12-24--unpublished",
+          "user-content-031--2026-12-24--unpublished",
+          "user-content-032--2026-12-24--unpublished",
+          "user-content-033--2026-12-24--unpublished",
+          "user-content-034--2026-12-24--unpublished",
+          "user-content-035--2026-12-24--unpublished",
+          "user-content-036--2026-12-24--unpublished",
+          "user-content-037--2026-12-24--unpublished",
+          "user-content-038--2026-12-24--unpublished",
+          "user-content-040--2026-12-25--unpublished",
+          "user-content-050--2026-12-25--unpublished",
+          "user-content-051--2026-12-25--unpublished",
+          "user-content-052--2026-12-25--unpublished",
+          "user-content-060--2026-12-26--unpublished",
+          "user-content-061--2026-12-26--unpublished",
+          "user-content-062--2026-12-26--unpublished",
+          "user-content-070--2026-12-26--unpublished",
+          "user-content-071--2026-12-26--unpublished",
+          "user-content-072--2026-12-26--unpublished",
+          "user-content-changelog",
+          "user-content-compatibility",
+          "user-content-compatibility-1",
+          "user-content-compatibility-2"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/CHANGELOG.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "_search/index.html": {
+        "ids": [
+          "search-clear",
+          "search-controls",
+          "search-query",
+          "search-results",
+          "search-status"
+        ],
+        "scripts": [
+          "/lume-ssr/_lume/search-body.js"
+        ],
+        "source": [
+
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-elements/index.html": {
+        "ids": [
+          "content",
+          "user-content-automatic-runtime-recommended",
+          "user-content-classic-pragma",
+          "user-content-components-with-children",
+          "user-content-elements-and-jsx",
+          "user-content-fragment",
+          "user-content-htype-props-children",
+          "user-content-inline-svg-and-mathml",
+          "user-content-jsx-setup",
+          "user-content-renderchildrenchildren",
+          "user-content-text-in-special-html-elements",
+          "user-content-using-more-than-one-jsx-provider"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-elements.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-reference/index.html": {
+        "ids": [
+          "content",
+          "user-content-api-reference",
+          "user-content-automatic-runtime-recommended",
+          "user-content-classic-pragma",
+          "user-content-components-with-children",
+          "user-content-direct-calls-in-typescript",
+          "user-content-enablea11ywarningshandler--disablea11ywarnings",
+          "user-content-escapehtmlstr",
+          "user-content-formatattributesprops-and-formatstylestyle",
+          "user-content-fragment",
+          "user-content-htmlresponsecomponent-init",
+          "user-content-htype-props-children",
+          "user-content-inline-svg-and-mathml",
+          "user-content-jsx-setup",
+          "user-content-node-http-streaming",
+          "user-content-rawstr",
+          "user-content-renderarrayitems-renderfn",
+          "user-content-renderchildrenchildren",
+          "user-content-renderdocumentoptions",
+          "user-content-rendersequenceopen-options",
+          "user-content-rendertostreamcomponent-props-options",
+          "user-content-rendertostringcomponent-props",
+          "user-content-safestring",
+          "user-content-sequenceresponseopen-init",
+          "user-content-serializestatestate-options",
+          "user-content-stream-lifecycle",
+          "user-content-stream-policy",
+          "user-content-suspense",
+          "user-content-text-in-special-html-elements",
+          "user-content-useplugin--unusename",
+          "user-content-using-more-than-one-jsx-provider"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-reference.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-rendering/index.html": {
+        "ids": [
+          "content",
+          "user-content-direct-calls-in-typescript",
+          "user-content-generic-components",
+          "user-content-render-untrusted-text-without-a-wrapper",
+          "user-content-renderarrayitems-renderfn",
+          "user-content-renderdocumentoptions",
+          "user-content-rendering-documents",
+          "user-content-rendertostringcomponent-props"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-rendering.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-streams/index.html": {
+        "ids": [
+          "content",
+          "user-content-editable-forms",
+          "user-content-htmlresponsecomponent-init",
+          "user-content-keep-request-specific-context-explicit",
+          "user-content-node-http-streaming",
+          "user-content-prepare-a-few-rows-concurrently",
+          "user-content-preserve-repeated-set-cookie-fields",
+          "user-content-rendersequenceopen-options",
+          "user-content-rendertostreamcomponent-props-options",
+          "user-content-reuse-typed-options",
+          "user-content-sequenceresponseopen-init",
+          "user-content-stream-lifecycle",
+          "user-content-stream-policy",
+          "user-content-streams-and-fetch",
+          "user-content-suspense"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-streams.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-utilities/index.html": {
+        "ids": [
+          "content",
+          "user-content-enablea11ywarningshandler--disablea11ywarnings",
+          "user-content-escapehtmlstr",
+          "user-content-formatattributesprops-and-formatstylestyle",
+          "user-content-plugins-and-utilities",
+          "user-content-rawstr",
+          "user-content-safestring",
+          "user-content-serializestatestate-options",
+          "user-content-useplugin--unusename"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-utilities.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/client-hydration/index.html": {
+        "ids": [
+          "content",
+          "user-content-add-browser-behavior",
+          "user-content-pass-data-to-the-browser",
+          "user-content-use-alpinejs-optional",
+          "user-content-use-lumejs-optional",
+          "user-content-use-ordinary-javascript"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/client-hydration.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/extending/index.html": {
+        "ids": [
+          "content",
+          "user-content-compatibility",
+          "user-content-compose-components",
+          "user-content-element-plugins",
+          "user-content-per-request-customization",
+          "user-content-plugins-and-server-integrations",
+          "user-content-server-integration"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/extending.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/portability/index.html": {
+        "ids": [
+          "content",
+          "user-content-local-workers",
+          "user-content-native-fetch-servers",
+          "user-content-reproduce-the-checks",
+          "user-content-runtime-portability",
+          "user-content-try-a-local-package"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/portability.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "examples/index.html": {
+        "ids": [
+          "content",
+          "user-content-add-optional-interactivity",
+          "user-content-examples",
+          "user-content-inventory-without-javascript",
+          "user-content-more-examples",
+          "user-content-runtime-evidence",
+          "user-content-see-real-output"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/examples.md"
+        ],
+        "images": [
+          {"src":"/lume-ssr/screenshots/form-complete.png","alt":"Native request form after its separate availability status finishes","loaded":true}
+        ]
+      },
+      "faq/index.html": {
+        "ids": [
+          "content",
+          "user-content-do-i-need-lumejs-or-lume-docs",
+          "user-content-faq",
+          "user-content-is-lume-ssr-a-framework",
+          "user-content-where-is-the-package-on-npm",
+          "user-content-which-runtimes-are-supported",
+          "user-content-why-does-my-output-contain-escaped-markup",
+          "user-content-why-does-suspense-not-replace-a-fallback",
+          "user-content-why-is-my-component-result-a-promise"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/faq.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "index.html": {
+        "ids": [
+          "content",
+          "user-content-a-reusable-component",
+          "user-content-when-to-use-it"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/index.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "quickstart/index.html": {
+        "ids": [
+          "content",
+          "user-content-install-the-development-package",
+          "user-content-quick-start",
+          "user-content-render-an-element",
+          "user-content-use-typed-jsx-instead"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/quickstart.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "rendering/index.html": {
+        "ids": [
+          "content",
+          "user-content-read-asynchronous-data",
+          "user-content-render-a-full-page",
+          "user-content-rendering-html",
+          "user-content-return-a-fetch-response",
+          "user-content-stream-or-wait",
+          "user-content-svg-and-mathml"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/rendering.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "safety/index.html": {
+        "ids": [
+          "content",
+          "user-content-handle-failures-before-sending-headers",
+          "user-content-safety-and-errors",
+          "user-content-what-the-application-must-validate",
+          "user-content-where-text-is-safe"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/safety.md"
+        ],
+        "images": [
+
+        ]
+      }
+    },
+    "new-sub": {
+      "404.html": {
+        "ids": [
+
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+
+        ],
+        "images": [
+
+        ]
+      },
+      "CHANGELOG/index.html": {
+        "ids": [
+          "content",
+          "user-content-010--2026-12-23--unpublished",
+          "user-content-010-alpha1--2026-12-23--unpublished",
+          "user-content-010-alpha10--2026-12-23--unpublished",
+          "user-content-010-alpha11--2026-12-23--unpublished",
+          "user-content-010-alpha12--2026-12-23--unpublished",
+          "user-content-010-alpha2--2026-12-23--unpublished",
+          "user-content-010-alpha3--2026-12-23--unpublished",
+          "user-content-010-alpha4--2026-12-23--unpublished",
+          "user-content-010-alpha5--2026-12-23--unpublished",
+          "user-content-010-alpha6--2026-12-23--unpublished",
+          "user-content-010-alpha7--2026-12-23--unpublished",
+          "user-content-010-alpha8--2026-12-23--unpublished",
+          "user-content-010-alpha9--2026-12-23--unpublished",
+          "user-content-011--2026-12-23--unpublished",
+          "user-content-020--2026-12-24--unpublished",
+          "user-content-021--2026-12-24--unpublished",
+          "user-content-030--2026-12-24--unpublished",
+          "user-content-031--2026-12-24--unpublished",
+          "user-content-032--2026-12-24--unpublished",
+          "user-content-033--2026-12-24--unpublished",
+          "user-content-034--2026-12-24--unpublished",
+          "user-content-035--2026-12-24--unpublished",
+          "user-content-036--2026-12-24--unpublished",
+          "user-content-037--2026-12-24--unpublished",
+          "user-content-038--2026-12-24--unpublished",
+          "user-content-040--2026-12-25--unpublished",
+          "user-content-050--2026-12-25--unpublished",
+          "user-content-051--2026-12-25--unpublished",
+          "user-content-052--2026-12-25--unpublished",
+          "user-content-060--2026-12-26--unpublished",
+          "user-content-061--2026-12-26--unpublished",
+          "user-content-062--2026-12-26--unpublished",
+          "user-content-070--2026-12-26--unpublished",
+          "user-content-071--2026-12-26--unpublished",
+          "user-content-072--2026-12-26--unpublished",
+          "user-content-changelog",
+          "user-content-compatibility",
+          "user-content-compatibility-1",
+          "user-content-compatibility-2"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/CHANGELOG.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "_search/index.html": {
+        "ids": [
+          "search-clear",
+          "search-controls",
+          "search-query",
+          "search-results",
+          "search-status"
+        ],
+        "scripts": [
+          "/lume-ssr/_lume/lume.global.js",
+          "/lume-ssr/_lume/search-body.js"
+        ],
+        "source": [
+
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-elements/index.html": {
+        "ids": [
+          "content",
+          "user-content-automatic-runtime-recommended",
+          "user-content-classic-pragma",
+          "user-content-components-with-children",
+          "user-content-elements-and-jsx",
+          "user-content-fragment",
+          "user-content-htype-props-children",
+          "user-content-inline-svg-and-mathml",
+          "user-content-jsx-setup",
+          "user-content-renderchildrenchildren",
+          "user-content-text-in-special-html-elements",
+          "user-content-using-more-than-one-jsx-provider"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-elements.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-reference/index.html": {
+        "ids": [
+          "content",
+          "user-content-api-reference",
+          "user-content-automatic-runtime-recommended",
+          "user-content-classic-pragma",
+          "user-content-components-with-children",
+          "user-content-direct-calls-in-typescript",
+          "user-content-enablea11ywarningshandler--disablea11ywarnings",
+          "user-content-escapehtmlstr",
+          "user-content-formatattributesprops-and-formatstylestyle",
+          "user-content-fragment",
+          "user-content-htmlresponsecomponent-init",
+          "user-content-htype-props-children",
+          "user-content-inline-svg-and-mathml",
+          "user-content-jsx-setup",
+          "user-content-node-http-streaming",
+          "user-content-rawstr",
+          "user-content-renderarrayitems-renderfn",
+          "user-content-renderchildrenchildren",
+          "user-content-renderdocumentoptions",
+          "user-content-rendersequenceopen-options",
+          "user-content-rendertostreamcomponent-props-options",
+          "user-content-rendertostringcomponent-props",
+          "user-content-safestring",
+          "user-content-sequenceresponseopen-init",
+          "user-content-serializestatestate-options",
+          "user-content-stream-lifecycle",
+          "user-content-stream-policy",
+          "user-content-suspense",
+          "user-content-text-in-special-html-elements",
+          "user-content-useplugin--unusename",
+          "user-content-using-more-than-one-jsx-provider"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-reference.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-rendering/index.html": {
+        "ids": [
+          "content",
+          "user-content-direct-calls-in-typescript",
+          "user-content-generic-components",
+          "user-content-render-untrusted-text-without-a-wrapper",
+          "user-content-renderarrayitems-renderfn",
+          "user-content-renderdocumentoptions",
+          "user-content-rendering-documents",
+          "user-content-rendertostringcomponent-props"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-rendering.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-streams/index.html": {
+        "ids": [
+          "content",
+          "user-content-editable-forms",
+          "user-content-htmlresponsecomponent-init",
+          "user-content-keep-request-specific-context-explicit",
+          "user-content-node-http-streaming",
+          "user-content-prepare-a-few-rows-concurrently",
+          "user-content-preserve-repeated-set-cookie-fields",
+          "user-content-rendersequenceopen-options",
+          "user-content-rendertostreamcomponent-props-options",
+          "user-content-reuse-typed-options",
+          "user-content-sequenceresponseopen-init",
+          "user-content-stream-lifecycle",
+          "user-content-stream-policy",
+          "user-content-streams-and-fetch",
+          "user-content-suspense"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-streams.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/api-utilities/index.html": {
+        "ids": [
+          "content",
+          "user-content-enablea11ywarningshandler--disablea11ywarnings",
+          "user-content-escapehtmlstr",
+          "user-content-formatattributesprops-and-formatstylestyle",
+          "user-content-plugins-and-utilities",
+          "user-content-rawstr",
+          "user-content-safestring",
+          "user-content-serializestatestate-options",
+          "user-content-useplugin--unusename"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-utilities.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/client-hydration/index.html": {
+        "ids": [
+          "content",
+          "user-content-add-browser-behavior",
+          "user-content-pass-data-to-the-browser",
+          "user-content-use-alpinejs-optional",
+          "user-content-use-lumejs-optional",
+          "user-content-use-ordinary-javascript"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/client-hydration.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/extending/index.html": {
+        "ids": [
+          "content",
+          "user-content-compatibility",
+          "user-content-compose-components",
+          "user-content-element-plugins",
+          "user-content-per-request-customization",
+          "user-content-plugins-and-server-integrations",
+          "user-content-server-integration"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/extending.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "docs/portability/index.html": {
+        "ids": [
+          "content",
+          "user-content-local-workers",
+          "user-content-native-fetch-servers",
+          "user-content-reproduce-the-checks",
+          "user-content-runtime-portability",
+          "user-content-try-a-local-package"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/portability.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "examples/index.html": {
+        "ids": [
+          "content",
+          "user-content-add-optional-interactivity",
+          "user-content-examples",
+          "user-content-inventory-without-javascript",
+          "user-content-more-examples",
+          "user-content-runtime-evidence",
+          "user-content-see-real-output"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/examples.md"
+        ],
+        "images": [
+          {"src":"/lume-ssr/screenshots/form-complete.png","alt":"Native request form after its separate availability status finishes","loaded":true}
+        ]
+      },
+      "faq/index.html": {
+        "ids": [
+          "content",
+          "user-content-do-i-need-lumejs-or-lume-docs",
+          "user-content-faq",
+          "user-content-is-lume-ssr-a-framework",
+          "user-content-where-is-the-package-on-npm",
+          "user-content-which-runtimes-are-supported",
+          "user-content-why-does-my-output-contain-escaped-markup",
+          "user-content-why-does-suspense-not-replace-a-fallback",
+          "user-content-why-is-my-component-result-a-promise"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/faq.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "index.html": {
+        "ids": [
+          "content",
+          "user-content-a-reusable-component",
+          "user-content-when-to-use-it"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/index.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "quickstart/index.html": {
+        "ids": [
+          "content",
+          "user-content-install-the-development-package",
+          "user-content-quick-start",
+          "user-content-render-an-element",
+          "user-content-use-typed-jsx-instead"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/quickstart.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "rendering/index.html": {
+        "ids": [
+          "content",
+          "user-content-read-asynchronous-data",
+          "user-content-render-a-full-page",
+          "user-content-rendering-html",
+          "user-content-return-a-fetch-response",
+          "user-content-stream-or-wait",
+          "user-content-svg-and-mathml"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/rendering.md"
+        ],
+        "images": [
+
+        ]
+      },
+      "safety/index.html": {
+        "ids": [
+          "content",
+          "user-content-handle-failures-before-sending-headers",
+          "user-content-safety-and-errors",
+          "user-content-what-the-application-must-validate",
+          "user-content-where-text-is-safe"
+        ],
+        "scripts": [
+
+        ],
+        "source": [
+          "https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/safety.md"
+        ],
+        "images": [
+
+        ]
+      }
+    }
+  },
+  "external": {
+    "reference": "76137e05f03a442d5ae109c05f99b4aa2dd9b5cc",
+    "files": 33,
+    "links": 44,
+    "checkedAnchors": [
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/docs/design/EVOLUTION.md#alpha9-decision",
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/docs/design/EVOLUTION.md#independent-review-and-alpha3-handoff",
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/docs/design/EVOLUTION.md#independent-review-and-alpha4-handoff",
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/docs/design/EVOLUTION.md#independent-review-and-alpha5-handoff",
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/docs/design/EVOLUTION.md#independent-review-and-alpha6-handoff",
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/docs/design/EVOLUTION.md#independent-review-and-alpha7-handoff",
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/docs/design/EVOLUTION.md#independent-review-and-alpha8-handoff",
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/examples/express-http/README.md#keep-editable-controls-outside-a-pending-swap",
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/examples/express-http/README.md#skip-cancelled-lazy-work",
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/examples/express-http/README.md#streaming-behind-compression",
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/examples/fastify-http/README.md#request-context",
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/examples/fetch-hono/README.md#use-hono-middleware-and-a-real-node-server",
+      "https://github.com/sathvikc/lume-ssr/blob/76137e05f03a442d5ae109c05f99b4aa2dd9b5cc/examples/foreign-content/README.md#reuse-svg-components-without-id-collisions"
+    ],
+    "sourceLinks": 15
+  },
+  "functional": [
+    {"base":"/","variant":"old","trace":[{"name":"initial","query":"","status":"156 entries","sameNodes":true,"visible":156,"first":"/","orderSha256":"770af3965cb71f04ea75afa687c3b6f4255fec82e4ced5ae6555afdc88a52fb2","visibleSha256":"266febc41cab13efa7640234734ebf12b0aa7b511215413301dc0b2a61423509","childAdds":0,"childRemoves":0},{"name":"renderToString","query":"renderToString","status":"10 entries","sameNodes":true,"visible":10,"first":"/docs/api-reference/#user-content-rendertostringcomponent-props","orderSha256":"cd5bd4127bc2071bfa375395f202ed22e9504f3962bbf7d1caab433d8e082b71","visibleSha256":"48538e78f8979c98143e1ee31be7758fafb1b035ffc54fddd7f24c75021211d0","childAdds":156,"childRemoves":156},{"name":"sequenceResponse","query":"sequenceResponse","status":"7 entries","sameNodes":true,"visible":7,"first":"/docs/api-reference/#user-content-sequenceresponseopen-init","orderSha256":"05089540c0d134849c09ed2d034cbe1e37120bcb12350b892046953f2e61eb16","visibleSha256":"354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674","childAdds":156,"childRemoves":156},{"name":"Suspense","query":"Suspense","status":"15 entries","sameNodes":true,"visible":15,"first":"/docs/api-reference/#user-content-suspense","orderSha256":"72b3e26a660297a42b868b7e616795f5ace08f2bd13a978b2248b7709805439a","visibleSha256":"83ec14bd00fbc1307135e32f47fcd0eb96648ddd355366c7ca3eb792c9bad200","childAdds":156,"childRemoves":156},{"name":"cookie","query":"cookie","status":"3 entries","sameNodes":true,"visible":3,"first":"/docs/api-streams/#user-content-preserve-repeated-set-cookie-fields","orderSha256":"0b8b92e7f2acdf4fe21e423b3be912e95c77d1e6348b4b248f4ebfa433540d1d","visibleSha256":"36475f615203012c4e6739b0b347927fa2bc8848cb7a51fecee7f541dd23d614","childAdds":156,"childRemoves":156},{"name":"zzzz-no-such-result","query":"zzzz-no-such-result","status":"No matching titles, headings or prose","sameNodes":true,"visible":0,"first":null,"orderSha256":"8e5ec84fa4e299337f6e3059af62859687d325a606841e61cde94a454849afa9","visibleSha256":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","childAdds":156,"childRemoves":156},{"name":"SEQUENCERESPONSE ","query":"SEQUENCERESPONSE ","status":"7 entries","sameNodes":true,"visible":7,"first":"/docs/api-reference/#user-content-sequenceresponseopen-init","orderSha256":"05089540c0d134849c09ed2d034cbe1e37120bcb12350b892046953f2e61eb16","visibleSha256":"354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674","childAdds":156,"childRemoves":156},{"name":"clear","query":"","status":"156 entries","sameNodes":true,"visible":156,"first":"/","orderSha256":"770af3965cb71f04ea75afa687c3b6f4255fec82e4ced5ae6555afdc88a52fb2","visibleSha256":"266febc41cab13efa7640234734ebf12b0aa7b511215413301dc0b2a61423509","childAdds":156,"childRemoves":156},{"name":"before keyboard result","query":"sequenceResponse","status":"7 entries","sameNodes":true,"visible":7,"first":"/docs/api-reference/#user-content-sequenceresponseopen-init","orderSha256":"05089540c0d134849c09ed2d034cbe1e37120bcb12350b892046953f2e61eb16","visibleSha256":"354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674","childAdds":156,"childRemoves":156}],"back":{"query":"","status":"156 entries","visible":156,"visibleSha256":"266febc41cab13efa7640234734ebf12b0aa7b511215413301dc0b2a61423509","pageshow":[false]},"jsOff":{"rows":156,"visible":156,"controlsHidden":true,"keyboardSkipAndNav":true}},
+    {"base":"/","variant":"new","trace":[{"name":"initial","query":"","status":"156 entries","sameNodes":true,"visible":156,"first":"/","orderSha256":"770af3965cb71f04ea75afa687c3b6f4255fec82e4ced5ae6555afdc88a52fb2","visibleSha256":"266febc41cab13efa7640234734ebf12b0aa7b511215413301dc0b2a61423509","childAdds":0,"childRemoves":0},{"name":"renderToString","query":"renderToString","status":"10 entries","sameNodes":true,"visible":10,"first":"/docs/api-reference/#user-content-rendertostringcomponent-props","orderSha256":"cd5bd4127bc2071bfa375395f202ed22e9504f3962bbf7d1caab433d8e082b71","visibleSha256":"48538e78f8979c98143e1ee31be7758fafb1b035ffc54fddd7f24c75021211d0","childAdds":10,"childRemoves":10},{"name":"sequenceResponse","query":"sequenceResponse","status":"7 entries","sameNodes":true,"visible":7,"first":"/docs/api-reference/#user-content-sequenceresponseopen-init","orderSha256":"05089540c0d134849c09ed2d034cbe1e37120bcb12350b892046953f2e61eb16","visibleSha256":"354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674","childAdds":13,"childRemoves":13},{"name":"Suspense","query":"Suspense","status":"15 entries","sameNodes":true,"visible":15,"first":"/docs/api-reference/#user-content-suspense","orderSha256":"72b3e26a660297a42b868b7e616795f5ace08f2bd13a978b2248b7709805439a","visibleSha256":"83ec14bd00fbc1307135e32f47fcd0eb96648ddd355366c7ca3eb792c9bad200","childAdds":15,"childRemoves":15},{"name":"cookie","query":"cookie","status":"3 entries","sameNodes":true,"visible":3,"first":"/docs/api-streams/#user-content-preserve-repeated-set-cookie-fields","orderSha256":"0b8b92e7f2acdf4fe21e423b3be912e95c77d1e6348b4b248f4ebfa433540d1d","visibleSha256":"36475f615203012c4e6739b0b347927fa2bc8848cb7a51fecee7f541dd23d614","childAdds":18,"childRemoves":18},{"name":"zzzz-no-such-result","query":"zzzz-no-such-result","status":"No matching titles, headings or prose","sameNodes":true,"visible":0,"first":null,"orderSha256":"8e5ec84fa4e299337f6e3059af62859687d325a606841e61cde94a454849afa9","visibleSha256":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","childAdds":3,"childRemoves":3},{"name":"SEQUENCERESPONSE ","query":"SEQUENCERESPONSE ","status":"7 entries","sameNodes":true,"visible":7,"first":"/docs/api-reference/#user-content-sequenceresponseopen-init","orderSha256":"05089540c0d134849c09ed2d034cbe1e37120bcb12350b892046953f2e61eb16","visibleSha256":"354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674","childAdds":7,"childRemoves":7},{"name":"clear","query":"","status":"156 entries","sameNodes":true,"visible":156,"first":"/","orderSha256":"770af3965cb71f04ea75afa687c3b6f4255fec82e4ced5ae6555afdc88a52fb2","visibleSha256":"266febc41cab13efa7640234734ebf12b0aa7b511215413301dc0b2a61423509","childAdds":7,"childRemoves":7},{"name":"before keyboard result","query":"sequenceResponse","status":"7 entries","sameNodes":true,"visible":7,"first":"/docs/api-reference/#user-content-sequenceresponseopen-init","orderSha256":"05089540c0d134849c09ed2d034cbe1e37120bcb12350b892046953f2e61eb16","visibleSha256":"354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674","childAdds":7,"childRemoves":7}],"back":{"query":"sequenceResponse","status":"7 entries","visible":7,"visibleSha256":"354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674","pageshow":[false]},"jsOff":{"rows":156,"visible":156,"controlsHidden":true,"keyboardSkipAndNav":true}},
+    {"base":"/lume-ssr/","variant":"old","trace":[{"name":"initial","query":"","status":"156 entries","sameNodes":true,"visible":156,"first":"/lume-ssr/","orderSha256":"2283427e6f9d1d5ba7089985f96ec6208908fd0dc11348c0ab78606773daefdc","visibleSha256":"48385d6d447fddc5d23cd3d14b7128d45d14af1539cdeeb67ccd5a23a9c08c2a","childAdds":0,"childRemoves":0},{"name":"renderToString","query":"renderToString","status":"10 entries","sameNodes":true,"visible":10,"first":"/lume-ssr/docs/api-reference/#user-content-rendertostringcomponent-props","orderSha256":"95fa076964fdb6b54572bff59b11f8e5bc09917a2df25269c365bf74a67f5aa7","visibleSha256":"3cc61a3950014898113f575d4b88fbd665bf07fcb4f88f7bb4691d7e1bb0bb47","childAdds":156,"childRemoves":156},{"name":"sequenceResponse","query":"sequenceResponse","status":"7 entries","sameNodes":true,"visible":7,"first":"/lume-ssr/docs/api-reference/#user-content-sequenceresponseopen-init","orderSha256":"a223bed8f36e191de4a8cf1b66d04529cf371a8375d4db8a05a1203fe5ea3efc","visibleSha256":"7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc","childAdds":156,"childRemoves":156},{"name":"Suspense","query":"Suspense","status":"15 entries","sameNodes":true,"visible":15,"first":"/lume-ssr/docs/api-reference/#user-content-suspense","orderSha256":"64400a1b68687217b53826c82d061307aae8f9fb9ad316368a0ec3403500e524","visibleSha256":"770a243ca4e49d1773d86d9f934baee806dfb79e716b91f9e148361269ea037f","childAdds":156,"childRemoves":156},{"name":"cookie","query":"cookie","status":"3 entries","sameNodes":true,"visible":3,"first":"/lume-ssr/docs/api-streams/#user-content-preserve-repeated-set-cookie-fields","orderSha256":"6d25d31903c3ed90a8d1e4da2c2d52110eebd9df5f482f7fdf35d14427fd927b","visibleSha256":"a5031306520256b501c8bcbaa2ae4dcddfc73f147c253268d6ed7cf42e00b0f4","childAdds":156,"childRemoves":156},{"name":"zzzz-no-such-result","query":"zzzz-no-such-result","status":"No matching titles, headings or prose","sameNodes":true,"visible":0,"first":null,"orderSha256":"33738f4de554dc7d52a976022acf936cf69bca01f8c4e6a3307f8c35a7d9facb","visibleSha256":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","childAdds":156,"childRemoves":156},{"name":"SEQUENCERESPONSE ","query":"SEQUENCERESPONSE ","status":"7 entries","sameNodes":true,"visible":7,"first":"/lume-ssr/docs/api-reference/#user-content-sequenceresponseopen-init","orderSha256":"a223bed8f36e191de4a8cf1b66d04529cf371a8375d4db8a05a1203fe5ea3efc","visibleSha256":"7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc","childAdds":156,"childRemoves":156},{"name":"clear","query":"","status":"156 entries","sameNodes":true,"visible":156,"first":"/lume-ssr/","orderSha256":"2283427e6f9d1d5ba7089985f96ec6208908fd0dc11348c0ab78606773daefdc","visibleSha256":"48385d6d447fddc5d23cd3d14b7128d45d14af1539cdeeb67ccd5a23a9c08c2a","childAdds":156,"childRemoves":156},{"name":"before keyboard result","query":"sequenceResponse","status":"7 entries","sameNodes":true,"visible":7,"first":"/lume-ssr/docs/api-reference/#user-content-sequenceresponseopen-init","orderSha256":"a223bed8f36e191de4a8cf1b66d04529cf371a8375d4db8a05a1203fe5ea3efc","visibleSha256":"7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc","childAdds":156,"childRemoves":156}],"back":{"query":"","status":"156 entries","visible":156,"visibleSha256":"48385d6d447fddc5d23cd3d14b7128d45d14af1539cdeeb67ccd5a23a9c08c2a","pageshow":[false]},"jsOff":{"rows":156,"visible":156,"controlsHidden":true,"keyboardSkipAndNav":true}},
+    {"base":"/lume-ssr/","variant":"new","trace":[{"name":"initial","query":"","status":"156 entries","sameNodes":true,"visible":156,"first":"/lume-ssr/","orderSha256":"2283427e6f9d1d5ba7089985f96ec6208908fd0dc11348c0ab78606773daefdc","visibleSha256":"48385d6d447fddc5d23cd3d14b7128d45d14af1539cdeeb67ccd5a23a9c08c2a","childAdds":0,"childRemoves":0},{"name":"renderToString","query":"renderToString","status":"10 entries","sameNodes":true,"visible":10,"first":"/lume-ssr/docs/api-reference/#user-content-rendertostringcomponent-props","orderSha256":"95fa076964fdb6b54572bff59b11f8e5bc09917a2df25269c365bf74a67f5aa7","visibleSha256":"3cc61a3950014898113f575d4b88fbd665bf07fcb4f88f7bb4691d7e1bb0bb47","childAdds":10,"childRemoves":10},{"name":"sequenceResponse","query":"sequenceResponse","status":"7 entries","sameNodes":true,"visible":7,"first":"/lume-ssr/docs/api-reference/#user-content-sequenceresponseopen-init","orderSha256":"a223bed8f36e191de4a8cf1b66d04529cf371a8375d4db8a05a1203fe5ea3efc","visibleSha256":"7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc","childAdds":13,"childRemoves":13},{"name":"Suspense","query":"Suspense","status":"15 entries","sameNodes":true,"visible":15,"first":"/lume-ssr/docs/api-reference/#user-content-suspense","orderSha256":"64400a1b68687217b53826c82d061307aae8f9fb9ad316368a0ec3403500e524","visibleSha256":"770a243ca4e49d1773d86d9f934baee806dfb79e716b91f9e148361269ea037f","childAdds":15,"childRemoves":15},{"name":"cookie","query":"cookie","status":"3 entries","sameNodes":true,"visible":3,"first":"/lume-ssr/docs/api-streams/#user-content-preserve-repeated-set-cookie-fields","orderSha256":"6d25d31903c3ed90a8d1e4da2c2d52110eebd9df5f482f7fdf35d14427fd927b","visibleSha256":"a5031306520256b501c8bcbaa2ae4dcddfc73f147c253268d6ed7cf42e00b0f4","childAdds":18,"childRemoves":18},{"name":"zzzz-no-such-result","query":"zzzz-no-such-result","status":"No matching titles, headings or prose","sameNodes":true,"visible":0,"first":null,"orderSha256":"33738f4de554dc7d52a976022acf936cf69bca01f8c4e6a3307f8c35a7d9facb","visibleSha256":"4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945","childAdds":3,"childRemoves":3},{"name":"SEQUENCERESPONSE ","query":"SEQUENCERESPONSE ","status":"7 entries","sameNodes":true,"visible":7,"first":"/lume-ssr/docs/api-reference/#user-content-sequenceresponseopen-init","orderSha256":"a223bed8f36e191de4a8cf1b66d04529cf371a8375d4db8a05a1203fe5ea3efc","visibleSha256":"7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc","childAdds":7,"childRemoves":7},{"name":"clear","query":"","status":"156 entries","sameNodes":true,"visible":156,"first":"/lume-ssr/","orderSha256":"2283427e6f9d1d5ba7089985f96ec6208908fd0dc11348c0ab78606773daefdc","visibleSha256":"48385d6d447fddc5d23cd3d14b7128d45d14af1539cdeeb67ccd5a23a9c08c2a","childAdds":7,"childRemoves":7},{"name":"before keyboard result","query":"sequenceResponse","status":"7 entries","sameNodes":true,"visible":7,"first":"/lume-ssr/docs/api-reference/#user-content-sequenceresponseopen-init","orderSha256":"a223bed8f36e191de4a8cf1b66d04529cf371a8375d4db8a05a1203fe5ea3efc","visibleSha256":"7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc","childAdds":7,"childRemoves":7}],"back":{"query":"sequenceResponse","status":"7 entries","visible":7,"visibleSha256":"7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc","pageshow":[false]},"jsOff":{"rows":156,"visible":156,"controlsHidden":true,"keyboardSkipAndNav":true}}
+  ],
+  "transfer": [
+    {"base":"/","variant":"old","route":"/","encoding":"identity","coldBytes":11573,"warmBytes":0,"cold":[{"path":"/","status":200,"decoded":4623,"encoded":4623},{"path":"/_lume/site.css","status":200,"decoded":5936,"encoded":5936},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":1014}],"warm":[],"timing":{"nav":{"encoded":4623,"decoded":4623,"transfer":4923,"loadMs":12.399999999906868},"resources":[{"path":"/_lume/site.css","encoded":5936,"decoded":5936,"transfer":6236},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":1014,"decoded":1014,"transfer":1314}]}},
+    {"base":"/","variant":"old","route":"examples/","encoding":"identity","coldBytes":54467,"warmBytes":0,"cold":[{"path":"/examples/","status":200,"decoded":11569,"encoded":11569},{"path":"/_lume/site.css","status":200,"decoded":5936,"encoded":5936},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":1014},{"path":"/screenshots/form-complete.png","status":200,"decoded":35948,"encoded":35948}],"warm":[],"timing":{"nav":{"encoded":11569,"decoded":11569,"transfer":11869,"loadMs":43.300000000046566},"resources":[{"path":"/_lume/site.css","encoded":5936,"decoded":5936,"transfer":6236},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":1014,"decoded":1014,"transfer":1314},{"path":"/screenshots/form-complete.png","encoded":35948,"decoded":35948,"transfer":36248}]}},
+    {"base":"/","variant":"old","route":"_search/","encoding":"identity","coldBytes":106838,"warmBytes":0,"cold":[{"path":"/_search/","status":200,"decoded":97723,"encoded":97723},{"path":"/_lume/site.css","status":200,"decoded":5936,"encoded":5936},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":1014},{"path":"/_lume/search-body.js","status":200,"decoded":2165,"encoded":2165}],"warm":[],"timing":{"nav":{"encoded":97723,"decoded":97723,"transfer":98023,"loadMs":34.0999999998603},"resources":[{"path":"/_lume/site.css","encoded":5936,"decoded":5936,"transfer":6236},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":1014,"decoded":1014,"transfer":1314},{"path":"/_lume/search-body.js","encoded":2165,"decoded":2165,"transfer":2465}]}},
+    {"base":"/","variant":"old","route":"/","encoding":"gzip","coldBytes":4323,"warmBytes":0,"cold":[{"path":"/","status":200,"decoded":4623,"encoded":1849},{"path":"/_lume/site.css","status":200,"decoded":5936,"encoded":1953},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":521}],"warm":[],"timing":{"nav":{"encoded":1849,"decoded":4623,"transfer":2149,"loadMs":14.600000000093132},"resources":[{"path":"/_lume/site.css","encoded":1953,"decoded":5936,"transfer":2253},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":521,"decoded":1014,"transfer":821}]}},
+    {"base":"/","variant":"old","route":"examples/","encoding":"gzip","coldBytes":41710,"warmBytes":0,"cold":[{"path":"/examples/","status":200,"decoded":11569,"encoded":3288},{"path":"/_lume/site.css","status":200,"decoded":5936,"encoded":1953},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":521},{"path":"/screenshots/form-complete.png","status":200,"decoded":35948,"encoded":35948}],"warm":[],"timing":{"nav":{"encoded":3288,"decoded":11569,"transfer":3588,"loadMs":28.5},"resources":[{"path":"/_lume/site.css","encoded":1953,"decoded":5936,"transfer":2253},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":521,"decoded":1014,"transfer":821},{"path":"/screenshots/form-complete.png","encoded":35948,"decoded":35948,"transfer":36248}]}},
+    {"base":"/","variant":"old","route":"_search/","encoding":"gzip","coldBytes":32374,"warmBytes":0,"cold":[{"path":"/_search/","status":200,"decoded":97723,"encoded":28989},{"path":"/_lume/site.css","status":200,"decoded":5936,"encoded":1953},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":521},{"path":"/_lume/search-body.js","status":200,"decoded":2165,"encoded":911}],"warm":[],"timing":{"nav":{"encoded":28989,"decoded":97723,"transfer":29289,"loadMs":36.10000000009313},"resources":[{"path":"/_lume/site.css","encoded":1953,"decoded":5936,"transfer":2253},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":521,"decoded":1014,"transfer":821},{"path":"/_lume/search-body.js","encoded":911,"decoded":2165,"transfer":1211}]}},
+    {"base":"/","variant":"old","route":"/","encoding":"br","coldBytes":4205,"warmBytes":0,"cold":[{"path":"/","status":200,"decoded":4623,"encoded":1785},{"path":"/_lume/site.css","status":200,"decoded":5936,"encoded":1925},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":495}],"warm":[],"timing":{"nav":{"encoded":1785,"decoded":4623,"transfer":2085,"loadMs":15.899999999906868},"resources":[{"path":"/_lume/site.css","encoded":1925,"decoded":5936,"transfer":2225},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":495,"decoded":1014,"transfer":795}]}},
+    {"base":"/","variant":"old","route":"examples/","encoding":"br","coldBytes":41607,"warmBytes":0,"cold":[{"path":"/examples/","status":200,"decoded":11569,"encoded":3239},{"path":"/_lume/site.css","status":200,"decoded":5936,"encoded":1925},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":495},{"path":"/screenshots/form-complete.png","status":200,"decoded":35948,"encoded":35948}],"warm":[],"timing":{"nav":{"encoded":3239,"decoded":11569,"transfer":3539,"loadMs":30.600000000093132},"resources":[{"path":"/_lume/site.css","encoded":1925,"decoded":5936,"transfer":2225},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":495,"decoded":1014,"transfer":795},{"path":"/screenshots/form-complete.png","encoded":35948,"decoded":35948,"transfer":36248}]}},
+    {"base":"/","variant":"old","route":"_search/","encoding":"br","coldBytes":32174,"warmBytes":0,"cold":[{"path":"/_search/","status":200,"decoded":97723,"encoded":28891},{"path":"/_lume/site.css","status":200,"decoded":5936,"encoded":1925},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":495},{"path":"/_lume/search-body.js","status":200,"decoded":2165,"encoded":863}],"warm":[],"timing":{"nav":{"encoded":28891,"decoded":97723,"transfer":29191,"loadMs":39.60000000009313},"resources":[{"path":"/_lume/site.css","encoded":1925,"decoded":5936,"transfer":2225},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":495,"decoded":1014,"transfer":795},{"path":"/_lume/search-body.js","encoded":863,"decoded":2165,"transfer":1163}]}},
+    {"base":"/","variant":"new","route":"/","encoding":"identity","coldBytes":12963,"warmBytes":0,"cold":[{"path":"/","status":200,"decoded":4623,"encoded":4623},{"path":"/_lume/site.css","status":200,"decoded":7326,"encoded":7326},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":1014}],"warm":[],"timing":{"nav":{"encoded":4623,"decoded":4623,"transfer":4923,"loadMs":18.199999999953434},"resources":[{"path":"/_lume/site.css","encoded":7326,"decoded":7326,"transfer":7626},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":1014,"decoded":1014,"transfer":1314}]}},
+    {"base":"/","variant":"new","route":"examples/","encoding":"identity","coldBytes":55857,"warmBytes":0,"cold":[{"path":"/examples/","status":200,"decoded":11569,"encoded":11569},{"path":"/_lume/site.css","status":200,"decoded":7326,"encoded":7326},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":1014},{"path":"/screenshots/form-complete.png","status":200,"decoded":35948,"encoded":35948}],"warm":[],"timing":{"nav":{"encoded":11569,"decoded":11569,"transfer":11869,"loadMs":23.800000000046566},"resources":[{"path":"/_lume/site.css","encoded":7326,"decoded":7326,"transfer":7626},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":1014,"decoded":1014,"transfer":1314},{"path":"/screenshots/form-complete.png","encoded":35948,"decoded":35948,"transfer":36248}]}},
+    {"base":"/","variant":"new","route":"_search/","encoding":"identity","coldBytes":127403,"warmBytes":0,"cold":[{"path":"/_search/","status":200,"decoded":97859,"encoded":97859},{"path":"/_lume/site.css","status":200,"decoded":7326,"encoded":7326},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":1014},{"path":"/_lume/lume.global.js","status":200,"decoded":12820,"encoded":12820},{"path":"/_lume/search-body.js","status":200,"decoded":8384,"encoded":8384}],"warm":[],"timing":{"nav":{"encoded":97859,"decoded":97859,"transfer":98159,"loadMs":159.5999999998603},"resources":[{"path":"/_lume/site.css","encoded":7326,"decoded":7326,"transfer":7626},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":1014,"decoded":1014,"transfer":1314},{"path":"/_lume/search-body.js","encoded":8384,"decoded":8384,"transfer":8684},{"path":"/_lume/lume.global.js","encoded":12820,"decoded":12820,"transfer":13120}]}},
+    {"base":"/","variant":"new","route":"/","encoding":"gzip","coldBytes":4796,"warmBytes":0,"cold":[{"path":"/","status":200,"decoded":4623,"encoded":1846},{"path":"/_lume/site.css","status":200,"decoded":7326,"encoded":2429},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":521}],"warm":[],"timing":{"nav":{"encoded":1846,"decoded":4623,"transfer":2146,"loadMs":20.100000000093132},"resources":[{"path":"/_lume/site.css","encoded":2429,"decoded":7326,"transfer":2729},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":521,"decoded":1014,"transfer":821}]}},
+    {"base":"/","variant":"new","route":"examples/","encoding":"gzip","coldBytes":42186,"warmBytes":0,"cold":[{"path":"/examples/","status":200,"decoded":11569,"encoded":3288},{"path":"/_lume/site.css","status":200,"decoded":7326,"encoded":2429},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":521},{"path":"/screenshots/form-complete.png","status":200,"decoded":35948,"encoded":35948}],"warm":[],"timing":{"nav":{"encoded":3288,"decoded":11569,"transfer":3588,"loadMs":26},"resources":[{"path":"/_lume/site.css","encoded":2429,"decoded":7326,"transfer":2729},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":521,"decoded":1014,"transfer":821},{"path":"/screenshots/form-complete.png","encoded":35948,"decoded":35948,"transfer":36248}]}},
+    {"base":"/","variant":"new","route":"_search/","encoding":"gzip","coldBytes":40436,"warmBytes":0,"cold":[{"path":"/_search/","status":200,"decoded":97859,"encoded":29033},{"path":"/_lume/site.css","status":200,"decoded":7326,"encoded":2429},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":521},{"path":"/_lume/lume.global.js","status":200,"decoded":12820,"encoded":5289},{"path":"/_lume/search-body.js","status":200,"decoded":8384,"encoded":3164}],"warm":[],"timing":{"nav":{"encoded":29033,"decoded":97859,"transfer":29333,"loadMs":69.70000000018626},"resources":[{"path":"/_lume/site.css","encoded":2429,"decoded":7326,"transfer":2729},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":521,"decoded":1014,"transfer":821},{"path":"/_lume/lume.global.js","encoded":5289,"decoded":12820,"transfer":5589},{"path":"/_lume/search-body.js","encoded":3164,"decoded":8384,"transfer":3464}]}},
+    {"base":"/","variant":"new","route":"/","encoding":"br","coldBytes":4695,"warmBytes":0,"cold":[{"path":"/","status":200,"decoded":4623,"encoded":1782},{"path":"/_lume/site.css","status":200,"decoded":7326,"encoded":2418},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":495}],"warm":[],"timing":{"nav":{"encoded":1782,"decoded":4623,"transfer":2082,"loadMs":28.600000000093132},"resources":[{"path":"/_lume/site.css","encoded":2418,"decoded":7326,"transfer":2718},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":495,"decoded":1014,"transfer":795}]}},
+    {"base":"/","variant":"new","route":"examples/","encoding":"br","coldBytes":42100,"warmBytes":0,"cold":[{"path":"/examples/","status":200,"decoded":11569,"encoded":3239},{"path":"/_lume/site.css","status":200,"decoded":7326,"encoded":2418},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":495},{"path":"/screenshots/form-complete.png","status":200,"decoded":35948,"encoded":35948}],"warm":[],"timing":{"nav":{"encoded":3239,"decoded":11569,"transfer":3539,"loadMs":34.5999999998603},"resources":[{"path":"/_lume/site.css","encoded":2418,"decoded":7326,"transfer":2718},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":495,"decoded":1014,"transfer":795},{"path":"/screenshots/form-complete.png","encoded":35948,"decoded":35948,"transfer":36248}]}},
+    {"base":"/","variant":"new","route":"_search/","encoding":"br","coldBytes":40505,"warmBytes":0,"cold":[{"path":"/_search/","status":200,"decoded":97859,"encoded":28975},{"path":"/_lume/site.css","status":200,"decoded":7326,"encoded":2418},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":495},{"path":"/_lume/lume.global.js","status":200,"decoded":12820,"encoded":5408},{"path":"/_lume/search-body.js","status":200,"decoded":8384,"encoded":3209}],"warm":[],"timing":{"nav":{"encoded":28975,"decoded":97859,"transfer":29275,"loadMs":82},"resources":[{"path":"/_lume/site.css","encoded":2418,"decoded":7326,"transfer":2718},{"path":"/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":495,"decoded":1014,"transfer":795},{"path":"/_lume/lume.global.js","encoded":5408,"decoded":12820,"transfer":5708},{"path":"/_lume/search-body.js","encoded":3209,"decoded":8384,"transfer":3509}]}},
+    {"base":"/lume-ssr/","variant":"old","route":"/","encoding":"identity","coldBytes":11834,"warmBytes":0,"cold":[{"path":"/lume-ssr/","status":200,"decoded":4884,"encoded":4884},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":5936,"encoded":5936},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":1014}],"warm":[],"timing":{"nav":{"encoded":4884,"decoded":4884,"transfer":5184,"loadMs":25.399999999906868},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":5936,"decoded":5936,"transfer":6236},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":1014,"decoded":1014,"transfer":1314}]}},
+    {"base":"/lume-ssr/","variant":"old","route":"examples/","encoding":"identity","coldBytes":54773,"warmBytes":0,"cold":[{"path":"/lume-ssr/examples/","status":200,"decoded":11875,"encoded":11875},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":5936,"encoded":5936},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":1014},{"path":"/lume-ssr/screenshots/form-complete.png","status":200,"decoded":35948,"encoded":35948}],"warm":[],"timing":{"nav":{"encoded":11875,"decoded":11875,"transfer":12175,"loadMs":45.89999999990687},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":5936,"decoded":5936,"transfer":6236},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":1014,"decoded":1014,"transfer":1314},{"path":"/lume-ssr/screenshots/form-complete.png","encoded":35948,"decoded":35948,"transfer":36248}]}},
+    {"base":"/lume-ssr/","variant":"old","route":"_search/","encoding":"identity","coldBytes":108278,"warmBytes":0,"cold":[{"path":"/lume-ssr/_search/","status":200,"decoded":99163,"encoded":99163},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":5936,"encoded":5936},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":1014},{"path":"/lume-ssr/_lume/search-body.js","status":200,"decoded":2165,"encoded":2165}],"warm":[],"timing":{"nav":{"encoded":99163,"decoded":99163,"transfer":99463,"loadMs":34.199999999953434},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":5936,"decoded":5936,"transfer":6236},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":1014,"decoded":1014,"transfer":1314},{"path":"/lume-ssr/_lume/search-body.js","encoded":2165,"decoded":2165,"transfer":2465}]}},
+    {"base":"/lume-ssr/","variant":"old","route":"/","encoding":"gzip","coldBytes":4332,"warmBytes":0,"cold":[{"path":"/lume-ssr/","status":200,"decoded":4884,"encoded":1858},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":5936,"encoded":1953},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":521}],"warm":[],"timing":{"nav":{"encoded":1858,"decoded":4884,"transfer":2158,"loadMs":25.800000000046566},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":1953,"decoded":5936,"transfer":2253},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":521,"decoded":1014,"transfer":821}]}},
+    {"base":"/lume-ssr/","variant":"old","route":"examples/","encoding":"gzip","coldBytes":41721,"warmBytes":0,"cold":[{"path":"/lume-ssr/examples/","status":200,"decoded":11875,"encoded":3299},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":5936,"encoded":1953},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":521},{"path":"/lume-ssr/screenshots/form-complete.png","status":200,"decoded":35948,"encoded":35948}],"warm":[],"timing":{"nav":{"encoded":3299,"decoded":11875,"transfer":3599,"loadMs":51.5},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":1953,"decoded":5936,"transfer":2253},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":521,"decoded":1014,"transfer":821},{"path":"/lume-ssr/screenshots/form-complete.png","encoded":35948,"decoded":35948,"transfer":36248}]}},
+    {"base":"/lume-ssr/","variant":"old","route":"_search/","encoding":"gzip","coldBytes":32416,"warmBytes":0,"cold":[{"path":"/lume-ssr/_search/","status":200,"decoded":99163,"encoded":29031},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":5936,"encoded":1953},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":521},{"path":"/lume-ssr/_lume/search-body.js","status":200,"decoded":2165,"encoded":911}],"warm":[],"timing":{"nav":{"encoded":29031,"decoded":99163,"transfer":29331,"loadMs":51.300000000046566},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":1953,"decoded":5936,"transfer":2253},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":521,"decoded":1014,"transfer":821},{"path":"/lume-ssr/_lume/search-body.js","encoded":911,"decoded":2165,"transfer":1211}]}},
+    {"base":"/lume-ssr/","variant":"old","route":"/","encoding":"br","coldBytes":4218,"warmBytes":0,"cold":[{"path":"/lume-ssr/","status":200,"decoded":4884,"encoded":1798},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":5936,"encoded":1925},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":495}],"warm":[],"timing":{"nav":{"encoded":1798,"decoded":4884,"transfer":2098,"loadMs":31.200000000186265},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":1925,"decoded":5936,"transfer":2225},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":495,"decoded":1014,"transfer":795}]}},
+    {"base":"/lume-ssr/","variant":"old","route":"examples/","encoding":"br","coldBytes":41616,"warmBytes":0,"cold":[{"path":"/lume-ssr/examples/","status":200,"decoded":11875,"encoded":3248},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":5936,"encoded":1925},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":495},{"path":"/lume-ssr/screenshots/form-complete.png","status":200,"decoded":35948,"encoded":35948}],"warm":[],"timing":{"nav":{"encoded":3248,"decoded":11875,"transfer":3548,"loadMs":70.5},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":1925,"decoded":5936,"transfer":2225},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":495,"decoded":1014,"transfer":795},{"path":"/lume-ssr/screenshots/form-complete.png","encoded":35948,"decoded":35948,"transfer":36248}]}},
+    {"base":"/lume-ssr/","variant":"old","route":"_search/","encoding":"br","coldBytes":32320,"warmBytes":0,"cold":[{"path":"/lume-ssr/_search/","status":200,"decoded":99163,"encoded":29037},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":5936,"encoded":1925},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":495},{"path":"/lume-ssr/_lume/search-body.js","status":200,"decoded":2165,"encoded":863}],"warm":[],"timing":{"nav":{"encoded":29037,"decoded":99163,"transfer":29337,"loadMs":35.300000000046566},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":1925,"decoded":5936,"transfer":2225},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":495,"decoded":1014,"transfer":795},{"path":"/lume-ssr/_lume/search-body.js","encoded":863,"decoded":2165,"transfer":1163}]}},
+    {"base":"/lume-ssr/","variant":"new","route":"/","encoding":"identity","coldBytes":13224,"warmBytes":0,"cold":[{"path":"/lume-ssr/","status":200,"decoded":4884,"encoded":4884},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":7326,"encoded":7326},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":1014}],"warm":[],"timing":{"nav":{"encoded":4884,"decoded":4884,"transfer":5184,"loadMs":27.9000000001397},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":7326,"decoded":7326,"transfer":7626},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":1014,"decoded":1014,"transfer":1314}]}},
+    {"base":"/lume-ssr/","variant":"new","route":"examples/","encoding":"identity","coldBytes":56163,"warmBytes":0,"cold":[{"path":"/lume-ssr/examples/","status":200,"decoded":11875,"encoded":11875},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":7326,"encoded":7326},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":1014},{"path":"/lume-ssr/screenshots/form-complete.png","status":200,"decoded":35948,"encoded":35948}],"warm":[],"timing":{"nav":{"encoded":11875,"decoded":11875,"transfer":12175,"loadMs":26.800000000046566},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":7326,"decoded":7326,"transfer":7626},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":1014,"decoded":1014,"transfer":1314},{"path":"/lume-ssr/screenshots/form-complete.png","encoded":35948,"decoded":35948,"transfer":36248}]}},
+    {"base":"/lume-ssr/","variant":"new","route":"_search/","encoding":"identity","coldBytes":128852,"warmBytes":0,"cold":[{"path":"/lume-ssr/_search/","status":200,"decoded":99308,"encoded":99308},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":7326,"encoded":7326},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":1014},{"path":"/lume-ssr/_lume/lume.global.js","status":200,"decoded":12820,"encoded":12820},{"path":"/lume-ssr/_lume/search-body.js","status":200,"decoded":8384,"encoded":8384}],"warm":[],"timing":{"nav":{"encoded":99308,"decoded":99308,"transfer":99608,"loadMs":67.30000000004657},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":7326,"decoded":7326,"transfer":7626},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":1014,"decoded":1014,"transfer":1314},{"path":"/lume-ssr/_lume/search-body.js","encoded":8384,"decoded":8384,"transfer":8684},{"path":"/lume-ssr/_lume/lume.global.js","encoded":12820,"decoded":12820,"transfer":13120}]}},
+    {"base":"/lume-ssr/","variant":"new","route":"/","encoding":"gzip","coldBytes":4806,"warmBytes":0,"cold":[{"path":"/lume-ssr/","status":200,"decoded":4884,"encoded":1856},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":7326,"encoded":2429},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":521}],"warm":[],"timing":{"nav":{"encoded":1856,"decoded":4884,"transfer":2156,"loadMs":27.100000000093132},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":2429,"decoded":7326,"transfer":2729},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":521,"decoded":1014,"transfer":821}]}},
+    {"base":"/lume-ssr/","variant":"new","route":"examples/","encoding":"gzip","coldBytes":42197,"warmBytes":0,"cold":[{"path":"/lume-ssr/examples/","status":200,"decoded":11875,"encoded":3299},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":7326,"encoded":2429},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":521},{"path":"/lume-ssr/screenshots/form-complete.png","status":200,"decoded":35948,"encoded":35948}],"warm":[],"timing":{"nav":{"encoded":3299,"decoded":11875,"transfer":3599,"loadMs":33},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":2429,"decoded":7326,"transfer":2729},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":521,"decoded":1014,"transfer":821},{"path":"/lume-ssr/screenshots/form-complete.png","encoded":35948,"decoded":35948,"transfer":36248}]}},
+    {"base":"/lume-ssr/","variant":"new","route":"_search/","encoding":"gzip","coldBytes":40478,"warmBytes":0,"cold":[{"path":"/lume-ssr/_search/","status":200,"decoded":99308,"encoded":29075},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":7326,"encoded":2429},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":521},{"path":"/lume-ssr/_lume/lume.global.js","status":200,"decoded":12820,"encoded":5289},{"path":"/lume-ssr/_lume/search-body.js","status":200,"decoded":8384,"encoded":3164}],"warm":[],"timing":{"nav":{"encoded":29075,"decoded":99308,"transfer":29375,"loadMs":53.699999999953434},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":2429,"decoded":7326,"transfer":2729},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":521,"decoded":1014,"transfer":821},{"path":"/lume-ssr/_lume/lume.global.js","encoded":5289,"decoded":12820,"transfer":5589},{"path":"/lume-ssr/_lume/search-body.js","encoded":3164,"decoded":8384,"transfer":3464}]}},
+    {"base":"/lume-ssr/","variant":"new","route":"/","encoding":"br","coldBytes":4709,"warmBytes":0,"cold":[{"path":"/lume-ssr/","status":200,"decoded":4884,"encoded":1796},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":7326,"encoded":2418},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":495}],"warm":[],"timing":{"nav":{"encoded":1796,"decoded":4884,"transfer":2096,"loadMs":20.899999999906868},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":2418,"decoded":7326,"transfer":2718},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":495,"decoded":1014,"transfer":795}]}},
+    {"base":"/lume-ssr/","variant":"new","route":"examples/","encoding":"br","coldBytes":42109,"warmBytes":0,"cold":[{"path":"/lume-ssr/examples/","status":200,"decoded":11875,"encoded":3248},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":7326,"encoded":2418},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":495},{"path":"/lume-ssr/screenshots/form-complete.png","status":200,"decoded":35948,"encoded":35948}],"warm":[],"timing":{"nav":{"encoded":3248,"decoded":11875,"transfer":3548,"loadMs":19.600000000093132},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":2418,"decoded":7326,"transfer":2718},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":495,"decoded":1014,"transfer":795},{"path":"/lume-ssr/screenshots/form-complete.png","encoded":35948,"decoded":35948,"transfer":36248}]}},
+    {"base":"/lume-ssr/","variant":"new","route":"_search/","encoding":"br","coldBytes":40613,"warmBytes":0,"cold":[{"path":"/lume-ssr/_search/","status":200,"decoded":99308,"encoded":29083},{"path":"/lume-ssr/_lume/site.css","status":200,"decoded":7326,"encoded":2418},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","status":200,"decoded":1014,"encoded":495},{"path":"/lume-ssr/_lume/lume.global.js","status":200,"decoded":12820,"encoded":5408},{"path":"/lume-ssr/_lume/search-body.js","status":200,"decoded":8384,"encoded":3209}],"warm":[],"timing":{"nav":{"encoded":29083,"decoded":99308,"transfer":29383,"loadMs":51.800000000046566},"resources":[{"path":"/lume-ssr/_lume/site.css","encoded":2418,"decoded":7326,"transfer":2718},{"path":"/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css","encoded":495,"decoded":1014,"transfer":795},{"path":"/lume-ssr/_lume/lume.global.js","encoded":5408,"decoded":12820,"transfer":5708},{"path":"/lume-ssr/_lume/search-body.js","encoded":3209,"decoded":8384,"transfer":3509}]}}
+  ],
+  "scans": [
+    {"base":"/","variant":"old","route":"404.html","width":320,"color":"light","violations":[],"incomplete":[],"passes":8},
+    {"base":"/","variant":"old","route":"CHANGELOG/","width":320,"color":"light","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"old","route":"_search/","width":320,"color":"light","violations":[],"incomplete":[],"passes":24},
+    {"base":"/","variant":"old","route":"docs/api-elements/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"old","route":"docs/api-reference/","width":320,"color":"light","violations":[],"incomplete":[],"passes":20},
+    {"base":"/","variant":"old","route":"docs/api-rendering/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"old","route":"docs/api-streams/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"old","route":"docs/api-utilities/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"old","route":"docs/client-hydration/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"old","route":"docs/extending/","width":320,"color":"light","violations":[],"incomplete":[{"id":"color-contrast","nodes":[{"target":["tr:nth-child(1) > td:nth-child(3)"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"},{"target":["tr:nth-child(2) > td:nth-child(3)"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"},{"target":["tr:nth-child(3) > td:nth-child(3)"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"}]}],"passes":21},
+    {"base":"/","variant":"old","route":"docs/portability/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"old","route":"examples/","width":320,"color":"light","violations":[],"incomplete":[{"id":"color-contrast","nodes":[{"target":["tr:nth-child(5) > td:nth-child(2) > a"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"},{"target":["tr:nth-child(22) > td:nth-child(2) > a"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"}]}],"passes":22},
+    {"base":"/","variant":"old","route":"faq/","width":320,"color":"light","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"old","route":"","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"old","route":"quickstart/","width":320,"color":"light","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"old","route":"rendering/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"old","route":"safety/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"old","route":"404.html","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":8},
+    {"base":"/","variant":"old","route":"CHANGELOG/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"old","route":"_search/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":24},
+    {"base":"/","variant":"old","route":"docs/api-elements/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"old","route":"docs/api-reference/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":20},
+    {"base":"/","variant":"old","route":"docs/api-rendering/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"old","route":"docs/api-streams/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"old","route":"docs/api-utilities/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"old","route":"docs/client-hydration/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"old","route":"docs/extending/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":21},
+    {"base":"/","variant":"old","route":"docs/portability/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"old","route":"examples/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":21},
+    {"base":"/","variant":"old","route":"faq/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"old","route":"","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"old","route":"quickstart/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"old","route":"rendering/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"old","route":"safety/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"404.html","width":320,"color":"light","violations":[],"incomplete":[],"passes":8},
+    {"base":"/","variant":"new","route":"CHANGELOG/","width":320,"color":"light","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"_search/","width":320,"color":"light","violations":[],"incomplete":[],"passes":24},
+    {"base":"/","variant":"new","route":"docs/api-elements/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"new","route":"docs/api-reference/","width":320,"color":"light","violations":[],"incomplete":[],"passes":20},
+    {"base":"/","variant":"new","route":"docs/api-rendering/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"new","route":"docs/api-streams/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"new","route":"docs/api-utilities/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"new","route":"docs/client-hydration/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"new","route":"docs/extending/","width":320,"color":"light","violations":[],"incomplete":[{"id":"color-contrast","nodes":[{"target":["tr:nth-child(1) > td:nth-child(3)"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"},{"target":["tr:nth-child(2) > td:nth-child(3)"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"},{"target":["tr:nth-child(3) > td:nth-child(3)"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"}]}],"passes":21},
+    {"base":"/","variant":"new","route":"docs/portability/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"new","route":"examples/","width":320,"color":"light","violations":[],"incomplete":[{"id":"color-contrast","nodes":[{"target":["tr:nth-child(5) > td:nth-child(2) > a"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"},{"target":["tr:nth-child(22) > td:nth-child(2) > a"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"}]}],"passes":22},
+    {"base":"/","variant":"new","route":"faq/","width":320,"color":"light","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"new","route":"quickstart/","width":320,"color":"light","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"rendering/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"new","route":"safety/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"new","route":"404.html","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":8},
+    {"base":"/","variant":"new","route":"CHANGELOG/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"_search/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":24},
+    {"base":"/","variant":"new","route":"docs/api-elements/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"docs/api-reference/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":20},
+    {"base":"/","variant":"new","route":"docs/api-rendering/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"new","route":"docs/api-streams/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":19},
+    {"base":"/","variant":"new","route":"docs/api-utilities/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"docs/client-hydration/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"docs/extending/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":21},
+    {"base":"/","variant":"new","route":"docs/portability/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"examples/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":21},
+    {"base":"/","variant":"new","route":"faq/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"quickstart/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"rendering/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/","variant":"new","route":"safety/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"404.html","width":320,"color":"light","violations":[],"incomplete":[],"passes":8},
+    {"base":"/lume-ssr/","variant":"old","route":"CHANGELOG/","width":320,"color":"light","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"_search/","width":320,"color":"light","violations":[],"incomplete":[],"passes":24},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/api-elements/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/api-reference/","width":320,"color":"light","violations":[],"incomplete":[],"passes":20},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/api-rendering/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/api-streams/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/api-utilities/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/client-hydration/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/extending/","width":320,"color":"light","violations":[],"incomplete":[{"id":"color-contrast","nodes":[{"target":["tr:nth-child(1) > td:nth-child(3)"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"},{"target":["tr:nth-child(2) > td:nth-child(3)"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"},{"target":["tr:nth-child(3) > td:nth-child(3)"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"}]}],"passes":21},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/portability/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"old","route":"examples/","width":320,"color":"light","violations":[],"incomplete":[{"id":"color-contrast","nodes":[{"target":["tr:nth-child(5) > td:nth-child(2) > a"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"},{"target":["tr:nth-child(22) > td:nth-child(2) > a"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"}]}],"passes":22},
+    {"base":"/lume-ssr/","variant":"old","route":"faq/","width":320,"color":"light","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"old","route":"quickstart/","width":320,"color":"light","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"rendering/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"old","route":"safety/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"old","route":"404.html","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":8},
+    {"base":"/lume-ssr/","variant":"old","route":"CHANGELOG/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"_search/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":24},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/api-elements/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/api-reference/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":20},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/api-rendering/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/api-streams/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/api-utilities/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/client-hydration/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/extending/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":21},
+    {"base":"/lume-ssr/","variant":"old","route":"docs/portability/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"examples/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":21},
+    {"base":"/lume-ssr/","variant":"old","route":"faq/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"quickstart/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"rendering/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"old","route":"safety/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"404.html","width":320,"color":"light","violations":[],"incomplete":[],"passes":8},
+    {"base":"/lume-ssr/","variant":"new","route":"CHANGELOG/","width":320,"color":"light","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"_search/","width":320,"color":"light","violations":[],"incomplete":[],"passes":24},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/api-elements/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/api-reference/","width":320,"color":"light","violations":[],"incomplete":[],"passes":20},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/api-rendering/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/api-streams/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/api-utilities/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/client-hydration/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/extending/","width":320,"color":"light","violations":[],"incomplete":[{"id":"color-contrast","nodes":[{"target":["tr:nth-child(1) > td:nth-child(3)"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"},{"target":["tr:nth-child(2) > td:nth-child(3)"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"},{"target":["tr:nth-child(3) > td:nth-child(3)"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"}]}],"passes":21},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/portability/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"new","route":"examples/","width":320,"color":"light","violations":[],"incomplete":[{"id":"color-contrast","nodes":[{"target":["tr:nth-child(5) > td:nth-child(2) > a"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"},{"target":["tr:nth-child(22) > td:nth-child(2) > a"],"summary":"Fix any of the following:\n  Element's background color could not be determined because it's partially obscured by another element"}]}],"passes":22},
+    {"base":"/lume-ssr/","variant":"new","route":"faq/","width":320,"color":"light","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"new","route":"quickstart/","width":320,"color":"light","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"rendering/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"new","route":"safety/","width":320,"color":"light","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"new","route":"404.html","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":8},
+    {"base":"/lume-ssr/","variant":"new","route":"CHANGELOG/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"_search/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":24},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/api-elements/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/api-reference/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":20},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/api-rendering/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/api-streams/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":19},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/api-utilities/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/client-hydration/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/extending/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":21},
+    {"base":"/lume-ssr/","variant":"new","route":"docs/portability/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"examples/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":21},
+    {"base":"/lume-ssr/","variant":"new","route":"faq/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"quickstart/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"rendering/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18},
+    {"base":"/lume-ssr/","variant":"new","route":"safety/","width":1280,"color":"dark","violations":[],"incomplete":[],"passes":18}
+  ],
+  "performance": [
+    {"base":"/","round":0,"variant":"old","command":"check","elapsedMs":532.0746359999757,"sampledPeakRssKiB":95360},
+    {"base":"/","round":0,"variant":"new","command":"check","elapsedMs":646.4093059999868,"sampledPeakRssKiB":96904},
+    {"base":"/","round":1,"variant":"new","command":"check","elapsedMs":902.8173670000397,"sampledPeakRssKiB":94860},
+    {"base":"/","round":1,"variant":"old","command":"check","elapsedMs":569.797167000128,"sampledPeakRssKiB":96080},
+    {"base":"/","round":2,"variant":"old","command":"check","elapsedMs":899.0976279999595,"sampledPeakRssKiB":94476},
+    {"base":"/","round":2,"variant":"new","command":"check","elapsedMs":585.697650999995,"sampledPeakRssKiB":95600},
+    {"base":"/","round":3,"variant":"new","command":"check","elapsedMs":496.3644240000285,"sampledPeakRssKiB":95368},
+    {"base":"/","round":3,"variant":"old","command":"check","elapsedMs":463.52350999997,"sampledPeakRssKiB":95296},
+    {"base":"/","round":0,"variant":"old","command":"build","elapsedMs":614.2948429998942,"sampledPeakRssKiB":96408},
+    {"base":"/","round":0,"variant":"new","command":"build","elapsedMs":700.1035810001194,"sampledPeakRssKiB":96388},
+    {"base":"/","round":1,"variant":"new","command":"build","elapsedMs":572.2692430000752,"sampledPeakRssKiB":95828},
+    {"base":"/","round":1,"variant":"old","command":"build","elapsedMs":621.6163270000834,"sampledPeakRssKiB":95816},
+    {"base":"/","round":2,"variant":"old","command":"build","elapsedMs":647.0532339999918,"sampledPeakRssKiB":97156},
+    {"base":"/","round":2,"variant":"new","command":"build","elapsedMs":524.6121189999394,"sampledPeakRssKiB":95948},
+    {"base":"/","round":3,"variant":"new","command":"build","elapsedMs":568.1693330002017,"sampledPeakRssKiB":96480},
+    {"base":"/","round":3,"variant":"old","command":"build","elapsedMs":508.6030679999385,"sampledPeakRssKiB":96796},
+    {"base":"/lume-ssr/","round":0,"variant":"old","command":"check","elapsedMs":559.612235999899,"sampledPeakRssKiB":95772},
+    {"base":"/lume-ssr/","round":0,"variant":"new","command":"check","elapsedMs":492.3851549997926,"sampledPeakRssKiB":95788},
+    {"base":"/lume-ssr/","round":1,"variant":"new","command":"check","elapsedMs":492.21361600002274,"sampledPeakRssKiB":94924},
+    {"base":"/lume-ssr/","round":1,"variant":"old","command":"check","elapsedMs":437.28434699983336,"sampledPeakRssKiB":95700},
+    {"base":"/lume-ssr/","round":2,"variant":"old","command":"check","elapsedMs":749.7657099999487,"sampledPeakRssKiB":95704},
+    {"base":"/lume-ssr/","round":2,"variant":"new","command":"check","elapsedMs":526.0992300000507,"sampledPeakRssKiB":94820},
+    {"base":"/lume-ssr/","round":3,"variant":"new","command":"check","elapsedMs":486.7539679999463,"sampledPeakRssKiB":95276},
+    {"base":"/lume-ssr/","round":3,"variant":"old","command":"check","elapsedMs":466.800641000038,"sampledPeakRssKiB":94840},
+    {"base":"/lume-ssr/","round":0,"variant":"old","command":"build","elapsedMs":589.5058170000557,"sampledPeakRssKiB":96332},
+    {"base":"/lume-ssr/","round":0,"variant":"new","command":"build","elapsedMs":640.1346390000544,"sampledPeakRssKiB":96864},
+    {"base":"/lume-ssr/","round":1,"variant":"new","command":"build","elapsedMs":531.631119000027,"sampledPeakRssKiB":96824},
+    {"base":"/lume-ssr/","round":1,"variant":"old","command":"build","elapsedMs":716.9029779999983,"sampledPeakRssKiB":95876},
+    {"base":"/lume-ssr/","round":2,"variant":"old","command":"build","elapsedMs":778.7363030000124,"sampledPeakRssKiB":95836},
+    {"base":"/lume-ssr/","round":2,"variant":"new","command":"build","elapsedMs":866.9829410000239,"sampledPeakRssKiB":96524},
+    {"base":"/lume-ssr/","round":3,"variant":"new","command":"build","elapsedMs":742.2222829998937,"sampledPeakRssKiB":96828},
+    {"base":"/lume-ssr/","round":3,"variant":"old","command":"build","elapsedMs":833.8721420001239,"sampledPeakRssKiB":95904}
+  ],
+  "startup": [
+    {"base":"/","round":0,"variant":"old","readyMs":360.27714899997227,"rssAtReadyKiB":61260},
+    {"base":"/","round":0,"variant":"new","readyMs":396.38051999988966,"rssAtReadyKiB":61616},
+    {"base":"/","round":1,"variant":"new","readyMs":343.55795200006105,"rssAtReadyKiB":62236},
+    {"base":"/","round":1,"variant":"old","readyMs":397.6551660001278,"rssAtReadyKiB":61164},
+    {"base":"/","round":2,"variant":"old","readyMs":421.15274100005627,"rssAtReadyKiB":61572},
+    {"base":"/","round":2,"variant":"new","readyMs":531.3107149999123,"rssAtReadyKiB":62272},
+    {"base":"/lume-ssr/","round":0,"variant":"old","readyMs":427.94466400006786,"rssAtReadyKiB":61664},
+    {"base":"/lume-ssr/","round":0,"variant":"new","readyMs":468.7951859999448,"rssAtReadyKiB":63160},
+    {"base":"/lume-ssr/","round":1,"variant":"new","readyMs":406.9579040000681,"rssAtReadyKiB":62536},
+    {"base":"/lume-ssr/","round":1,"variant":"old","readyMs":335.0347530001309,"rssAtReadyKiB":61344},
+    {"base":"/lume-ssr/","round":2,"variant":"old","readyMs":390.0092790001072,"rssAtReadyKiB":61232},
+    {"base":"/lume-ssr/","round":2,"variant":"new","readyMs":659.149739000015,"rssAtReadyKiB":62464}
+  ],
+  "extras": {
+    "contrast": [
+      {"base":"/","variant":"old","path":"docs/extending/","selector":"tr:nth-child(1) > td:nth-child(3)","foreground":[24,35,61],"background":[249,250,252],"ratio":14.93,"visible":true},
+      {"base":"/","variant":"old","path":"docs/extending/","selector":"tr:nth-child(2) > td:nth-child(3)","foreground":[24,35,61],"background":[249,250,252],"ratio":14.93,"visible":true},
+      {"base":"/","variant":"old","path":"docs/extending/","selector":"tr:nth-child(3) > td:nth-child(3)","foreground":[24,35,61],"background":[249,250,252],"ratio":14.93,"visible":true},
+      {"base":"/","variant":"old","path":"examples/","selector":"tr:nth-child(5) > td:nth-child(2) > a","foreground":[40,78,179],"background":[249,250,252],"ratio":7.1,"visible":true},
+      {"base":"/","variant":"old","path":"examples/","selector":"tr:nth-child(22) > td:nth-child(2) > a","foreground":[40,78,179],"background":[249,250,252],"ratio":7.1,"visible":true},
+      {"base":"/","variant":"new","path":"docs/extending/","selector":"tr:nth-child(1) > td:nth-child(3)","foreground":[24,35,61],"background":[249,250,252],"ratio":14.93,"visible":true},
+      {"base":"/","variant":"new","path":"docs/extending/","selector":"tr:nth-child(2) > td:nth-child(3)","foreground":[24,35,61],"background":[249,250,252],"ratio":14.93,"visible":true},
+      {"base":"/","variant":"new","path":"docs/extending/","selector":"tr:nth-child(3) > td:nth-child(3)","foreground":[24,35,61],"background":[249,250,252],"ratio":14.93,"visible":true},
+      {"base":"/","variant":"new","path":"examples/","selector":"tr:nth-child(5) > td:nth-child(2) > a","foreground":[40,78,179],"background":[249,250,252],"ratio":7.1,"visible":true},
+      {"base":"/","variant":"new","path":"examples/","selector":"tr:nth-child(22) > td:nth-child(2) > a","foreground":[40,78,179],"background":[249,250,252],"ratio":7.1,"visible":true},
+      {"base":"/lume-ssr/","variant":"old","path":"docs/extending/","selector":"tr:nth-child(1) > td:nth-child(3)","foreground":[24,35,61],"background":[249,250,252],"ratio":14.93,"visible":true},
+      {"base":"/lume-ssr/","variant":"old","path":"docs/extending/","selector":"tr:nth-child(2) > td:nth-child(3)","foreground":[24,35,61],"background":[249,250,252],"ratio":14.93,"visible":true},
+      {"base":"/lume-ssr/","variant":"old","path":"docs/extending/","selector":"tr:nth-child(3) > td:nth-child(3)","foreground":[24,35,61],"background":[249,250,252],"ratio":14.93,"visible":true},
+      {"base":"/lume-ssr/","variant":"old","path":"examples/","selector":"tr:nth-child(5) > td:nth-child(2) > a","foreground":[40,78,179],"background":[249,250,252],"ratio":7.1,"visible":true},
+      {"base":"/lume-ssr/","variant":"old","path":"examples/","selector":"tr:nth-child(22) > td:nth-child(2) > a","foreground":[40,78,179],"background":[249,250,252],"ratio":7.1,"visible":true},
+      {"base":"/lume-ssr/","variant":"new","path":"docs/extending/","selector":"tr:nth-child(1) > td:nth-child(3)","foreground":[24,35,61],"background":[249,250,252],"ratio":14.93,"visible":true},
+      {"base":"/lume-ssr/","variant":"new","path":"docs/extending/","selector":"tr:nth-child(2) > td:nth-child(3)","foreground":[24,35,61],"background":[249,250,252],"ratio":14.93,"visible":true},
+      {"base":"/lume-ssr/","variant":"new","path":"docs/extending/","selector":"tr:nth-child(3) > td:nth-child(3)","foreground":[24,35,61],"background":[249,250,252],"ratio":14.93,"visible":true},
+      {"base":"/lume-ssr/","variant":"new","path":"examples/","selector":"tr:nth-child(5) > td:nth-child(2) > a","foreground":[40,78,179],"background":[249,250,252],"ratio":7.1,"visible":true},
+      {"base":"/lume-ssr/","variant":"new","path":"examples/","selector":"tr:nth-child(22) > td:nth-child(2) > a","foreground":[40,78,179],"background":[249,250,252],"ratio":7.1,"visible":true}
+    ],
+    "fallback": [
+      {"base":"/","runtimeMissing":true,"controlsHidden":true,"rows":156,"visible":156},
+      {"base":"/lume-ssr/","runtimeMissing":true,"controlsHidden":true,"rows":156,"visible":156}
+    ],
+    "native": [
+      {"base":"/","focus":{"id":"search-query","value":"","visible":156},"inlineBlocked":true},
+      {"base":"/lume-ssr/","focus":{"id":"search-query","value":"","visible":156},"inlineBlocked":true}
+    ]
+  },
+  "provenance": {
+    "ssr": {
+      "repository": "https://github.com/sathvikc/lume-ssr",
+      "version": "0.7.2",
+      "commit": "22de1abe3a34cd544fa9e8238c6bc9c2bb13d72c",
+      "tarballSha256": "2cb5b1dc600af2a31f58435c1fa736fb7f42c1eb6458ab3dda0349d30f82e696",
+      "exports": {
+        "./render": "src/core/render.js",
+        "./utils": "src/core/utils.js"
+      },
+      "sha256": {
+        "LICENSE": "a49c3f710179d0ce8f0495da4c1e77a90ffa1ee7cb925322d797c10d8780ae08",
+        "src/core/async.js": "435cf8efb446c35d3d0743907f4d51f15165a8802989627e2ed765276bcc219e",
+        "src/core/registration.js": "90196e7b1552acd08e48f14225e139c25883af38340bbf2820914a2428ab8215",
+        "src/core/render.js": "5c42f1fd72870553c588ce85077a72ace225a9018fee2bca4f73c1f3f827b4e3",
+        "src/core/utils.js": "d5f182ec63634d1ff6ab7a130db996c95015463b886549550c8a9260b4fb6782"
+      }
+    },
+    "lume": {
+      "repository": "https://github.com/sathvikc/lume-js",
+      "version": "2.8.0",
+      "gitHead": "d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd",
+      "tarball": "https://registry.npmjs.org/lume-js/-/lume-js-2.8.0.tgz",
+      "integrity": "sha512-V3UXSbyAOIpNLm+zRBtAAHVml7rJsjAmVfApbXzJT96OSunmxoFbBnH+zbZpqufvabtUW7gvRdNlmtmCf/YFqA==",
+      "tarballSha256": "b2b36dfae0f9d81d4550f99f267563a769c4125e6879503f3c3875e1feec8429",
+      "sha256": {
+        "LICENSE": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+        "lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+      },
+      "upstreamGlobalSha256": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85",
+      "build": {
+        "esbuild": "0.27.0",
+        "recipe": "scripts/build-lume-ui.mjs",
+        "source": "source modules from verified npm tarball",
+        "exports": [
+          "state",
+          "batch",
+          "bindDom",
+          "repeat",
+          "watch",
+          "on",
+          "stringAttr"
+        ]
+      }
+    }
+  },
+  "verification": {
+    "ssrBase": "22de1abe3a34cd544fa9e8238c6bc9c2bb13d72c",
+    "oldGenerator": "46565750261117ff8d3267f98f3086e44ce87618",
+    "newGenerator": "ae55d6d8423d23f1f807442c7e0b82aef8016616",
+    "oldGeneratorPackSha256": "f2e6750cc064ddc6e61b26aab3e6c8537d0acdab4d7d2c68c12017173389444f",
+    "newGeneratorPackSha256": "24b50c8e6d0fde076038491e7691f4c20bcf20c6a42af7a13cf71242bed66190",
+    "ssrPackSha256": "2cb5b1dc600af2a31f58435c1fa736fb7f42c1eb6458ab3dda0349d30f82e696",
+    "ssrPackExact": true,
+    "node18": "v18.20.8",
+    "node18Tests": 205,
+    "node24": "v24.24.0",
+    "node24Tests": 205,
+    "vendorSourceHashesExact": true,
+    "emittedLumeRuntimeHashExact": true,
+    "externalFilesByteExact": 33,
+    "method": "Full main replay plus targeted supplemental checks using the included auditExtras function against the same exact outputs."
+  }
+}

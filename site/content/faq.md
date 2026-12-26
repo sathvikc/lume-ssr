@@ -22,7 +22,7 @@ Progressive swaps require scripts and supported HTML placement; pass an unevalua
 
 ## Where is the package on npm?
 
-The 0.6.2 development branch is unpublished. The historic npm 1.0.0 is different. Use the [local installation instructions](quickstart.md) until the maintainer makes a new release.
+The 0.7.2 development branch is unpublished. The historic npm 1.0.0 is different. Use the [local installation instructions](quickstart.md) until the maintainer makes a new release.
 
 ## Which runtimes are supported?
 
