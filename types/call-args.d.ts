@@ -26,12 +26,14 @@ export type FactoryProps<P> = P extends unknown
         : P
     : never;
 
-// The compiler's createElement fallback drops key before calling h.
+// Automatic JSX and the compiler's createElement fallback cannot promise a
+// key prop. Inspect only that property, retaining named props on indexed types.
 export type KeylessProps<P> = P extends unknown
-    ? Omit<P, 'key'> extends P ? P : never
+    ? {} extends { [K in keyof P as K extends 'key' ? K : never]: P[K] } ? P : never
     : never;
 
-type JSXCallProps<P> = P extends unknown ? Omit<P, 'children'> & {
+// Key-remapping also preserves explicitly declared fields on indexed props.
+type JSXCallProps<P> = P extends unknown ? { [K in keyof P as K extends 'children' ? never : K]: P[K] } & {
         children?: Child | ('children' extends keyof P ? P['children'] : never);
         key?: string | number;
     } : never;

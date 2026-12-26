@@ -28,3 +28,16 @@ if (await renderToString(<RequiredKey key="classic" />) !== '<b>CLASSIC</b>' ||
     await renderToString(<RequiredKey {...keyProps} key="after" />) !== '<b>AFTER</b>') {
     throw Error('Classic key prop contract');
 }
+
+const IndexedClassic = ({ id, key }: { id: string; key: string; [name: string]: unknown }) => <b>{id}{key}</b>;
+if (await renderToString(<IndexedClassic id="classic" key="key" />) !== '<b>classickey</b>' ||
+    await renderToString(h(IndexedClassic, { id: 'direct', key: 'key' })) !== '<b>directkey</b>') {
+    throw Error('Classic indexed key contract');
+}
+function invalidIndexedClassic() {
+    // @ts-expect-error Required named indexed prop remains required.
+    h(IndexedClassic, { key: 'key' });
+    // @ts-expect-error Required named indexed prop keeps its type.
+    h(IndexedClassic, { id: 42, key: 'key' });
+}
+void invalidIndexedClassic;
