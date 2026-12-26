@@ -1,0 +1,110 @@
+{
+  "node": "v24.24.0",
+  "chrome": "156.0.8078.4",
+  "results": [
+    {
+      "mode": "enforcement-control",
+      "probe": {
+        "supported": true,
+        "sink": "TypeError",
+        "policy": "TypeError"
+      },
+      "events": [
+        {
+          "directive": "require-trusted-types-for",
+          "disposition": "enforce",
+          "blocked": "trusted-types-sink"
+        },
+        {
+          "directive": "trusted-types",
+          "disposition": "enforce",
+          "blocked": "trusted-types-policy"
+        }
+      ],
+      "unchanged": true,
+      "bytes": 642,
+      "normalizedSha256": "2f16c82ba6f93732635e0b1d65074eaff9235d6638fa16b1daf401b5b5d88089",
+      "scripts": 1
+    },
+    {
+      "mode": "child-first",
+      "independentFirst": true,
+      "escapedText": true,
+      "stableEditedInput": true,
+      "nonceMatched": true,
+      "violations": [],
+      "bytes": 1627,
+      "normalizedSha256": "057cb731920897d4bcb8eb9de3978eb4f06cea101d2010975e5107760544e9b5",
+      "scripts": 4
+    },
+    {
+      "mode": "parent-first",
+      "independentFirst": true,
+      "escapedText": true,
+      "stableEditedInput": true,
+      "nonceMatched": true,
+      "violations": [],
+      "bytes": 1627,
+      "normalizedSha256": "057cb731920897d4bcb8eb9de3978eb4f06cea101d2010975e5107760544e9b5",
+      "scripts": 4
+    },
+    {
+      "mode": "recover",
+      "independentFirst": true,
+      "escapedText": true,
+      "stableEditedInput": true,
+      "nonceMatched": true,
+      "violations": [],
+      "bytes": 1257,
+      "normalizedSha256": "e03d6a5c4f3c8294f2abb588aed793346d1d952ca00c21fa874c80af597b32af",
+      "scripts": 3
+    },
+    {
+      "mode": "wrong-nonce",
+      "fallbackRemained": true,
+      "events": [
+        {
+          "directive": "script-src-elem",
+          "disposition": "enforce",
+          "blocked": "inline"
+        },
+        {
+          "directive": "script-src-elem",
+          "disposition": "enforce",
+          "blocked": "inline"
+        },
+        {
+          "directive": "script-src-elem",
+          "disposition": "enforce",
+          "blocked": "inline"
+        },
+        {
+          "directive": "script-src-elem",
+          "disposition": "enforce",
+          "blocked": "inline"
+        }
+      ],
+      "bytes": 1627,
+      "normalizedSha256": "057cb731920897d4bcb8eb9de3978eb4f06cea101d2010975e5107760544e9b5",
+      "scripts": 4
+    },
+    {
+      "mode": "resolved",
+      "javaScript": false,
+      "escapedText": true,
+      "completed": true,
+      "bytes": 716,
+      "normalizedSha256": "976612fb973099ccf4824ff78c5afb8e72958d0baaeb91284a8373a0bba23006",
+      "scripts": 0
+    },
+    {
+      "mode": "ordered",
+      "javaScript": false,
+      "escapedText": true,
+      "completed": true,
+      "bytes": 557,
+      "normalizedSha256": "3209efb28b13af0bde2dc3fe7ca1964d70fa1324792c71fa315ff39eabcbf973",
+      "scripts": 0
+    }
+  ]
+}
