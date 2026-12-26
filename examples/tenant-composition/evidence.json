@@ -1,0 +1,339 @@
+{
+  "node": "v24.24.0",
+  "chrome": "156.0.8078.4",
+  "http": {
+    "results": [
+      {
+        "tenant": "alpha",
+        "mode": "progressive",
+        "bytes": 996,
+        "nonceMatched": true,
+        "state": {
+          "tenant": "alpha",
+          "started": 1,
+          "finished": 1,
+          "aborted": 0
+        }
+      },
+      {
+        "tenant": "beta",
+        "mode": "progressive",
+        "bytes": 986,
+        "nonceMatched": true,
+        "state": {
+          "tenant": "beta",
+          "started": 1,
+          "finished": 1,
+          "aborted": 0
+        }
+      },
+      {
+        "tenant": "alpha",
+        "mode": "resolved",
+        "bytes": 479,
+        "sha256": "b2483415dd233b55aeb568ce0217058355772136c8b484a062289ccb7a8e14cf",
+        "state": {
+          "tenant": "alpha",
+          "started": 1,
+          "finished": 1,
+          "aborted": 0
+        }
+      },
+      {
+        "tenant": "beta",
+        "mode": "resolved",
+        "bytes": 469,
+        "sha256": "e574036a70a1de0fcd210d4ac15eddbcd78cd5428c10866d7864369fd849d27b",
+        "state": {
+          "tenant": "beta",
+          "started": 1,
+          "finished": 1,
+          "aborted": 0
+        }
+      },
+      {
+        "tenant": "alpha",
+        "mode": "ordered",
+        "bytes": 479,
+        "sha256": "b2483415dd233b55aeb568ce0217058355772136c8b484a062289ccb7a8e14cf",
+        "state": {
+          "tenant": "alpha",
+          "started": 1,
+          "finished": 1,
+          "aborted": 0
+        }
+      },
+      {
+        "tenant": "beta",
+        "mode": "ordered",
+        "bytes": 469,
+        "sha256": "e574036a70a1de0fcd210d4ac15eddbcd78cd5428c10866d7864369fd849d27b",
+        "state": {
+          "tenant": "beta",
+          "started": 1,
+          "finished": 1,
+          "aborted": 0
+        }
+      },
+      {
+        "tenant": "alpha",
+        "mode": "recover",
+        "bytes": 974,
+        "nonceMatched": true,
+        "state": {
+          "tenant": "alpha",
+          "started": 1,
+          "finished": 1,
+          "aborted": 0
+        }
+      },
+      {
+        "tenant": "beta",
+        "mode": "recover",
+        "bytes": 964,
+        "nonceMatched": true,
+        "state": {
+          "tenant": "beta",
+          "started": 1,
+          "finished": 1,
+          "aborted": 0
+        }
+      }
+    ],
+    "distinctNonces": 4,
+    "heldAlphaWhileBetaCompleted": true,
+    "headNoTask": true
+  },
+  "browser": [
+    {
+      "mode": "progressive",
+      "tenant": "beta",
+      "javaScript": true,
+      "dom": [
+        {
+          "tenant": "beta",
+          "lang": "fr",
+          "theme": "dark",
+          "image": "/assets/beta/logo.svg",
+          "alt": "beta logo",
+          "loading": "lazy"
+        },
+        {
+          "tenant": "beta",
+          "lang": "fr",
+          "theme": "dark",
+          "image": "/assets/beta/detail.svg",
+          "alt": "beta detail",
+          "loading": "lazy"
+        }
+      ],
+      "text": "beta data <marker> &copy;",
+      "requestedAssets": [
+        "/assets/beta/detail.svg",
+        "/assets/beta/logo.svg"
+      ]
+    },
+    {
+      "mode": "progressive",
+      "tenant": "alpha",
+      "javaScript": true,
+      "dom": [
+        {
+          "tenant": "alpha",
+          "lang": "en",
+          "theme": "light",
+          "image": "/assets/alpha/logo.svg",
+          "alt": "alpha logo",
+          "loading": "lazy"
+        },
+        {
+          "tenant": "alpha",
+          "lang": "en",
+          "theme": "light",
+          "image": "/assets/alpha/detail.svg",
+          "alt": "alpha detail",
+          "loading": "lazy"
+        }
+      ],
+      "text": "alpha data <marker> &copy;",
+      "requestedAssets": [
+        "/assets/alpha/detail.svg",
+        "/assets/alpha/logo.svg"
+      ]
+    },
+    {
+      "mode": "resolved",
+      "tenant": "beta",
+      "javaScript": false,
+      "dom": [
+        {
+          "tenant": "beta",
+          "lang": "fr",
+          "theme": "dark",
+          "image": "/assets/beta/logo.svg",
+          "alt": "beta logo",
+          "loading": "lazy"
+        },
+        {
+          "tenant": "beta",
+          "lang": "fr",
+          "theme": "dark",
+          "image": "/assets/beta/detail.svg",
+          "alt": "beta detail",
+          "loading": "lazy"
+        }
+      ],
+      "text": "beta data <marker> &copy;",
+      "requestedAssets": [
+        "/assets/beta/detail.svg",
+        "/assets/beta/logo.svg"
+      ]
+    },
+    {
+      "mode": "resolved",
+      "tenant": "alpha",
+      "javaScript": false,
+      "dom": [
+        {
+          "tenant": "alpha",
+          "lang": "en",
+          "theme": "light",
+          "image": "/assets/alpha/logo.svg",
+          "alt": "alpha logo",
+          "loading": "lazy"
+        },
+        {
+          "tenant": "alpha",
+          "lang": "en",
+          "theme": "light",
+          "image": "/assets/alpha/detail.svg",
+          "alt": "alpha detail",
+          "loading": "lazy"
+        }
+      ],
+      "text": "alpha data <marker> &copy;",
+      "requestedAssets": [
+        "/assets/alpha/detail.svg",
+        "/assets/alpha/logo.svg"
+      ]
+    },
+    {
+      "mode": "ordered",
+      "tenant": "beta",
+      "javaScript": false,
+      "dom": [
+        {
+          "tenant": "beta",
+          "lang": "fr",
+          "theme": "dark",
+          "image": "/assets/beta/logo.svg",
+          "alt": "beta logo",
+          "loading": "lazy"
+        },
+        {
+          "tenant": "beta",
+          "lang": "fr",
+          "theme": "dark",
+          "image": "/assets/beta/detail.svg",
+          "alt": "beta detail",
+          "loading": "lazy"
+        }
+      ],
+      "text": "beta data <marker> &copy;",
+      "requestedAssets": [
+        "/assets/beta/detail.svg",
+        "/assets/beta/logo.svg"
+      ]
+    },
+    {
+      "mode": "ordered",
+      "tenant": "alpha",
+      "javaScript": false,
+      "dom": [
+        {
+          "tenant": "alpha",
+          "lang": "en",
+          "theme": "light",
+          "image": "/assets/alpha/logo.svg",
+          "alt": "alpha logo",
+          "loading": "lazy"
+        },
+        {
+          "tenant": "alpha",
+          "lang": "en",
+          "theme": "light",
+          "image": "/assets/alpha/detail.svg",
+          "alt": "alpha detail",
+          "loading": "lazy"
+        }
+      ],
+      "text": "alpha data <marker> &copy;",
+      "requestedAssets": [
+        "/assets/alpha/detail.svg",
+        "/assets/alpha/logo.svg"
+      ]
+    },
+    {
+      "mode": "recover",
+      "tenant": "beta",
+      "javaScript": true,
+      "dom": [
+        {
+          "tenant": "beta",
+          "lang": "fr",
+          "theme": "dark",
+          "image": "/assets/beta/logo.svg",
+          "alt": "beta logo",
+          "loading": "lazy"
+        },
+        {
+          "tenant": "beta",
+          "lang": "fr",
+          "theme": "dark",
+          "image": "/assets/beta/detail.svg",
+          "alt": "beta detail",
+          "loading": "lazy"
+        }
+      ],
+      "text": "beta recovery",
+      "requestedAssets": [
+        "/assets/beta/detail.svg",
+        "/assets/beta/logo.svg"
+      ]
+    },
+    {
+      "mode": "recover",
+      "tenant": "alpha",
+      "javaScript": true,
+      "dom": [
+        {
+          "tenant": "alpha",
+          "lang": "en",
+          "theme": "light",
+          "image": "/assets/alpha/logo.svg",
+          "alt": "alpha logo",
+          "loading": "lazy"
+        },
+        {
+          "tenant": "alpha",
+          "lang": "en",
+          "theme": "light",
+          "image": "/assets/alpha/detail.svg",
+          "alt": "alpha detail",
+          "loading": "lazy"
+        }
+      ],
+      "text": "alpha recovery",
+      "requestedAssets": [
+        "/assets/alpha/detail.svg",
+        "/assets/alpha/logo.svg"
+      ]
+    }
+  ],
+  "unsafe": {
+    "alphaShell": "/assets/alpha/logo.svg",
+    "alphaLate": "/assets/beta/detail.svg",
+    "expectedAlphaLate": "/assets/alpha/detail.svg",
+    "betaLate": "/assets/beta/detail.svg"
+  }
+}

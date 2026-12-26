@@ -27,7 +27,7 @@ export default {
             'examples/shadow-dom/README.md', 'examples/edge-worker/README.md', 'examples/foreign-content/README.md',
             'examples/ordered-report/README.md', 'examples/ordered-compression/README.md', 'examples/native-sequence/README.md', 'examples/http2/README.md', 'examples/selective-enhancement/README.md',
             'examples/fetch-hono/README.md', 'examples/express-http/README.md',
-            'examples/express-http/proxy.md', 'examples/screenshots/README.md', 'examples/fastify-http/README.md', 'examples/external-csp/README.md'
+            'examples/express-http/proxy.md', 'examples/screenshots/README.md', 'examples/fastify-http/README.md', 'examples/tenant-composition/README.md', 'examples/external-csp/README.md'
         ],
         localRoutes: { 'README.md': '/' }
     },

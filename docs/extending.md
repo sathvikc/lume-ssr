@@ -50,6 +50,19 @@ use({
 
 ```
 
+### Per-request customization
+
+Keep process-wide hooks for invariant defaults. For tenant-specific asset paths, theme, locale or other request values, pass the selected context to ordinary components; capture the same values in delayed callbacks. Do not register and unregister a tenant plugin per request, since overlapping streams share the plugin registry.
+
+```tsx
+function TenantImage({ tenant, asset, alt }) {
+    // Use approved tenant prefixes and asset names.
+    return <img src={tenant.assets + asset} alt={alt} />;
+}
+```
+
+See the [two-tenant HTTP example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/tenant-composition/README.md) for concurrent progressive, resolved and ordered rendering, including a deliberately unsafe global-hook control. Tenant selection, authorization and URL validation remain application responsibilities.
+
 ## Compose components
 
 Components are ordinary functions. A layout wraps children, and a router in your app chooses a component for a request.

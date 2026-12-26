@@ -46,6 +46,7 @@ Actual handler results:
 | Keep an ordered report incremental through gzip | [Native ordered compression](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-compression/README.md) |
 | A cart with optional browser behavior | [Selective enhancement](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/selective-enhancement/README.md) |
 | A Node HTTP app with buffered, compressed and streamed routes; native form outside swaps | [Express integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md) |
+| Tenant-specific asset paths without global plugin mutation | [Per-request composition](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/tenant-composition/README.md) |
 | A Node server that accepts the standard Response directly | [Fastify integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fastify-http/README.md) |
 | Actual proxy buffering, gzip delivery and incremental forwarding | [Caddy reverse proxy](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/proxy.md) |
 | A Fetch router and real Node middleware/streaming | [Hono integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fetch-hono/README.md#use-hono-middleware-and-a-real-node-server) |
