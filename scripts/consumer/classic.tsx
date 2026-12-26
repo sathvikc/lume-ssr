@@ -20,3 +20,11 @@ if (await renderToString(cards) !==
     '<main><p><span>&lt;spread&gt;</span></p></main><main><p>&lt;spread&gt;</p></main><main><p>plain</p></main>') {
     throw new Error('Invalid classic children');
 }
+
+// Classic h receives the key prop, unlike automatic JSX.
+const RequiredKey = ({ key }: { key: string }) => <b>{key.toUpperCase()}</b>;
+const keyProps = { key: 'spread' };
+if (await renderToString(<RequiredKey key="classic" />) !== '<b>CLASSIC</b>' ||
+    await renderToString(<RequiredKey {...keyProps} key="after" />) !== '<b>AFTER</b>') {
+    throw Error('Classic key prop contract');
+}

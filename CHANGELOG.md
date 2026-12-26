@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.2 · 2026-12-26 · unpublished
+
+- **Automatic JSX keys:** Reject components that require the special key prop in automatic JSX; use an ordinary named data prop. Classic and direct calls and renderer output are unchanged.
+
 ## 0.6.1 · 2026-12-26 · unpublished
 
 - **JSX children types:** Reject scalar-only component children declarations in JSX and accept a single compatible member of ordinary typed arrays, including array props declared through Component; use array-based children or a named scalar prop when migrating. Rendering behavior is unchanged.

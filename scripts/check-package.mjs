@@ -136,19 +136,23 @@ try {
     copyFileSync('scripts/consumer/options.ts', join(cwd, 'options.ts'));
     copyFileSync('scripts/consumer/sequence.tsx', join(cwd, 'sequence.tsx'));
     copyFileSync('scripts/consumer/jsx-children.tsx', join(cwd, 'jsx-children.tsx'));
+    copyFileSync('scripts/consumer/key-auto.tsx', join(cwd, 'key-auto.tsx'));
     for (const resolution of [
         ['--module', 'NodeNext', '--moduleResolution', 'NodeNext'],
         ['--module', 'ESNext', '--moduleResolution', 'Bundler']
     ]) {
         for (const jsx of ['react-jsx', 'react-jsxdev']) {
             run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
-                '--jsx', jsx, '--jsxImportSource', 'lume-ssr', 'page.tsx', 'subpaths.ts', 'direct.ts', 'options.ts', 'sequence.tsx', 'jsx-children.tsx']);
+                '--jsx', jsx, '--jsxImportSource', 'lume-ssr', 'page.tsx', 'subpaths.ts', 'direct.ts', 'options.ts', 'sequence.tsx', 'jsx-children.tsx', 'key-auto.tsx']);
             run(process.execPath, ['page.js']);
             run(process.execPath, ['subpaths.js']);
             run(process.execPath, ['direct.js']);
             run(process.execPath, ['options.js']);
             run(process.execPath, ['sequence.js']);
-            for (const node of [process.execPath, ...process.argv.slice(3)]) run(node, ['jsx-children.js']);
+            for (const node of [process.execPath, ...process.argv.slice(3)]) {
+                run(node, ['jsx-children.js']);
+                run(node, ['key-auto.js']);
+            }
         }
         run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
             '--declaration', '--emitDeclarationOnly', '--declarationDir', 'declarations', 'options.ts']);

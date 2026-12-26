@@ -1,0 +1,12 @@
+import { createRequire } from 'node:module';
+import { join } from 'node:path';
+const req = createRequire(join(process.argv[2], 'package.json'));
+const React = req('react');
+const { renderToString: react } = req('react-dom/server');
+const { h } = req('preact');
+const { renderToString: preact } = req('preact-render-to-string');
+const { jsx } = req('hono/jsx/jsx-runtime');
+const Probe = ({key}) => key ?? 'missing';
+console.log('React', react(React.createElement(Probe, {key: 'id'})));
+console.log('Preact', preact(h(Probe, {key: 'id'})));
+console.log('Hono', String(await jsx(Probe, {}, 'id').toString()));

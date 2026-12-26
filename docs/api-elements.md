@@ -25,7 +25,7 @@ export default {
 };
 ```
 
-Some transforms use a named `createElement` import from `lume-ssr` for a `key` after spread props, as in `<Row {...fields} key={id} />`. That compiler fallback delegates to `h` after removing the key. Intrinsic rendering omits key from HTML. A direct `h` call may forward key in component props, but the automatic runtime ignores its separate key argument. Rendering does not need keys; use an ordinary named prop for data the component needs.
+Some transforms use a named `createElement` import from `lume-ssr` for a `key` after spread props, as in `<Row {...fields} key={id} />`. That compiler fallback delegates to `h` after removing the key. Intrinsic rendering omits key from HTML. A direct `h` call may forward key in component props, but the automatic runtime ignores its separate key argument. Rendering does not need keys; use an ordinary named prop for data the component needs. Automatic JSX (including development mode) rejects components that require a key prop because the compiler can remove key from the props object. Even if a spread-only expression forwards key in one transform, adding an explicit key can change that behavior. Classic h and direct calls retain their existing prop contract. Optional JSX key syntax remains available.
 
 ### Classic pragma
 

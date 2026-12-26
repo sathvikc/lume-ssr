@@ -1,0 +1,74 @@
+Version 5.9.3
+NodeNext/NodeNext react-jsx
+explicit TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+spread <p>SPREAD</p>
+spread-after TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+optional <p>missing</p>
+direct <p>DIRECT</p>
+NodeNext/NodeNext react-jsxdev
+explicit TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+spread <p>SPREAD</p>
+spread-after TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+optional <p>missing</p>
+direct <p>DIRECT</p>
+NodeNext/NodeNext react
+explicit <p>EXPLICIT</p>
+spread <p>SPREAD</p>
+spread-after <p>AFTER</p>
+optional <p>optional</p>
+direct <p>DIRECT</p>
+ESNext/Bundler react-jsx
+explicit TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+spread <p>SPREAD</p>
+spread-after TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+optional <p>missing</p>
+direct <p>DIRECT</p>
+ESNext/Bundler react-jsxdev
+explicit TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+spread <p>SPREAD</p>
+spread-after TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+optional <p>missing</p>
+direct <p>DIRECT</p>
+ESNext/Bundler react
+explicit <p>EXPLICIT</p>
+spread <p>SPREAD</p>
+spread-after <p>AFTER</p>
+optional <p>optional</p>
+direct <p>DIRECT</p>
+Version 5.4.5
+NodeNext/NodeNext react-jsx
+explicit TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+spread <p>SPREAD</p>
+spread-after TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+optional <p>missing</p>
+direct <p>DIRECT</p>
+NodeNext/NodeNext react-jsxdev
+explicit TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+spread <p>SPREAD</p>
+spread-after TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+optional <p>missing</p>
+direct <p>DIRECT</p>
+NodeNext/NodeNext react
+explicit <p>EXPLICIT</p>
+spread <p>SPREAD</p>
+spread-after <p>AFTER</p>
+optional <p>optional</p>
+direct <p>DIRECT</p>
+ESNext/Bundler react-jsx
+explicit TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+spread <p>SPREAD</p>
+spread-after TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+optional <p>missing</p>
+direct <p>DIRECT</p>
+ESNext/Bundler react-jsxdev
+explicit TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+spread <p>SPREAD</p>
+spread-after TypeError: Cannot read properties of undefined (reading 'toUpperCase')
+optional <p>missing</p>
+direct <p>DIRECT</p>
+ESNext/Bundler react
+explicit <p>EXPLICIT</p>
+spread <p>SPREAD</p>
+spread-after <p>AFTER</p>
+optional <p>optional</p>
+direct <p>DIRECT</p>
