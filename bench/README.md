@@ -1,5 +1,7 @@
 # String rendering benchmark
 
+[Actual inventory and report profiling](render-profile/README.md): rejected scalar fast-path experiment on installed 0.8.0, with Node18/24 A/A and paired whole-render measurements.
+
 [App-level feature comparison with Kita and Preact](app-adoption/README.md): native forms, ordered streaming, real browser and HTTP lifecycle, and practical tradeoffs.
 
 [Ordered fragment stream comparison](sequence/README.md): actual 50,000-row output and cooperative iterator lifecycle for renderSequence.

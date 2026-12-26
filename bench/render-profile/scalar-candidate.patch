@@ -1,0 +1,37 @@
+--- a/src/core/jsx.js
++++ b/src/core/jsx.js
+@@ -12,9 +12,6 @@
+  * Strings are escaped; SafeStrings pass through; arrays render recursively.
+  */
+ function formatChild(child) {
+-    if (child instanceof SafeString) {
+-        return child.str;
+-    }
+     if (typeof child === 'string') {
+         return escapeHtml(child);
+     }
+@@ -24,6 +21,9 @@
+     if (child === null || child === undefined || typeof child === 'boolean') {
+         return '';
+     }
++    if (child instanceof SafeString) {
++        return child.str;
++    }
+     if (Array.isArray(child)) {
+         return renderChildren(child);
+     }
+--- a/src/core/utils.js
++++ b/src/core/utils.js
+@@ -27,11 +27,8 @@
+  * @returns {string}
+  */
+ export function escapeHtml(str) {
+-    if (str instanceof SafeString) {
+-        return str.toString();
+-    }
+     if (typeof str !== 'string') {
+-        return str;
++        return str instanceof SafeString ? str.toString() : str;
+     }
+     if (!ESCAPE_TEST.test(str)) {
+         return str;

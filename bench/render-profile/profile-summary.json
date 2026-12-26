@@ -1,0 +1,380 @@
+{
+  "report": {
+    "samples": 4936,
+    "sha256": "6589d5c86213afcf83428e9eb06bef2dfead567192720f500dc9a1e6b5daea6e",
+    "top": [
+      {
+        "function": "encode",
+        "source": "node:internal/encoding",
+        "line": 355,
+        "samples": 795
+      },
+      {
+        "function": "pull",
+        "source": "src/core/sequence.js",
+        "line": 82,
+        "samples": 556
+      },
+      {
+        "function": "h",
+        "source": "src/core/jsx.js",
+        "line": 100,
+        "samples": 448
+      },
+      {
+        "function": "(garbage collector)",
+        "source": "",
+        "line": 0,
+        "samples": 337
+      },
+      {
+        "function": "(program)",
+        "source": "",
+        "line": 0,
+        "samples": 302
+      },
+      {
+        "function": "Row",
+        "source": "examples/ordered-report/report.mjs",
+        "line": 12,
+        "samples": 295
+      },
+      {
+        "function": "escapeHtml",
+        "source": "src/core/utils.js",
+        "line": 29,
+        "samples": 264
+      },
+      {
+        "function": "",
+        "source": "examples/ordered-report/fixture.mjs",
+        "line": 29,
+        "samples": 256
+      },
+      {
+        "function": "encodeUtf8String",
+        "source": "",
+        "line": 0,
+        "samples": 197
+      },
+      {
+        "function": "update",
+        "source": "node:internal/crypto/hash",
+        "line": 181,
+        "samples": 177
+      },
+      {
+        "function": "formatAttributes",
+        "source": "src/core/utils.js",
+        "line": 161,
+        "samples": 171
+      },
+      {
+        "function": "escapeDense",
+        "source": "src/core/utils.js",
+        "line": 63,
+        "samples": 131
+      },
+      {
+        "function": "DefaultReadRequest",
+        "source": "node:internal/webstreams/readablestream",
+        "line": 897,
+        "samples": 81
+      },
+      {
+        "function": "report",
+        "source": "bench/render-profile/workloads.mjs",
+        "line": 28,
+        "samples": 80
+      },
+      {
+        "function": "",
+        "source": "src/core/sequence.js",
+        "line": 108,
+        "samples": 79
+      },
+      {
+        "function": "isSelfClosing",
+        "source": "src/core/utils.js",
+        "line": 93,
+        "samples": 74
+      },
+      {
+        "function": "RegExp: ^[a-zA-Z][a-zA-Z0-9-]*$",
+        "source": "",
+        "line": 0,
+        "samples": 69
+      },
+      {
+        "function": "itemAt",
+        "source": "examples/ordered-report/fixture.mjs",
+        "line": 17,
+        "samples": 68
+      },
+      {
+        "function": "enqueue",
+        "source": "node:internal/webstreams/readablestream",
+        "line": 1205,
+        "samples": 55
+      },
+      {
+        "function": "RegExp: [&<>\"']",
+        "source": "",
+        "line": 0,
+        "samples": 54
+      }
+    ]
+  },
+  "inventory": {
+    "samples": 3153,
+    "sha256": "002a7f9fbae6bb328becaa450a8f23ca927b7272dbdb5b8c78d262167e59fb23",
+    "top": [
+      {
+        "function": "h",
+        "source": "src/core/jsx.js",
+        "line": 100,
+        "samples": 322
+      },
+      {
+        "function": "(garbage collector)",
+        "source": "",
+        "line": 0,
+        "samples": 199
+      },
+      {
+        "function": "webidl.converters.USVString",
+        "source": "node:internal/deps/undici/undici",
+        "line": 5322,
+        "samples": 139
+      },
+      {
+        "function": "update",
+        "source": "node:internal/crypto/hash",
+        "line": 181,
+        "samples": 123
+      },
+      {
+        "function": "",
+        "source": "",
+        "line": 0,
+        "samples": 110
+      },
+      {
+        "function": "encode",
+        "source": "node:internal/encoding",
+        "line": 355,
+        "samples": 102
+      },
+      {
+        "function": "formatAttributes",
+        "source": "src/core/utils.js",
+        "line": 161,
+        "samples": 101
+      },
+      {
+        "function": "page",
+        "source": "examples/inventory/app.mjs",
+        "line": 43,
+        "samples": 90
+      },
+      {
+        "function": "inventory",
+        "source": "bench/render-profile/workloads.mjs",
+        "line": 16,
+        "samples": 88
+      },
+      {
+        "function": "escapeHtml",
+        "source": "src/core/utils.js",
+        "line": 29,
+        "samples": 65
+      },
+      {
+        "function": "",
+        "source": "node:internal/deps/undici/undici",
+        "line": 5171,
+        "samples": 64
+      },
+      {
+        "function": "parse",
+        "source": "",
+        "line": 0,
+        "samples": 60
+      },
+      {
+        "function": "__name",
+        "source": "node:internal/deps/undici/undici",
+        "line": 4,
+        "samples": 57
+      },
+      {
+        "function": "route",
+        "source": "examples/inventory/app.mjs",
+        "line": 152,
+        "samples": 54
+      },
+      {
+        "function": "decodeUTF8",
+        "source": "",
+        "line": 0,
+        "samples": 53
+      },
+      {
+        "function": "compileForInternalLoader",
+        "source": "node:internal/bootstrap/realm",
+        "line": 383,
+        "samples": 48
+      },
+      {
+        "function": "RegExp: [&<>\"']",
+        "source": "",
+        "line": 0,
+        "samples": 45
+      },
+      {
+        "function": "Inventory",
+        "source": "examples/inventory/app.mjs",
+        "line": 65,
+        "samples": 44
+      },
+      {
+        "function": "",
+        "source": "node:internal/deps/undici/undici",
+        "line": 5214,
+        "samples": 43
+      },
+      {
+        "function": "(program)",
+        "source": "",
+        "line": 0,
+        "samples": 40
+      }
+    ]
+  },
+  "buffered": {
+    "samples": 6775,
+    "sha256": "1d9f4bb070bceff773e57eeba61209c30544abdaabccd14c18c5dfa158fbe916",
+    "top": [
+      {
+        "function": "(garbage collector)",
+        "source": "",
+        "line": 0,
+        "samples": 2130
+      },
+      {
+        "function": "",
+        "source": "",
+        "line": 0,
+        "samples": 810
+      },
+      {
+        "function": "Row",
+        "source": "examples/ordered-report/report.mjs",
+        "line": 12,
+        "samples": 678
+      },
+      {
+        "function": "h",
+        "source": "src/core/jsx.js",
+        "line": 100,
+        "samples": 541
+      },
+      {
+        "function": "bufferedReport",
+        "source": "examples/ordered-report/report.mjs",
+        "line": 23,
+        "samples": 406
+      },
+      {
+        "function": "escapeHtml",
+        "source": "src/core/utils.js",
+        "line": 29,
+        "samples": 393
+      },
+      {
+        "function": "(program)",
+        "source": "",
+        "line": 0,
+        "samples": 330
+      },
+      {
+        "function": "",
+        "source": "examples/ordered-report/fixture.mjs",
+        "line": 29,
+        "samples": 322
+      },
+      {
+        "function": "formatAttributes",
+        "source": "src/core/utils.js",
+        "line": 161,
+        "samples": 209
+      },
+      {
+        "function": "update",
+        "source": "node:internal/crypto/hash",
+        "line": 181,
+        "samples": 189
+      },
+      {
+        "function": "escapeDense",
+        "source": "src/core/utils.js",
+        "line": 63,
+        "samples": 141
+      },
+      {
+        "function": "itemAt",
+        "source": "examples/ordered-report/fixture.mjs",
+        "line": 17,
+        "samples": 86
+      },
+      {
+        "function": "isSelfClosing",
+        "source": "src/core/utils.js",
+        "line": 93,
+        "samples": 79
+      },
+      {
+        "function": "RegExp: ^[a-zA-Z][a-zA-Z0-9-]*$",
+        "source": "",
+        "line": 0,
+        "samples": 51
+      },
+      {
+        "function": "RegExp: [&<>\"']",
+        "source": "",
+        "line": 0,
+        "samples": 49
+      },
+      {
+        "function": "renderToString",
+        "source": "src/core/render.js",
+        "line": 11,
+        "samples": 36
+      },
+      {
+        "function": "renderArray",
+        "source": "src/core/render.js",
+        "line": 42,
+        "samples": 35
+      },
+      {
+        "function": "pause",
+        "source": "examples/ordered-report/fixture.mjs",
+        "line": 2,
+        "samples": 33
+      },
+      {
+        "function": "compileForInternalLoader",
+        "source": "node:internal/bootstrap/realm",
+        "line": 383,
+        "samples": 31
+      },
+      {
+        "function": "compileSourceTextModule",
+        "source": "node:internal/modules/esm/utils",
+        "line": 317,
+        "samples": 22
+      }
+    ]
+  }
+}
