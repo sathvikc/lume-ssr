@@ -8,9 +8,9 @@ Profile the exact approved 0.8.0 installed package, not a modified version. Thre
 
 | Workload | Self-samples of note |
 | --- | --- |
-| Ordered report (4,936 samples) | Native encode 16.1%, encodeUtf8String 4.0%, sequence pull about 11.2%, h 9.1%, escapeHtml 4.9%, escapeDense 2.7%, GC 6.8% |
-| Buffered report (6,775) | GC 31.4%, Row 10.0%, h 8.0%, bufferedReport 5.9%, escapeHtml 5.6%, escapeDense 2.1% |
-| Inventory (3,153) | GC 6.3%, Fetch/encoding and hash consumed significant samples; no single large independent renderer hotspot |
+| Ordered report (4,936 samples) | Native encode 16.1%, encodeUtf8String 4.0%, sequence pull 11.3%, h 9.1%, escapeHtml 5.3%, escapeDense 2.7%, GC 6.8% |
+| Buffered report (6,775) | GC 31.4%, Row 10.0%, h 8.0%, bufferedReport 6.0%, escapeHtml 5.8%, escapeDense 2.1% |
+| Inventory (3,153) | h 10.2%, GC 6.3%, Fetch/encoding and hash consumed significant samples; no single large independent renderer hotspot |
 
 See [profile summary](profile-summary.json) for sampled function/source attribution. V8 inlining, host functions and hashing make this neither a per-function cost nor an allocation profile. Large buffered reports retain markup by design; the [previous report study](../ordered-report/README.md) already compares buffering and demand-driven alternatives. Native UTF-8 encoding is material in the ordered path, but reusing a mutable output buffer can corrupt chunks retained by readers. Pull/await and cooperative cancellation cannot be discarded merely to reduce sampled work. Do not modify those contracts.
 
