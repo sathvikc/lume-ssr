@@ -37,6 +37,7 @@ Actual handler results:
 | HTML without compiling JSX | [Standalone JavaScript](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/standalone.mjs) |
 | Small multipart form preview, native and optionally enhanced | [Multipart preview](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/multipart-preview/README.md) |
 | Native typed GET/POST forms, repeated controls and validation | [Native forms](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/native-forms/README.md) |
+| Preserve separate cookie fields in a plain Node HTTP adapter | [Node cookie bridge](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/node-cookie-bridge/README.md) |
 | Public HTML validators and private no-store responses | [Public representation caching](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/public-cache/README.md) |
 | A list backed by real SQLite | [SQLite list](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/sqlite-list/README.md) |
 | Multiple independent streams on one HTTP/2 session | [Native Node HTTP/2](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/http2/README.md) |

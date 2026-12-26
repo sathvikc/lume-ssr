@@ -1,0 +1,904 @@
+{
+  "chrome": "156.0.8078.4",
+  "results": [
+    {
+      "node": "v18.12.1",
+      "hasGetSetCookie": false,
+      "direct": {
+        "fields": [
+          "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax, locale=fr; Path=/; HttpOnly; SameSite=Lax, detail=compact; Path=/details; SameSite=Lax"
+        ],
+        "combined": "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax, locale=fr; Path=/; HttpOnly; SameSite=Lax, detail=compact; Path=/details; SameSite=Lax",
+        "separate": null,
+        "body": "<main><h1>Preference preview</h1><p>Blue &amp; &lt;preview&gt;</p></main>"
+      },
+      "adapterControl": {
+        "native": {
+          "error": "ERR_STREAM_PUSH_AFTER_EOF",
+          "bytes": 0
+        },
+        "html": {
+          "error": "ERR_STREAM_PUSH_AFTER_EOF",
+          "bytes": 0
+        },
+        "ordered": {
+          "body": "<main><h1>Preference preview</h1><p>Blue &amp; &lt;preview&gt;</p></main>"
+        }
+      },
+      "wire": [
+        {
+          "kind": "native",
+          "bridge": "flat",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax, locale=fr; Path=/; HttpOnly; SameSite=Lax, detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "native",
+          "bridge": "owned",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "native",
+          "bridge": "modern",
+          "status": 501,
+          "headBytes": 0,
+          "rawHeadBytes": 0,
+          "fields": []
+        },
+        {
+          "kind": "html",
+          "bridge": "flat",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax, locale=fr; Path=/; HttpOnly; SameSite=Lax, detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "html",
+          "bridge": "owned",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "html",
+          "bridge": "modern",
+          "status": 501,
+          "headBytes": 0,
+          "rawHeadBytes": 0,
+          "fields": []
+        },
+        {
+          "kind": "ordered",
+          "bridge": "flat",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax, locale=fr; Path=/; HttpOnly; SameSite=Lax, detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "ordered",
+          "bridge": "owned",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "ordered",
+          "bridge": "modern",
+          "status": 501,
+          "headBytes": 0,
+          "rawHeadBytes": 0,
+          "fields": []
+        }
+      ],
+      "browser": [
+        {
+          "kind": "html",
+          "bridge": "flat",
+          "jar": [
+            {
+              "name": "theme",
+              "value": "blue",
+              "path": "/details",
+              "httpOnly": true,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [],
+          "detail": [
+            "theme=blue"
+          ]
+        },
+        {
+          "kind": "html",
+          "bridge": "owned",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "locale",
+              "value": "fr",
+              "path": "/",
+              "httpOnly": true,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "theme",
+              "value": "blue",
+              "path": "/",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [
+            "locale=fr",
+            "theme=blue"
+          ],
+          "detail": [
+            "detail=compact",
+            "locale=fr",
+            "theme=blue"
+          ]
+        },
+        {
+          "kind": "ordered",
+          "bridge": "flat",
+          "jar": [
+            {
+              "name": "theme",
+              "value": "blue",
+              "path": "/details",
+              "httpOnly": true,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [],
+          "detail": [
+            "theme=blue"
+          ]
+        },
+        {
+          "kind": "ordered",
+          "bridge": "owned",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "locale",
+              "value": "fr",
+              "path": "/",
+              "httpOnly": true,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "theme",
+              "value": "blue",
+              "path": "/",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [
+            "locale=fr",
+            "theme=blue"
+          ],
+          "detail": [
+            "detail=compact",
+            "locale=fr",
+            "theme=blue"
+          ]
+        }
+      ]
+    },
+    {
+      "node": "v18.20.8",
+      "hasGetSetCookie": true,
+      "direct": {
+        "fields": [
+          "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+          "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+          "detail=compact; Path=/details; SameSite=Lax"
+        ],
+        "combined": "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax, locale=fr; Path=/; HttpOnly; SameSite=Lax, detail=compact; Path=/details; SameSite=Lax",
+        "separate": [
+          "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+          "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+          "detail=compact; Path=/details; SameSite=Lax"
+        ],
+        "body": "<main><h1>Preference preview</h1><p>Blue &amp; &lt;preview&gt;</p></main>"
+      },
+      "adapterControl": {
+        "native": {
+          "body": "<main><h1>Preference preview</h1><p>Blue &amp; &lt;preview&gt;</p></main>"
+        },
+        "html": {
+          "body": "<main><h1>Preference preview</h1><p>Blue &amp; &lt;preview&gt;</p></main>"
+        },
+        "ordered": {
+          "body": "<main><h1>Preference preview</h1><p>Blue &amp; &lt;preview&gt;</p></main>"
+        }
+      },
+      "wire": [
+        {
+          "kind": "native",
+          "bridge": "flat",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "native",
+          "bridge": "owned",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "native",
+          "bridge": "modern",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "html",
+          "bridge": "flat",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "html",
+          "bridge": "owned",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "html",
+          "bridge": "modern",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "ordered",
+          "bridge": "flat",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "ordered",
+          "bridge": "owned",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "ordered",
+          "bridge": "modern",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        }
+      ],
+      "browser": [
+        {
+          "kind": "html",
+          "bridge": "flat",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [],
+          "detail": [
+            "detail=compact"
+          ]
+        },
+        {
+          "kind": "html",
+          "bridge": "owned",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "locale",
+              "value": "fr",
+              "path": "/",
+              "httpOnly": true,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "theme",
+              "value": "blue",
+              "path": "/",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [
+            "locale=fr",
+            "theme=blue"
+          ],
+          "detail": [
+            "detail=compact",
+            "locale=fr",
+            "theme=blue"
+          ]
+        },
+        {
+          "kind": "html",
+          "bridge": "modern",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "locale",
+              "value": "fr",
+              "path": "/",
+              "httpOnly": true,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "theme",
+              "value": "blue",
+              "path": "/",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [
+            "locale=fr",
+            "theme=blue"
+          ],
+          "detail": [
+            "detail=compact",
+            "locale=fr",
+            "theme=blue"
+          ]
+        },
+        {
+          "kind": "ordered",
+          "bridge": "flat",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [],
+          "detail": [
+            "detail=compact"
+          ]
+        },
+        {
+          "kind": "ordered",
+          "bridge": "owned",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "locale",
+              "value": "fr",
+              "path": "/",
+              "httpOnly": true,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "theme",
+              "value": "blue",
+              "path": "/",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [
+            "locale=fr",
+            "theme=blue"
+          ],
+          "detail": [
+            "detail=compact",
+            "locale=fr",
+            "theme=blue"
+          ]
+        },
+        {
+          "kind": "ordered",
+          "bridge": "modern",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "locale",
+              "value": "fr",
+              "path": "/",
+              "httpOnly": true,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "theme",
+              "value": "blue",
+              "path": "/",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [
+            "locale=fr",
+            "theme=blue"
+          ],
+          "detail": [
+            "detail=compact",
+            "locale=fr",
+            "theme=blue"
+          ]
+        }
+      ]
+    },
+    {
+      "node": "v24.24.0",
+      "hasGetSetCookie": true,
+      "direct": {
+        "fields": [
+          "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+          "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+          "detail=compact; Path=/details; SameSite=Lax"
+        ],
+        "combined": "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax, locale=fr; Path=/; HttpOnly; SameSite=Lax, detail=compact; Path=/details; SameSite=Lax",
+        "separate": [
+          "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+          "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+          "detail=compact; Path=/details; SameSite=Lax"
+        ],
+        "body": "<main><h1>Preference preview</h1><p>Blue &amp; &lt;preview&gt;</p></main>"
+      },
+      "adapterControl": {
+        "native": {
+          "body": "<main><h1>Preference preview</h1><p>Blue &amp; &lt;preview&gt;</p></main>"
+        },
+        "html": {
+          "body": "<main><h1>Preference preview</h1><p>Blue &amp; &lt;preview&gt;</p></main>"
+        },
+        "ordered": {
+          "body": "<main><h1>Preference preview</h1><p>Blue &amp; &lt;preview&gt;</p></main>"
+        }
+      },
+      "wire": [
+        {
+          "kind": "native",
+          "bridge": "flat",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "native",
+          "bridge": "owned",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "native",
+          "bridge": "modern",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "html",
+          "bridge": "flat",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "html",
+          "bridge": "owned",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "html",
+          "bridge": "modern",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "ordered",
+          "bridge": "flat",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "ordered",
+          "bridge": "owned",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        },
+        {
+          "kind": "ordered",
+          "bridge": "modern",
+          "status": 200,
+          "bytes": 73,
+          "sha256": "1056a342b306a22dfb08065c546e5e6a1b91cb142f7874e553230baaa3f22a95",
+          "fields": [
+            "theme=blue; Expires=Tue, 01 Jan 2030 00:00:00 GMT; Path=/; SameSite=Lax",
+            "locale=fr; Path=/; HttpOnly; SameSite=Lax",
+            "detail=compact; Path=/details; SameSite=Lax"
+          ],
+          "headBytes": 0,
+          "rawHeadBytes": 0
+        }
+      ],
+      "browser": [
+        {
+          "kind": "html",
+          "bridge": "flat",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [],
+          "detail": [
+            "detail=compact"
+          ]
+        },
+        {
+          "kind": "html",
+          "bridge": "owned",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "locale",
+              "value": "fr",
+              "path": "/",
+              "httpOnly": true,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "theme",
+              "value": "blue",
+              "path": "/",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [
+            "locale=fr",
+            "theme=blue"
+          ],
+          "detail": [
+            "detail=compact",
+            "locale=fr",
+            "theme=blue"
+          ]
+        },
+        {
+          "kind": "html",
+          "bridge": "modern",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "locale",
+              "value": "fr",
+              "path": "/",
+              "httpOnly": true,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "theme",
+              "value": "blue",
+              "path": "/",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [
+            "locale=fr",
+            "theme=blue"
+          ],
+          "detail": [
+            "detail=compact",
+            "locale=fr",
+            "theme=blue"
+          ]
+        },
+        {
+          "kind": "ordered",
+          "bridge": "flat",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [],
+          "detail": [
+            "detail=compact"
+          ]
+        },
+        {
+          "kind": "ordered",
+          "bridge": "owned",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "locale",
+              "value": "fr",
+              "path": "/",
+              "httpOnly": true,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "theme",
+              "value": "blue",
+              "path": "/",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [
+            "locale=fr",
+            "theme=blue"
+          ],
+          "detail": [
+            "detail=compact",
+            "locale=fr",
+            "theme=blue"
+          ]
+        },
+        {
+          "kind": "ordered",
+          "bridge": "modern",
+          "jar": [
+            {
+              "name": "detail",
+              "value": "compact",
+              "path": "/details",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "locale",
+              "value": "fr",
+              "path": "/",
+              "httpOnly": true,
+              "sameSite": "Lax"
+            },
+            {
+              "name": "theme",
+              "value": "blue",
+              "path": "/",
+              "httpOnly": false,
+              "sameSite": "Lax"
+            }
+          ],
+          "root": [
+            "locale=fr",
+            "theme=blue"
+          ],
+          "detail": [
+            "detail=compact",
+            "locale=fr",
+            "theme=blue"
+          ]
+        }
+      ]
+    }
+  ]
+}

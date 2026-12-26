@@ -23,7 +23,7 @@ export default {
         externalFiles: [
             'SECURITY.md', 'bench/README.md', 'bench/mixed/README.md', 'bench/app-adoption/README.md', 'bench/sequence/README.md', 'bench/sequence-unicode/README.md', 'bench/concurrent/README.md', 'docs/design/EVOLUTION.md',
             'examples/standalone.mjs', 'examples/static-docs/README.md',
-            'examples/inventory/README.md', 'examples/public-cache/README.md', 'examples/native-forms/README.md', 'examples/multipart-preview/README.md', 'examples/sqlite-list/README.md',
+            'examples/inventory/README.md', 'examples/public-cache/README.md', 'examples/node-cookie-bridge/README.md', 'examples/native-forms/README.md', 'examples/multipart-preview/README.md', 'examples/sqlite-list/README.md',
             'examples/shadow-dom/README.md', 'examples/edge-worker/README.md', 'examples/foreign-content/README.md',
             'examples/ordered-report/README.md', 'examples/ordered-compression/README.md', 'examples/native-sequence/README.md', 'examples/http2/README.md', 'examples/selective-enhancement/README.md',
             'examples/fetch-hono/README.md', 'examples/express-http/README.md',

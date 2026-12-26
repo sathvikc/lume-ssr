@@ -33,6 +33,12 @@ Node's [pipeline](https://nodejs.org/api/stream.html#streampipelinesource-transf
 
 Fastify 5.12 accepts a Fetch Response directly: `reply.send(htmlResponse(Page, { signal: request.signal }))`. See the [Fastify example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fastify-http/README.md) for CSP, response cancellation and hook metadata.
 
+### Preserve repeated Set-Cookie fields
+
+When adapting a Fetch Response to plain Node HTTP, do not flatten Set-Cookie into Object.fromEntries(response.headers) or split its combined string on commas. Copy ordinary headers separately and pass the original cookie fields as an array to Node. Use the server-side `response.headers.getSetCookie()` if available; otherwise retain the exact array your application issued for that response. Do not infer accessor support from the Node major version.
+
+See the [actual Node cookie bridge](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/node-cookie-bridge/README.md), including raw HTTP and browser checks on two Node 18 builds and Node 24. Cookie and cache policy remain application-owned; a private preference or session response is not a shared public artifact.
+
 ### Reuse typed options
 
 Import `StreamOptions` for shared signal, nonce and progressive settings. `HtmlResponseOptions<Props>` also accepts standard ResponseInit fields and requires props when the component does.
