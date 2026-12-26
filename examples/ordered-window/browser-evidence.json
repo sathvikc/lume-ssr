@@ -1,0 +1,63 @@
+{
+  "browser": "156.0.8078.4",
+  "javaScriptEnabled": false,
+  "evidence": [
+    {
+      "mode": "sequential",
+      "rows": [
+        "Tea & coffee: 20",
+        "<Seasonal>: 21",
+        "Rice: 22",
+        "Café: 23",
+        "Mango 🥭: 24",
+        "Oats: 25",
+        "A \"quote\": 26",
+        "Bread: 27",
+        "Apples: 28",
+        "Pears: 29",
+        "Beans: 30",
+        "Lentils: 31"
+      ],
+      "scripts": 0,
+      "footer": true
+    },
+    {
+      "mode": "bounded",
+      "rows": [
+        "Tea & coffee: 20",
+        "<Seasonal>: 21",
+        "Rice: 22",
+        "Café: 23",
+        "Mango 🥭: 24",
+        "Oats: 25",
+        "A \"quote\": 26",
+        "Bread: 27",
+        "Apples: 28",
+        "Pears: 29",
+        "Beans: 30",
+        "Lentils: 31"
+      ],
+      "scripts": 0,
+      "footer": true
+    },
+    {
+      "mode": "eager",
+      "rows": [
+        "Tea & coffee: 20",
+        "<Seasonal>: 21",
+        "Rice: 22",
+        "Café: 23",
+        "Mango 🥭: 24",
+        "Oats: 25",
+        "A \"quote\": 26",
+        "Bread: 27",
+        "Apples: 28",
+        "Pears: 29",
+        "Beans: 30",
+        "Lentils: 31"
+      ],
+      "scripts": 0,
+      "footer": true
+    }
+  ]
+}

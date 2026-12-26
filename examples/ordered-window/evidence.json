@@ -1,0 +1,512 @@
+{
+  "bytes": 570,
+  "sha256": "dcb81020f0c0bdf3aeafd708f1a818fefe0403874e22ba4b3fea43cddf3787af",
+  "evidence": {
+    "paused": {
+      "opened": 1,
+      "started": 3,
+      "live": 0,
+      "peak": 3,
+      "finished": 3,
+      "failed": 0,
+      "aborted": 0,
+      "released": 0,
+      "yielded": 1,
+      "maxAhead": 3
+    },
+    "pausedCancel": {
+      "opened": 1,
+      "started": 4,
+      "live": 0,
+      "peak": 3,
+      "finished": 3,
+      "failed": 0,
+      "aborted": 1,
+      "released": 1,
+      "yielded": 2,
+      "maxAhead": 3
+    },
+    "shellOnly": {
+      "opened": 0,
+      "started": 0,
+      "live": 0,
+      "peak": 0,
+      "finished": 0,
+      "failed": 0,
+      "aborted": 0,
+      "released": 0,
+      "yielded": 0,
+      "maxAhead": 0
+    },
+    "orderedRejection": {
+      "opened": 1,
+      "started": 4,
+      "live": 0,
+      "peak": 3,
+      "finished": 2,
+      "failed": 1,
+      "aborted": 1,
+      "released": 1,
+      "yielded": 1,
+      "maxAhead": 3
+    },
+    "discardedRejection": {
+      "opened": 1,
+      "started": 3,
+      "live": 0,
+      "peak": 3,
+      "finished": 1,
+      "failed": 1,
+      "aborted": 1,
+      "released": 1,
+      "yielded": 0,
+      "maxAhead": 3
+    },
+    "sequential": {
+      "opened": 1,
+      "started": 12,
+      "live": 0,
+      "peak": 1,
+      "finished": 12,
+      "failed": 0,
+      "aborted": 0,
+      "released": 1,
+      "yielded": 12,
+      "maxAhead": 1
+    },
+    "bounded": {
+      "opened": 1,
+      "started": 12,
+      "live": 0,
+      "peak": 3,
+      "finished": 12,
+      "failed": 0,
+      "aborted": 0,
+      "released": 1,
+      "yielded": 12,
+      "maxAhead": 3
+    },
+    "eager": {
+      "opened": 1,
+      "started": 12,
+      "live": 0,
+      "peak": 12,
+      "finished": 12,
+      "failed": 0,
+      "aborted": 0,
+      "released": 1,
+      "yielded": 12,
+      "maxAhead": 12
+    },
+    "head": {
+      "responses": 3,
+      "created": 0
+    },
+    "httpDisconnect": {
+      "sequential": {
+        "opened": 1,
+        "started": 1,
+        "live": 0,
+        "peak": 1,
+        "finished": 0,
+        "failed": 0,
+        "aborted": 1,
+        "released": 1,
+        "yielded": 0,
+        "maxAhead": 1
+      },
+      "bounded": {
+        "opened": 1,
+        "started": 3,
+        "live": 0,
+        "peak": 3,
+        "finished": 0,
+        "failed": 0,
+        "aborted": 3,
+        "released": 1,
+        "yielded": 0,
+        "maxAhead": 3
+      },
+      "eager": {
+        "opened": 1,
+        "started": 12,
+        "live": 0,
+        "peak": 12,
+        "finished": 0,
+        "failed": 0,
+        "aborted": 12,
+        "released": 1,
+        "yielded": 0,
+        "maxAhead": 12
+      }
+    },
+    "httpLateFailure": {
+      "opened": 1,
+      "started": 6,
+      "live": 0,
+      "peak": 3,
+      "finished": 3,
+      "failed": 1,
+      "aborted": 2,
+      "released": 1,
+      "yielded": 3,
+      "maxAhead": 3
+    }
+  },
+  "trials": [
+    {
+      "version": "v18.20.8",
+      "timings": [
+        {
+          "mode": "sequential",
+          "shellMs": 11.1,
+          "rowMs": 91.1,
+          "totalMs": 529
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 3.4,
+          "rowMs": 84.4,
+          "totalMs": 312.7
+        },
+        {
+          "mode": "eager",
+          "shellMs": 3,
+          "rowMs": 97.9,
+          "totalMs": 98.1
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 3.9,
+          "rowMs": 84.4,
+          "totalMs": 311.9
+        },
+        {
+          "mode": "eager",
+          "shellMs": 2.5,
+          "rowMs": 93.5,
+          "totalMs": 93.6
+        },
+        {
+          "mode": "sequential",
+          "shellMs": 6.8,
+          "rowMs": 87.2,
+          "totalMs": 520
+        },
+        {
+          "mode": "eager",
+          "shellMs": 2.1,
+          "rowMs": 93.8,
+          "totalMs": 93.9
+        },
+        {
+          "mode": "sequential",
+          "shellMs": 1.6,
+          "rowMs": 82.7,
+          "totalMs": 512.6
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 3.4,
+          "rowMs": 83.2,
+          "totalMs": 308.7
+        }
+      ]
+    },
+    {
+      "version": "v18.20.8",
+      "timings": [
+        {
+          "mode": "sequential",
+          "shellMs": 12.7,
+          "rowMs": 92.6,
+          "totalMs": 527.1
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 3.4,
+          "rowMs": 84.6,
+          "totalMs": 311.2
+        },
+        {
+          "mode": "eager",
+          "shellMs": 3.1,
+          "rowMs": 98,
+          "totalMs": 98.1
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 3.7,
+          "rowMs": 84.7,
+          "totalMs": 312.9
+        },
+        {
+          "mode": "eager",
+          "shellMs": 2.3,
+          "rowMs": 92.3,
+          "totalMs": 92.4
+        },
+        {
+          "mode": "sequential",
+          "shellMs": 1.6,
+          "rowMs": 82,
+          "totalMs": 511.4
+        },
+        {
+          "mode": "eager",
+          "shellMs": 4.5,
+          "rowMs": 96.5,
+          "totalMs": 96.6
+        },
+        {
+          "mode": "sequential",
+          "shellMs": 2.1,
+          "rowMs": 82.8,
+          "totalMs": 514.3
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 3.9,
+          "rowMs": 86.4,
+          "totalMs": 313.3
+        }
+      ]
+    },
+    {
+      "version": "v18.20.8",
+      "timings": [
+        {
+          "mode": "sequential",
+          "shellMs": 14.6,
+          "rowMs": 94.4,
+          "totalMs": 531
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 2.3,
+          "rowMs": 82.8,
+          "totalMs": 312.3
+        },
+        {
+          "mode": "eager",
+          "shellMs": 2.4,
+          "rowMs": 97.3,
+          "totalMs": 97.5
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 2,
+          "rowMs": 82.3,
+          "totalMs": 308
+        },
+        {
+          "mode": "eager",
+          "shellMs": 1.9,
+          "rowMs": 92.3,
+          "totalMs": 92.4
+        },
+        {
+          "mode": "sequential",
+          "shellMs": 1.5,
+          "rowMs": 81.9,
+          "totalMs": 517.2
+        },
+        {
+          "mode": "eager",
+          "shellMs": 3.6,
+          "rowMs": 95.8,
+          "totalMs": 95.9
+        },
+        {
+          "mode": "sequential",
+          "shellMs": 1.4,
+          "rowMs": 80.9,
+          "totalMs": 511.6
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 2.7,
+          "rowMs": 84.8,
+          "totalMs": 310.6
+        }
+      ]
+    },
+    {
+      "version": "v24.24.0",
+      "timings": [
+        {
+          "mode": "sequential",
+          "shellMs": 28.1,
+          "rowMs": 107.2,
+          "totalMs": 541.1
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 2.3,
+          "rowMs": 82.6,
+          "totalMs": 313.5
+        },
+        {
+          "mode": "eager",
+          "shellMs": 5.1,
+          "rowMs": 96.6,
+          "totalMs": 96.7
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 4.6,
+          "rowMs": 83.6,
+          "totalMs": 308.5
+        },
+        {
+          "mode": "eager",
+          "shellMs": 3.2,
+          "rowMs": 92.9,
+          "totalMs": 93
+        },
+        {
+          "mode": "sequential",
+          "shellMs": 1.1,
+          "rowMs": 81.6,
+          "totalMs": 510
+        },
+        {
+          "mode": "eager",
+          "shellMs": 2.3,
+          "rowMs": 93,
+          "totalMs": 93.2
+        },
+        {
+          "mode": "sequential",
+          "shellMs": 1,
+          "rowMs": 81.3,
+          "totalMs": 512
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 1.2,
+          "rowMs": 82.2,
+          "totalMs": 310.6
+        }
+      ]
+    },
+    {
+      "version": "v24.24.0",
+      "timings": [
+        {
+          "mode": "sequential",
+          "shellMs": 14.9,
+          "rowMs": 94.7,
+          "totalMs": 534.1
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 5.2,
+          "rowMs": 86.4,
+          "totalMs": 314.2
+        },
+        {
+          "mode": "eager",
+          "shellMs": 4.3,
+          "rowMs": 95.7,
+          "totalMs": 95.8
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 1,
+          "rowMs": 80.9,
+          "totalMs": 308
+        },
+        {
+          "mode": "eager",
+          "shellMs": 2.3,
+          "rowMs": 94.3,
+          "totalMs": 94.4
+        },
+        {
+          "mode": "sequential",
+          "shellMs": 1.6,
+          "rowMs": 82.1,
+          "totalMs": 511.5
+        },
+        {
+          "mode": "eager",
+          "shellMs": 1.2,
+          "rowMs": 91.9,
+          "totalMs": 91.9
+        },
+        {
+          "mode": "sequential",
+          "shellMs": 2.8,
+          "rowMs": 82.2,
+          "totalMs": 512.4
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 1.5,
+          "rowMs": 82,
+          "totalMs": 309.8
+        }
+      ]
+    },
+    {
+      "version": "v24.24.0",
+      "timings": [
+        {
+          "mode": "sequential",
+          "shellMs": 15.8,
+          "rowMs": 95.6,
+          "totalMs": 529
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 1.9,
+          "rowMs": 81.8,
+          "totalMs": 307.2
+        },
+        {
+          "mode": "eager",
+          "shellMs": 3.2,
+          "rowMs": 94.9,
+          "totalMs": 95
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 1,
+          "rowMs": 80.9,
+          "totalMs": 306
+        },
+        {
+          "mode": "eager",
+          "shellMs": 2.7,
+          "rowMs": 93.1,
+          "totalMs": 93.2
+        },
+        {
+          "mode": "sequential",
+          "shellMs": 3.1,
+          "rowMs": 83.5,
+          "totalMs": 511.8
+        },
+        {
+          "mode": "eager",
+          "shellMs": 1.3,
+          "rowMs": 92.6,
+          "totalMs": 92.7
+        },
+        {
+          "mode": "sequential",
+          "shellMs": 2.3,
+          "rowMs": 82.8,
+          "totalMs": 513.1
+        },
+        {
+          "mode": "bounded",
+          "shellMs": 1.1,
+          "rowMs": 82,
+          "totalMs": 309.9
+        }
+      ]
+    }
+  ]
+}

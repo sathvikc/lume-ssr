@@ -118,6 +118,28 @@ Like [htmlResponse](#htmlresponsecomponent-init), the helper validates native Re
 
 The source is opened only after the opening fragment has been demanded and the next read arrives. The completion callback runs once when the cursor returns done, not on cancel, failure or an abort while reading. If the completion callback itself fails, the body fails; the cursor was already exhausted. A late failure cannot change a committed status. A finite report should include a visible completion marker, and the adapter must propagate errors and disconnects. Output demand is not a guarantee about network buffering.
 
+### Prepare a few rows concurrently
+
+Keep I/O concurrency in the iterator, not the renderer. When a report needs several independent detail reads, a small application-owned window can overlap them without issuing every request up front. For a finite list of authorized IDs, use the [ordered window example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-window/README.md) with an abort-aware `loadDetails(id, signal)`:
+
+```js
+import { h, raw, sequenceResponse } from 'lume-ssr';
+import { orderedWindow } from './rows.mjs'; // Application code from the example.
+
+function report(ids, loadDetails, signal) {
+    return sequenceResponse(work => orderedWindow(ids, loadDetails, work, 3), {
+        signal,
+        before: () => raw('<ol>'),
+        render: row => h('li', null, row.name),
+        after: () => raw('</ol><p>Report complete.</p>')
+    });
+}
+```
+
+The sample overlaps at most three pending row loads/results, including completed results waiting for their turn. It starts on the first iterator read, refills only on the next read, observes rejections as soon as each task starts, and yields values in input order. A failed row stops the report when its turn arrives; later results are discarded. The cursor cancels outstanding work and waits for it to settle in its own cleanup. Your loader must cooperate; a noncancelable operation can delay cleanup. The larger the window, the more work may finish or be abandoned ahead of output.
+
+Choose the limit for your actual service or pool. Prefer a join or batch read when available. This example bounds a count within one report, not total request concurrency, bytes, data snapshots, network buffering or connection usage. No renderer option changes how many application tasks you start.
+
 ## `Suspense`
 
 Show temporary content while a slow component loads. In progressive streaming, the browser receives the fallback first, then an inline script replaces it with the finished HTML.

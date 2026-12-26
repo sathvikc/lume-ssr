@@ -43,6 +43,7 @@ Actual handler results:
 | Multiple independent streams on one HTTP/2 session | [Native Node HTTP/2](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/http2/README.md) |
 | An ordered report on native Bun or Deno | [Native ordered streaming](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/native-sequence/README.md) |
 | Concurrent ordered reports with slow and disconnected readers | [Loopback benchmark](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/concurrent/README.md) |
+| Overlap a few detail loads while keeping rows in order | [Bounded preparation window](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-window/README.md) |
 | A large report streamed row by row | [Ordered report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-report/README.md) |
 | Keep an ordered report incremental through gzip | [Native ordered compression](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-compression/README.md) |
 | A cart with optional browser behavior | [Selective enhancement](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/selective-enhancement/README.md) |
