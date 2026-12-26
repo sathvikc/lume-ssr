@@ -1,6 +1,6 @@
 # Native boolean form attributes in typed JSX
 
-The renderer already supports both valid literal spellings of an HTML boolean attribute: an empty string and its canonical name, as defined by [WHATWG HTML](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attributes). In 0.6.2, typed JSX rejected both spellings for the five explicitly declared boolean form attributes. Copying valid native HTML into a TSX form therefore required rewriting them to shorthand booleans. 0.6.3 accepts both canonical lowercase strings as well as the existing booleans. This only changes the declarations. It neither introduces new runtime coercion nor broadens the index signature. Other unlisted native attributes already accept unknown values.
+The renderer already supports both valid literal spellings of an HTML boolean attribute: an empty string and its canonical name, as defined by [WHATWG HTML](https://html.spec.whatwg.org/multipage/common-microsyntaxes.html#boolean-attributes). In 0.6.2, typed JSX rejected both spellings for the five explicitly declared boolean form attributes. Copying valid native HTML into a TSX form therefore required rewriting them to shorthand booleans. 0.7.0 accepts both canonical lowercase strings as well as the existing booleans. This only changes the declarations. It neither introduces new runtime coercion nor broadens the index signature. Other unlisted native attributes already accept unknown values.
 
 In particular, `checked="false"` is **not** an HTML spelling for false. The browser treats the attribute's presence as true. The typed fields still reject that string, arbitrary other strings, and numbers. For a conditional attribute, pass a boolean: `checked={isChecked}`. Code reading the exported HTMLAttributes fields must handle the two new string forms, including the empty string. This deliberately follows the existing canonical-lowercase native keyword approach, not an exhaustive case-insensitive type grammar or HTML validator.
 
@@ -15,7 +15,7 @@ cp scripts/consumer/native-boolean.tsx bench/native-boolean-attributes/verify.mj
 cd "$consumer"
 npm init -y
 npm pkg set type=module
-npm install --ignore-scripts --no-audit --no-fund --save-exact ./lume-ssr-0.6.3.tgz typescript@5.9.3 parse5@8.0.0 playwright@1.64.1
+npm install --ignore-scripts --no-audit --no-fund --save-exact ./lume-ssr-0.7.0.tgz typescript@5.9.3 parse5@8.0.0 playwright@1.64.1
 npx tsc --strict --module NodeNext --target ES2022 --jsx react-jsx --jsxImportSource lume-ssr native-boolean.tsx
 node native-boolean.js
 node verify.mjs /absolute/path/to/chrome-headless-shell
