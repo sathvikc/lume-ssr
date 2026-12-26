@@ -2,7 +2,7 @@
 const repo = 'https://github.com/sathvikc/lume-ssr';
 const branch = 'evolution/standalone-ssr';
 // Pin the external examples and design links, not editable local doc content.
-const reference = '850d862804922c7f1fbc90fbcd58f20051f99b1f';
+const reference = '4c91c72e7444fa88f1be53964845209b9117b254';
 const base = process.env.LUME_DOCS_BASE ?? '/';
 const siteUrl = process.env.LUME_DOCS_SITE_URL;
 const shared = new Set(['CHANGELOG.md', 'docs/api-reference.md', 'docs/api-elements.md', 'docs/api-rendering.md',
@@ -21,7 +21,7 @@ export default {
         commit: reference,
         refs: [branch],
         externalFiles: [
-            'SECURITY.md', 'bench/README.md', 'bench/mixed/README.md', 'bench/sequence/README.md', 'bench/sequence-unicode/README.md', 'bench/concurrent/README.md', 'docs/design/EVOLUTION.md',
+            'SECURITY.md', 'bench/README.md', 'bench/mixed/README.md', 'bench/app-adoption/README.md', 'bench/sequence/README.md', 'bench/sequence-unicode/README.md', 'bench/concurrent/README.md', 'docs/design/EVOLUTION.md',
             'examples/standalone.mjs', 'examples/static-docs/README.md',
             'examples/inventory/README.md', 'examples/public-cache/README.md', 'examples/native-forms/README.md', 'examples/multipart-preview/README.md', 'examples/sqlite-list/README.md',
             'examples/shadow-dom/README.md', 'examples/edge-worker/README.md', 'examples/foreign-content/README.md',
