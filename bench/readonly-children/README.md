@@ -1,5 +1,7 @@
 # Readonly child inputs without casts
 
+**Review correction:** The first unpublished 0.10.0 candidate was blocked for accepting readonly narrow shapes that the factory flattens or filters. Read the [conservative shape correction and final receipts](shape/README.md). The original baseline/candidate matrices below are preserved as historical evidence; the [corrected original matrix](corrected.json) retains all216 legitimate diagnostic fixes.
+
 **Decision:** 0.10.0 widens one existing input contract; runtime unchanged. Native rendering already accepts stable frozen arrays and promises that reveal them. The previous Child type rejected ordinary immutable JSX fragments, so a developer had to copy or cast data solely to satisfy the declarations.
 
 ```tsx
@@ -16,7 +18,7 @@ const Panel: Component<{ title: string }> = async ({ title, children = [] }) =>
 const page = <Panel title="Settings">{actions}</Panel>;
 ```
 
-The public Child array member is now readonly Child[] (both mutable and readonly input arrays are assignable). renderChildren accepts a readonly list. JSX-managed attributes accept readonly input arrays and tuples, preserving required props, discriminants, member type and tuple shape. A function component still receives a fresh mutable normalized array under the existing factory contract; arrays are flattened and null/boolean holes filtered exactly as before. A promise remains a child until rendering. No new runtime freezing, copying policy, React-style props or generic direct-call inference claim.
+The public Child array member is now readonly Child[] (both mutable and readonly input arrays are assignable). renderChildren accepts a readonly list. JSX-managed attributes accept safe readonly input arrays and tuples, preserving required props, discriminants, member type and tuple shape; the review correction restricts newly accepted narrow shapes to stable inputs rather than claiming arbitrary readonly shape normalization. A function component still receives a fresh mutable normalized array under the existing factory contract; arrays are flattened and null/boolean holes filtered exactly as before. A promise remains a child until rendering. No new runtime freezing, copying policy, React-style props or generic direct-call inference claim.
 
 **Compatibility:** Reading a resolved Child into an explicitly mutable array union can now fail. The [read-side probe](read-side.ts) compiled before and triggers TS2322 after; [accept readonly Child[] instead](read-side-migration.ts), or deliberately copy before mutation. That public union expansion warrants a 0.x minor version rather than a patch. Keeping separate nearly identical child input/output unions would be misleading because promises and publicly typed values can genuinely contain readonly arrays. This is not a promise that all values are at runtime frozen or an HTML sanitizer.
 
@@ -39,7 +41,7 @@ The existing provider-only, plain import, unknown global tag and React-invalid-t
 
 ## Package and replay
 
-Exact baseline b5e4ac67dad1948133881c5b4395ba4626ed5c3e, archive78,670B SHA-256 b3e374d57a6d5ab6f003e8c80cbc46f2395265bf38976cdd8e8f6f7fa7db7cf4. The installed declaration matrix candidate before the final mixed-configuration documentation caveat was SHA-2563c72cf80a0a0f3621855936550341e17cf54617455c0056eedf54cc21da55d82; only docs/api-elements.md changes between that archive and the final0.10.0 pack79,198B SHA-2568bd73fd59e1982b742cd0055fb59a1d1a7aa60d998f3dbb15d95d992bf34950c. Both full final packed consumer checks passed. Same55 package files; only types/index.d.ts (+166 bytes), API guide, changelog and package version differ. All13 runtime source files exact, no dependency change. The compressed package increases528B, no runtime bytes or speed claim.
+Exact baseline b5e4ac67dad1948133881c5b4395ba4626ed5c3e, archive78,670B SHA-256 b3e374d57a6d5ab6f003e8c80cbc46f2395265bf38976cdd8e8f6f7fa7db7cf4. The installed declaration matrix candidate before the final mixed-configuration documentation caveat was SHA-2563c72cf80a0a0f3621855936550341e17cf54617455c0056eedf54cc21da55d82; only docs/api-elements.md changes between that archive and the first review candidate0.10.0 pack79,198B SHA-2568bd73fd59e1982b742cd0055fb59a1d1a7aa60d998f3dbb15d95d992bf34950c. Both full packed checks of that first candidate passed, but independent review subsequently blocked it. The quoted79,198B archive is historical, superseded by the corrected candidate in shape/README.md. Same55 package files and all13 runtime files remain exact; no dependency or performance claim.
 
 Core217 strict tests on each host, prior HTTP2 receipt byte-identical, paused50k ordered digest and5,037,842 bytes/50,002 chunks with one release and no abort exact. Both pinned Docs0.44.0 mounts pass17 HTML/777 local links/assets/359 fragments/34 GET+HEAD/404. There is no new browser run because the runtime and demonstrated HTML bytes are unchanged.
 

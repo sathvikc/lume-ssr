@@ -1,0 +1,35 @@
+Corrected unpublished 0.10.0 / TypeScript 5.4.5
+react18 NodeNext react-jsx provider-only, plain import, scoped automatic and separate classic passed
+react18 NodeNext react-jsxdev provider-only, plain import, scoped automatic and separate classic passed
+react18 Bundler react-jsx provider-only, plain import, scoped automatic and separate classic passed
+react18 Bundler react-jsxdev provider-only, plain import, scoped automatic and separate classic passed
+react19 NodeNext react-jsx provider-only, plain import, scoped automatic and separate classic passed
+react19 NodeNext react-jsxdev provider-only, plain import, scoped automatic and separate classic passed
+react19 Bundler react-jsx provider-only, plain import, scoped automatic and separate classic passed
+react19 Bundler react-jsxdev provider-only, plain import, scoped automatic and separate classic passed
+preact NodeNext react-jsx provider-only, plain import, scoped automatic and separate classic passed
+preact NodeNext react-jsxdev provider-only, plain import, scoped automatic and separate classic passed
+preact Bundler react-jsx provider-only, plain import, scoped automatic and separate classic passed
+preact Bundler react-jsxdev provider-only, plain import, scoped automatic and separate classic passed
+hono NodeNext react-jsx provider-only, plain import, scoped automatic and separate classic passed
+hono NodeNext react-jsxdev provider-only, plain import, scoped automatic and separate classic passed
+hono Bundler react-jsx provider-only, plain import, scoped automatic and separate classic passed
+hono Bundler react-jsxdev provider-only, plain import, scoped automatic and separate classic passed
+
+Corrected unpublished 0.10.0 / TypeScript 5.9.3
+react18 NodeNext react-jsx provider-only, plain import and mixed JSX passed
+react18 NodeNext react-jsxdev provider-only, plain import and mixed JSX passed
+react18 Bundler react-jsx provider-only, plain import and mixed JSX passed
+react18 Bundler react-jsxdev provider-only, plain import and mixed JSX passed
+react19 NodeNext react-jsx provider-only, plain import and mixed JSX passed
+react19 NodeNext react-jsxdev provider-only, plain import and mixed JSX passed
+react19 Bundler react-jsx provider-only, plain import and mixed JSX passed
+react19 Bundler react-jsxdev provider-only, plain import and mixed JSX passed
+preact NodeNext react-jsx provider-only, plain import and mixed JSX passed
+preact NodeNext react-jsxdev provider-only, plain import and mixed JSX passed
+preact Bundler react-jsx provider-only, plain import and mixed JSX passed
+preact Bundler react-jsxdev provider-only, plain import and mixed JSX passed
+hono NodeNext react-jsx provider-only, plain import and mixed JSX passed
+hono NodeNext react-jsxdev provider-only, plain import and mixed JSX passed
+hono Bundler react-jsx provider-only, plain import and mixed JSX passed
+hono Bundler react-jsxdev provider-only, plain import and mixed JSX passed

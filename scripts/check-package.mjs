@@ -145,6 +145,9 @@ try {
     copyFileSync('bench/readonly-children/negative.tsx', join(cwd, 'readonly-negative.tsx'));
     copyFileSync('bench/readonly-children/annotated.tsx', join(cwd, 'readonly-annotated.tsx'));
     copyFileSync('bench/readonly-children/read-side-migration.ts', join(cwd, 'readonly-migration.ts'));
+    for (const name of ['unsafe', 'controls', 'conservative', 'array-thenable']) {
+        copyFileSync('bench/readonly-children/shape/' + name + '.tsx', join(cwd, 'readonly-shape-' + name + '.tsx'));
+    }
     copyFileSync('scripts/consumer/cssom-style.tsx', join(cwd, 'cssom-style.tsx'));
     copyFileSync('scripts/consumer/cssom-style-check.mjs', join(cwd, 'cssom-style-check.mjs'));
     for (const resolution of [
@@ -153,7 +156,7 @@ try {
     ]) {
         for (const jsx of ['react-jsx', 'react-jsxdev']) {
             run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
-                '--jsx', jsx, '--jsxImportSource', 'lume-ssr', 'page.tsx', 'subpaths.ts', 'direct.ts', 'options.ts', 'sequence.tsx', 'jsx-children.tsx', 'key-auto.tsx', 'native-boolean.tsx', 'a11y-attributes.tsx', 'cssom-style.tsx', 'generic-components.tsx', 'readonly-children.tsx', 'readonly-negative.tsx', 'readonly-annotated.tsx', 'readonly-migration.ts']);
+                '--jsx', jsx, '--jsxImportSource', 'lume-ssr', 'page.tsx', 'subpaths.ts', 'direct.ts', 'options.ts', 'sequence.tsx', 'jsx-children.tsx', 'key-auto.tsx', 'native-boolean.tsx', 'a11y-attributes.tsx', 'cssom-style.tsx', 'generic-components.tsx', 'readonly-children.tsx', 'readonly-negative.tsx', 'readonly-annotated.tsx', 'readonly-migration.ts', 'readonly-shape-unsafe.tsx', 'readonly-shape-controls.tsx', 'readonly-shape-conservative.tsx', 'readonly-shape-array-thenable.tsx']);
             run(process.execPath, ['page.js']);
             run(process.execPath, ['subpaths.js']);
             run(process.execPath, ['direct.js']);
@@ -168,6 +171,7 @@ try {
                 run(node, ['generic-components.js']);
                 run(node, ['readonly-children.js']);
                 run(node, ['readonly-annotated.js']);
+                run(node, ['readonly-shape-controls.js']);
             }
         }
         run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
@@ -178,7 +182,7 @@ try {
         assert.match(declarations, /from 'lume-ssr\/render'/);
         assert.doesNotMatch(declarations, /lume-ssr\/types|call-args|node_modules/);
         run(process.argv[2] || 'tsc', ['--strict', ...resolution, '--target', 'ES2022',
-            '--jsx', 'react', '--jsxFactory', 'h', '--jsxFragmentFactory', 'Fragment', 'classic.tsx', 'sequence.tsx', 'jsx-children.tsx', 'native-boolean.tsx', 'a11y-attributes.tsx', 'cssom-style.tsx', 'generic-components.tsx', 'readonly-children.tsx', 'readonly-negative.tsx', 'readonly-annotated.tsx', 'readonly-migration.ts']);
+            '--jsx', 'react', '--jsxFactory', 'h', '--jsxFragmentFactory', 'Fragment', 'classic.tsx', 'sequence.tsx', 'jsx-children.tsx', 'native-boolean.tsx', 'a11y-attributes.tsx', 'cssom-style.tsx', 'generic-components.tsx', 'readonly-children.tsx', 'readonly-negative.tsx', 'readonly-annotated.tsx', 'readonly-migration.ts', 'readonly-shape-unsafe.tsx', 'readonly-shape-controls.tsx', 'readonly-shape-conservative.tsx', 'readonly-shape-array-thenable.tsx']);
         run(process.execPath, ['classic.js']);
         run(process.execPath, ['sequence.js']);
         for (const node of [process.execPath, ...process.argv.slice(3)]) {
@@ -189,6 +193,7 @@ try {
             run(node, ['generic-components.js']);
             run(node, ['readonly-children.js']);
             run(node, ['readonly-annotated.js']);
+            run(node, ['readonly-shape-controls.js']);
         }
     }
     console.log(filename, 'passed packed resources, ESM and all six typed exports; production, development and classic TSX (NodeNext and Bundler)');

@@ -1,0 +1,290 @@
+{
+  "phase": "candidate",
+  "expected": {
+    "cases": [
+      "<main>Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;</main>",
+      "<main>Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;</main>",
+      "<main>Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;</main>",
+      "<main>Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;</main>",
+      "Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;",
+      "Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;",
+      "<section title=\"immutable\">Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;!</section>",
+      "<section title=\"deferred\">Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;!</section>",
+      "<ul><li>1: Tea &amp; &lt;coffee&gt;</li><li>next</li><li>2: Milk</li><li>next</li></ul>",
+      "<p>one,two</p>",
+      "<p>one,two</p>",
+      "<p>one,two</p>",
+      "<p>1,2</p>"
+    ],
+    "helper": "Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;",
+    "resolved": "<main>Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;</main>",
+    "ordered": "Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;",
+    "callbacks": "Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;<i>done</i>"
+  },
+  "results": [
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "diagnostics": [],
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "negativeControls": true,
+      "readSideDiagnostic": [
+        "read-side.ts(4,7): error TS2322: Type 'ResolvedChild' is not assignable to type 'string | number | boolean | SafeString | Child[] | null | undefined'."
+      ],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "diagnostics": [],
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "negativeControls": true,
+      "readSideDiagnostic": [
+        "read-side.ts(4,7): error TS2322: Type 'ResolvedChild' is not assignable to type 'string | number | boolean | SafeString | Child[] | null | undefined'."
+      ],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "diagnostics": [],
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "negativeControls": true,
+      "readSideDiagnostic": [
+        "read-side.ts(4,7): error TS2322: Type 'ResolvedChild' is not assignable to type 'string | number | boolean | SafeString | Child[] | null | undefined'."
+      ],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "diagnostics": [],
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "negativeControls": true,
+      "readSideDiagnostic": [
+        "read-side.ts(4,7): error TS2322: Type 'ResolvedChild' is not assignable to type 'string | number | boolean | SafeString | Child[] | null | undefined'."
+      ],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "diagnostics": [],
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "negativeControls": true,
+      "readSideDiagnostic": [
+        "read-side.ts(4,7): error TS2322: Type 'ResolvedChild' is not assignable to type 'string | number | boolean | SafeString | Child[] | null | undefined'."
+      ],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "diagnostics": [],
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "negativeControls": true,
+      "readSideDiagnostic": [
+        "read-side.ts(4,7): error TS2322: Type 'ResolvedChild' is not assignable to type 'string | number | boolean | SafeString | Child[] | null | undefined'."
+      ],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "diagnostics": [],
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "negativeControls": true,
+      "readSideDiagnostic": [
+        "read-side.ts(4,7): error TS2322: Type 'ResolvedChild' is not assignable to type 'string | number | boolean | SafeString | Child[] | null | undefined'."
+      ],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "diagnostics": [],
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "negativeControls": true,
+      "readSideDiagnostic": [
+        "read-side.ts(4,7): error TS2322: Type 'ResolvedChild' is not assignable to type 'string | number | boolean | SafeString | Child[] | null | undefined'."
+      ],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "diagnostics": [],
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "negativeControls": true,
+      "readSideDiagnostic": [
+        "read-side.ts(4,7): error TS2322: Type 'ResolvedChild' is not assignable to type 'string | number | boolean | SafeString | Child[] | null | undefined'."
+      ],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "diagnostics": [],
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "negativeControls": true,
+      "readSideDiagnostic": [
+        "read-side.ts(4,7): error TS2322: Type 'ResolvedChild' is not assignable to type 'string | number | boolean | SafeString | Child[] | null | undefined'."
+      ],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "diagnostics": [],
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "negativeControls": true,
+      "readSideDiagnostic": [
+        "read-side.ts(4,7): error TS2322: Type 'ResolvedChild' is not assignable to type 'string | number | boolean | SafeString | Child[] | null | undefined'."
+      ],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "diagnostics": [],
+      "diagnosticSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "negativeControls": true,
+      "readSideDiagnostic": [
+        "read-side.ts(4,7): error TS2322: Type 'ResolvedChild' is not assignable to type 'string | number | boolean | SafeString | Child[] | null | undefined'."
+      ],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    }
+  ]
+}

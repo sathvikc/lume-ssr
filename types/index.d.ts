@@ -271,10 +271,34 @@ export default _default;
 // a new mutable array. Accept a single compatible non-array member. Nested
 // arrays are flattened, not passed as one member. Indexed access preserves
 // the element of intersections such as string[] & Child[] from Component.
+type NormalizedAway = readonly unknown[] | null | undefined | boolean;
+type StableChild = Exclude<Child, NormalizedAway>;
+// A broad list can consume every flattened Child. Narrow lists only gain
+// readonly arrays whose leaves survive flattening/filtering as supplied.
+type ReadonlyListInput<T extends readonly unknown[]> = Child[] extends T
+    ? readonly Child[] : readonly Extract<Exclude<T[number], NormalizedAway>, StableChild>[];
+// TS5.4 can retain impossible primitive/array intersections in annotated
+// Component tuples. Ignore those, but refuse object slots that are arrays
+// (even if structurally thenable), because the factory would flatten them.
+type StableSlots<T> = 0 extends (1 & T) ? false
+    : [T] extends [StableChild]
+        ? [Exclude<Extract<T, readonly unknown[]>, string | number>] extends [never] ? true : false
+        : false;
+// Retain tuple positions: no any, nested arrays or filtered slots in new
+// readonly inputs. For finite optional tuples allow the full required shape
+// or one safe omitted trailing slot, not explicit undefined placeholders.
+type ReadonlyTupleInput<T extends readonly unknown[]> =
+    StableSlots<T[number]> extends true ? Readonly<T>
+    : number extends T['length'] ? never
+    : StableSlots<Required<T>[number]> extends true
+        ? Readonly<Required<T>> | (Required<T> extends readonly [...infer Prefix, unknown]
+            ? Prefix extends T ? readonly [...Prefix] : never
+            : never)
+        : never;
 type JSXChildren<T> = T extends readonly unknown[]
     ? T[number][] extends T
-        ? T | readonly T[number][] | Exclude<T[number], readonly unknown[]>
-        : T | Readonly<T>
+        ? T | Exclude<T[number], readonly unknown[]> | ReadonlyListInput<T>
+        : T | ReadonlyTupleInput<T>
     : T;
 
 type ManagedFactoryProps<P> = P extends unknown ? {

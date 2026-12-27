@@ -2,7 +2,7 @@
 
 ## 0.10.0 · 2026-12-27 · unpublished
 
-- **Types:** Accept readonly child arrays and tuples, including asynchronous children, without copying or casting. JSX component children still receive a mutable normalized array. The public Child union now includes readonly arrays, so callers reading a child into an explicitly mutable array union may need to widen that type. Runtime unchanged.
+- **Types:** Accept readonly child arrays and safe JSX input tuples, including asynchronous children, without copying or casting. Narrow component props do not newly accept readonly shapes whose positions would change during normalization. JSX component children still receive a mutable normalized array. The public Child union now includes readonly arrays, so callers reading a child into an explicitly mutable array union may need to widen that type. Runtime unchanged.
 
 ## 0.9.3 · 2026-12-27 · unpublished
 

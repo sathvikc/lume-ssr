@@ -1,0 +1,569 @@
+{
+  "phase": "blocked",
+  "results": [
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "diagnostics": [
+        "conservative.tsx(11,10): error TS2745: This JSX tag's 'children' prop expects type 'string | (string | string[])[] | readonly (string | string[])[]' which requires multiple children, but only a single child was provided.",
+        "conservative.tsx(18,10): error TS2745: This JSX tag's 'children' prop expects type 'never[] | readonly never[]' which requires multiple children, but only a single child was provided."
+      ],
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        },
+        {
+          "host": "v18.20.8",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "diagnostics": [
+        "conservative.tsx(11,10): error TS2745: This JSX tag's 'children' prop expects type 'string | (string | string[])[] | readonly (string | string[])[]' which requires multiple children, but only a single child was provided.",
+        "conservative.tsx(18,10): error TS2745: This JSX tag's 'children' prop expects type 'never[] | readonly never[]' which requires multiple children, but only a single child was provided."
+      ],
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        },
+        {
+          "host": "v18.20.8",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "diagnostics": [
+        "conservative.tsx(11,10): error TS2745: This JSX tag's 'children' prop expects type 'string | (string | string[])[] | readonly (string | string[])[]' which requires multiple children, but only a single child was provided.",
+        "conservative.tsx(18,10): error TS2745: This JSX tag's 'children' prop expects type 'never[] | readonly never[]' which requires multiple children, but only a single child was provided."
+      ],
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        },
+        {
+          "host": "v18.20.8",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "diagnostics": [
+        "conservative.tsx(11,10): error TS2745: This JSX tag's 'children' prop expects type 'string | (string | string[])[] | readonly (string | string[])[]' which requires multiple children, but only a single child was provided.",
+        "conservative.tsx(18,10): error TS2745: This JSX tag's 'children' prop expects type 'never[] | readonly never[]' which requires multiple children, but only a single child was provided."
+      ],
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        },
+        {
+          "host": "v18.20.8",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "diagnostics": [
+        "conservative.tsx(11,10): error TS2745: This JSX tag's 'children' prop expects type 'string | (string | string[])[] | readonly (string | string[])[]' which requires multiple children, but only a single child was provided.",
+        "conservative.tsx(18,10): error TS2745: This JSX tag's 'children' prop expects type 'never[] | readonly never[]' which requires multiple children, but only a single child was provided."
+      ],
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        },
+        {
+          "host": "v18.20.8",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "diagnostics": [
+        "conservative.tsx(11,10): error TS2745: This JSX tag's 'children' prop expects type 'string | (string | string[])[] | readonly (string | string[])[]' which requires multiple children, but only a single child was provided.",
+        "conservative.tsx(18,10): error TS2745: This JSX tag's 'children' prop expects type 'never[] | readonly never[]' which requires multiple children, but only a single child was provided."
+      ],
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        },
+        {
+          "host": "v18.20.8",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "diagnostics": [
+        "conservative.tsx(11,10): error TS2745: This JSX tag's 'children' prop expects type 'string | (string | string[])[] | readonly (string | string[])[]' which requires multiple children, but only a single child was provided.",
+        "conservative.tsx(18,10): error TS2745: This JSX tag's 'children' prop expects type 'never[] | readonly never[]' which requires multiple children, but only a single child was provided."
+      ],
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        },
+        {
+          "host": "v18.20.8",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "diagnostics": [
+        "conservative.tsx(11,10): error TS2745: This JSX tag's 'children' prop expects type 'string | (string | string[])[] | readonly (string | string[])[]' which requires multiple children, but only a single child was provided.",
+        "conservative.tsx(18,10): error TS2745: This JSX tag's 'children' prop expects type 'never[] | readonly never[]' which requires multiple children, but only a single child was provided."
+      ],
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        },
+        {
+          "host": "v18.20.8",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "diagnostics": [
+        "conservative.tsx(11,10): error TS2745: This JSX tag's 'children' prop expects type 'string | (string | string[])[] | readonly (string | string[])[]' which requires multiple children, but only a single child was provided.",
+        "conservative.tsx(18,10): error TS2745: This JSX tag's 'children' prop expects type 'never[] | readonly never[]' which requires multiple children, but only a single child was provided."
+      ],
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        },
+        {
+          "host": "v18.20.8",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "diagnostics": [
+        "conservative.tsx(11,10): error TS2745: This JSX tag's 'children' prop expects type 'string | (string | string[])[] | readonly (string | string[])[]' which requires multiple children, but only a single child was provided.",
+        "conservative.tsx(18,10): error TS2745: This JSX tag's 'children' prop expects type 'never[] | readonly never[]' which requires multiple children, but only a single child was provided."
+      ],
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        },
+        {
+          "host": "v18.20.8",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "diagnostics": [
+        "conservative.tsx(11,10): error TS2745: This JSX tag's 'children' prop expects type 'string | (string | string[])[] | readonly (string | string[])[]' which requires multiple children, but only a single child was provided.",
+        "conservative.tsx(18,10): error TS2745: This JSX tag's 'children' prop expects type 'never[] | readonly never[]' which requires multiple children, but only a single child was provided."
+      ],
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        },
+        {
+          "host": "v18.20.8",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "diagnostics": [
+        "conservative.tsx(11,10): error TS2745: This JSX tag's 'children' prop expects type 'string | (string | string[])[] | readonly (string | string[])[]' which requires multiple children, but only a single child was provided.",
+        "conservative.tsx(18,10): error TS2745: This JSX tag's 'children' prop expects type 'never[] | readonly never[]' which requires multiple children, but only a single child was provided."
+      ],
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        },
+        {
+          "host": "v18.20.8",
+          "unsafe": {
+            "typeErrors": 6
+          },
+          "controls": [
+            "<p>one,two</p>",
+            "<p>one,two</p>",
+            "<p>one</p>",
+            "<p>one,two</p>",
+            "<p>one,two,three</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>&lt;one&gt;&amp;</p>",
+            "<p>2</p>",
+            "<p>2</p>",
+            "<p>0</p>"
+          ]
+        }
+      ]
+    }
+  ]
+}

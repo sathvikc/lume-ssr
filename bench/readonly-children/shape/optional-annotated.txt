@@ -1,0 +1,6 @@
+Baseline 0.9.3 (TS5.9):
+optional-annotated.tsx(3,12): error TS2745: This JSX tag's 'children' prop expects type '[string, (string | undefined)?] & Child[]' which requires multiple children, but only a single child was provided.
+optional-annotated.tsx(4,12): error TS2745: This JSX tag's 'children' prop expects type '[string, (string | undefined)?] & Child[]' which requires multiple children, but only a single child was provided.
+Blocked 0.10.0 (TS5.9): no diagnostic.
+Corrected 0.10.0 (TS5.4 and TS5.9 identical):
+optional-annotated.tsx(3,12): error TS2745: This JSX tag's 'children' prop expects type '([string, (string | undefined)?] & Child[]) | (readonly [string, string] & readonly (string | number | boolean | SafeString | readonly Child[] | PromiseLike<ResolvedChild> | null)[])' which requires multiple children, but only a single child was provided.
