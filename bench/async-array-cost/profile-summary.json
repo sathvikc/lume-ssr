@@ -1,0 +1,2030 @@
+[
+  {
+    "workload": "18-grouped",
+    "receipt": {
+      "node": "v18.20.8",
+      "grouped": true,
+      "count": 15000,
+      "bytes": 4884,
+      "sha256": "cb1390173d997c34238ba8c972b0cfdbcbeb93e8fda5ef64782ef5e47e2fa952"
+    },
+    "samples": 3566,
+    "functions": [
+      {
+        "function": "",
+        "file": "profile.mjs",
+        "samples": 1019
+      },
+      {
+        "function": "h",
+        "file": "jsx.js",
+        "samples": 619
+      },
+      {
+        "function": "isSelfClosing",
+        "file": "utils.js",
+        "samples": 296
+      },
+      {
+        "function": "",
+        "file": "async.js",
+        "samples": 294
+      },
+      {
+        "function": "formatChild",
+        "file": "jsx.js",
+        "samples": 227
+      },
+      {
+        "function": "(garbage collector)",
+        "file": "",
+        "samples": 188
+      },
+      {
+        "function": "(program)",
+        "file": "",
+        "samples": 163
+      },
+      {
+        "function": "renderList",
+        "file": "jsx.js",
+        "samples": 144
+      },
+      {
+        "function": "joinAsync",
+        "file": "async.js",
+        "samples": 95
+      },
+      {
+        "function": "RegExp: ^[a-zA-Z][a-zA-Z0-9-]*$",
+        "file": "",
+        "samples": 78
+      },
+      {
+        "function": "formatResolvedChild",
+        "file": "jsx.js",
+        "samples": 65
+      },
+      {
+        "function": "escapeHtml",
+        "file": "utils.js",
+        "samples": 62
+      },
+      {
+        "function": "page",
+        "file": "profile.mjs",
+        "samples": 60
+      },
+      {
+        "function": "resolvedArrayPath",
+        "file": "async.js",
+        "samples": 31
+      },
+      {
+        "function": "RegExp: [&<>\"']",
+        "file": "",
+        "samples": 29
+      },
+      {
+        "function": "formatAttributes",
+        "file": "utils.js",
+        "samples": 27
+      },
+      {
+        "function": "set length",
+        "file": "",
+        "samples": 14
+      },
+      {
+        "function": "compileForInternalLoader",
+        "file": "realm",
+        "samples": 13
+      },
+      {
+        "function": "compileFunction",
+        "file": "",
+        "samples": 10
+      },
+      {
+        "function": "",
+        "file": "jsx.js",
+        "samples": 7
+      },
+      {
+        "function": "moduleStrategy",
+        "file": "translators",
+        "samples": 6
+      },
+      {
+        "function": "resolve",
+        "file": "node:path",
+        "samples": 5
+      },
+      {
+        "function": "",
+        "file": "run_main_module",
+        "samples": 4
+      },
+      {
+        "function": "escapeDense",
+        "file": "utils.js",
+        "samples": 4
+      },
+      {
+        "function": "prepareExecution",
+        "file": "pre_execution",
+        "samples": 3
+      },
+      {
+        "function": "finalizeResolution",
+        "file": "resolve",
+        "samples": 3
+      },
+      {
+        "function": "",
+        "file": "node:crypto",
+        "samples": 3
+      },
+      {
+        "function": "renderRoot",
+        "file": "render.js",
+        "samples": 3
+      },
+      {
+        "function": "renderResolvedRoot",
+        "file": "render.js",
+        "samples": 3
+      },
+      {
+        "function": "requireBuiltin",
+        "file": "realm",
+        "samples": 2
+      },
+      {
+        "function": "patchProcessObject",
+        "file": "pre_execution",
+        "samples": 2
+      },
+      {
+        "function": "toRealPath",
+        "file": "helpers",
+        "samples": 2
+      },
+      {
+        "function": "",
+        "file": "utils",
+        "samples": 2
+      },
+      {
+        "function": "pathToFileURL",
+        "file": "url",
+        "samples": 2
+      },
+      {
+        "function": "parse",
+        "file": "",
+        "samples": 2
+      },
+      {
+        "function": "moduleResolve",
+        "file": "resolve",
+        "samples": 2
+      },
+      {
+        "function": "",
+        "file": "promises",
+        "samples": 2
+      },
+      {
+        "function": "internalBinding",
+        "file": "realm",
+        "samples": 2
+      },
+      {
+        "function": "",
+        "file": "keys",
+        "samples": 2
+      },
+      {
+        "function": "",
+        "file": "readable",
+        "samples": 2
+      },
+      {
+        "function": "getPackageScopeConfig",
+        "file": "package_config",
+        "samples": 2
+      },
+      {
+        "function": "internalModuleReadJSON",
+        "file": "",
+        "samples": 2
+      },
+      {
+        "function": "(idle)",
+        "file": "",
+        "samples": 2
+      },
+      {
+        "function": "internalModuleStat",
+        "file": "",
+        "samples": 2
+      },
+      {
+        "function": "isThenable",
+        "file": "async.js",
+        "samples": 2
+      },
+      {
+        "function": "processTicksAndRejections",
+        "file": "task_queues",
+        "samples": 2
+      },
+      {
+        "function": "prepareMainThreadExecution",
+        "file": "pre_execution",
+        "samples": 1
+      },
+      {
+        "function": "getZeroFillToggle",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "initializeGlobalConsole",
+        "file": "constructor",
+        "samples": 1
+      },
+      {
+        "function": "setupTraceCategoryState",
+        "file": "pre_execution",
+        "samples": 1
+      },
+      {
+        "function": "setupDebugEnv",
+        "file": "pre_execution",
+        "samples": 1
+      },
+      {
+        "function": "initializeCJSLoader",
+        "file": "pre_execution",
+        "samples": 1
+      },
+      {
+        "function": "initializeCJS",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "initializeESM",
+        "file": "utils",
+        "samples": 1
+      },
+      {
+        "function": "createModuleLoader",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "ModuleLoader",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "resolve",
+        "samples": 1
+      },
+      {
+        "function": "defaultResolve",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "getModuleJob",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "#createModuleJob",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "defaultLoad",
+        "file": "load",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "interface",
+        "samples": 1
+      },
+      {
+        "function": "readFile",
+        "file": "promises",
+        "samples": 1
+      },
+      {
+        "function": "openFileHandle",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "set",
+        "file": "module_map",
+        "samples": 1
+      },
+      {
+        "function": "MixedEventEmitter",
+        "file": "event_target",
+        "samples": 1
+      },
+      {
+        "function": "createUnsafeBuffer",
+        "file": "buffer",
+        "samples": 1
+      },
+      {
+        "function": "load",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "encoding",
+        "samples": 1
+      },
+      {
+        "function": "ModuleJob",
+        "file": "module_job",
+        "samples": 1
+      },
+      {
+        "function": "SafeSet",
+        "file": "primordials",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "lazy_transform",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "webcrypto",
+        "samples": 1
+      },
+      {
+        "function": "getOwn",
+        "file": "realm",
+        "samples": 1
+      },
+      {
+        "function": "get search",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "read",
+        "file": "package_json_reader",
+        "samples": 1
+      },
+      {
+        "function": "serializeKey",
+        "file": "module_map",
+        "samples": 1
+      },
+      {
+        "function": "open",
+        "file": "promises",
+        "samples": 1
+      },
+      {
+        "function": "fileURLToPath",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "readFileHandle",
+        "file": "promises",
+        "samples": 1
+      },
+      {
+        "function": "decode",
+        "file": "encoding",
+        "samples": 1
+      },
+      {
+        "function": "set search",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "getSource",
+        "file": "load",
+        "samples": 1
+      },
+      {
+        "function": "URL",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "getTranslators",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "get pathname",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "primordials.SafePromiseAllReturnArrayLike",
+        "file": "primordials",
+        "samples": 1
+      },
+      {
+        "function": "addJobsToDependencyGraph",
+        "file": "module_job",
+        "samples": 1
+      },
+      {
+        "function": "renderChildren",
+        "file": "jsx.js",
+        "samples": 1
+      },
+      {
+        "function": "createHash",
+        "file": "node:crypto",
+        "samples": 1
+      },
+      {
+        "function": "Hash",
+        "file": "hash",
+        "samples": 1
+      },
+      {
+        "function": "slowCases",
+        "file": "util",
+        "samples": 1
+      },
+      {
+        "function": "consoleCall",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "get",
+        "file": "constructor",
+        "samples": 1
+      },
+      {
+        "function": "Writable",
+        "file": "writable",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "colors",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "dtrace",
+        "samples": 1
+      },
+      {
+        "function": "protoGetter",
+        "file": "node:net",
+        "samples": 1
+      },
+      {
+        "function": "createHandle",
+        "file": "node:net",
+        "samples": 1
+      },
+      {
+        "function": "value",
+        "file": "constructor",
+        "samples": 1
+      },
+      {
+        "function": "fromString",
+        "file": "node:buffer",
+        "samples": 1
+      },
+      {
+        "function": "writeBuffer",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "push",
+        "file": "fixed_queue",
+        "samples": 1
+      }
+    ],
+    "asyncDispatchDetail": [
+      {
+        "function": "h",
+        "file": "jsx.js",
+        "line": 115,
+        "samples": 619
+      },
+      {
+        "function": "",
+        "file": "async.js",
+        "line": 38,
+        "samples": 294
+      },
+      {
+        "function": "formatChild",
+        "file": "jsx.js",
+        "line": 17,
+        "samples": 227
+      },
+      {
+        "function": "renderList",
+        "file": "jsx.js",
+        "line": 57,
+        "samples": 144
+      },
+      {
+        "function": "joinAsync",
+        "file": "async.js",
+        "line": 24,
+        "samples": 95
+      },
+      {
+        "function": "formatResolvedChild",
+        "file": "jsx.js",
+        "line": 39,
+        "samples": 65
+      },
+      {
+        "function": "resolvedArrayPath",
+        "file": "async.js",
+        "line": 11,
+        "samples": 31
+      },
+      {
+        "function": "renderRoot",
+        "file": "render.js",
+        "line": 20,
+        "samples": 3
+      },
+      {
+        "function": "",
+        "file": "jsx.js",
+        "line": 34,
+        "samples": 3
+      },
+      {
+        "function": "renderResolvedRoot",
+        "file": "render.js",
+        "line": 16,
+        "samples": 3
+      },
+      {
+        "function": "",
+        "file": "jsx.js",
+        "line": 186,
+        "samples": 3
+      },
+      {
+        "function": "isThenable",
+        "file": "async.js",
+        "line": 4,
+        "samples": 2
+      },
+      {
+        "function": "",
+        "file": "jsx.js",
+        "line": 68,
+        "samples": 1
+      },
+      {
+        "function": "renderChildren",
+        "file": "jsx.js",
+        "line": 53,
+        "samples": 1
+      }
+    ]
+  },
+  {
+    "workload": "18-static",
+    "receipt": {
+      "node": "v18.20.8",
+      "grouped": false,
+      "count": 15000,
+      "bytes": 4884,
+      "sha256": "cb1390173d997c34238ba8c972b0cfdbcbeb93e8fda5ef64782ef5e47e2fa952"
+    },
+    "samples": 2471,
+    "functions": [
+      {
+        "function": "",
+        "file": "profile.mjs",
+        "samples": 1100
+      },
+      {
+        "function": "h",
+        "file": "jsx.js",
+        "samples": 643
+      },
+      {
+        "function": "isSelfClosing",
+        "file": "utils.js",
+        "samples": 171
+      },
+      {
+        "function": "(garbage collector)",
+        "file": "",
+        "samples": 116
+      },
+      {
+        "function": "page",
+        "file": "profile.mjs",
+        "samples": 63
+      },
+      {
+        "function": "renderChildren",
+        "file": "jsx.js",
+        "samples": 57
+      },
+      {
+        "function": "escapeHtml",
+        "file": "utils.js",
+        "samples": 55
+      },
+      {
+        "function": "RegExp: ^[a-zA-Z][a-zA-Z0-9-]*$",
+        "file": "",
+        "samples": 51
+      },
+      {
+        "function": "RegExp: [&<>\"']",
+        "file": "",
+        "samples": 33
+      },
+      {
+        "function": "formatChild",
+        "file": "jsx.js",
+        "samples": 31
+      },
+      {
+        "function": "formatAttributes",
+        "file": "utils.js",
+        "samples": 24
+      },
+      {
+        "function": "compileForInternalLoader",
+        "file": "realm",
+        "samples": 12
+      },
+      {
+        "function": "set length",
+        "file": "",
+        "samples": 12
+      },
+      {
+        "function": "compileFunction",
+        "file": "",
+        "samples": 9
+      },
+      {
+        "function": "moduleStrategy",
+        "file": "translators",
+        "samples": 7
+      },
+      {
+        "function": "renderList",
+        "file": "jsx.js",
+        "samples": 6
+      },
+      {
+        "function": "defaultResolve",
+        "file": "resolve",
+        "samples": 3
+      },
+      {
+        "function": "read",
+        "file": "package_json_reader",
+        "samples": 3
+      },
+      {
+        "function": "escapeDense",
+        "file": "utils.js",
+        "samples": 3
+      },
+      {
+        "function": "SafeString",
+        "file": "utils.js",
+        "samples": 3
+      },
+      {
+        "function": "(program)",
+        "file": "",
+        "samples": 2
+      },
+      {
+        "function": "resolve",
+        "file": "node:path",
+        "samples": 2
+      },
+      {
+        "function": "prepareExecution",
+        "file": "pre_execution",
+        "samples": 2
+      },
+      {
+        "function": "ModuleJob",
+        "file": "module_job",
+        "samples": 2
+      },
+      {
+        "function": "defaultLoad",
+        "file": "load",
+        "samples": 2
+      },
+      {
+        "function": "internalBinding",
+        "file": "realm",
+        "samples": 2
+      },
+      {
+        "function": "",
+        "file": "run_main_module",
+        "samples": 1
+      },
+      {
+        "function": "getCLIOptionsFromBinding",
+        "file": "options",
+        "samples": 1
+      },
+      {
+        "function": "requireBuiltin",
+        "file": "realm",
+        "samples": 1
+      },
+      {
+        "function": "initializeCJS",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "setupUserModules",
+        "file": "pre_execution",
+        "samples": 1
+      },
+      {
+        "function": "resolveMainPath",
+        "file": "run_main",
+        "samples": 1
+      },
+      {
+        "function": "toRealPath",
+        "file": "helpers",
+        "samples": 1
+      },
+      {
+        "function": "lstat",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "realpathSync",
+        "file": "node:fs",
+        "samples": 1
+      },
+      {
+        "function": "<instance_members_initializer>",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "loadESM",
+        "file": "esm_loader",
+        "samples": 1
+      },
+      {
+        "function": "newResolveCache",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "shouldBeTreatedAsRelativeOrAbsolutePath",
+        "file": "resolve",
+        "samples": 1
+      },
+      {
+        "function": "fileURLToPath",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "watchers",
+        "samples": 1
+      },
+      {
+        "function": "promisify",
+        "file": "util",
+        "samples": 1
+      },
+      {
+        "function": "openFileHandle",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "FileHandle",
+        "file": "promises",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "promises",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "encoding",
+        "samples": 1
+      },
+      {
+        "function": "decode",
+        "file": "encoding",
+        "samples": 1
+      },
+      {
+        "function": "link",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "syncExports",
+        "file": "realm",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "util",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "keys",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "buffer_list",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "cipher",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "node:crypto",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "webcrypto",
+        "samples": 1
+      },
+      {
+        "function": "getPackageType",
+        "file": "resolve",
+        "samples": 1
+      },
+      {
+        "function": "URL",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "utils",
+        "samples": 1
+      },
+      {
+        "function": "set",
+        "file": "module_map",
+        "samples": 1
+      },
+      {
+        "function": "fstat",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "primordials",
+        "samples": 1
+      },
+      {
+        "function": "isRelativeSpecifier",
+        "file": "resolve",
+        "samples": 1
+      },
+      {
+        "function": "readFile",
+        "file": "promises",
+        "samples": 1
+      },
+      {
+        "function": "getModuleJob",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "link",
+        "file": "module_job",
+        "samples": 1
+      },
+      {
+        "function": "get hash",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "read",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "assertBufferSource",
+        "file": "translators",
+        "samples": 1
+      },
+      {
+        "function": "_instantiate",
+        "file": "module_job",
+        "samples": 1
+      },
+      {
+        "function": "Hash",
+        "file": "hash",
+        "samples": 1
+      },
+      {
+        "function": "update",
+        "file": "hash",
+        "samples": 1
+      },
+      {
+        "function": "getHighWaterMark",
+        "file": "state",
+        "samples": 1
+      },
+      {
+        "function": "resetBuffer",
+        "file": "writable",
+        "samples": 1
+      },
+      {
+        "function": "getStdout",
+        "file": "is_main_thread",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "colors",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "node:net",
+        "samples": 1
+      },
+      {
+        "function": "get prototype",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "createWritableStdioStream",
+        "file": "is_main_thread",
+        "samples": 1
+      },
+      {
+        "function": "initSocketHandle",
+        "file": "node:net",
+        "samples": 1
+      },
+      {
+        "function": "once",
+        "file": "node:events",
+        "samples": 1
+      },
+      {
+        "function": "_write",
+        "file": "writable",
+        "samples": 1
+      },
+      {
+        "function": "onwrite",
+        "file": "writable",
+        "samples": 1
+      },
+      {
+        "function": "afterWriteTick",
+        "file": "writable",
+        "samples": 1
+      }
+    ],
+    "asyncDispatchDetail": [
+      {
+        "function": "h",
+        "file": "jsx.js",
+        "line": 115,
+        "samples": 643
+      },
+      {
+        "function": "renderChildren",
+        "file": "jsx.js",
+        "line": 53,
+        "samples": 57
+      },
+      {
+        "function": "formatChild",
+        "file": "jsx.js",
+        "line": 17,
+        "samples": 31
+      },
+      {
+        "function": "renderList",
+        "file": "jsx.js",
+        "line": 57,
+        "samples": 6
+      }
+    ]
+  },
+  {
+    "workload": "24-grouped",
+    "receipt": {
+      "node": "v24.24.0",
+      "grouped": true,
+      "count": 15000,
+      "bytes": 4884,
+      "sha256": "cb1390173d997c34238ba8c972b0cfdbcbeb93e8fda5ef64782ef5e47e2fa952"
+    },
+    "samples": 3391,
+    "functions": [
+      {
+        "function": "",
+        "file": "profile.mjs",
+        "samples": 979
+      },
+      {
+        "function": "h",
+        "file": "jsx.js",
+        "samples": 539
+      },
+      {
+        "function": "",
+        "file": "async.js",
+        "samples": 284
+      },
+      {
+        "function": "formatChild",
+        "file": "jsx.js",
+        "samples": 259
+      },
+      {
+        "function": "(garbage collector)",
+        "file": "",
+        "samples": 186
+      },
+      {
+        "function": "isSelfClosing",
+        "file": "utils.js",
+        "samples": 178
+      },
+      {
+        "function": "(program)",
+        "file": "",
+        "samples": 171
+      },
+      {
+        "function": "RegExp: ^[a-zA-Z][a-zA-Z0-9-]*$",
+        "file": "",
+        "samples": 121
+      },
+      {
+        "function": "renderList",
+        "file": "jsx.js",
+        "samples": 117
+      },
+      {
+        "function": "joinAsync",
+        "file": "async.js",
+        "samples": 86
+      },
+      {
+        "function": "escapeHtml",
+        "file": "utils.js",
+        "samples": 69
+      },
+      {
+        "function": "compileForInternalLoader",
+        "file": "realm",
+        "samples": 51
+      },
+      {
+        "function": "page",
+        "file": "profile.mjs",
+        "samples": 51
+      },
+      {
+        "function": "formatResolvedChild",
+        "file": "jsx.js",
+        "samples": 50
+      },
+      {
+        "function": "RegExp: [&<>\"']",
+        "file": "",
+        "samples": 45
+      },
+      {
+        "function": "resolvedArrayPath",
+        "file": "async.js",
+        "samples": 33
+      },
+      {
+        "function": "",
+        "file": "jsx.js",
+        "samples": 23
+      },
+      {
+        "function": "__require",
+        "file": "undici",
+        "samples": 21
+      },
+      {
+        "function": "formatAttributes",
+        "file": "utils.js",
+        "samples": 13
+      },
+      {
+        "function": "internalBinding",
+        "file": "realm",
+        "samples": 10
+      },
+      {
+        "function": "compileSourceTextModule",
+        "file": "utils",
+        "samples": 8
+      },
+      {
+        "function": "escapeDense",
+        "file": "utils.js",
+        "samples": 4
+      },
+      {
+        "function": "",
+        "file": "node:zlib",
+        "samples": 3
+      },
+      {
+        "function": "getPackageScopeConfig",
+        "file": "package_json_reader",
+        "samples": 3
+      },
+      {
+        "function": "renderChildren",
+        "file": "jsx.js",
+        "samples": 3
+      },
+      {
+        "function": "",
+        "file": "undici",
+        "samples": 2
+      },
+      {
+        "function": "lib/core/errors.js",
+        "file": "undici",
+        "samples": 2
+      },
+      {
+        "function": "getGlobalAgent",
+        "file": "http",
+        "samples": 2
+      },
+      {
+        "function": "add",
+        "file": "undici",
+        "samples": 2
+      },
+      {
+        "function": "lib/llhttp/constants.js",
+        "file": "undici",
+        "samples": 2
+      },
+      {
+        "function": "",
+        "file": "node:events",
+        "samples": 2
+      },
+      {
+        "function": "realpathSync",
+        "file": "node:fs",
+        "samples": 2
+      },
+      {
+        "function": "loadAndTranslate",
+        "file": "loader",
+        "samples": 2
+      },
+      {
+        "function": "resolveSync",
+        "file": "loader",
+        "samples": 2
+      },
+      {
+        "function": "renderToString",
+        "file": "render.js",
+        "samples": 2
+      },
+      {
+        "function": "isThenable",
+        "file": "async.js",
+        "samples": 2
+      },
+      {
+        "function": "(idle)",
+        "file": "",
+        "samples": 2
+      },
+      {
+        "function": "prepareExecution",
+        "file": "pre_execution",
+        "samples": 1
+      },
+      {
+        "function": "getCLIOptionsFromBinding",
+        "file": "options",
+        "samples": 1
+      },
+      {
+        "function": "setDetachKey",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "writable",
+        "samples": 1
+      },
+      {
+        "function": "set",
+        "file": "node:diagnostics_channel",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "node:net",
+        "samples": 1
+      },
+      {
+        "function": "createWritableStdioStream",
+        "file": "is_main_thread",
+        "samples": 1
+      },
+      {
+        "function": "Duplex",
+        "file": "duplex",
+        "samples": 1
+      },
+      {
+        "function": "Socket",
+        "file": "node:net",
+        "samples": 1
+      },
+      {
+        "function": "parseProxyConfigFromEnv",
+        "file": "http",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "node:_http_server",
+        "samples": 1
+      },
+      {
+        "function": "lib/core/constants.js",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "insert",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "lib/core/util.js",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "lib/dispatcher/client.js",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "hashnames",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "util",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "keys",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "x509",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "node:crypto",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "watchers",
+        "samples": 1
+      },
+      {
+        "function": "compileFunction",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "history",
+        "samples": 1
+      },
+      {
+        "function": "lib/global.js",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "initEventTarget",
+        "file": "event_target",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "node:worker_threads",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "writablestream",
+        "samples": 1
+      },
+      {
+        "function": "lib/web/webidl/index.js",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "iteratorMixin",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "lib/web/fetch/body.js",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "bodyMixinMethods",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "_hashCache",
+        "file": "util",
+        "samples": 1
+      },
+      {
+        "function": "set TextDecoder",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "lib/api/api-pipeline.js",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "setupHttpProxy",
+        "file": "pre_execution",
+        "samples": 1
+      },
+      {
+        "function": "EnvHttpProxyAgent2",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "buildConnector",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "#parseNoProxy",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "markBootstrapComplete",
+        "file": "pre_execution",
+        "samples": 1
+      },
+      {
+        "function": "createModuleLoader",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "#translate",
+        "file": "loader",
+        "samples": 1
+      },
+      {
+        "function": "getOwn",
+        "file": "realm",
+        "samples": 1
+      },
+      {
+        "function": "get",
+        "file": "package_json_reader",
+        "samples": 1
+      },
+      {
+        "function": "toString",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "SafeMap",
+        "file": "primordials",
+        "samples": 1
+      },
+      {
+        "function": "defaultResolve",
+        "file": "resolve",
+        "samples": 1
+      },
+      {
+        "function": "fileURLToPath",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "set",
+        "file": "module_map",
+        "samples": 1
+      },
+      {
+        "function": "parse",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "validateAttributes",
+        "file": "assert",
+        "samples": 1
+      },
+      {
+        "function": "URL",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "renderRoot",
+        "file": "render.js",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "createHash",
+        "file": "node:crypto",
+        "samples": 1
+      },
+      {
+        "function": "getHashCache",
+        "file": "util",
+        "samples": 1
+      },
+      {
+        "function": "Hash",
+        "file": "hash",
+        "samples": 1
+      },
+      {
+        "function": "consoleCall",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "resetBuffer",
+        "file": "writable",
+        "samples": 1
+      },
+      {
+        "function": "writeOrBuffer",
+        "file": "writable",
+        "samples": 1
+      },
+      {
+        "function": "WritableState.onwrite",
+        "file": "writable",
+        "samples": 1
+      }
+    ],
+    "asyncDispatchDetail": [
+      {
+        "function": "h",
+        "file": "jsx.js",
+        "line": 115,
+        "samples": 539
+      },
+      {
+        "function": "",
+        "file": "async.js",
+        "line": 38,
+        "samples": 284
+      },
+      {
+        "function": "formatChild",
+        "file": "jsx.js",
+        "line": 17,
+        "samples": 259
+      },
+      {
+        "function": "renderList",
+        "file": "jsx.js",
+        "line": 57,
+        "samples": 117
+      },
+      {
+        "function": "joinAsync",
+        "file": "async.js",
+        "line": 24,
+        "samples": 86
+      },
+      {
+        "function": "formatResolvedChild",
+        "file": "jsx.js",
+        "line": 39,
+        "samples": 50
+      },
+      {
+        "function": "resolvedArrayPath",
+        "file": "async.js",
+        "line": 11,
+        "samples": 33
+      },
+      {
+        "function": "",
+        "file": "jsx.js",
+        "line": 186,
+        "samples": 11
+      },
+      {
+        "function": "",
+        "file": "jsx.js",
+        "line": 34,
+        "samples": 9
+      },
+      {
+        "function": "renderChildren",
+        "file": "jsx.js",
+        "line": 53,
+        "samples": 3
+      },
+      {
+        "function": "renderToString",
+        "file": "render.js",
+        "line": 11,
+        "samples": 2
+      },
+      {
+        "function": "",
+        "file": "jsx.js",
+        "line": 68,
+        "samples": 2
+      },
+      {
+        "function": "isThenable",
+        "file": "async.js",
+        "line": 4,
+        "samples": 2
+      },
+      {
+        "function": "",
+        "file": "jsx.js",
+        "line": 42,
+        "samples": 1
+      },
+      {
+        "function": "renderRoot",
+        "file": "render.js",
+        "line": 20,
+        "samples": 1
+      }
+    ]
+  },
+  {
+    "workload": "24-static",
+    "receipt": {
+      "node": "v24.24.0",
+      "grouped": false,
+      "count": 15000,
+      "bytes": 4884,
+      "sha256": "cb1390173d997c34238ba8c972b0cfdbcbeb93e8fda5ef64782ef5e47e2fa952"
+    },
+    "samples": 2147,
+    "functions": [
+      {
+        "function": "",
+        "file": "profile.mjs",
+        "samples": 891
+      },
+      {
+        "function": "h",
+        "file": "jsx.js",
+        "samples": 545
+      },
+      {
+        "function": "(garbage collector)",
+        "file": "",
+        "samples": 114
+      },
+      {
+        "function": "RegExp: ^[a-zA-Z][a-zA-Z0-9-]*$",
+        "file": "",
+        "samples": 102
+      },
+      {
+        "function": "isSelfClosing",
+        "file": "utils.js",
+        "samples": 98
+      },
+      {
+        "function": "escapeHtml",
+        "file": "utils.js",
+        "samples": 71
+      },
+      {
+        "function": "page",
+        "file": "profile.mjs",
+        "samples": 53
+      },
+      {
+        "function": "RegExp: [&<>\"']",
+        "file": "",
+        "samples": 49
+      },
+      {
+        "function": "formatChild",
+        "file": "jsx.js",
+        "samples": 48
+      },
+      {
+        "function": "renderChildren",
+        "file": "jsx.js",
+        "samples": 47
+      },
+      {
+        "function": "compileForInternalLoader",
+        "file": "realm",
+        "samples": 24
+      },
+      {
+        "function": "__require",
+        "file": "undici",
+        "samples": 20
+      },
+      {
+        "function": "(program)",
+        "file": "",
+        "samples": 8
+      },
+      {
+        "function": "lib/core/util.js",
+        "file": "undici",
+        "samples": 7
+      },
+      {
+        "function": "formatAttributes",
+        "file": "utils.js",
+        "samples": 7
+      },
+      {
+        "function": "compileSourceTextModule",
+        "file": "utils",
+        "samples": 6
+      },
+      {
+        "function": "renderList",
+        "file": "jsx.js",
+        "samples": 4
+      },
+      {
+        "function": "",
+        "file": "",
+        "samples": 3
+      },
+      {
+        "function": "internalBinding",
+        "file": "realm",
+        "samples": 2
+      },
+      {
+        "function": "createWritableStdioStream",
+        "file": "is_main_thread",
+        "samples": 2
+      },
+      {
+        "function": "_hashCache",
+        "file": "util",
+        "samples": 2
+      },
+      {
+        "function": "patchProcessObject",
+        "file": "pre_execution",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "operators",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "node:net",
+        "samples": 1
+      },
+      {
+        "function": "initSocketHandle",
+        "file": "node:net",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "node:assert",
+        "samples": 1
+      },
+      {
+        "function": "getGlobalAgent",
+        "file": "http",
+        "samples": 1
+      },
+      {
+        "function": "Agent",
+        "file": "node:_http_agent",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "node:_http_server",
+        "samples": 1
+      },
+      {
+        "function": "lib/core/constants.js",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "_TstNode",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "enumToMap",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "__name",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "node:tls",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "hashnames",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "keys",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "x509",
+        "samples": 1
+      },
+      {
+        "function": "promisify",
+        "file": "util",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "core",
+        "samples": 1
+      },
+      {
+        "function": "debuglog",
+        "file": "debuglog",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "node:zlib",
+        "samples": 1
+      },
+      {
+        "function": "",
+        "file": "resource_timing",
+        "samples": 1
+      },
+      {
+        "function": "Queue",
+        "file": "util",
+        "samples": 1
+      },
+      {
+        "function": "requireBuiltin",
+        "file": "realm",
+        "samples": 1
+      },
+      {
+        "function": "lib/web/fetch/util.js",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "webidl.dictionaryConverter",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "fromStringFast",
+        "file": "node:buffer",
+        "samples": 1
+      },
+      {
+        "function": "DispatcherBase",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "deepClone",
+        "file": "undici",
+        "samples": 1
+      },
+      {
+        "function": "normalizeString",
+        "file": "node:path",
+        "samples": 1
+      },
+      {
+        "function": "update",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "#asyncInstantiate",
+        "file": "module_job",
+        "samples": 1
+      },
+      {
+        "function": "syncLink",
+        "file": "module_job",
+        "samples": 1
+      },
+      {
+        "function": "SafeSet",
+        "file": "primordials",
+        "samples": 1
+      },
+      {
+        "function": "realpathSync",
+        "file": "node:fs",
+        "samples": 1
+      },
+      {
+        "function": "ModuleJob",
+        "file": "module_job",
+        "samples": 1
+      },
+      {
+        "function": "link",
+        "file": "module_job",
+        "samples": 1
+      },
+      {
+        "function": "getPackageScopeConfig",
+        "file": "package_json_reader",
+        "samples": 1
+      },
+      {
+        "function": "#ensureSearchParamsUpdated",
+        "file": "url",
+        "samples": 1
+      },
+      {
+        "function": "escapeDense",
+        "file": "utils.js",
+        "samples": 1
+      },
+      {
+        "function": "renderToString",
+        "file": "render.js",
+        "samples": 1
+      },
+      {
+        "function": "LazyTransform",
+        "file": "lazy_transform",
+        "samples": 1
+      },
+      {
+        "function": "writeBuffer",
+        "file": "",
+        "samples": 1
+      },
+      {
+        "function": "afterWriteTick",
+        "file": "writable",
+        "samples": 1
+      }
+    ],
+    "asyncDispatchDetail": [
+      {
+        "function": "h",
+        "file": "jsx.js",
+        "line": 115,
+        "samples": 545
+      },
+      {
+        "function": "formatChild",
+        "file": "jsx.js",
+        "line": 17,
+        "samples": 48
+      },
+      {
+        "function": "renderChildren",
+        "file": "jsx.js",
+        "line": 53,
+        "samples": 47
+      },
+      {
+        "function": "renderList",
+        "file": "jsx.js",
+        "line": 57,
+        "samples": 4
+      },
+      {
+        "function": "renderToString",
+        "file": "render.js",
+        "line": 11,
+        "samples": 1
+      }
+    ]
+  }
+]

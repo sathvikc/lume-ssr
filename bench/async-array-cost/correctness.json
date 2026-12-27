@@ -1,0 +1,88 @@
+{
+  "baselineArchive": "b3e374d57a6d5ab6f003e8c80cbc46f2395265bf38976cdd8e8f6f7fa7db7cf4",
+  "candidateArchive": "f31f41ac4524e0b1b82f816af5ebe3f2016fec401f1d3e9f7b09b11bf95d66ab",
+  "hosts": {
+    "18": {
+      "candidateCoreTests": 217,
+      "variants": {
+        "a": {
+          "httpReceiptSha256": "05551066d32f504765aa5ded562045a6e323d981bd456dfad405d83dc565542d",
+          "matchesHistorical": true,
+          "controls": {
+            "node": "v18.20.8",
+            "crossRealm": "shared bytes and root/child cycle rejection",
+            "lazyStarts": 0,
+            "renderArrayArgumentCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          "weakRefsAliveAfterCancel": {
+            "root": false,
+            "child": false
+          }
+        },
+        "b": {
+          "httpReceiptSha256": "05551066d32f504765aa5ded562045a6e323d981bd456dfad405d83dc565542d",
+          "matchesHistorical": true,
+          "controls": {
+            "node": "v18.20.8",
+            "crossRealm": "shared bytes and root/child cycle rejection",
+            "lazyStarts": 0,
+            "renderArrayArgumentCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          "weakRefsAliveAfterCancel": {
+            "root": false,
+            "child": false
+          }
+        }
+      }
+    },
+    "24": {
+      "candidateCoreTests": 217,
+      "variants": {
+        "a": {
+          "httpReceiptSha256": "9b282a4b98ad2d030d2af9656c7c9b7fb4f8c628f6b92af5fe06ee206114ac8e",
+          "matchesHistorical": true,
+          "controls": {
+            "node": "v24.24.0",
+            "crossRealm": "shared bytes and root/child cycle rejection",
+            "lazyStarts": 0,
+            "renderArrayArgumentCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          "weakRefsAliveAfterCancel": {
+            "root": false,
+            "child": false
+          }
+        },
+        "b": {
+          "httpReceiptSha256": "9b282a4b98ad2d030d2af9656c7c9b7fb4f8c628f6b92af5fe06ee206114ac8e",
+          "matchesHistorical": true,
+          "controls": {
+            "node": "v24.24.0",
+            "crossRealm": "shared bytes and root/child cycle rejection",
+            "lazyStarts": 0,
+            "renderArrayArgumentCounts": [
+              1,
+              1,
+              1
+            ]
+          },
+          "weakRefsAliveAfterCancel": {
+            "root": false,
+            "child": false
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,821 @@
+{
+  "node": "v24.24.0",
+  "order": "AA",
+  "counts": {
+    "inventory": 200,
+    "static": 1000,
+    "grouped": 500,
+    "report": 2,
+    "buffered": 2,
+    "progressive": 500
+  },
+  "seed": 180101145,
+  "workloads": {
+    "inventory": {
+      "expected": {
+        "bytes": 6673,
+        "digest": "5e27c6d318e0cf4eb912f1618a3a0b3a04ada57533bd28a9f83d33e9e6fd8da4"
+      },
+      "pairs": [
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 96.59931599999999,
+            "cpuMs": 136.887,
+            "heapBefore": 8787872,
+            "heapAfter": 9964424,
+            "rssBefore": 68423680,
+            "rssAfter": 68669440,
+            "maxRSSKiB": 68456
+          },
+          "b": {
+            "wallMs": 92.03787399999999,
+            "cpuMs": 127.017,
+            "heapBefore": 8777488,
+            "heapAfter": 9834016,
+            "rssBefore": 68669440,
+            "rssAfter": 76931072,
+            "maxRSSKiB": 77436
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 72.45607299999995,
+            "cpuMs": 120.09,
+            "heapBefore": 8754600,
+            "heapAfter": 13314880,
+            "rssBefore": 76959744,
+            "rssAfter": 77221888,
+            "maxRSSKiB": 77436
+          },
+          "b": {
+            "wallMs": 81.68587400000001,
+            "cpuMs": 109.765,
+            "heapBefore": 8760008,
+            "heapAfter": 13549224,
+            "rssBefore": 76931072,
+            "rssAfter": 76959744,
+            "maxRSSKiB": 77436
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 76.68156199999999,
+            "cpuMs": 119.057,
+            "heapBefore": 8775728,
+            "heapAfter": 12815696,
+            "rssBefore": 77352960,
+            "rssAfter": 77287424,
+            "maxRSSKiB": 77716
+          },
+          "b": {
+            "wallMs": 77.18506400000001,
+            "cpuMs": 109.067,
+            "heapBefore": 8784976,
+            "heapAfter": 13285256,
+            "rssBefore": 77221888,
+            "rssAfter": 77352960,
+            "maxRSSKiB": 77436
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 78.98042599999997,
+            "cpuMs": 120.137,
+            "heapBefore": 8787888,
+            "heapAfter": 11931440,
+            "rssBefore": 77287424,
+            "rssAfter": 77598720,
+            "maxRSSKiB": 78036
+          },
+          "b": {
+            "wallMs": 69.83898799999997,
+            "cpuMs": 99.522,
+            "heapBefore": 8790824,
+            "heapAfter": 11785280,
+            "rssBefore": 77598720,
+            "rssAfter": 77582336,
+            "maxRSSKiB": 78036
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 86.476629,
+            "cpuMs": 157.575,
+            "heapBefore": 8789696,
+            "heapAfter": 11849512,
+            "rssBefore": 77582336,
+            "rssAfter": 77819904,
+            "maxRSSKiB": 78036
+          },
+          "b": {
+            "wallMs": 94.96895899999981,
+            "cpuMs": 153.817,
+            "heapBefore": 8917400,
+            "heapAfter": 19579288,
+            "rssBefore": 77819904,
+            "rssAfter": 94728192,
+            "maxRSSKiB": 92508
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 161.344423,
+            "cpuMs": 218.931,
+            "heapBefore": 8796512,
+            "heapAfter": 19499816,
+            "rssBefore": 94859264,
+            "rssAfter": 94957568,
+            "maxRSSKiB": 93020
+          },
+          "b": {
+            "wallMs": 90.14366599999994,
+            "cpuMs": 129.828,
+            "heapBefore": 8818944,
+            "heapAfter": 19450288,
+            "rssBefore": 94728192,
+            "rssAfter": 94859264,
+            "maxRSSKiB": 92636
+          }
+        }
+      ]
+    },
+    "report": {
+      "expected": {
+        "bytes": 5037842,
+        "digest": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e",
+        "chunks": 50002
+      },
+      "pairs": [
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 442.0503319999998,
+            "cpuMs": 641.156,
+            "heapBefore": 8956464,
+            "heapAfter": 20145024,
+            "rssBefore": 114450432,
+            "rssAfter": 130793472,
+            "maxRSSKiB": 128548
+          },
+          "b": {
+            "wallMs": 480.49012700000003,
+            "cpuMs": 720.879,
+            "heapBefore": 8966344,
+            "heapAfter": 19776144,
+            "rssBefore": 130793472,
+            "rssAfter": 130801664,
+            "maxRSSKiB": 129688
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 376.82476700000007,
+            "cpuMs": 540.331,
+            "heapBefore": 8978368,
+            "heapAfter": 19707984,
+            "rssBefore": 130764800,
+            "rssAfter": 131088384,
+            "maxRSSKiB": 129688
+          },
+          "b": {
+            "wallMs": 389.02534499999956,
+            "cpuMs": 538.229,
+            "heapBefore": 8977944,
+            "heapAfter": 19830968,
+            "rssBefore": 130801664,
+            "rssAfter": 130764800,
+            "maxRSSKiB": 129688
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 396.1971030000004,
+            "cpuMs": 558.16,
+            "heapBefore": 8986424,
+            "heapAfter": 20141224,
+            "rssBefore": 131088384,
+            "rssAfter": 131182592,
+            "maxRSSKiB": 129728
+          },
+          "b": {
+            "wallMs": 391.61358700000073,
+            "cpuMs": 549.389,
+            "heapBefore": 9001272,
+            "heapAfter": 19935752,
+            "rssBefore": 131182592,
+            "rssAfter": 130912256,
+            "maxRSSKiB": 130096
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 394.4011709999995,
+            "cpuMs": 543.246,
+            "heapBefore": 9003632,
+            "heapAfter": 19259176,
+            "rssBefore": 130912256,
+            "rssAfter": 131080192,
+            "maxRSSKiB": 130096
+          },
+          "b": {
+            "wallMs": 625.2874000000002,
+            "cpuMs": 770.437,
+            "heapBefore": 8999080,
+            "heapAfter": 18450176,
+            "rssBefore": 131080192,
+            "rssAfter": 199364608,
+            "maxRSSKiB": 195080
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 401.01572099999976,
+            "cpuMs": 545.384,
+            "heapBefore": 9028000,
+            "heapAfter": 18043040,
+            "rssBefore": 199671808,
+            "rssAfter": 199979008,
+            "maxRSSKiB": 197436
+          },
+          "b": {
+            "wallMs": 448.10501100000056,
+            "cpuMs": 612.806,
+            "heapBefore": 9007248,
+            "heapAfter": 17892048,
+            "rssBefore": 199364608,
+            "rssAfter": 199671808,
+            "maxRSSKiB": 197436
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 447.3081149999998,
+            "cpuMs": 600.026,
+            "heapBefore": 9039816,
+            "heapAfter": 18210720,
+            "rssBefore": 199909376,
+            "rssAfter": 199888896,
+            "maxRSSKiB": 197436
+          },
+          "b": {
+            "wallMs": 620.4600600000003,
+            "cpuMs": 790.257,
+            "heapBefore": 9036768,
+            "heapAfter": 18403776,
+            "rssBefore": 199979008,
+            "rssAfter": 199909376,
+            "maxRSSKiB": 197436
+          }
+        }
+      ]
+    },
+    "buffered": {
+      "expected": {
+        "bytes": 5037842,
+        "digest": "d7bf048d4a5c347d7d8e8358a0b58b5f5a033efee8111e0b98972c21a851124e"
+      },
+      "pairs": [
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 371.0528650000015,
+            "cpuMs": 676.422,
+            "heapBefore": 9015312,
+            "heapAfter": 161914336,
+            "rssBefore": 285618176,
+            "rssAfter": 298057728,
+            "maxRSSKiB": 291072
+          },
+          "b": {
+            "wallMs": 347.4254209999999,
+            "cpuMs": 647.362,
+            "heapBefore": 9014544,
+            "heapAfter": 161953800,
+            "rssBefore": 286556160,
+            "rssAfter": 298717184,
+            "maxRSSKiB": 291716
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 370.84916599999997,
+            "cpuMs": 677.288,
+            "heapBefore": 9023936,
+            "heapAfter": 161910344,
+            "rssBefore": 287211520,
+            "rssAfter": 298717184,
+            "maxRSSKiB": 291716
+          },
+          "b": {
+            "wallMs": 356.60905900000034,
+            "cpuMs": 648.797,
+            "heapBefore": 9021096,
+            "heapAfter": 161878504,
+            "rssBefore": 287211520,
+            "rssAfter": 298717184,
+            "maxRSSKiB": 291716
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 465.1719469999989,
+            "cpuMs": 829.385,
+            "heapBefore": 9020784,
+            "heapAfter": 161956440,
+            "rssBefore": 287211520,
+            "rssAfter": 298725376,
+            "maxRSSKiB": 291724
+          },
+          "b": {
+            "wallMs": 385.7634909999997,
+            "cpuMs": 677.711,
+            "heapBefore": 9024088,
+            "heapAfter": 161879360,
+            "rssBefore": 287227904,
+            "rssAfter": 298733568,
+            "maxRSSKiB": 291732
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 376.0591569999997,
+            "cpuMs": 671.805,
+            "heapBefore": 9032208,
+            "heapAfter": 162048144,
+            "rssBefore": 287133696,
+            "rssAfter": 298655744,
+            "maxRSSKiB": 291732
+          },
+          "b": {
+            "wallMs": 340.8715680000005,
+            "cpuMs": 612.623,
+            "heapBefore": 9029328,
+            "heapAfter": 161944784,
+            "rssBefore": 287105024,
+            "rssAfter": 298639360,
+            "maxRSSKiB": 291732
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 776.7932789999995,
+            "cpuMs": 1229.701,
+            "heapBefore": 9026456,
+            "heapAfter": 161940904,
+            "rssBefore": 287313920,
+            "rssAfter": 298823680,
+            "maxRSSKiB": 291820
+          },
+          "b": {
+            "wallMs": 348.97308200000043,
+            "cpuMs": 626.773,
+            "heapBefore": 9024336,
+            "heapAfter": 162154616,
+            "rssBefore": 287158272,
+            "rssAfter": 298811392,
+            "maxRSSKiB": 291808
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 428.9615329999997,
+            "cpuMs": 739.229,
+            "heapBefore": 9023824,
+            "heapAfter": 161966224,
+            "rssBefore": 287318016,
+            "rssAfter": 298823680,
+            "maxRSSKiB": 291820
+          },
+          "b": {
+            "wallMs": 340.85829399999966,
+            "cpuMs": 626.754,
+            "heapBefore": 9027816,
+            "heapAfter": 162182664,
+            "rssBefore": 287322112,
+            "rssAfter": 298827776,
+            "maxRSSKiB": 291824
+          }
+        }
+      ]
+    },
+    "grouped": {
+      "expected": {
+        "bytes": 4884,
+        "digest": "cb1390173d997c34238ba8c972b0cfdbcbeb93e8fda5ef64782ef5e47e2fa952"
+      },
+      "pairs": [
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 81.6321629999984,
+            "cpuMs": 131.111,
+            "heapBefore": 9090672,
+            "heapAfter": 54797720,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 83.3182029999989,
+            "cpuMs": 127.777,
+            "heapBefore": 9074712,
+            "heapAfter": 54843200,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 73.65056799999911,
+            "cpuMs": 111.19,
+            "heapBefore": 9095744,
+            "heapAfter": 54837280,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 77.48508000000038,
+            "cpuMs": 120.007,
+            "heapBefore": 9096072,
+            "heapAfter": 54743184,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 87.10714600000028,
+            "cpuMs": 127.522,
+            "heapBefore": 9085328,
+            "heapAfter": 54754936,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 77.73441099999945,
+            "cpuMs": 111.878,
+            "heapBefore": 9103488,
+            "heapAfter": 54717304,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 110.82516700000087,
+            "cpuMs": 155.146,
+            "heapBefore": 9077408,
+            "heapAfter": 54897904,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 88.70165500000076,
+            "cpuMs": 116.195,
+            "heapBefore": 9079888,
+            "heapAfter": 54892752,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 110.52477699999872,
+            "cpuMs": 162.112,
+            "heapBefore": 9076960,
+            "heapAfter": 54834016,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 110.75057500000003,
+            "cpuMs": 140.295,
+            "heapBefore": 9087512,
+            "heapAfter": 54810824,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 148.69671300000118,
+            "cpuMs": 207.582,
+            "heapBefore": 9091800,
+            "heapAfter": 53749280,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 111.6956650000011,
+            "cpuMs": 183.824,
+            "heapBefore": 9084632,
+            "heapAfter": 53845496,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          }
+        }
+      ]
+    },
+    "static": {
+      "expected": {
+        "bytes": 4884,
+        "digest": "cb1390173d997c34238ba8c972b0cfdbcbeb93e8fda5ef64782ef5e47e2fa952"
+      },
+      "pairs": [
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 121.93724199999997,
+            "cpuMs": 154.937,
+            "heapBefore": 9072352,
+            "heapAfter": 56595632,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 122.42830899999899,
+            "cpuMs": 144.904,
+            "heapBefore": 9076616,
+            "heapAfter": 56678912,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 120.73985100000209,
+            "cpuMs": 146.198,
+            "heapBefore": 9076224,
+            "heapAfter": 56610536,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 119.351072999998,
+            "cpuMs": 141.217,
+            "heapBefore": 9072632,
+            "heapAfter": 56598584,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 118.74355899999864,
+            "cpuMs": 140.187,
+            "heapBefore": 9074928,
+            "heapAfter": 56609096,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 115.61383299999943,
+            "cpuMs": 138.282,
+            "heapBefore": 9074552,
+            "heapAfter": 56606952,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 130.37565499999982,
+            "cpuMs": 153.675,
+            "heapBefore": 9075344,
+            "heapAfter": 56633608,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 125.01403299999947,
+            "cpuMs": 147.356,
+            "heapBefore": 9075576,
+            "heapAfter": 56576592,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 125.10950900000171,
+            "cpuMs": 150.402,
+            "heapBefore": 9075296,
+            "heapAfter": 56579232,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 128.82006199999887,
+            "cpuMs": 159.539,
+            "heapBefore": 9077248,
+            "heapAfter": 56599528,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 132.37615000000005,
+            "cpuMs": 154.294,
+            "heapBefore": 9077216,
+            "heapAfter": 56613168,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 123.00705200000084,
+            "cpuMs": 147.846,
+            "heapBefore": 9081928,
+            "heapAfter": 56606128,
+            "rssBefore": 287322112,
+            "rssAfter": 287322112,
+            "maxRSSKiB": 291824
+          }
+        }
+      ]
+    },
+    "progressive": {
+      "expected": {
+        "bytes": 5326,
+        "digest": "724dbf0d137c53674cdfb72086cf5ce88432abaf357cc39f196307df871d529f"
+      },
+      "pairs": [
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 110.4224350000004,
+            "cpuMs": 165.374,
+            "heapBefore": 9272288,
+            "heapAfter": 66996248,
+            "rssBefore": 287453184,
+            "rssAfter": 287453184,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 106.75836000000345,
+            "cpuMs": 144.646,
+            "heapBefore": 9263320,
+            "heapAfter": 67974928,
+            "rssBefore": 287453184,
+            "rssAfter": 287453184,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 112.80269700000281,
+            "cpuMs": 166.685,
+            "heapBefore": 9282984,
+            "heapAfter": 68152160,
+            "rssBefore": 287453184,
+            "rssAfter": 287453184,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 123.26481899999999,
+            "cpuMs": 188.273,
+            "heapBefore": 9291632,
+            "heapAfter": 66922024,
+            "rssBefore": 287453184,
+            "rssAfter": 287453184,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 125.0947019999985,
+            "cpuMs": 183.515,
+            "heapBefore": 9272376,
+            "heapAfter": 68012664,
+            "rssBefore": 287453184,
+            "rssAfter": 287453184,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 132.22941400000127,
+            "cpuMs": 175.075,
+            "heapBefore": 9291120,
+            "heapAfter": 67990536,
+            "rssBefore": 287453184,
+            "rssAfter": 287453184,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 102.44944400000168,
+            "cpuMs": 156.815,
+            "heapBefore": 9290984,
+            "heapAfter": 66955792,
+            "rssBefore": 287453184,
+            "rssAfter": 287453184,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 95.33354699999836,
+            "cpuMs": 140.397,
+            "heapBefore": 9289624,
+            "heapAfter": 66975200,
+            "rssBefore": 287453184,
+            "rssAfter": 287453184,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "b",
+          "a": {
+            "wallMs": 109.9751929999984,
+            "cpuMs": 157.546,
+            "heapBefore": 9279584,
+            "heapAfter": 68048056,
+            "rssBefore": 287453184,
+            "rssAfter": 287453184,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 126.68388400000185,
+            "cpuMs": 170.02,
+            "heapBefore": 9271240,
+            "heapAfter": 68028824,
+            "rssBefore": 287453184,
+            "rssAfter": 287453184,
+            "maxRSSKiB": 291824
+          }
+        },
+        {
+          "first": "a",
+          "a": {
+            "wallMs": 100.59892000000036,
+            "cpuMs": 155.367,
+            "heapBefore": 9294984,
+            "heapAfter": 66953720,
+            "rssBefore": 287453184,
+            "rssAfter": 287453184,
+            "maxRSSKiB": 291824
+          },
+          "b": {
+            "wallMs": 100.11234699999841,
+            "cpuMs": 153.649,
+            "heapBefore": 9292336,
+            "heapAfter": 67030832,
+            "rssBefore": 287453184,
+            "rssAfter": 287453184,
+            "maxRSSKiB": 291824
+          }
+        }
+      ]
+    }
+  },
+  "cancel": "equal once-release, one pending read"
+}

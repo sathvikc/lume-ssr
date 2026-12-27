@@ -1,0 +1,66 @@
+--- a/src/core/async.js
++++ b/src/core/async.js
+@@ -21,7 +21,7 @@
+
+ // Once the first async result appears, observe all siblings together.
+ // The async mapper turns subsequent synchronous throws into rejections too.
+-export function joinAsync(items, index, first, render) {
++export function joinAsync(items, index, first, render, path) {
+     // Snapshot before running callbacks, as slice() would. Keep the partial
+     // list so a throwing getter cannot orphan promises returned by earlier ones.
+     const rest = [];
+@@ -35,7 +35,7 @@
+         observeDiscardedPromises(items, i + 1);
+         return Promise.reject(error);
+     }
+-    return Promise.all([first, ...rest.map(async item => render(item))]).then(parts => parts.join(''));
++    return Promise.all([first, ...rest.map(path ? async item => render(item, path) : async item => render(item))]).then(parts => parts.join(''));
+ }
+
+ // Rendering can skip inputs on failure, cancellation or unused branches.
+--- a/src/core/jsx.js
++++ b/src/core/jsx.js
+@@ -28,7 +28,7 @@
+         return '';
+     }
+     if (Array.isArray(child)) {
+-        return path ? renderList(child, value => formatChild(value, path)) : renderChildren(child);
++        return renderList(child, path);
+     }
+     if (isThenable(child)) {
+         return Promise.resolve(child).then(path ? value => formatResolvedChild(value, path) : formatResolvedChild);
+@@ -39,7 +39,7 @@
+ function formatResolvedChild(child, path) {
+     if (Array.isArray(child)) {
+         const next = resolvedArrayPath(child, path);
+-        return renderList(child, value => formatChild(value, next));
++        return renderList(child, next);
+     }
+     return formatChild(child, path);
+ }
+@@ -51,21 +51,21 @@
+  * @returns {string|Promise<string>}
+  */
+ export function renderChildren(children) {
+-    return renderList(children, formatChild);
++    return renderList(children);
+ }
+
+-function renderList(children, render) {
++function renderList(children, path) {
+     let out = '';
+     for (let i = 0; i < children.length; i++) {
+         let part;
+         try {
+-            part = render(children[i]);
++            part = formatChild(children[i], path);
+         } catch (error) {
+             observeDiscardedPromises(children, i + 1);
+             throw error;
+         }
+         if (typeof part !== 'string') {
+-            return joinAsync(children, i, part, render).then(rest => out + rest);
++            return joinAsync(children, i, part, formatChild, path).then(rest => out + rest);
+         }
+         out += part;
+     }
