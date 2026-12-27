@@ -1,0 +1,36 @@
+=== baseline typescript NodeNext ===
+Version 5.4.5
+Exit 0
+=== baseline typescript Bundler ===
+Version 5.4.5
+Exit 0
+=== baseline typescript59 NodeNext ===
+Version 5.9.3
+Exit 0
+=== baseline typescript59 Bundler ===
+Version 5.9.3
+Exit 0
+=== final typescript NodeNext ===
+Version 5.4.5
+stand-in.ts(10,7): error TS2322: Type '{ <T>(items: T[], render: (item: T) => Markup): string; <T>(items: T[], render: (item: T) => MarkupInput): string | Promise<string>; }' is not assignable to type '{ <T>(items: readonly T[], renderFn: (item: T) => Markup): string; <T>(items: readonly T[], renderFn: (item: T) => MarkupInput): string | Promise<string>; }'.
+  Types of parameters 'items' and 'items' are incompatible.
+    The type 'readonly any[]' is 'readonly' and cannot be assigned to the mutable type 'any[]'.
+Exit 2
+=== final typescript Bundler ===
+Version 5.4.5
+stand-in.ts(10,7): error TS2322: Type '{ <T>(items: T[], render: (item: T) => Markup): string; <T>(items: T[], render: (item: T) => MarkupInput): string | Promise<string>; }' is not assignable to type '{ <T>(items: readonly T[], renderFn: (item: T) => Markup): string; <T>(items: readonly T[], renderFn: (item: T) => MarkupInput): string | Promise<string>; }'.
+  Types of parameters 'items' and 'items' are incompatible.
+    The type 'readonly any[]' is 'readonly' and cannot be assigned to the mutable type 'any[]'.
+Exit 2
+=== final typescript59 NodeNext ===
+Version 5.9.3
+stand-in.ts(10,7): error TS2322: Type '{ <T>(items: T[], render: (item: T) => Markup): string; <T>(items: T[], render: (item: T) => MarkupInput): string | Promise<string>; }' is not assignable to type '{ <T>(items: readonly T[], renderFn: (item: T) => Markup): string; <T>(items: readonly T[], renderFn: (item: T) => MarkupInput): string | Promise<string>; }'.
+  Types of parameters 'items' and 'items' are incompatible.
+    The type 'readonly any[]' is 'readonly' and cannot be assigned to the mutable type 'any[]'.
+Exit 2
+=== final typescript59 Bundler ===
+Version 5.9.3
+stand-in.ts(10,7): error TS2322: Type '{ <T>(items: T[], render: (item: T) => Markup): string; <T>(items: T[], render: (item: T) => MarkupInput): string | Promise<string>; }' is not assignable to type '{ <T>(items: readonly T[], renderFn: (item: T) => Markup): string; <T>(items: readonly T[], renderFn: (item: T) => MarkupInput): string | Promise<string>; }'.
+  Types of parameters 'items' and 'items' are incompatible.
+    The type 'readonly any[]' is 'readonly' and cannot be assigned to the mutable type 'any[]'.
+Exit 2

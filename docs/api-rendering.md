@@ -82,8 +82,10 @@ This is a TypeScript [instantiation expression](https://www.typescriptlang.org/d
 
 Joins callback results in input order. Return a string of trusted HTML, a SafeString, or a promise of either. The result is synchronous for empty and fully synchronous arrays. Otherwise await it. A synchronous throw before the first async result propagates immediately. Later throws reject the result. To compose a list as children, prefer `items.map(item => <Row item={item} />)`. A final string passed as a child escapes again.
 
-- `items`: Array of data items.
+- `items`: An array of data items, including readonly arrays and tuples. The renderer does not mutate the array; the callback receives the item as supplied.
 - `renderFn`: Function to render each item.
+
+If you write a stand-in typed as `typeof renderArray`, its input parameter must also accept `readonly T[]`.
 
 ## `renderDocument(options)`
 

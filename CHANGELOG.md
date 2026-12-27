@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.0 · 2026-12-27 · unpublished
+
+- **Types:** Accept readonly data arrays and tuples in renderArray without copying. Existing callback types and synchronous or asynchronous results are unchanged. Stand-in implementations typed as typeof renderArray should accept readonly T[] as well.
+
 ## 0.10.1 · 2026-12-27 · unpublished
 
 - **Accessibility warnings:** Detect string click handlers on div and span regardless of HTML name casing, without reading accessors or warning on omitted inherited or non-enumerable properties.

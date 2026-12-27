@@ -1,0 +1,232 @@
+{
+  "version": "0.10.2",
+  "phase": "candidate",
+  "cases": [
+    {
+      "compiler": "Version 5.4.5",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "trace": 0
+    },
+    {
+      "compiler": "Version 5.4.5",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "trace": 0
+    },
+    {
+      "compiler": "Version 5.4.5",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "trace": 0
+    },
+    {
+      "compiler": "Version 5.4.5",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "trace": 0
+    },
+    {
+      "compiler": "Version 5.4.5",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "trace": 0
+    },
+    {
+      "compiler": "Version 5.4.5",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "trace": 0
+    },
+    {
+      "compiler": "Version 5.9.3",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "trace": 1
+    },
+    {
+      "compiler": "Version 5.9.3",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "trace": 1
+    },
+    {
+      "compiler": "Version 5.9.3",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "trace": 1
+    },
+    {
+      "compiler": "Version 5.9.3",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "trace": 1
+    },
+    {
+      "compiler": "Version 5.9.3",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "trace": 1
+    },
+    {
+      "compiler": "Version 5.9.3",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "trace": 1
+    }
+  ],
+  "traces": [
+    {
+      "accepted": {
+        "status": 0,
+        "diagnostics": ""
+      },
+      "refused": {
+        "status": 2,
+        "diagnostics": "negative.tsx(58,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly unknown[], renderFn: (item: unknown) => Markup): string', gave the following error.\n    Argument of type 'Set<number>' is not assignable to parameter of type 'readonly unknown[]'.\n      Type 'Set<number>' is missing the following properties from type 'readonly unknown[]': length, concat, join, slice, and 15 more.\n  Overload 2 of 2, '(items: readonly unknown[], renderFn: (item: unknown) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'Set<number>' is not assignable to parameter of type 'readonly unknown[]'.\nnegative.tsx(60,16): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly unknown[], renderFn: (item: unknown) => Markup): string', gave the following error.\n    Argument of type '{ 0: string; length: number; }' is not assignable to parameter of type 'readonly unknown[]'.\n      Type '{ 0: string; length: number; }' is missing the following properties from type 'readonly unknown[]': concat, join, slice, indexOf, and 19 more.\n  Overload 2 of 2, '(items: readonly unknown[], renderFn: (item: unknown) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type '{ 0: string; length: number; }' is not assignable to parameter of type 'readonly unknown[]'.\n      Type '{ 0: string; length: number; }' is missing the following properties from type 'readonly unknown[]': concat, join, slice, indexOf, and 19 more.\nnegative.tsx(62,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly string[], renderFn: (item: string) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'readonly string[]'.\n      Type 'Row' is not assignable to type 'string'.\n  Overload 2 of 2, '(items: readonly string[], renderFn: (item: string) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'readonly string[]'.\nnegative.tsx(64,16): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly \"Guide\"[], renderFn: (item: \"Guide\") => Markup): string', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type 'readonly \"Guide\"[]'.\n      Type '\"Guide\" | \"FAQ & help\"' is not assignable to type '\"Guide\"'.\n        Type '\"FAQ & help\"' is not assignable to type '\"Guide\"'.\n  Overload 2 of 2, '(items: readonly \"Guide\"[], renderFn: (item: \"Guide\") => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type 'readonly \"Guide\"[]'.\nnegative.tsx(66,30): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Type 'number' is not assignable to type 'Markup'.\n  Overload 2 of 2, '(items: readonly Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Type 'number' is not assignable to type 'MarkupInput'.\nnegative.tsx(68,29): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Type 'Row[]' is not assignable to type 'Markup'.\n      Property 'str' is missing in type 'Row[]' but required in type 'SafeString'.\n  Overload 2 of 2, '(items: readonly Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Type 'Row[]' is not assignable to type 'MarkupInput'.\n      Type 'Row[]' is not assignable to type 'SafeString'.\nnegative.tsx(70,23): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type '(row: Row, index: number) => string' is not assignable to parameter of type '(item: Row) => Markup'.\n      Target signature provides too few arguments. Expected 2 or more, but got 1.\n  Overload 2 of 2, '(items: readonly Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type '(row: Row, index: number) => string' is not assignable to parameter of type '(item: Row) => MarkupInput'.\n      Target signature provides too few arguments. Expected 2 or more, but got 1.\nnegative.tsx(72,11): error TS2322: Type 'string | Promise<string>' is not assignable to type 'string'.\n  Type 'Promise<string>' is not assignable to type 'string'.\nnegative.tsx(74,36): error TS2540: Cannot assign to 'label' because it is a read-only property."
+      },
+      "hostsOutput": [
+        {
+          "node": "v18.20.8",
+          "output": {
+            "synchronous": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "navigation": "<a>Guide</a><a>FAQ &amp; help</a>",
+            "frozenResult": "45",
+            "explicit": "123",
+            "mutable": "123",
+            "mixedOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "asyncOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "calls": [
+              1,
+              2,
+              3
+            ],
+            "emptyResult": "",
+            "rowData": [
+              {
+                "id": 1,
+                "label": "Tea & coffee"
+              },
+              {
+                "id": 2,
+                "label": "<data>"
+              },
+              {
+                "id": 3,
+                "label": "Rice"
+              }
+            ]
+          }
+        },
+        {
+          "node": "v24.24.0",
+          "output": {
+            "synchronous": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "navigation": "<a>Guide</a><a>FAQ &amp; help</a>",
+            "frozenResult": "45",
+            "explicit": "123",
+            "mutable": "123",
+            "mixedOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "asyncOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "calls": [
+              1,
+              2,
+              3
+            ],
+            "emptyResult": "",
+            "rowData": [
+              {
+                "id": 1,
+                "label": "Tea & coffee"
+              },
+              {
+                "id": 2,
+                "label": "<data>"
+              },
+              {
+                "id": 3,
+                "label": "Rice"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "accepted": {
+        "status": 0,
+        "diagnostics": ""
+      },
+      "refused": {
+        "status": 2,
+        "diagnostics": "negative.tsx(58,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly unknown[], renderFn: (item: unknown) => Markup): string', gave the following error.\n    Argument of type 'Set<number>' is not assignable to parameter of type 'readonly unknown[]'.\n      Type 'Set<number>' is missing the following properties from type 'readonly unknown[]': length, concat, join, slice, and 15 more.\n  Overload 2 of 2, '(items: readonly unknown[], renderFn: (item: unknown) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'Set<number>' is not assignable to parameter of type 'readonly unknown[]'.\n      Type 'Set<number>' is missing the following properties from type 'readonly unknown[]': length, concat, join, slice, and 15 more.\nnegative.tsx(60,16): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly unknown[], renderFn: (item: unknown) => Markup): string', gave the following error.\n    Argument of type '{ 0: string; length: number; }' is not assignable to parameter of type 'readonly unknown[]'.\n      Type '{ 0: string; length: number; }' is missing the following properties from type 'readonly unknown[]': concat, join, slice, indexOf, and 19 more.\n  Overload 2 of 2, '(items: readonly unknown[], renderFn: (item: unknown) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type '{ 0: string; length: number; }' is not assignable to parameter of type 'readonly unknown[]'.\n      Type '{ 0: string; length: number; }' is missing the following properties from type 'readonly unknown[]': concat, join, slice, indexOf, and 19 more.\nnegative.tsx(62,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly string[], renderFn: (item: string) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'readonly string[]'.\n      Type 'Row' is not assignable to type 'string'.\n  Overload 2 of 2, '(items: readonly string[], renderFn: (item: string) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'readonly string[]'.\n      Type 'Row' is not assignable to type 'string'.\nnegative.tsx(64,16): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly \"Guide\"[], renderFn: (item: \"Guide\") => Markup): string', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type 'readonly \"Guide\"[]'.\n      Type '\"Guide\" | \"FAQ & help\"' is not assignable to type '\"Guide\"'.\n        Type '\"FAQ & help\"' is not assignable to type '\"Guide\"'.\n  Overload 2 of 2, '(items: readonly \"Guide\"[], renderFn: (item: \"Guide\") => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type 'readonly \"Guide\"[]'.\n      Type '\"Guide\" | \"FAQ & help\"' is not assignable to type '\"Guide\"'.\n        Type '\"FAQ & help\"' is not assignable to type '\"Guide\"'.\nnegative.tsx(66,30): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Type 'number' is not assignable to type 'Markup'.\n  Overload 2 of 2, '(items: readonly Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Type 'number' is not assignable to type 'MarkupInput'.\nnegative.tsx(68,29): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Type 'Row[]' is not assignable to type 'Markup'.\n      Property 'str' is missing in type 'Row[]' but required in type 'SafeString'.\n  Overload 2 of 2, '(items: readonly Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Type 'Row[]' is not assignable to type 'MarkupInput'.\n      Property 'str' is missing in type 'Row[]' but required in type 'SafeString'.\nnegative.tsx(70,23): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: readonly Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type '(row: Row, index: number) => string' is not assignable to parameter of type '(item: Row) => Markup'.\n      Target signature provides too few arguments. Expected 2 or more, but got 1.\n  Overload 2 of 2, '(items: readonly Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type '(row: Row, index: number) => string' is not assignable to parameter of type '(item: Row) => MarkupInput'.\n      Target signature provides too few arguments. Expected 2 or more, but got 1.\nnegative.tsx(72,11): error TS2322: Type 'string | Promise<string>' is not assignable to type 'string'.\n  Type 'Promise<string>' is not assignable to type 'string'.\nnegative.tsx(74,36): error TS2540: Cannot assign to 'label' because it is a read-only property."
+      },
+      "hostsOutput": [
+        {
+          "node": "v18.20.8",
+          "output": {
+            "synchronous": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "navigation": "<a>Guide</a><a>FAQ &amp; help</a>",
+            "frozenResult": "45",
+            "explicit": "123",
+            "mutable": "123",
+            "mixedOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "asyncOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "calls": [
+              1,
+              2,
+              3
+            ],
+            "emptyResult": "",
+            "rowData": [
+              {
+                "id": 1,
+                "label": "Tea & coffee"
+              },
+              {
+                "id": 2,
+                "label": "<data>"
+              },
+              {
+                "id": 3,
+                "label": "Rice"
+              }
+            ]
+          }
+        },
+        {
+          "node": "v24.24.0",
+          "output": {
+            "synchronous": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "navigation": "<a>Guide</a><a>FAQ &amp; help</a>",
+            "frozenResult": "45",
+            "explicit": "123",
+            "mutable": "123",
+            "mixedOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "asyncOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "calls": [
+              1,
+              2,
+              3
+            ],
+            "emptyResult": "",
+            "rowData": [
+              {
+                "id": 1,
+                "label": "Tea & coffee"
+              },
+              {
+                "id": 2,
+                "label": "<data>"
+              },
+              {
+                "id": 3,
+                "label": "Rice"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

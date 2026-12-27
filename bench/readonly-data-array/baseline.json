@@ -1,0 +1,232 @@
+{
+  "version": "0.10.1",
+  "phase": "baseline",
+  "cases": [
+    {
+      "compiler": "Version 5.4.5",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "trace": 0
+    },
+    {
+      "compiler": "Version 5.4.5",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "trace": 0
+    },
+    {
+      "compiler": "Version 5.4.5",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "trace": 0
+    },
+    {
+      "compiler": "Version 5.4.5",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "trace": 0
+    },
+    {
+      "compiler": "Version 5.4.5",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "trace": 0
+    },
+    {
+      "compiler": "Version 5.4.5",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "trace": 0
+    },
+    {
+      "compiler": "Version 5.9.3",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "trace": 1
+    },
+    {
+      "compiler": "Version 5.9.3",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "trace": 1
+    },
+    {
+      "compiler": "Version 5.9.3",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "trace": 1
+    },
+    {
+      "compiler": "Version 5.9.3",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "trace": 1
+    },
+    {
+      "compiler": "Version 5.9.3",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "trace": 1
+    },
+    {
+      "compiler": "Version 5.9.3",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "trace": 1
+    }
+  ],
+  "traces": [
+    {
+      "accepted": {
+        "status": 2,
+        "diagnostics": "consumer.tsx(15,41): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nconsumer.tsx(20,39): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: unknown[], renderFn: (item: unknown) => Markup): string', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type 'unknown[]'.\n      The type 'readonly [\"Guide\", \"FAQ & help\"]' is 'readonly' and cannot be assigned to the mutable type 'unknown[]'.\n  Overload 2 of 2, '(items: unknown[], renderFn: (item: unknown) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type 'unknown[]'.\n      The type 'readonly [\"Guide\", \"FAQ & help\"]' is 'readonly' and cannot be assigned to the mutable type 'unknown[]'.\nconsumer.tsx(21,11): error TS2322: Type 'unknown' is not assignable to type '\"Guide\" | \"FAQ & help\"'.\nconsumer.tsx(24,42): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: number[], renderFn: (item: number) => Markup): string', gave the following error.\n    Argument of type 'readonly number[]' is not assignable to parameter of type 'number[]'.\n      The type 'readonly number[]' is 'readonly' and cannot be assigned to the mutable type 'number[]'.\n  Overload 2 of 2, '(items: number[], renderFn: (item: number) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly number[]' is not assignable to parameter of type 'number[]'.\n      The type 'readonly number[]' is 'readonly' and cannot be assigned to the mutable type 'number[]'.\nconsumer.tsx(25,42): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nconsumer.tsx(31,54): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nconsumer.tsx(36,60): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nconsumer.tsx(38,58): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nconsumer.tsx(43,7): error TS2358: The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter.\nconsumer.tsx(44,7): error TS2358: The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter."
+      },
+      "refused": {
+        "status": 2,
+        "diagnostics": "negative.tsx(15,41): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(20,39): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: unknown[], renderFn: (item: unknown) => Markup): string', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type 'unknown[]'.\n      The type 'readonly [\"Guide\", \"FAQ & help\"]' is 'readonly' and cannot be assigned to the mutable type 'unknown[]'.\n  Overload 2 of 2, '(items: unknown[], renderFn: (item: unknown) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type 'unknown[]'.\n      The type 'readonly [\"Guide\", \"FAQ & help\"]' is 'readonly' and cannot be assigned to the mutable type 'unknown[]'.\nnegative.tsx(21,11): error TS2322: Type 'unknown' is not assignable to type '\"Guide\" | \"FAQ & help\"'.\nnegative.tsx(24,42): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: number[], renderFn: (item: number) => Markup): string', gave the following error.\n    Argument of type 'readonly number[]' is not assignable to parameter of type 'number[]'.\n      The type 'readonly number[]' is 'readonly' and cannot be assigned to the mutable type 'number[]'.\n  Overload 2 of 2, '(items: number[], renderFn: (item: number) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly number[]' is not assignable to parameter of type 'number[]'.\n      The type 'readonly number[]' is 'readonly' and cannot be assigned to the mutable type 'number[]'.\nnegative.tsx(25,42): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(31,54): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(36,60): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(38,58): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(43,7): error TS2358: The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter.\nnegative.tsx(44,7): error TS2358: The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter.\nnegative.tsx(58,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: unknown[], renderFn: (item: unknown) => Markup): string', gave the following error.\n    Argument of type 'Set<number>' is not assignable to parameter of type 'unknown[]'.\n      Type 'Set<number>' is missing the following properties from type 'unknown[]': length, pop, push, concat, and 24 more.\n  Overload 2 of 2, '(items: unknown[], renderFn: (item: unknown) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'Set<number>' is not assignable to parameter of type 'unknown[]'.\nnegative.tsx(60,16): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: unknown[], renderFn: (item: unknown) => Markup): string', gave the following error.\n    Argument of type '{ 0: string; length: number; }' is not assignable to parameter of type 'unknown[]'.\n      Type '{ 0: string; length: number; }' is missing the following properties from type 'unknown[]': pop, push, concat, join, and 28 more.\n  Overload 2 of 2, '(items: unknown[], renderFn: (item: unknown) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type '{ 0: string; length: number; }' is not assignable to parameter of type 'unknown[]'.\n      Type '{ 0: string; length: number; }' is missing the following properties from type 'unknown[]': pop, push, concat, join, and 28 more.\nnegative.tsx(62,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: string[], renderFn: (item: string) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'string[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'string[]'.\n  Overload 2 of 2, '(items: string[], renderFn: (item: string) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'string[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'string[]'.\nnegative.tsx(64,16): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: \"Guide\"[], renderFn: (item: \"Guide\") => Markup): string', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type '\"Guide\"[]'.\n      The type 'readonly [\"Guide\", \"FAQ & help\"]' is 'readonly' and cannot be assigned to the mutable type '\"Guide\"[]'.\n  Overload 2 of 2, '(items: \"Guide\"[], renderFn: (item: \"Guide\") => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type '\"Guide\"[]'.\n      The type 'readonly [\"Guide\", \"FAQ & help\"]' is 'readonly' and cannot be assigned to the mutable type '\"Guide\"[]'.\nnegative.tsx(66,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(68,16): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(70,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(72,38): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(74,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(74,36): error TS2540: Cannot assign to 'label' because it is a read-only property."
+      },
+      "hostsOutput": [
+        {
+          "node": "v18.20.8",
+          "output": {
+            "synchronous": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "navigation": "<a>Guide</a><a>FAQ &amp; help</a>",
+            "frozenResult": "45",
+            "explicit": "123",
+            "mutable": "123",
+            "mixedOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "asyncOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "calls": [
+              1,
+              2,
+              3
+            ],
+            "emptyResult": "",
+            "rowData": [
+              {
+                "id": 1,
+                "label": "Tea & coffee"
+              },
+              {
+                "id": 2,
+                "label": "<data>"
+              },
+              {
+                "id": 3,
+                "label": "Rice"
+              }
+            ]
+          }
+        },
+        {
+          "node": "v24.24.0",
+          "output": {
+            "synchronous": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "navigation": "<a>Guide</a><a>FAQ &amp; help</a>",
+            "frozenResult": "45",
+            "explicit": "123",
+            "mutable": "123",
+            "mixedOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "asyncOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "calls": [
+              1,
+              2,
+              3
+            ],
+            "emptyResult": "",
+            "rowData": [
+              {
+                "id": 1,
+                "label": "Tea & coffee"
+              },
+              {
+                "id": 2,
+                "label": "<data>"
+              },
+              {
+                "id": 3,
+                "label": "Rice"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "accepted": {
+        "status": 2,
+        "diagnostics": "consumer.tsx(15,41): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nconsumer.tsx(20,39): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: unknown[], renderFn: (item: unknown) => Markup): string', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type 'unknown[]'.\n      The type 'readonly [\"Guide\", \"FAQ & help\"]' is 'readonly' and cannot be assigned to the mutable type 'unknown[]'.\n  Overload 2 of 2, '(items: unknown[], renderFn: (item: unknown) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type 'unknown[]'.\n      The type 'readonly [\"Guide\", \"FAQ & help\"]' is 'readonly' and cannot be assigned to the mutable type 'unknown[]'.\nconsumer.tsx(21,11): error TS2322: Type 'unknown' is not assignable to type '\"Guide\" | \"FAQ & help\"'.\nconsumer.tsx(24,42): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: number[], renderFn: (item: number) => Markup): string', gave the following error.\n    Argument of type 'readonly number[]' is not assignable to parameter of type 'number[]'.\n      The type 'readonly number[]' is 'readonly' and cannot be assigned to the mutable type 'number[]'.\n  Overload 2 of 2, '(items: number[], renderFn: (item: number) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly number[]' is not assignable to parameter of type 'number[]'.\n      The type 'readonly number[]' is 'readonly' and cannot be assigned to the mutable type 'number[]'.\nconsumer.tsx(25,42): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nconsumer.tsx(31,54): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nconsumer.tsx(36,60): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nconsumer.tsx(38,58): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nconsumer.tsx(43,7): error TS2358: The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter.\nconsumer.tsx(44,7): error TS2358: The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter."
+      },
+      "refused": {
+        "status": 2,
+        "diagnostics": "negative.tsx(15,41): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(20,39): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: unknown[], renderFn: (item: unknown) => Markup): string', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type 'unknown[]'.\n      The type 'readonly [\"Guide\", \"FAQ & help\"]' is 'readonly' and cannot be assigned to the mutable type 'unknown[]'.\n  Overload 2 of 2, '(items: unknown[], renderFn: (item: unknown) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type 'unknown[]'.\n      The type 'readonly [\"Guide\", \"FAQ & help\"]' is 'readonly' and cannot be assigned to the mutable type 'unknown[]'.\nnegative.tsx(21,11): error TS2322: Type 'unknown' is not assignable to type '\"Guide\" | \"FAQ & help\"'.\nnegative.tsx(24,42): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: number[], renderFn: (item: number) => Markup): string', gave the following error.\n    Argument of type 'readonly number[]' is not assignable to parameter of type 'number[]'.\n      The type 'readonly number[]' is 'readonly' and cannot be assigned to the mutable type 'number[]'.\n  Overload 2 of 2, '(items: number[], renderFn: (item: number) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly number[]' is not assignable to parameter of type 'number[]'.\n      The type 'readonly number[]' is 'readonly' and cannot be assigned to the mutable type 'number[]'.\nnegative.tsx(25,42): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(31,54): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(36,60): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(38,58): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(43,7): error TS2358: The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter.\nnegative.tsx(44,7): error TS2358: The left-hand side of an 'instanceof' expression must be of type 'any', an object type or a type parameter.\nnegative.tsx(58,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: unknown[], renderFn: (item: unknown) => Markup): string', gave the following error.\n    Argument of type 'Set<number>' is not assignable to parameter of type 'unknown[]'.\n      Type 'Set<number>' is missing the following properties from type 'unknown[]': length, pop, push, concat, and 24 more.\n  Overload 2 of 2, '(items: unknown[], renderFn: (item: unknown) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'Set<number>' is not assignable to parameter of type 'unknown[]'.\n      Type 'Set<number>' is missing the following properties from type 'unknown[]': length, pop, push, concat, and 24 more.\nnegative.tsx(60,16): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: unknown[], renderFn: (item: unknown) => Markup): string', gave the following error.\n    Argument of type '{ 0: string; length: number; }' is not assignable to parameter of type 'unknown[]'.\n      Type '{ 0: string; length: number; }' is missing the following properties from type 'unknown[]': pop, push, concat, join, and 28 more.\n  Overload 2 of 2, '(items: unknown[], renderFn: (item: unknown) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type '{ 0: string; length: number; }' is not assignable to parameter of type 'unknown[]'.\n      Type '{ 0: string; length: number; }' is missing the following properties from type 'unknown[]': pop, push, concat, join, and 28 more.\nnegative.tsx(62,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: string[], renderFn: (item: string) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'string[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'string[]'.\n  Overload 2 of 2, '(items: string[], renderFn: (item: string) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'string[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'string[]'.\nnegative.tsx(64,16): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: \"Guide\"[], renderFn: (item: \"Guide\") => Markup): string', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type '\"Guide\"[]'.\n      The type 'readonly [\"Guide\", \"FAQ & help\"]' is 'readonly' and cannot be assigned to the mutable type '\"Guide\"[]'.\n  Overload 2 of 2, '(items: \"Guide\"[], renderFn: (item: \"Guide\") => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly [\"Guide\", \"FAQ & help\"]' is not assignable to parameter of type '\"Guide\"[]'.\n      The type 'readonly [\"Guide\", \"FAQ & help\"]' is 'readonly' and cannot be assigned to the mutable type '\"Guide\"[]'.\nnegative.tsx(66,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(68,16): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(70,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(72,38): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(74,17): error TS2769: No overload matches this call.\n  Overload 1 of 2, '(items: Row[], renderFn: (item: Row) => Markup): string', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\n  Overload 2 of 2, '(items: Row[], renderFn: (item: Row) => MarkupInput): string | Promise<string>', gave the following error.\n    Argument of type 'readonly Row[]' is not assignable to parameter of type 'Row[]'.\n      The type 'readonly Row[]' is 'readonly' and cannot be assigned to the mutable type 'Row[]'.\nnegative.tsx(74,36): error TS2540: Cannot assign to 'label' because it is a read-only property."
+      },
+      "hostsOutput": [
+        {
+          "node": "v18.20.8",
+          "output": {
+            "synchronous": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "navigation": "<a>Guide</a><a>FAQ &amp; help</a>",
+            "frozenResult": "45",
+            "explicit": "123",
+            "mutable": "123",
+            "mixedOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "asyncOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "calls": [
+              1,
+              2,
+              3
+            ],
+            "emptyResult": "",
+            "rowData": [
+              {
+                "id": 1,
+                "label": "Tea & coffee"
+              },
+              {
+                "id": 2,
+                "label": "<data>"
+              },
+              {
+                "id": 3,
+                "label": "Rice"
+              }
+            ]
+          }
+        },
+        {
+          "node": "v24.24.0",
+          "output": {
+            "synchronous": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "navigation": "<a>Guide</a><a>FAQ &amp; help</a>",
+            "frozenResult": "45",
+            "explicit": "123",
+            "mutable": "123",
+            "mixedOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "asyncOutput": "<li>Tea &amp; coffee</li><li>&lt;data&gt;</li><li>Rice</li>",
+            "calls": [
+              1,
+              2,
+              3
+            ],
+            "emptyResult": "",
+            "rowData": [
+              {
+                "id": 1,
+                "label": "Tea & coffee"
+              },
+              {
+                "id": 2,
+                "label": "<data>"
+              },
+              {
+                "id": 3,
+                "label": "Rice"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

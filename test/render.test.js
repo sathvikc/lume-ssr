@@ -44,6 +44,24 @@ test('renderArray joins rendered items', () => {
     assert.equal(out, '<li>1</li><li>2</li>');
 });
 
+test('renderArray accepts frozen data arrays with synchronous and async callbacks', async () => {
+    const items = Object.freeze([Object.freeze({ label: 'Tea & coffee' }), Object.freeze({ label: '<data>' })]);
+    const expected = '<li>Tea &amp; coffee</li><li>&lt;data&gt;</li>';
+    const output = renderArray(items, item => h('li', null, item.label));
+    assert.equal(typeof output, 'string');
+    assert.equal(output, expected);
+    const calls = [];
+    const pending = renderArray(items, async item => {
+        calls.push(item);
+        return h('li', null, item.label);
+    });
+    assert.ok(pending instanceof Promise);
+    assert.deepEqual(calls, items);
+    assert.equal(await pending, expected);
+    assert.equal(renderArray(Object.freeze([]), async () => 'unused'), '');
+    assert.ok(Object.isFrozen(items) && items.every(Object.isFrozen));
+});
+
 test('renderArray returns empty string for non-arrays', () => {
     assert.equal(renderArray(null, () => ''), '');
 });

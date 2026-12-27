@@ -94,9 +94,9 @@ type Markup = string | SafeString;
 type MarkupInput = Markup | PromiseLike<Markup>;
 
 /** Callback strings are trusted HTML. Empty lists always return a string. */
-export function renderArray<T>(items: T[], renderFn: (item: T) => Markup): string;
+export function renderArray<T>(items: readonly T[], renderFn: (item: T) => Markup): string;
 export function renderArray<T>(
-    items: T[],
+    items: readonly T[],
     renderFn: (item: T) => MarkupInput
 ): string | Promise<string>;
 
