@@ -1,0 +1,62 @@
+{
+  "version": "0.9.1",
+  "host": "v24.24.0",
+  "mode": "baseline",
+  "cases": {
+    "string": {
+      "validBody": {
+        "bytes": 42,
+        "digest": "1ff6786d626b221416d9c8052dc6008e04b4193208cd62bb6b8917b5fa69a53c"
+      },
+      "primaryStatus": 500,
+      "primaryComplete": true,
+      "independentComplete": false,
+      "workerExit": 1,
+      "secondaryUnhandled": true
+    },
+    "resolved": {
+      "validBody": {
+        "bytes": 42,
+        "digest": "1ff6786d626b221416d9c8052dc6008e04b4193208cd62bb6b8917b5fa69a53c"
+      },
+      "primaryStatus": 500,
+      "primaryComplete": true,
+      "independentComplete": false,
+      "workerExit": 1,
+      "secondaryUnhandled": true
+    },
+    "progressive": {
+      "validBody": {
+        "bytes": 503,
+        "digest": "85fa5f4fa34027651e7ea410f734ea5b432a02cbbba7bea24d894cd2c080dcc5"
+      },
+      "primaryStatus": 500,
+      "primaryComplete": true,
+      "independentComplete": false,
+      "workerExit": 1,
+      "secondaryUnhandled": true
+    },
+    "ordered": {
+      "validBody": {
+        "bytes": 42,
+        "digest": "1ff6786d626b221416d9c8052dc6008e04b4193208cd62bb6b8917b5fa69a53c"
+      },
+      "primaryStatus": 500,
+      "primaryComplete": true,
+      "independentComplete": false,
+      "workerExit": 1,
+      "secondaryUnhandled": true
+    },
+    "late": {
+      "validBody": {
+        "bytes": 503,
+        "digest": "85fa5f4fa34027651e7ea410f734ea5b432a02cbbba7bea24d894cd2c080dcc5"
+      },
+      "primaryStatus": 200,
+      "primaryComplete": false,
+      "independentComplete": false,
+      "workerExit": 1,
+      "secondaryUnhandled": true
+    }
+  }
+}

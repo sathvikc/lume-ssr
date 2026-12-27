@@ -1,7 +1,7 @@
 import { getEventListeners } from 'node:events';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { h, htmlResponse, renderToString, renderToStream, raw, Suspense, use } from '../src/index.js';
+import { h, htmlResponse, renderToString, renderToStream, renderSequence, raw, Suspense, use } from '../src/index.js';
 
 async function collect(stream) {
     const decoder = new TextDecoder();
@@ -866,4 +866,57 @@ test('ordinary lazy root and recovery still start once; root synchronous throw k
         controller.abort('cancelled');
         throw thrown;
     }, {}, { signal: controller.signal }), error => error === thrown);
+});
+
+test('a synchronous Suspense child failure observes unused fallback promises in both stream modes', async () => {
+    const primary = Error('child inspection failed');
+    let getters = 0, recoveries = 0;
+    const bad = { get then() { throw primary; } };
+    const lazy = { get then() { getters++; throw Error('unused lazy fallback'); } };
+    function fallback() {
+        const values = [Promise.resolve([Promise.reject(Error('unused nested fallback'))]), lazy];
+        Object.defineProperty(values, 2, { get() { getters++; throw Error('unused array getter'); } });
+        return values;
+    }
+    const page = () => h(Suspense, { fallback: fallback(), onError() { recoveries++; } }, bad);
+    assert.throws(page, error => error === primary);
+    assert.throws(() => renderToString(page), error => error === primary);
+    for (const progressive of [true, false]) {
+        assert.throws(() => htmlResponse(page, { progressive }), error => error === primary);
+    }
+    // The direct built-in also accepts arrays without h's flattening step.
+    const children = ['prefix', , Promise.reject(Error('unused child'))];
+    Object.defineProperty(children, 1, { get() { throw primary; } });
+    assert.throws(() => Suspense({ children, fallback: fallback(), onError() { recoveries++; } }),
+        error => error === primary);
+    await turn();
+    assert.deepEqual({ getters, recoveries }, { getters: 0, recoveries: 0 });
+});
+
+test('ordered Suspense child failure preserves the read error and releases its cursor once', async () => {
+    const primary = Error('row failed'), fallback = deferred();
+    const abort = new AbortController();
+    let returns = 0, signal, recoveries = 0;
+    const reader = renderSequence(work => {
+        signal = work;
+        return {
+            async next() { return { done: false, value: 'row' }; },
+            async return() { returns++; return { done: true }; }
+        };
+    }, {
+        signal: abort.signal,
+        render() {
+            return h(Suspense, { fallback: Promise.resolve([fallback.promise]), onError() { recoveries++; } },
+                { get then() { throw primary; } });
+        },
+        after() { assert.fail('failed sequence completion'); }
+    }).getReader();
+    await assert.rejects(reader.read(), error => error === primary);
+    await assert.rejects(reader.closed, error => error === primary);
+    fallback.reject(Error('discarded fallback rejected late'));
+    await turn();
+    assert.equal(signal.reason, primary);
+    assert.equal(returns, 1);
+    assert.equal(recoveries, 0);
+    assert.equal(getEventListeners(abort.signal, 'abort').length, 0);
 });

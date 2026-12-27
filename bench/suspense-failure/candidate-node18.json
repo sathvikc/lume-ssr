@@ -1,0 +1,77 @@
+{
+  "version": "0.9.2",
+  "host": "v18.20.8",
+  "mode": "candidate",
+  "cases": {
+    "string": {
+      "validBody": {
+        "bytes": 42,
+        "digest": "1ff6786d626b221416d9c8052dc6008e04b4193208cd62bb6b8917b5fa69a53c"
+      },
+      "primaryStatus": 500,
+      "primaryComplete": true,
+      "independentComplete": true,
+      "workerExit": 0,
+      "secondaryUnhandled": false,
+      "returns": 0,
+      "fallbackStarts": 0,
+      "fallbackGetterReads": 0
+    },
+    "resolved": {
+      "validBody": {
+        "bytes": 42,
+        "digest": "1ff6786d626b221416d9c8052dc6008e04b4193208cd62bb6b8917b5fa69a53c"
+      },
+      "primaryStatus": 500,
+      "primaryComplete": true,
+      "independentComplete": true,
+      "workerExit": 0,
+      "secondaryUnhandled": false,
+      "returns": 0,
+      "fallbackStarts": 0,
+      "fallbackGetterReads": 0
+    },
+    "progressive": {
+      "validBody": {
+        "bytes": 503,
+        "digest": "85fa5f4fa34027651e7ea410f734ea5b432a02cbbba7bea24d894cd2c080dcc5"
+      },
+      "primaryStatus": 500,
+      "primaryComplete": true,
+      "independentComplete": true,
+      "workerExit": 0,
+      "secondaryUnhandled": false,
+      "returns": 0,
+      "fallbackStarts": 0,
+      "fallbackGetterReads": 0
+    },
+    "ordered": {
+      "validBody": {
+        "bytes": 42,
+        "digest": "1ff6786d626b221416d9c8052dc6008e04b4193208cd62bb6b8917b5fa69a53c"
+      },
+      "primaryStatus": 500,
+      "primaryComplete": true,
+      "independentComplete": true,
+      "workerExit": 0,
+      "secondaryUnhandled": false,
+      "returns": 1,
+      "fallbackStarts": 0,
+      "fallbackGetterReads": 0
+    },
+    "late": {
+      "validBody": {
+        "bytes": 503,
+        "digest": "85fa5f4fa34027651e7ea410f734ea5b432a02cbbba7bea24d894cd2c080dcc5"
+      },
+      "primaryStatus": 200,
+      "primaryComplete": false,
+      "independentComplete": true,
+      "workerExit": 0,
+      "secondaryUnhandled": false,
+      "returns": 0,
+      "fallbackStarts": 0,
+      "fallbackGetterReads": 0
+    }
+  }
+}

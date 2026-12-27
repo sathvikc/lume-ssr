@@ -1,0 +1,448 @@
+{
+  "script": "../guard-cost/compare.mjs",
+  "host": "v24.24.0",
+  "packs": {
+    "A": "5b8f448d486f070265cefb1e64838ab0490f2a4551e7be7ddaa4caea56fa0a80",
+    "B": "8e3777b2408476c0ad8be5b8d7e534c26816260284fb1b4e07539fbaef8bf466"
+  },
+  "comparisons": [
+    {
+      "order": "AA",
+      "rounds": 6,
+      "explicitGC": true,
+      "name": "progressive-first",
+      "count": 500,
+      "bytes": 7520,
+      "sha256": "10c3a7831d9150de1bb1c4aa1e86ae8c507373a86676724bf2cc827543822337",
+      "batches": [
+        [
+          {
+            "wall": 3918,
+            "cpu": 2747
+          },
+          {
+            "wall": 6009,
+            "cpu": 4153
+          },
+          {
+            "wall": 6475,
+            "cpu": 4002
+          },
+          {
+            "wall": 4438,
+            "cpu": 2834
+          },
+          {
+            "wall": 5929,
+            "cpu": 3860
+          },
+          {
+            "wall": 5870,
+            "cpu": 4057
+          }
+        ],
+        [
+          {
+            "wall": 5405,
+            "cpu": 3718
+          },
+          {
+            "wall": 6452,
+            "cpu": 4970
+          },
+          {
+            "wall": 5194,
+            "cpu": 3772
+          },
+          {
+            "wall": 5072,
+            "cpu": 3080
+          },
+          {
+            "wall": 5838,
+            "cpu": 3569
+          },
+          {
+            "wall": 6192,
+            "cpu": 3820
+          }
+        ]
+      ],
+      "medians": [
+        {
+          "wall": 5899.5,
+          "cpu": 3931
+        },
+        {
+          "wall": 5621.5,
+          "cpu": 3745
+        }
+      ]
+    },
+    {
+      "order": "AB",
+      "rounds": 6,
+      "explicitGC": true,
+      "name": "progressive-first",
+      "count": 500,
+      "bytes": 7520,
+      "sha256": "10c3a7831d9150de1bb1c4aa1e86ae8c507373a86676724bf2cc827543822337",
+      "batches": [
+        [
+          {
+            "wall": 5942,
+            "cpu": 3637
+          },
+          {
+            "wall": 6252,
+            "cpu": 3893
+          },
+          {
+            "wall": 6272,
+            "cpu": 4060
+          },
+          {
+            "wall": 5843,
+            "cpu": 4355
+          },
+          {
+            "wall": 4286,
+            "cpu": 3130
+          },
+          {
+            "wall": 6018,
+            "cpu": 3719
+          }
+        ],
+        [
+          {
+            "wall": 5349,
+            "cpu": 3445
+          },
+          {
+            "wall": 6718,
+            "cpu": 4058
+          },
+          {
+            "wall": 5965,
+            "cpu": 3899
+          },
+          {
+            "wall": 6207,
+            "cpu": 4405
+          },
+          {
+            "wall": 6007,
+            "cpu": 3685
+          },
+          {
+            "wall": 5996,
+            "cpu": 3675
+          }
+        ]
+      ],
+      "medians": [
+        {
+          "wall": 5980,
+          "cpu": 3806
+        },
+        {
+          "wall": 6001.5,
+          "cpu": 3792
+        }
+      ]
+    },
+    {
+      "order": "BA",
+      "rounds": 6,
+      "explicitGC": true,
+      "name": "progressive-first",
+      "count": 500,
+      "bytes": 7520,
+      "sha256": "10c3a7831d9150de1bb1c4aa1e86ae8c507373a86676724bf2cc827543822337",
+      "batches": [
+        [
+          {
+            "wall": 6080,
+            "cpu": 3750
+          },
+          {
+            "wall": 5131,
+            "cpu": 3113
+          },
+          {
+            "wall": 6895,
+            "cpu": 4453
+          },
+          {
+            "wall": 4234,
+            "cpu": 3021
+          },
+          {
+            "wall": 5674,
+            "cpu": 3522
+          },
+          {
+            "wall": 5790,
+            "cpu": 3404
+          }
+        ],
+        [
+          {
+            "wall": 6202,
+            "cpu": 4114
+          },
+          {
+            "wall": 6751,
+            "cpu": 4232
+          },
+          {
+            "wall": 6292,
+            "cpu": 3741
+          },
+          {
+            "wall": 5231,
+            "cpu": 3546
+          },
+          {
+            "wall": 6794,
+            "cpu": 4136
+          },
+          {
+            "wall": 6871,
+            "cpu": 4327
+          }
+        ]
+      ],
+      "medians": [
+        {
+          "wall": 5732,
+          "cpu": 3463
+        },
+        {
+          "wall": 6521.5,
+          "cpu": 4125
+        }
+      ]
+    },
+    {
+      "order": "AA",
+      "rounds": 6,
+      "explicitGC": true,
+      "name": "async-joined",
+      "count": 900,
+      "bytes": 578,
+      "sha256": "212a18eaae3d0db5f46ff3c8b98f15c21cfa4406603159f06af4421cea2fee42",
+      "batches": [
+        [
+          {
+            "wall": 36203,
+            "cpu": 16638
+          },
+          {
+            "wall": 30295,
+            "cpu": 13611
+          },
+          {
+            "wall": 28066,
+            "cpu": 18013
+          },
+          {
+            "wall": 39160,
+            "cpu": 18451
+          },
+          {
+            "wall": 38276,
+            "cpu": 16530
+          },
+          {
+            "wall": 36562,
+            "cpu": 10280
+          }
+        ],
+        [
+          {
+            "wall": 34441,
+            "cpu": 11837
+          },
+          {
+            "wall": 36560,
+            "cpu": 21218
+          },
+          {
+            "wall": 35672,
+            "cpu": 21451
+          },
+          {
+            "wall": 40910,
+            "cpu": 16792
+          },
+          {
+            "wall": 17962,
+            "cpu": 14259
+          },
+          {
+            "wall": 33835,
+            "cpu": 19916
+          }
+        ]
+      ],
+      "medians": [
+        {
+          "wall": 36382.5,
+          "cpu": 16584
+        },
+        {
+          "wall": 35056.5,
+          "cpu": 18354
+        }
+      ]
+    },
+    {
+      "order": "AB",
+      "rounds": 6,
+      "explicitGC": true,
+      "name": "async-joined",
+      "count": 900,
+      "bytes": 578,
+      "sha256": "212a18eaae3d0db5f46ff3c8b98f15c21cfa4406603159f06af4421cea2fee42",
+      "batches": [
+        [
+          {
+            "wall": 39985,
+            "cpu": 20459
+          },
+          {
+            "wall": 31009,
+            "cpu": 15970
+          },
+          {
+            "wall": 26015,
+            "cpu": 17366
+          },
+          {
+            "wall": 40984,
+            "cpu": 15231
+          },
+          {
+            "wall": 39859,
+            "cpu": 17935
+          },
+          {
+            "wall": 35918,
+            "cpu": 14629
+          }
+        ],
+        [
+          {
+            "wall": 37670,
+            "cpu": 21237
+          },
+          {
+            "wall": 21649,
+            "cpu": 7377
+          },
+          {
+            "wall": 36658,
+            "cpu": 13062
+          },
+          {
+            "wall": 33499,
+            "cpu": 10884
+          },
+          {
+            "wall": 33724,
+            "cpu": 22943
+          },
+          {
+            "wall": 34930,
+            "cpu": 14947
+          }
+        ]
+      ],
+      "medians": [
+        {
+          "wall": 37888.5,
+          "cpu": 16668
+        },
+        {
+          "wall": 34327,
+          "cpu": 14004.5
+        }
+      ]
+    },
+    {
+      "order": "BA",
+      "rounds": 6,
+      "explicitGC": true,
+      "name": "async-joined",
+      "count": 900,
+      "bytes": 578,
+      "sha256": "212a18eaae3d0db5f46ff3c8b98f15c21cfa4406603159f06af4421cea2fee42",
+      "batches": [
+        [
+          {
+            "wall": 31335,
+            "cpu": 17903
+          },
+          {
+            "wall": 28452,
+            "cpu": 13889
+          },
+          {
+            "wall": 23816,
+            "cpu": 14187
+          },
+          {
+            "wall": 34774,
+            "cpu": 21020
+          },
+          {
+            "wall": 37560,
+            "cpu": 19032
+          },
+          {
+            "wall": 31611,
+            "cpu": 15245
+          }
+        ],
+        [
+          {
+            "wall": 29939,
+            "cpu": 19007
+          },
+          {
+            "wall": 25567,
+            "cpu": 13009
+          },
+          {
+            "wall": 28485,
+            "cpu": 16375
+          },
+          {
+            "wall": 29996,
+            "cpu": 10157
+          },
+          {
+            "wall": 34643,
+            "cpu": 22996
+          },
+          {
+            "wall": 28634,
+            "cpu": 12852
+          }
+        ]
+      ],
+      "medians": [
+        {
+          "wall": 31473,
+          "cpu": 16574
+        },
+        {
+          "wall": 29286.5,
+          "cpu": 14692
+        }
+      ]
+    }
+  ]
+}

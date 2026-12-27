@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.2 · 2026-12-27 · unpublished
+
+- **Suspense failure cleanup:** Observe unused fallback promises when child rendering fails synchronously, preserving the original error without starting lazy fallback work.
+
 ## 0.9.1 · 2026-12-27 · unpublished
 
 - **Accessibility warnings:** Check positive tabindex using the first emitted HTML attribute and native integer parsing, without reading accessors or coercing objects before rendering.

@@ -25,7 +25,16 @@ import { activeBoundaries, evaluate } from './registration.js';
  */
 export function Suspense({ fallback = '', children = [], onError } = {}) {
     const list = Array.isArray(children) ? children : [children];
-    const content = renderChildren(list);
+    let content;
+    try {
+        content = renderChildren(list);
+    } catch (error) {
+        // A synchronous child failure leaves the fallback unused in either
+        // mode. Observe already-started work without starting lazy fallback
+        // values or changing the original failure into boundary recovery.
+        observeDiscardedPromises(fallback);
+        throw error;
+    }
 
     // Fully synchronous content needs no boundary
     if (!(content instanceof Promise)) {
