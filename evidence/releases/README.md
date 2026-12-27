@@ -6,6 +6,7 @@ Internal, removable records of unpublished development versions on the standalon
 
 | Version | Change | Record |
 | --- | --- | --- |
+| 0.11.1 | HTML language diagnostics | [0.11.1.md](0.11.1.md) |
 | 0.11.0 | Readonly renderArray data inputs | [0.11.0.md](0.11.0.md) |
 | 0.10.1 | Click-handler diagnostics | [0.10.1.md](0.10.1.md) |
 | 0.10.0 | Readonly children and safe tuples | [0.10.0.md](0.10.0.md) |
