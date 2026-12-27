@@ -1,0 +1,771 @@
+{
+  "mode": "candidate",
+  "node": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "results": [
+    {
+      "id": "number",
+      "disabled": "<button tabindex=\"2\" id=\"number\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">number &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"2\" id=\"number\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">number &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": [
+        "Positive tabindex (2) breaks natural tab order. Use 0 or -1."
+      ]
+    },
+    {
+      "id": "string",
+      "disabled": "<button tabindex=\"3\" id=\"string\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">string &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"3\" id=\"string\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">string &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": [
+        "Positive tabindex (3) breaks natural tab order. Use 0 or -1."
+      ]
+    },
+    {
+      "id": "upper",
+      "disabled": "<button TABINDEX=\"4\" id=\"upper\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">upper &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button TABINDEX=\"4\" id=\"upper\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">upper &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": [
+        "Positive tabindex (4) breaks natural tab order. Use 0 or -1."
+      ]
+    },
+    {
+      "id": "mixed",
+      "disabled": "<button tAbInDeX=\"5\" id=\"mixed\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">mixed &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tAbInDeX=\"5\" id=\"mixed\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">mixed &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": [
+        "Positive tabindex (5) breaks natural tab order. Use 0 or -1."
+      ]
+    },
+    {
+      "id": "camel",
+      "disabled": "<button tabIndex=\"6\" id=\"camel\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">camel &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabIndex=\"6\" id=\"camel\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">camel &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": [
+        "Positive tabindex (6) breaks natural tab order. Use 0 or -1."
+      ]
+    },
+    {
+      "id": "prefix",
+      "disabled": "<button tabindex=\"7more\" id=\"prefix\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">prefix &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"7more\" id=\"prefix\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">prefix &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": [
+        "Positive tabindex (7) breaks natural tab order. Use 0 or -1."
+      ]
+    },
+    {
+      "id": "exponent",
+      "disabled": "<button tabindex=\"1e2\" id=\"exponent\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">exponent &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"1e2\" id=\"exponent\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">exponent &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": [
+        "Positive tabindex (1) breaks natural tab order. Use 0 or -1."
+      ]
+    },
+    {
+      "id": "hex",
+      "disabled": "<button tabindex=\"0x10\" id=\"hex\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">hex &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"0x10\" id=\"hex\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">hex &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "fraction",
+      "disabled": "<button tabindex=\"0.5\" id=\"fraction\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">fraction &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"0.5\" id=\"fraction\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">fraction &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "leadingDot",
+      "disabled": "<button tabindex=\".5\" id=\"leadingDot\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">leadingDot &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\".5\" id=\"leadingDot\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">leadingDot &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "infinity",
+      "disabled": "<button tabindex=\"Infinity\" id=\"infinity\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">infinity &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"Infinity\" id=\"infinity\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">infinity &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "true",
+      "disabled": "<button tabindex id=\"true\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">true &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex id=\"true\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">true &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "false",
+      "disabled": "<button id=\"false\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">false &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button id=\"false\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">false &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "null",
+      "disabled": "<button id=\"null\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">null &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button id=\"null\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">null &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "inherited",
+      "disabled": "<button id=\"inherited\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">inherited &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button id=\"inherited\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">inherited &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "hidden",
+      "disabled": "<button id=\"hidden\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">hidden &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button id=\"hidden\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">hidden &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "duplicateZero",
+      "disabled": "<button tabindex=\"0\" TABINDEX=\"8\" id=\"duplicateZero\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">duplicateZero &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"0\" TABINDEX=\"8\" id=\"duplicateZero\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">duplicateZero &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "duplicatePositive",
+      "disabled": "<button TABINDEX=\"9\" tabindex=\"0\" id=\"duplicatePositive\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">duplicatePositive &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button TABINDEX=\"9\" tabindex=\"0\" id=\"duplicatePositive\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">duplicatePositive &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": [
+        "Positive tabindex (9) breaks natural tab order. Use 0 or -1."
+      ]
+    },
+    {
+      "id": "omittedFirst",
+      "disabled": "<button TABINDEX=\"10\" id=\"omittedFirst\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">omittedFirst &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button TABINDEX=\"10\" id=\"omittedFirst\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">omittedFirst &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": [
+        "Positive tabindex (10) breaks natural tab order. Use 0 or -1."
+      ]
+    },
+    {
+      "id": "nullFirst",
+      "disabled": "<button tabIndex=\"11\" id=\"nullFirst\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">nullFirst &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabIndex=\"11\" id=\"nullFirst\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">nullFirst &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": [
+        "Positive tabindex (11) breaks natural tab order. Use 0 or -1."
+      ]
+    },
+    {
+      "id": "negative",
+      "disabled": "<button tabindex=\"-1\" id=\"negative\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">negative &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"-1\" id=\"negative\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">negative &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "negativeString",
+      "disabled": "<button tabindex=\" -2\" id=\"negativeString\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">negativeString &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\" -2\" id=\"negativeString\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">negativeString &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "nbsp",
+      "disabled": "<button tabindex=\" 12\" id=\"nbsp\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">nbsp &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\" 12\" id=\"nbsp\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">nbsp &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "whitespace",
+      "disabled": "<button tabindex=\"\r\n+12\" id=\"whitespace\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">whitespace &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"\r\n+12\" id=\"whitespace\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">whitespace &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": [
+        "Positive tabindex (12) breaks natural tab order. Use 0 or -1."
+      ]
+    },
+    {
+      "id": "verticalTab",
+      "disabled": "<button tabindex=\"\u000b13\" id=\"verticalTab\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">verticalTab &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"\u000b13\" id=\"verticalTab\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">verticalTab &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "zero",
+      "disabled": "<button tabindex=\"0\" id=\"zero\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">zero &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"0\" id=\"zero\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">zero &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "none",
+      "disabled": "<button id=\"none\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">none &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button id=\"none\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">none &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "max",
+      "disabled": "<button tabindex=\"2147483647\" id=\"max\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">max &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"2147483647\" id=\"max\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">max &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": [
+        "Positive tabindex (2147483647) breaks natural tab order. Use 0 or -1."
+      ]
+    },
+    {
+      "id": "large",
+      "disabled": "<button tabindex=\"2147483648\" id=\"large\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">large &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"2147483648\" id=\"large\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">large &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    },
+    {
+      "id": "duplicateEmpty",
+      "disabled": "<button tabindex=\"\" TABINDEX=\"13\" id=\"duplicateEmpty\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">duplicateEmpty &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "html": "<button tabindex=\"\" TABINDEX=\"13\" id=\"duplicateEmpty\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">duplicateEmpty &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+      "warnings": []
+    }
+  ],
+  "dynamic": [
+    {
+      "kind": "getter",
+      "disabled": {
+        "html": "<button tabindex=\"0\" id=\"getter\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">getter &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+        "reads": 1,
+        "warnings": []
+      },
+      "enabled": {
+        "html": "<button tabindex=\"0\" id=\"getter\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">getter &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+        "reads": 1,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "object",
+      "disabled": {
+        "html": "<button tabindex=\"0\" id=\"object\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">object &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+        "reads": 1,
+        "warnings": []
+      },
+      "enabled": {
+        "html": "<button tabindex=\"0\" id=\"object\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">object &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+        "reads": 1,
+        "warnings": []
+      }
+    },
+    {
+      "kind": "symbol",
+      "disabled": {
+        "html": "<button tabindex=\"Symbol(1)\" id=\"symbol\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">symbol &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+        "reads": 0,
+        "warnings": []
+      },
+      "enabled": {
+        "html": "<button tabindex=\"Symbol(1)\" id=\"symbol\" type=\"button\" title=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note\">symbol &quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; note</button>",
+        "reads": 0,
+        "warnings": []
+      }
+    }
+  ],
+  "observations": {
+    "renderer": {
+      "values": [
+        {
+          "id": "number",
+          "attribute": "2",
+          "tabIndex": 2,
+          "images": 0
+        },
+        {
+          "id": "string",
+          "attribute": "3",
+          "tabIndex": 3,
+          "images": 0
+        },
+        {
+          "id": "upper",
+          "attribute": "4",
+          "tabIndex": 4,
+          "images": 0
+        },
+        {
+          "id": "mixed",
+          "attribute": "5",
+          "tabIndex": 5,
+          "images": 0
+        },
+        {
+          "id": "camel",
+          "attribute": "6",
+          "tabIndex": 6,
+          "images": 0
+        },
+        {
+          "id": "prefix",
+          "attribute": "7more",
+          "tabIndex": 7,
+          "images": 0
+        },
+        {
+          "id": "exponent",
+          "attribute": "1e2",
+          "tabIndex": 1,
+          "images": 0
+        },
+        {
+          "id": "hex",
+          "attribute": "0x10",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "fraction",
+          "attribute": "0.5",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "leadingDot",
+          "attribute": ".5",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "infinity",
+          "attribute": "Infinity",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "true",
+          "attribute": "",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "false",
+          "attribute": null,
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "null",
+          "attribute": null,
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "inherited",
+          "attribute": null,
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "hidden",
+          "attribute": null,
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "duplicateZero",
+          "attribute": "0",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "duplicatePositive",
+          "attribute": "9",
+          "tabIndex": 9,
+          "images": 0
+        },
+        {
+          "id": "omittedFirst",
+          "attribute": "10",
+          "tabIndex": 10,
+          "images": 0
+        },
+        {
+          "id": "nullFirst",
+          "attribute": "11",
+          "tabIndex": 11,
+          "images": 0
+        },
+        {
+          "id": "negative",
+          "attribute": "-1",
+          "tabIndex": -1,
+          "images": 0
+        },
+        {
+          "id": "negativeString",
+          "attribute": " -2",
+          "tabIndex": -2,
+          "images": 0
+        },
+        {
+          "id": "nbsp",
+          "attribute": " 12",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "whitespace",
+          "attribute": "\n+12",
+          "tabIndex": 12,
+          "images": 0
+        },
+        {
+          "id": "verticalTab",
+          "attribute": "\u000b13",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "zero",
+          "attribute": "0",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "none",
+          "attribute": null,
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "max",
+          "attribute": "2147483647",
+          "tabIndex": 2147483647,
+          "images": 0
+        },
+        {
+          "id": "large",
+          "attribute": "2147483648",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "duplicateEmpty",
+          "attribute": "",
+          "tabIndex": 0,
+          "images": 0
+        }
+      ],
+      "order": [
+        "exponent",
+        "number",
+        "string",
+        "upper",
+        "mixed",
+        "camel",
+        "prefix",
+        "duplicatePositive",
+        "omittedFirst",
+        "nullFirst",
+        "whitespace",
+        "max",
+        "hex",
+        "fraction",
+        "leadingDot",
+        "infinity",
+        "true",
+        "false",
+        "null",
+        "inherited",
+        "hidden",
+        "duplicateZero",
+        "nbsp",
+        "verticalTab",
+        "zero",
+        "none",
+        "large",
+        "duplicateEmpty"
+      ],
+      "bytes": 5705
+    },
+    "manual": {
+      "values": [
+        {
+          "id": "number",
+          "attribute": "2",
+          "tabIndex": 2,
+          "images": 0
+        },
+        {
+          "id": "string",
+          "attribute": "3",
+          "tabIndex": 3,
+          "images": 0
+        },
+        {
+          "id": "upper",
+          "attribute": "4",
+          "tabIndex": 4,
+          "images": 0
+        },
+        {
+          "id": "mixed",
+          "attribute": "5",
+          "tabIndex": 5,
+          "images": 0
+        },
+        {
+          "id": "camel",
+          "attribute": "6",
+          "tabIndex": 6,
+          "images": 0
+        }
+      ],
+      "order": [
+        "number",
+        "string",
+        "upper",
+        "mixed",
+        "camel"
+      ],
+      "bytes": 436
+    },
+    "preact": {
+      "values": [
+        {
+          "id": "number",
+          "attribute": "2",
+          "tabIndex": 2,
+          "images": 0
+        },
+        {
+          "id": "string",
+          "attribute": "3",
+          "tabIndex": 3,
+          "images": 0
+        },
+        {
+          "id": "upper",
+          "attribute": "4",
+          "tabIndex": 4,
+          "images": 0
+        },
+        {
+          "id": "mixed",
+          "attribute": "5",
+          "tabIndex": 5,
+          "images": 0
+        },
+        {
+          "id": "camel",
+          "attribute": "6",
+          "tabIndex": 6,
+          "images": 0
+        }
+      ],
+      "order": [
+        "number",
+        "string",
+        "upper",
+        "mixed",
+        "camel"
+      ],
+      "bytes": 436
+    },
+    "dynamicDisabled": {
+      "values": [
+        {
+          "id": "getter",
+          "attribute": "0",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "object",
+          "attribute": "0",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "symbol",
+          "attribute": "Symbol(1)",
+          "tabIndex": 0,
+          "images": 0
+        }
+      ],
+      "order": [
+        "getter",
+        "object",
+        "symbol"
+      ],
+      "bytes": 686
+    },
+    "dynamicEnabled": {
+      "values": [
+        {
+          "id": "getter",
+          "attribute": "0",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "object",
+          "attribute": "0",
+          "tabIndex": 0,
+          "images": 0
+        },
+        {
+          "id": "symbol",
+          "attribute": "Symbol(1)",
+          "tabIndex": 0,
+          "images": 0
+        }
+      ],
+      "order": [
+        "getter",
+        "object",
+        "symbol"
+      ],
+      "bytes": 686
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "number",
+      "parsed": 2,
+      "warned": true
+    },
+    {
+      "id": "string",
+      "parsed": 3,
+      "warned": true
+    },
+    {
+      "id": "upper",
+      "parsed": 4,
+      "warned": true
+    },
+    {
+      "id": "mixed",
+      "parsed": 5,
+      "warned": true
+    },
+    {
+      "id": "camel",
+      "parsed": 6,
+      "warned": true
+    },
+    {
+      "id": "prefix",
+      "parsed": 7,
+      "warned": true
+    },
+    {
+      "id": "exponent",
+      "parsed": 1,
+      "warned": true
+    },
+    {
+      "id": "hex",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "fraction",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "leadingDot",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "infinity",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "true",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "false",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "null",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "inherited",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "hidden",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "duplicateZero",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "duplicatePositive",
+      "parsed": 9,
+      "warned": true
+    },
+    {
+      "id": "omittedFirst",
+      "parsed": 10,
+      "warned": true
+    },
+    {
+      "id": "nullFirst",
+      "parsed": 11,
+      "warned": true
+    },
+    {
+      "id": "negative",
+      "parsed": -1,
+      "warned": false
+    },
+    {
+      "id": "negativeString",
+      "parsed": -2,
+      "warned": false
+    },
+    {
+      "id": "nbsp",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "whitespace",
+      "parsed": 12,
+      "warned": true
+    },
+    {
+      "id": "verticalTab",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "zero",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "none",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "max",
+      "parsed": 2147483647,
+      "warned": true
+    },
+    {
+      "id": "large",
+      "parsed": 0,
+      "warned": false
+    },
+    {
+      "id": "duplicateEmpty",
+      "parsed": 0,
+      "warned": false
+    }
+  ],
+  "asyncWarnings": {
+    "sync": 12,
+    "resolved": 12,
+    "ordered": 12,
+    "progressive": 12,
+    "bytes": 5586,
+    "digest": "546bb5fc21b6bc161efbcae4a085d961f4ad6030141f8d03d1b9beb0cc16b32a",
+    "progressiveBytes": 6040,
+    "progressiveDigest": "b915339399e37192be2fa1d41fb1b37452f79616b1ad7041b9c133bf09fba075"
+  }
+}

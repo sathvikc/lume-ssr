@@ -54,3 +54,18 @@ export async function probe() {
         elements.filter((_, i) => !cases[i][0].startsWith('link')).join('') + widgets + '</body></html>';
     return { html, warnings, attrs };
 }
+
+// Keep the historical attribute probe unchanged. The new diagnostic checks
+// run separately through actual classic/automatic/development JSX.
+export async function tabindexProbe() {
+    const render = () => <main>
+        <button TABINDEX={3}>Positive</button>
+        <button tabIndex="4more">Parsed positive</button>
+        <button tabindex="0x10">Parsed zero</button>
+    </main>;
+    const disabled = await renderToString(render());
+    const warnings: string[] = [];
+    enableA11yWarnings(message => warnings.push(message));
+    try { return { disabled, enabled: await renderToString(render()), warnings }; }
+    finally { disableA11yWarnings(); }
+}

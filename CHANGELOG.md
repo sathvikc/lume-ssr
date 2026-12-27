@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.1 · 2026-12-27 · unpublished
+
+- **Accessibility warnings:** Check positive tabindex using the first emitted HTML attribute and native integer parsing, without reading accessors or coercing objects before rendering.
+
 ## 0.9.0 · 2026-12-26 · unpublished
 
 - **Custom elements:** Accept lowercase hyphenated names containing ASCII underscores and dots while retaining the existing tag-name validation and escaping.

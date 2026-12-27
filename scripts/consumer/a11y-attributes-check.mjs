@@ -10,3 +10,10 @@ assert.ok(missing.every(id => warnings[id].length === 1));
 assert.match(html, /aria-pressed="false"/);
 assert.match(html, /aria-checked="mixed"/);
 assert.match(html, /aria-hidden="true"/);
+
+const { tabindexProbe } = await import('./a11y-attributes.js');
+const focus = await tabindexProbe();
+assert.equal(focus.disabled, focus.enabled);
+assert.equal(focus.warnings.length, 2);
+assert.match(focus.warnings[0], /Positive tabindex \(3\)/);
+assert.match(focus.warnings[1], /Positive tabindex \(4\)/);

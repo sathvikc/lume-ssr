@@ -20,6 +20,29 @@ function hasAttribute(props, name) {
     return false;
 }
 
+// Reflect the first emitted tabindex, as the HTML parser keeps the first
+// case-insensitive attribute. Avoid reading accessors or coercing unknown
+// objects; the actual serializer owns those reads.
+function positiveTabindex(props) {
+    if (!props || typeof props !== 'object') return 0;
+    for (const key of Object.keys(props)) {
+        if (key.length !== 8 || key.toLowerCase() !== 'tabindex') continue;
+        const descriptor = Object.getOwnPropertyDescriptor(props, key);
+        if (!descriptor?.enumerable) continue;
+        if (!('value' in descriptor)) return 0;
+        const value = descriptor.value;
+        if (value === null || value === undefined || value === false) continue;
+        if (typeof value !== 'string' && typeof value !== 'number' &&
+            typeof value !== 'bigint') return 0;
+        // HTML's integer parser accepts ASCII whitespace, sign and a digit
+        // prefix, unlike Number(). tabIndex reflects a signed Web IDL long.
+        const digits = /^[\t\n\f\r ]*([+-]?[0-9]+)/.exec(String(value));
+        const index = digits ? Number(digits[1]) : 0;
+        return index > 0 && index <= 2147483647 ? index : 0;
+    }
+    return 0;
+}
+
 /**
  * Run accessibility checks for one element, reporting through `warn`.
  * @param {string} tag
@@ -46,8 +69,8 @@ export function checkA11y(tag, props, warn) {
         warn('<a> without href is not keyboard-accessible. Use <button> for actions.');
     }
 
-    const tabindex = p.tabindex !== undefined ? p.tabindex : p.tabIndex;
-    if (tabindex !== undefined && Number(tabindex) > 0) {
+    const tabindex = positiveTabindex(props);
+    if (tabindex > 0) {
         warn(`Positive tabindex (${tabindex}) breaks natural tab order. Use 0 or -1.`);
     }
 

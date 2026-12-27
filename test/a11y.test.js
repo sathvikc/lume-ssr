@@ -107,3 +107,52 @@ test('presence checks see earlier element plugin transforms without changing out
         assert.equal(rendered, '<img src="x" />');
     } finally { remove(); }
 });
+
+test('positive tabindex diagnostics follow the first emitted native signed integer', () => {
+    const positives = [
+        { TABINDEX: 3 }, { tAbInDeX: '4' }, { tabIndex: '5more' }, { tabindex: '1e2' },
+        { tabindex: '\r\n+6' }, { tabindex: 2147483647 }, { tabindex: 7n },
+        { TABINDEX: 8, tabindex: 0 }, { tabindex: false, TABINDEX: 9 },
+        { tabindex: null, tabIndex: 10 }, { tabindex: undefined, TABINDEX: 11 }
+    ];
+    const omissions = [
+        { tabindex: 0 }, { tabindex: -1 }, { tabindex: '0x10' }, { tabindex: '0.5' },
+        { tabindex: '.5' }, { tabindex: 'Infinity' }, { tabindex: true }, { tabindex: false },
+        { tabindex: '2147483648' }, { tabindex: '\u00a01' }, { tabindex: '\u000b1' },
+        { tabindex: 0, TABINDEX: 12 }, { tabindex: '', TABINDEX: 12 },
+        Object.create({ tabindex: 12 }), Object.defineProperty({}, 'tabindex', { value: 12 })
+    ];
+    for (const props of positives) assert.equal(captureWarnings(() => h('button', props)).length, 1);
+    for (const props of omissions) assert.deepEqual(captureWarnings(() => h('button', props)), []);
+});
+
+test('tabindex warnings do not change dynamic attribute reads or coerce objects', () => {
+    let reads = 0, rendered;
+    const getter = { get tabindex() { return ++reads === 1 ? 0 : 4; } };
+    assert.deepEqual(captureWarnings(() => { rendered = String(h('button', getter)); }), []);
+    assert.equal(reads, 1);
+    assert.equal(rendered, '<button tabindex="0"></button>');
+    reads = 0;
+    const object = { tabindex: { toString() { return ++reads === 1 ? '0' : '5'; } } };
+    assert.deepEqual(captureWarnings(() => { rendered = String(h('button', object)); }), []);
+    assert.equal(reads, 1);
+    assert.equal(rendered, '<button tabindex="0"></button>');
+    assert.deepEqual(captureWarnings(() => { rendered = String(h('button', { tabindex: Symbol('1') })); }), []);
+    assert.equal(rendered, '<button tabindex="Symbol(1)"></button>');
+    reads = 0;
+    const unknownFirst = { get tabindex() { reads++; return undefined; }, TABINDEX: 5 };
+    assert.deepEqual(captureWarnings(() => { rendered = String(h('button', unknownFirst)); }), []);
+    assert.equal(reads, 1);
+    assert.equal(rendered, '<button TABINDEX="5"></button>');
+});
+
+test('tabindex diagnostics observe earlier plugin transforms', () => {
+    const remove = use({ name: 'a11y-test-tabindex', element(tag, props) {
+        if (tag === 'button') return { props: { ...props, TABINDEX: '3more' } };
+    } });
+    try {
+        let rendered;
+        assert.equal(captureWarnings(() => { rendered = String(h('button', null)); }).length, 1);
+        assert.equal(rendered, '<button TABINDEX="3more"></button>');
+    } finally { remove(); }
+});
