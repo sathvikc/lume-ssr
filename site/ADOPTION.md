@@ -62,7 +62,7 @@ The raw samples vary on this shared machine; no general speed, memory or startup
 
 ## Reproduce
 
-Use the [normal local build instructions](README.md) to obtain the exact 0.39.2 locked source generator and packed CLI. The old exact generator must be cloned separately at 46565750261117ff8d3267f98f3086e44ce87618 and npm ci run in it. Both generator CLI paths must be outside the renderer repository. Obtain a disposable baseline SSR source from the exact 22de1abe3a34cd544fa9e8238c6bc9c2bb13d72c revision (e.g. git archive into a temporary directory); the candidate is this checkout. If the checkout is shallow, fetch the exact 76137e05f03a442d5ae109c05f99b4aa2dd9b5cc external reference so the audit can verify its content.
+Use the [normal local build instructions](README.md) with the exact historical 0.39.2 checkout ae55d6d8423d23f1f807442c7e0b82aef8016616 and its corresponding tarball (current build instructions may pin a later version). The old exact generator must be cloned separately at 46565750261117ff8d3267f98f3086e44ce87618 and npm ci run in it. Both generator CLI paths must be outside the renderer repository. Obtain a disposable baseline SSR source from the exact 22de1abe3a34cd544fa9e8238c6bc9c2bb13d72c revision (e.g. git archive into a temporary directory); the candidate is this checkout. If the checkout is shallow, fetch the exact 76137e05f03a442d5ae109c05f99b4aa2dd9b5cc external reference so the audit can verify its content.
 
 Install playwright-core@1.64.1 and axe-core@4.11.1 in a separate temporary tools directory, and use the official Chrome for Testing headless shell 156.0.8078.4. Python 3 is required for the existing CLI preview audit.
 

@@ -4,12 +4,12 @@ This is the actual website source for Lume SSR. It uses Lume Docs as a separate 
 
 ## Build locally
 
-Use Git, npm and Node.js 20 or later (the library itself supports Node 18). From the Lume SSR repository root, obtain the generator at its exact unpublished 0.39.2 commit:
+Use Git, npm and Node.js 20 or later (the library itself supports Node 18). From the Lume SSR repository root, obtain the generator at its exact unpublished 0.44.0 commit:
 
 ```sh
 tools="$(mktemp -d)"
 git clone https://github.com/sathvikc/lume-docs.git "$tools/generator"
-git -C "$tools/generator" checkout --detach ae55d6d8423d23f1f807442c7e0b82aef8016616
+git -C "$tools/generator" checkout --detach e8300f1dec69554245530dbe413a21082b2dc560
 npm ci --prefix "$tools/generator" --ignore-scripts --no-audit --no-fund
 generator="$tools/generator/src/cli.js"
 
@@ -20,18 +20,18 @@ node "$generator" build
 node "$generator" preview
 ```
 
-Open http://127.0.0.1:4173/. Changes to the public guides or site pages need another `node prepare.mjs` and build from the site directory (stop the old preview first). The generator's source and dependency lock are pinned to this commit. No registry release of Lume Docs is required. The generator uses a separately vendored Lume SSR build-time renderer; the site's existing opt-in body search loads its pinned Lume.js subset. Ordinary reading pages remain script-free. This does not add any dependency to the renderer being documented.
+Open http://127.0.0.1:4173/. Changes to the public guides or site pages need another `node prepare.mjs` and build from the site directory (stop the old preview first). The generator's source and dependency lock are pinned to this commit. No registry release of Lume Docs is required. The generator uses its separately vendored Lume SSR 0.8.0 build-time renderer; the site's existing opt-in body search loads its pinned Lume.js 2.8.0 subset. Ordinary reading pages remain script-free. This does not add any dependency to the renderer being documented.
 
 To use the packed CLI instead, pack the same generator checkout and install it in a separate temporary consumer:
 
 ```sh
 npm pack "$tools/generator" --ignore-scripts --pack-destination "$tools"
-npm install --prefix "$tools/installed" --ignore-scripts --no-audit --no-fund --save-exact "$tools/lume-docs-0.39.2.tgz"
+npm install --prefix "$tools/installed" --ignore-scripts --no-audit --no-fund --save-exact "$tools/lume-docs-0.44.0.tgz"
 generator="$tools/installed/node_modules/.bin/lume-docs"
 node "$generator" --version
 ```
 
-The exact generator tarball SHA-256 is `24b50c8e6d0fde076038491e7691f4c20bcf20c6a42af7a13cf71242bed66190`. The packed package is pinned; npm resolves its dependency graph in that consumer. Use the source checkout instructions above for the generator's exact locked graph.
+The exact generator tarball SHA-256 is `85c9d0ad3d7e3fdcc1bbc745c9a54591259025e33b23a088e2fc370946ac901f`. The packed package is pinned; npm resolves its dependency graph in that consumer. Use the source checkout instructions above for the generator's exact locked graph.
 
 ## Preview a GitHub Pages-style subpath
 
@@ -52,7 +52,7 @@ Open http://127.0.0.1:4173/lume-ssr/. The contents of `dist-docs/` are the stati
 - Navigation, search, the theme and external-source mappings live in `lume.config.mjs`. External example, security and design links point to the exact SSR reference commit in that config. Update that pin when the linked material changes. Page-source links follow the working branch.
 - Inspect the Markdown and code examples, then run the CLI checks and the preview at both URL bases. Run `node "$generator" check --all-links` for the full link diagnostic pass. For an optional Python 3 audit, run `python3 verify.py / "$generator"` after a root build and `python3 verify.py /lume-ssr/ "$generator"` after a subpath build (with an executable CLI from the packed installation). It starts and stops its own loopback preview. Do not commit the generated input, output, tools or dependencies. No workflow is configured to deploy this site automatically.
 
-See the [generator adoption proof](ADOPTION.md) for the exact browser, link, transfer and build receipts and how to rerun them.
+See the [0.44.0 adoption proof](ADOPTION-044.md) for the unchanged output, browser checks and build receipts. The [earlier 0.39.2 adoption proof](ADOPTION.md) remains historical evidence.
 
 The example gallery's [actual capture manifest](../examples/screenshots/native-manifest.json) and [site evidence](gallery-evidence.json) record the three native preview images and JS-off root/subpath browser checks. After building either base, run `node verify-gallery.mjs "$generator" / /absolute/path/playwright-core/index.mjs /absolute/path/chrome-headless-shell` (use `/lume-ssr/` for that build) for the optional keyboard/image audit. It reads the actual CLI preview.
 

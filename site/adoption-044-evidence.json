@@ -1,0 +1,4135 @@
+{
+  "source": "55b13bbccd17f71ad687c7df64c6772e20dc0501",
+  "node": "v24.24.0",
+  "archives": {
+    "lume-docs-0.39.2.tgz": "24b50c8e6d0fde076038491e7691f4c20bcf20c6a42af7a13cf71242bed66190",
+    "lume-docs-0.44.0.tgz": "85c9d0ad3d7e3fdcc1bbc745c9a54591259025e33b23a088e2fc370946ac901f",
+    "lume-ssr-0.9.2.tgz": "8e3777b2408476c0ad8be5b8d7e534c26816260284fb1b4e07539fbaef8bf466"
+  },
+  "vendor": {
+    "old": {
+      "ssr": {
+        "repository": "https://github.com/sathvikc/lume-ssr",
+        "version": "0.7.2",
+        "commit": "22de1abe3a34cd544fa9e8238c6bc9c2bb13d72c",
+        "tarballSha256": "2cb5b1dc600af2a31f58435c1fa736fb7f42c1eb6458ab3dda0349d30f82e696",
+        "exports": {
+          "./render": "src/core/render.js",
+          "./utils": "src/core/utils.js"
+        },
+        "sha256": {
+          "LICENSE": "a49c3f710179d0ce8f0495da4c1e77a90ffa1ee7cb925322d797c10d8780ae08",
+          "src/core/async.js": "435cf8efb446c35d3d0743907f4d51f15165a8802989627e2ed765276bcc219e",
+          "src/core/registration.js": "90196e7b1552acd08e48f14225e139c25883af38340bbf2820914a2428ab8215",
+          "src/core/render.js": "5c42f1fd72870553c588ce85077a72ace225a9018fee2bca4f73c1f3f827b4e3",
+          "src/core/utils.js": "d5f182ec63634d1ff6ab7a130db996c95015463b886549550c8a9260b4fb6782"
+        }
+      },
+      "lume-js": {
+        "repository": "https://github.com/sathvikc/lume-js",
+        "version": "2.8.0",
+        "gitHead": "d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd",
+        "tarball": "https://registry.npmjs.org/lume-js/-/lume-js-2.8.0.tgz",
+        "integrity": "sha512-V3UXSbyAOIpNLm+zRBtAAHVml7rJsjAmVfApbXzJT96OSunmxoFbBnH+zbZpqufvabtUW7gvRdNlmtmCf/YFqA==",
+        "tarballSha256": "b2b36dfae0f9d81d4550f99f267563a769c4125e6879503f3c3875e1feec8429",
+        "sha256": {
+          "LICENSE": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "upstreamGlobalSha256": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85",
+        "build": {
+          "esbuild": "0.27.0",
+          "recipe": "scripts/build-lume-ui.mjs",
+          "source": "source modules from verified npm tarball",
+          "exports": [
+            "state",
+            "batch",
+            "bindDom",
+            "repeat",
+            "watch",
+            "on",
+            "stringAttr"
+          ]
+        }
+      }
+    },
+    "new": {
+      "ssr": {
+        "repository": "https://github.com/sathvikc/lume-ssr",
+        "version": "0.8.0",
+        "commit": "b94009949937201f5140b0eb110042f7ffd2b7d1",
+        "tarballSha256": "4d00ba9b4737983985febc8826357e9ca31f93b5868d53ad674337820e9923b4",
+        "exports": {
+          "./render": "src/core/render.js",
+          "./utils": "src/core/utils.js"
+        },
+        "sha256": {
+          "LICENSE": "a49c3f710179d0ce8f0495da4c1e77a90ffa1ee7cb925322d797c10d8780ae08",
+          "src/core/async.js": "435cf8efb446c35d3d0743907f4d51f15165a8802989627e2ed765276bcc219e",
+          "src/core/registration.js": "90196e7b1552acd08e48f14225e139c25883af38340bbf2820914a2428ab8215",
+          "src/core/render.js": "58c917c2cb547a23bf5e4fa119a60e584b6cf31c1b578f8276a3a970457ec862",
+          "src/core/utils.js": "d5f182ec63634d1ff6ab7a130db996c95015463b886549550c8a9260b4fb6782"
+        }
+      },
+      "lume-js": {
+        "repository": "https://github.com/sathvikc/lume-js",
+        "version": "2.8.0",
+        "gitHead": "d1cb63c7f87ffd583a1b8b721a8ca17cc2271cfd",
+        "tarball": "https://registry.npmjs.org/lume-js/-/lume-js-2.8.0.tgz",
+        "integrity": "sha512-V3UXSbyAOIpNLm+zRBtAAHVml7rJsjAmVfApbXzJT96OSunmxoFbBnH+zbZpqufvabtUW7gvRdNlmtmCf/YFqA==",
+        "tarballSha256": "b2b36dfae0f9d81d4550f99f267563a769c4125e6879503f3c3875e1feec8429",
+        "sha256": {
+          "LICENSE": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+          "lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef"
+        },
+        "upstreamGlobalSha256": "dcb7a24d397438b2361642ac64af7ba053f5d777b2cb567dd34530d7a87f5a85",
+        "build": {
+          "esbuild": "0.27.0",
+          "recipe": "scripts/build-lume-ui.mjs",
+          "source": "source modules from verified npm tarball",
+          "exports": [
+            "state",
+            "batch",
+            "bindDom",
+            "repeat",
+            "watch",
+            "on",
+            "stringAttr"
+          ]
+        }
+      }
+    }
+  },
+  "builds": [
+    {
+      "base": "/",
+      "variant": "old",
+      "check": "check: 15 pages, 12 assets",
+      "build": "build: 15 pages, 12 assets",
+      "previewAudit": "/: 17 HTML files; 772 local links/assets; 354 fragments; 34 GET and HEAD byte checks; 404 verified"
+    },
+    {
+      "base": "/",
+      "variant": "new",
+      "check": "check: 15 pages, 12 assets",
+      "build": "build: 15 pages, 12 assets",
+      "previewAudit": "/: 17 HTML files; 772 local links/assets; 354 fragments; 34 GET and HEAD byte checks; 404 verified"
+    },
+    {
+      "base": "/",
+      "variant": "oldPacked",
+      "check": "check: 15 pages, 12 assets",
+      "build": "build: 15 pages, 12 assets",
+      "previewAudit": "/: 17 HTML files; 772 local links/assets; 354 fragments; 34 GET and HEAD byte checks; 404 verified"
+    },
+    {
+      "base": "/",
+      "variant": "newPacked",
+      "check": "check: 15 pages, 12 assets",
+      "build": "build: 15 pages, 12 assets",
+      "previewAudit": "/: 17 HTML files; 772 local links/assets; 354 fragments; 34 GET and HEAD byte checks; 404 verified"
+    },
+    {
+      "base": "/lume-ssr/",
+      "variant": "old",
+      "check": "check: 15 pages, 12 assets",
+      "build": "build: 15 pages, 12 assets",
+      "previewAudit": "/lume-ssr/: 17 HTML files; 772 local links/assets; 354 fragments; 34 GET and HEAD byte checks; 404 verified"
+    },
+    {
+      "base": "/lume-ssr/",
+      "variant": "new",
+      "check": "check: 15 pages, 12 assets",
+      "build": "build: 15 pages, 12 assets",
+      "previewAudit": "/lume-ssr/: 17 HTML files; 772 local links/assets; 354 fragments; 34 GET and HEAD byte checks; 404 verified"
+    },
+    {
+      "base": "/lume-ssr/",
+      "variant": "oldPacked",
+      "check": "check: 15 pages, 12 assets",
+      "build": "build: 15 pages, 12 assets",
+      "previewAudit": "/lume-ssr/: 17 HTML files; 772 local links/assets; 354 fragments; 34 GET and HEAD byte checks; 404 verified"
+    },
+    {
+      "base": "/lume-ssr/",
+      "variant": "newPacked",
+      "check": "check: 15 pages, 12 assets",
+      "build": "build: 15 pages, 12 assets",
+      "previewAudit": "/lume-ssr/: 17 HTML files; 772 local links/assets; 354 fragments; 34 GET and HEAD byte checks; 404 verified"
+    }
+  ],
+  "mounts": {
+    "root": {
+      "browser": {
+        "oldPacked": {
+          "gallery": {
+            "base": "/",
+            "browser": "156.0.8078.4",
+            "sourceCommit": "3ad76df9f9feb72b648f0487247a55f9a21f3b59",
+            "contexts": [
+              {
+                "viewport": {
+                  "width": 390,
+                  "height": 844
+                },
+                "javaScriptEnabled": false,
+                "hero": {
+                  "src": "/screenshots/dialog-review-open.png",
+                  "alt": "Native confirmation dialog with edited quantity, delivery and request note",
+                  "width": 390,
+                  "height": 600
+                },
+                "initialImageRequests": [
+                  "/screenshots/dialog-review-open.png"
+                ],
+                "scripts": 0,
+                "fitsViewport": true,
+                "guides": [
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/dialog-review/README.md",
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/srcdoc-report/README.md"
+                ],
+                "opened": [
+                  {
+                    "path": "/screenshots/dialog-review-receipt.png",
+                    "width": 390,
+                    "height": 380
+                  },
+                  {
+                    "path": "/screenshots/srcdoc-report.png",
+                    "width": 680,
+                    "height": 350
+                  }
+                ]
+              },
+              {
+                "viewport": {
+                  "width": 1280,
+                  "height": 720
+                },
+                "javaScriptEnabled": false,
+                "hero": {
+                  "src": "/screenshots/dialog-review-open.png",
+                  "alt": "Native confirmation dialog with edited quantity, delivery and request note",
+                  "width": 390,
+                  "height": 600
+                },
+                "initialImageRequests": [
+                  "/screenshots/dialog-review-open.png"
+                ],
+                "scripts": 0,
+                "fitsViewport": true,
+                "guides": [
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/dialog-review/README.md",
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/srcdoc-report/README.md"
+                ],
+                "opened": [
+                  {
+                    "path": "/screenshots/dialog-review-receipt.png",
+                    "width": 390,
+                    "height": 380
+                  },
+                  {
+                    "path": "/screenshots/srcdoc-report.png",
+                    "width": 680,
+                    "height": 350
+                  }
+                ]
+              }
+            ]
+          },
+          "audit": {
+            "reading": [
+              {
+                "file": "404.html",
+                "width": 320,
+                "ids": 0,
+                "links": 2,
+                "sha256": "4cc7a13fc900f1c17e9ad24eeaa790637593996ce51a291b0b31eea55958a693",
+                "scripts": 0
+              },
+              {
+                "file": "CHANGELOG/index.html",
+                "width": 320,
+                "ids": 44,
+                "links": 82,
+                "sha256": "7bbe1a5be3b8aac6eee0525f2277f0fb7a7445766cb326a7635cd0e3511b9727",
+                "scripts": 0
+              },
+              {
+                "file": "_search/index.html",
+                "width": 320,
+                "ids": 5,
+                "links": 161,
+                "sha256": "14cd4bd1ec3f7a2f890bdaf93d9522085f51c7fd33c75d37d742792d66288a46",
+                "scripts": 2
+              },
+              {
+                "file": "docs/api-elements/index.html",
+                "width": 320,
+                "ids": 12,
+                "links": 39,
+                "sha256": "dee21b0b8506ea7b55834b5c5f3b176ef585683c007c65328f9f0a85a238b1cf",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-reference/index.html",
+                "width": 320,
+                "ids": 31,
+                "links": 89,
+                "sha256": "00faa473837ae6ed8f93deb6edd8334b76d5e4df5bb333484fb3e8c130c30585",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-rendering/index.html",
+                "width": 320,
+                "ids": 8,
+                "links": 35,
+                "sha256": "10d1995d890d815ecd20ca79ba25aab5a1512c731d2a791191eaeca4686c5a8c",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-streams/index.html",
+                "width": 320,
+                "ids": 15,
+                "links": 62,
+                "sha256": "55086fe2507040de43a83b3c269fe3e22943e1d56ebd578b073668f4ad6eb2a9",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-utilities/index.html",
+                "width": 320,
+                "ids": 9,
+                "links": 34,
+                "sha256": "6f81a6f7bf0ac3bfdde21f16ddd3d04b2270fcaddd2d5bd370fc021078da3d15",
+                "scripts": 0
+              },
+              {
+                "file": "docs/client-hydration/index.html",
+                "width": 320,
+                "ids": 6,
+                "links": 30,
+                "sha256": "4c5e29b2b9c4aa59becbc6f2eaef4f248dfd10f7e37f747b5c10069f67aa8cb0",
+                "scripts": 0
+              },
+              {
+                "file": "docs/extending/index.html",
+                "width": 320,
+                "ids": 7,
+                "links": 35,
+                "sha256": "f3416ecec47aa771ec0cac353d056678ae68b7883f5205f0b21535d8a2deadda",
+                "scripts": 0
+              },
+              {
+                "file": "docs/portability/index.html",
+                "width": 320,
+                "ids": 6,
+                "links": 36,
+                "sha256": "be963fa13a08ccfa5653194df13c80d9a7944073badbc9e37d18055797c9da17",
+                "scripts": 0
+              },
+              {
+                "file": "examples/index.html",
+                "width": 320,
+                "ids": 7,
+                "links": 71,
+                "sha256": "69d564a3a0fd33fca173efa03ac904dedbc30694cac7985a4114469fb8321660",
+                "scripts": 0
+              },
+              {
+                "file": "faq/index.html",
+                "width": 320,
+                "ids": 9,
+                "links": 36,
+                "sha256": "ec94d8243fb3073ab4a50f9a26a66452c6cd1d214bd8ab87705edf0d10b4cc47",
+                "scripts": 0
+              },
+              {
+                "file": "index.html",
+                "width": 320,
+                "ids": 3,
+                "links": 33,
+                "sha256": "4742d2e8a9c8cade78c674d73c5f1b2eebb764587a59edc04d8830355431d50c",
+                "scripts": 0
+              },
+              {
+                "file": "quickstart/index.html",
+                "width": 320,
+                "ids": 5,
+                "links": 30,
+                "sha256": "4e8eaaa29ae10c019bab90b720d6a82304bb5b4e887725a2dc84184252a01523",
+                "scripts": 0
+              },
+              {
+                "file": "rendering/index.html",
+                "width": 320,
+                "ids": 7,
+                "links": 37,
+                "sha256": "44970f4c91ac22f752bc60b4589b6849571acb7ec60120b99e9e22a07b3d3e6d",
+                "scripts": 0
+              },
+              {
+                "file": "safety/index.html",
+                "width": 320,
+                "ids": 5,
+                "links": 33,
+                "sha256": "01084b33363f7097eefe5c7f397a41a90717ac558d356a9e560a3d9eecc24e57",
+                "scripts": 0
+              },
+              {
+                "file": "404.html",
+                "width": 1280,
+                "ids": 0,
+                "links": 2,
+                "sha256": "4cc7a13fc900f1c17e9ad24eeaa790637593996ce51a291b0b31eea55958a693",
+                "scripts": 0
+              },
+              {
+                "file": "CHANGELOG/index.html",
+                "width": 1280,
+                "ids": 44,
+                "links": 82,
+                "sha256": "7bbe1a5be3b8aac6eee0525f2277f0fb7a7445766cb326a7635cd0e3511b9727",
+                "scripts": 0
+              },
+              {
+                "file": "_search/index.html",
+                "width": 1280,
+                "ids": 5,
+                "links": 161,
+                "sha256": "14cd4bd1ec3f7a2f890bdaf93d9522085f51c7fd33c75d37d742792d66288a46",
+                "scripts": 2
+              },
+              {
+                "file": "docs/api-elements/index.html",
+                "width": 1280,
+                "ids": 12,
+                "links": 39,
+                "sha256": "dee21b0b8506ea7b55834b5c5f3b176ef585683c007c65328f9f0a85a238b1cf",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-reference/index.html",
+                "width": 1280,
+                "ids": 31,
+                "links": 89,
+                "sha256": "00faa473837ae6ed8f93deb6edd8334b76d5e4df5bb333484fb3e8c130c30585",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-rendering/index.html",
+                "width": 1280,
+                "ids": 8,
+                "links": 35,
+                "sha256": "10d1995d890d815ecd20ca79ba25aab5a1512c731d2a791191eaeca4686c5a8c",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-streams/index.html",
+                "width": 1280,
+                "ids": 15,
+                "links": 62,
+                "sha256": "55086fe2507040de43a83b3c269fe3e22943e1d56ebd578b073668f4ad6eb2a9",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-utilities/index.html",
+                "width": 1280,
+                "ids": 9,
+                "links": 34,
+                "sha256": "6f81a6f7bf0ac3bfdde21f16ddd3d04b2270fcaddd2d5bd370fc021078da3d15",
+                "scripts": 0
+              },
+              {
+                "file": "docs/client-hydration/index.html",
+                "width": 1280,
+                "ids": 6,
+                "links": 30,
+                "sha256": "4c5e29b2b9c4aa59becbc6f2eaef4f248dfd10f7e37f747b5c10069f67aa8cb0",
+                "scripts": 0
+              },
+              {
+                "file": "docs/extending/index.html",
+                "width": 1280,
+                "ids": 7,
+                "links": 35,
+                "sha256": "f3416ecec47aa771ec0cac353d056678ae68b7883f5205f0b21535d8a2deadda",
+                "scripts": 0
+              },
+              {
+                "file": "docs/portability/index.html",
+                "width": 1280,
+                "ids": 6,
+                "links": 36,
+                "sha256": "be963fa13a08ccfa5653194df13c80d9a7944073badbc9e37d18055797c9da17",
+                "scripts": 0
+              },
+              {
+                "file": "examples/index.html",
+                "width": 1280,
+                "ids": 7,
+                "links": 71,
+                "sha256": "69d564a3a0fd33fca173efa03ac904dedbc30694cac7985a4114469fb8321660",
+                "scripts": 0
+              },
+              {
+                "file": "faq/index.html",
+                "width": 1280,
+                "ids": 9,
+                "links": 36,
+                "sha256": "ec94d8243fb3073ab4a50f9a26a66452c6cd1d214bd8ab87705edf0d10b4cc47",
+                "scripts": 0
+              },
+              {
+                "file": "index.html",
+                "width": 1280,
+                "ids": 3,
+                "links": 33,
+                "sha256": "4742d2e8a9c8cade78c674d73c5f1b2eebb764587a59edc04d8830355431d50c",
+                "scripts": 0
+              },
+              {
+                "file": "quickstart/index.html",
+                "width": 1280,
+                "ids": 5,
+                "links": 30,
+                "sha256": "4e8eaaa29ae10c019bab90b720d6a82304bb5b4e887725a2dc84184252a01523",
+                "scripts": 0
+              },
+              {
+                "file": "rendering/index.html",
+                "width": 1280,
+                "ids": 7,
+                "links": 37,
+                "sha256": "44970f4c91ac22f752bc60b4589b6849571acb7ec60120b99e9e22a07b3d3e6d",
+                "scripts": 0
+              },
+              {
+                "file": "safety/index.html",
+                "width": 1280,
+                "ids": 5,
+                "links": 33,
+                "sha256": "01084b33363f7097eefe5c7f397a41a90717ac558d356a9e560a3d9eecc24e57",
+                "scripts": 0
+              }
+            ],
+            "search": [
+              {
+                "width": 320,
+                "staticCount": 160,
+                "staticKeyboardTarget": "/"
+              },
+              {
+                "width": 320,
+                "trace": [
+                  {
+                    "name": "initial",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "389e5161a89a50d2c0789787d397f5a110aa921cd3512d95e61f75423dcec96a",
+                    "orderSha256": "adb2e0c10b57d291df393d22940c006dea1890c7538349948860c0d2002cb1fe"
+                  },
+                  {
+                    "name": "renderToString",
+                    "query": "renderToString",
+                    "status": "10 entries",
+                    "sameNodes": true,
+                    "visible": 10,
+                    "visibleSha256": "48538e78f8979c98143e1ee31be7758fafb1b035ffc54fddd7f24c75021211d0",
+                    "orderSha256": "e65cdef567dfe44a294998f51976be5f1d3a3586853e71ec8fa3fab73ab62bff"
+                  },
+                  {
+                    "name": "sequenceResponse",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674",
+                    "orderSha256": "a94dfa9db8f34c4c735e07d1cadbe9dc3f7d7b3fed11a55d2539f399e177e888"
+                  },
+                  {
+                    "name": "Suspense",
+                    "query": "Suspense",
+                    "status": "16 entries",
+                    "sameNodes": true,
+                    "visible": 16,
+                    "visibleSha256": "1d6346823e87f6cc234bca528dd2e031bb8f4abc0c509d2705998b2432644125",
+                    "orderSha256": "9581fb628c24ab037212a3486bf0ca1b208b2a06de8d9839e7cd0f8df94f6906"
+                  },
+                  {
+                    "name": "cookie",
+                    "query": "cookie",
+                    "status": "3 entries",
+                    "sameNodes": true,
+                    "visible": 3,
+                    "visibleSha256": "36475f615203012c4e6739b0b347927fa2bc8848cb7a51fecee7f541dd23d614",
+                    "orderSha256": "4a5024d14411e6c93000e59a17927e3e5609b6d74d2bc1d7f9b4a9ffca8ce6b2"
+                  },
+                  {
+                    "name": "zzzz-no-such-result",
+                    "query": "zzzz-no-such-result",
+                    "status": "No matching titles, headings or prose",
+                    "sameNodes": true,
+                    "visible": 0,
+                    "visibleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                    "orderSha256": "397ae13afd41790791ef08b38472eda8d65b582959c014aa1f685be6e3ee6c7d"
+                  },
+                  {
+                    "name": "SEQUENCERESPONSE ",
+                    "query": "SEQUENCERESPONSE ",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674",
+                    "orderSha256": "a94dfa9db8f34c4c735e07d1cadbe9dc3f7d7b3fed11a55d2539f399e177e888"
+                  },
+                  {
+                    "name": "clear",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "389e5161a89a50d2c0789787d397f5a110aa921cd3512d95e61f75423dcec96a",
+                    "orderSha256": "adb2e0c10b57d291df393d22940c006dea1890c7538349948860c0d2002cb1fe"
+                  },
+                  {
+                    "name": "before keyboard result",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674",
+                    "orderSha256": "a94dfa9db8f34c4c735e07d1cadbe9dc3f7d7b3fed11a55d2539f399e177e888"
+                  }
+                ],
+                "clearFocus": "search-query",
+                "back": {
+                  "query": "sequenceResponse",
+                  "status": "7 entries",
+                  "visible": 7,
+                  "focused": "/docs/api-reference/#user-content-sequenceresponseopen-init",
+                  "pageshow": [
+                    false
+                  ],
+                  "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674"
+                }
+              },
+              {
+                "width": 1280,
+                "staticCount": 160,
+                "staticKeyboardTarget": "/"
+              },
+              {
+                "width": 1280,
+                "trace": [
+                  {
+                    "name": "initial",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "389e5161a89a50d2c0789787d397f5a110aa921cd3512d95e61f75423dcec96a",
+                    "orderSha256": "adb2e0c10b57d291df393d22940c006dea1890c7538349948860c0d2002cb1fe"
+                  },
+                  {
+                    "name": "renderToString",
+                    "query": "renderToString",
+                    "status": "10 entries",
+                    "sameNodes": true,
+                    "visible": 10,
+                    "visibleSha256": "48538e78f8979c98143e1ee31be7758fafb1b035ffc54fddd7f24c75021211d0",
+                    "orderSha256": "e65cdef567dfe44a294998f51976be5f1d3a3586853e71ec8fa3fab73ab62bff"
+                  },
+                  {
+                    "name": "sequenceResponse",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674",
+                    "orderSha256": "a94dfa9db8f34c4c735e07d1cadbe9dc3f7d7b3fed11a55d2539f399e177e888"
+                  },
+                  {
+                    "name": "Suspense",
+                    "query": "Suspense",
+                    "status": "16 entries",
+                    "sameNodes": true,
+                    "visible": 16,
+                    "visibleSha256": "1d6346823e87f6cc234bca528dd2e031bb8f4abc0c509d2705998b2432644125",
+                    "orderSha256": "9581fb628c24ab037212a3486bf0ca1b208b2a06de8d9839e7cd0f8df94f6906"
+                  },
+                  {
+                    "name": "cookie",
+                    "query": "cookie",
+                    "status": "3 entries",
+                    "sameNodes": true,
+                    "visible": 3,
+                    "visibleSha256": "36475f615203012c4e6739b0b347927fa2bc8848cb7a51fecee7f541dd23d614",
+                    "orderSha256": "4a5024d14411e6c93000e59a17927e3e5609b6d74d2bc1d7f9b4a9ffca8ce6b2"
+                  },
+                  {
+                    "name": "zzzz-no-such-result",
+                    "query": "zzzz-no-such-result",
+                    "status": "No matching titles, headings or prose",
+                    "sameNodes": true,
+                    "visible": 0,
+                    "visibleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                    "orderSha256": "397ae13afd41790791ef08b38472eda8d65b582959c014aa1f685be6e3ee6c7d"
+                  },
+                  {
+                    "name": "SEQUENCERESPONSE ",
+                    "query": "SEQUENCERESPONSE ",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674",
+                    "orderSha256": "a94dfa9db8f34c4c735e07d1cadbe9dc3f7d7b3fed11a55d2539f399e177e888"
+                  },
+                  {
+                    "name": "clear",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "389e5161a89a50d2c0789787d397f5a110aa921cd3512d95e61f75423dcec96a",
+                    "orderSha256": "adb2e0c10b57d291df393d22940c006dea1890c7538349948860c0d2002cb1fe"
+                  },
+                  {
+                    "name": "before keyboard result",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674",
+                    "orderSha256": "a94dfa9db8f34c4c735e07d1cadbe9dc3f7d7b3fed11a55d2539f399e177e888"
+                  }
+                ],
+                "clearFocus": "search-query",
+                "back": {
+                  "query": "sequenceResponse",
+                  "status": "7 entries",
+                  "visible": 7,
+                  "focused": "/docs/api-reference/#user-content-sequenceresponseopen-init",
+                  "pageshow": [
+                    false
+                  ],
+                  "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674"
+                }
+              },
+              {
+                "runtimeBlocked": {
+                  "controlsHidden": true,
+                  "rows": 160,
+                  "visible": 160
+                }
+              }
+            ],
+            "scans": [
+              {
+                "path": "",
+                "width": 320,
+                "colorScheme": "light",
+                "violations": [],
+                "incomplete": [],
+                "passes": 19
+              },
+              {
+                "path": "examples/",
+                "width": 320,
+                "colorScheme": "light",
+                "violations": [],
+                "incomplete": [
+                  {
+                    "id": "color-contrast",
+                    "nodes": [
+                      [
+                        "tr:nth-child(5) > td:nth-child(2) > a"
+                      ],
+                      [
+                        "tr:nth-child(22) > td:nth-child(2) > a"
+                      ]
+                    ]
+                  }
+                ],
+                "passes": 22
+              },
+              {
+                "path": "_search/",
+                "width": 320,
+                "colorScheme": "light",
+                "violations": [],
+                "incomplete": [],
+                "passes": 24
+              },
+              {
+                "path": "",
+                "width": 1280,
+                "colorScheme": "dark",
+                "violations": [],
+                "incomplete": [],
+                "passes": 18
+              },
+              {
+                "path": "examples/",
+                "width": 1280,
+                "colorScheme": "dark",
+                "violations": [],
+                "incomplete": [],
+                "passes": 21
+              },
+              {
+                "path": "_search/",
+                "width": 1280,
+                "colorScheme": "dark",
+                "violations": [],
+                "incomplete": [],
+                "passes": 24
+              }
+            ]
+          }
+        },
+        "newPacked": {
+          "gallery": {
+            "base": "/",
+            "browser": "156.0.8078.4",
+            "sourceCommit": "3ad76df9f9feb72b648f0487247a55f9a21f3b59",
+            "contexts": [
+              {
+                "viewport": {
+                  "width": 390,
+                  "height": 844
+                },
+                "javaScriptEnabled": false,
+                "hero": {
+                  "src": "/screenshots/dialog-review-open.png",
+                  "alt": "Native confirmation dialog with edited quantity, delivery and request note",
+                  "width": 390,
+                  "height": 600
+                },
+                "initialImageRequests": [
+                  "/screenshots/dialog-review-open.png"
+                ],
+                "scripts": 0,
+                "fitsViewport": true,
+                "guides": [
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/dialog-review/README.md",
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/srcdoc-report/README.md"
+                ],
+                "opened": [
+                  {
+                    "path": "/screenshots/dialog-review-receipt.png",
+                    "width": 390,
+                    "height": 380
+                  },
+                  {
+                    "path": "/screenshots/srcdoc-report.png",
+                    "width": 680,
+                    "height": 350
+                  }
+                ]
+              },
+              {
+                "viewport": {
+                  "width": 1280,
+                  "height": 720
+                },
+                "javaScriptEnabled": false,
+                "hero": {
+                  "src": "/screenshots/dialog-review-open.png",
+                  "alt": "Native confirmation dialog with edited quantity, delivery and request note",
+                  "width": 390,
+                  "height": 600
+                },
+                "initialImageRequests": [
+                  "/screenshots/dialog-review-open.png"
+                ],
+                "scripts": 0,
+                "fitsViewport": true,
+                "guides": [
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/dialog-review/README.md",
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/srcdoc-report/README.md"
+                ],
+                "opened": [
+                  {
+                    "path": "/screenshots/dialog-review-receipt.png",
+                    "width": 390,
+                    "height": 380
+                  },
+                  {
+                    "path": "/screenshots/srcdoc-report.png",
+                    "width": 680,
+                    "height": 350
+                  }
+                ]
+              }
+            ]
+          },
+          "audit": {
+            "reading": [
+              {
+                "file": "404.html",
+                "width": 320,
+                "ids": 0,
+                "links": 2,
+                "sha256": "4cc7a13fc900f1c17e9ad24eeaa790637593996ce51a291b0b31eea55958a693",
+                "scripts": 0
+              },
+              {
+                "file": "CHANGELOG/index.html",
+                "width": 320,
+                "ids": 44,
+                "links": 82,
+                "sha256": "7bbe1a5be3b8aac6eee0525f2277f0fb7a7445766cb326a7635cd0e3511b9727",
+                "scripts": 0
+              },
+              {
+                "file": "_search/index.html",
+                "width": 320,
+                "ids": 5,
+                "links": 161,
+                "sha256": "14cd4bd1ec3f7a2f890bdaf93d9522085f51c7fd33c75d37d742792d66288a46",
+                "scripts": 2
+              },
+              {
+                "file": "docs/api-elements/index.html",
+                "width": 320,
+                "ids": 12,
+                "links": 39,
+                "sha256": "dee21b0b8506ea7b55834b5c5f3b176ef585683c007c65328f9f0a85a238b1cf",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-reference/index.html",
+                "width": 320,
+                "ids": 31,
+                "links": 89,
+                "sha256": "00faa473837ae6ed8f93deb6edd8334b76d5e4df5bb333484fb3e8c130c30585",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-rendering/index.html",
+                "width": 320,
+                "ids": 8,
+                "links": 35,
+                "sha256": "10d1995d890d815ecd20ca79ba25aab5a1512c731d2a791191eaeca4686c5a8c",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-streams/index.html",
+                "width": 320,
+                "ids": 15,
+                "links": 62,
+                "sha256": "55086fe2507040de43a83b3c269fe3e22943e1d56ebd578b073668f4ad6eb2a9",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-utilities/index.html",
+                "width": 320,
+                "ids": 9,
+                "links": 34,
+                "sha256": "6f81a6f7bf0ac3bfdde21f16ddd3d04b2270fcaddd2d5bd370fc021078da3d15",
+                "scripts": 0
+              },
+              {
+                "file": "docs/client-hydration/index.html",
+                "width": 320,
+                "ids": 6,
+                "links": 30,
+                "sha256": "4c5e29b2b9c4aa59becbc6f2eaef4f248dfd10f7e37f747b5c10069f67aa8cb0",
+                "scripts": 0
+              },
+              {
+                "file": "docs/extending/index.html",
+                "width": 320,
+                "ids": 7,
+                "links": 35,
+                "sha256": "f3416ecec47aa771ec0cac353d056678ae68b7883f5205f0b21535d8a2deadda",
+                "scripts": 0
+              },
+              {
+                "file": "docs/portability/index.html",
+                "width": 320,
+                "ids": 6,
+                "links": 36,
+                "sha256": "be963fa13a08ccfa5653194df13c80d9a7944073badbc9e37d18055797c9da17",
+                "scripts": 0
+              },
+              {
+                "file": "examples/index.html",
+                "width": 320,
+                "ids": 7,
+                "links": 71,
+                "sha256": "69d564a3a0fd33fca173efa03ac904dedbc30694cac7985a4114469fb8321660",
+                "scripts": 0
+              },
+              {
+                "file": "faq/index.html",
+                "width": 320,
+                "ids": 9,
+                "links": 36,
+                "sha256": "ec94d8243fb3073ab4a50f9a26a66452c6cd1d214bd8ab87705edf0d10b4cc47",
+                "scripts": 0
+              },
+              {
+                "file": "index.html",
+                "width": 320,
+                "ids": 3,
+                "links": 33,
+                "sha256": "4742d2e8a9c8cade78c674d73c5f1b2eebb764587a59edc04d8830355431d50c",
+                "scripts": 0
+              },
+              {
+                "file": "quickstart/index.html",
+                "width": 320,
+                "ids": 5,
+                "links": 30,
+                "sha256": "4e8eaaa29ae10c019bab90b720d6a82304bb5b4e887725a2dc84184252a01523",
+                "scripts": 0
+              },
+              {
+                "file": "rendering/index.html",
+                "width": 320,
+                "ids": 7,
+                "links": 37,
+                "sha256": "44970f4c91ac22f752bc60b4589b6849571acb7ec60120b99e9e22a07b3d3e6d",
+                "scripts": 0
+              },
+              {
+                "file": "safety/index.html",
+                "width": 320,
+                "ids": 5,
+                "links": 33,
+                "sha256": "01084b33363f7097eefe5c7f397a41a90717ac558d356a9e560a3d9eecc24e57",
+                "scripts": 0
+              },
+              {
+                "file": "404.html",
+                "width": 1280,
+                "ids": 0,
+                "links": 2,
+                "sha256": "4cc7a13fc900f1c17e9ad24eeaa790637593996ce51a291b0b31eea55958a693",
+                "scripts": 0
+              },
+              {
+                "file": "CHANGELOG/index.html",
+                "width": 1280,
+                "ids": 44,
+                "links": 82,
+                "sha256": "7bbe1a5be3b8aac6eee0525f2277f0fb7a7445766cb326a7635cd0e3511b9727",
+                "scripts": 0
+              },
+              {
+                "file": "_search/index.html",
+                "width": 1280,
+                "ids": 5,
+                "links": 161,
+                "sha256": "14cd4bd1ec3f7a2f890bdaf93d9522085f51c7fd33c75d37d742792d66288a46",
+                "scripts": 2
+              },
+              {
+                "file": "docs/api-elements/index.html",
+                "width": 1280,
+                "ids": 12,
+                "links": 39,
+                "sha256": "dee21b0b8506ea7b55834b5c5f3b176ef585683c007c65328f9f0a85a238b1cf",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-reference/index.html",
+                "width": 1280,
+                "ids": 31,
+                "links": 89,
+                "sha256": "00faa473837ae6ed8f93deb6edd8334b76d5e4df5bb333484fb3e8c130c30585",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-rendering/index.html",
+                "width": 1280,
+                "ids": 8,
+                "links": 35,
+                "sha256": "10d1995d890d815ecd20ca79ba25aab5a1512c731d2a791191eaeca4686c5a8c",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-streams/index.html",
+                "width": 1280,
+                "ids": 15,
+                "links": 62,
+                "sha256": "55086fe2507040de43a83b3c269fe3e22943e1d56ebd578b073668f4ad6eb2a9",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-utilities/index.html",
+                "width": 1280,
+                "ids": 9,
+                "links": 34,
+                "sha256": "6f81a6f7bf0ac3bfdde21f16ddd3d04b2270fcaddd2d5bd370fc021078da3d15",
+                "scripts": 0
+              },
+              {
+                "file": "docs/client-hydration/index.html",
+                "width": 1280,
+                "ids": 6,
+                "links": 30,
+                "sha256": "4c5e29b2b9c4aa59becbc6f2eaef4f248dfd10f7e37f747b5c10069f67aa8cb0",
+                "scripts": 0
+              },
+              {
+                "file": "docs/extending/index.html",
+                "width": 1280,
+                "ids": 7,
+                "links": 35,
+                "sha256": "f3416ecec47aa771ec0cac353d056678ae68b7883f5205f0b21535d8a2deadda",
+                "scripts": 0
+              },
+              {
+                "file": "docs/portability/index.html",
+                "width": 1280,
+                "ids": 6,
+                "links": 36,
+                "sha256": "be963fa13a08ccfa5653194df13c80d9a7944073badbc9e37d18055797c9da17",
+                "scripts": 0
+              },
+              {
+                "file": "examples/index.html",
+                "width": 1280,
+                "ids": 7,
+                "links": 71,
+                "sha256": "69d564a3a0fd33fca173efa03ac904dedbc30694cac7985a4114469fb8321660",
+                "scripts": 0
+              },
+              {
+                "file": "faq/index.html",
+                "width": 1280,
+                "ids": 9,
+                "links": 36,
+                "sha256": "ec94d8243fb3073ab4a50f9a26a66452c6cd1d214bd8ab87705edf0d10b4cc47",
+                "scripts": 0
+              },
+              {
+                "file": "index.html",
+                "width": 1280,
+                "ids": 3,
+                "links": 33,
+                "sha256": "4742d2e8a9c8cade78c674d73c5f1b2eebb764587a59edc04d8830355431d50c",
+                "scripts": 0
+              },
+              {
+                "file": "quickstart/index.html",
+                "width": 1280,
+                "ids": 5,
+                "links": 30,
+                "sha256": "4e8eaaa29ae10c019bab90b720d6a82304bb5b4e887725a2dc84184252a01523",
+                "scripts": 0
+              },
+              {
+                "file": "rendering/index.html",
+                "width": 1280,
+                "ids": 7,
+                "links": 37,
+                "sha256": "44970f4c91ac22f752bc60b4589b6849571acb7ec60120b99e9e22a07b3d3e6d",
+                "scripts": 0
+              },
+              {
+                "file": "safety/index.html",
+                "width": 1280,
+                "ids": 5,
+                "links": 33,
+                "sha256": "01084b33363f7097eefe5c7f397a41a90717ac558d356a9e560a3d9eecc24e57",
+                "scripts": 0
+              }
+            ],
+            "search": [
+              {
+                "width": 320,
+                "staticCount": 160,
+                "staticKeyboardTarget": "/"
+              },
+              {
+                "width": 320,
+                "trace": [
+                  {
+                    "name": "initial",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "389e5161a89a50d2c0789787d397f5a110aa921cd3512d95e61f75423dcec96a",
+                    "orderSha256": "adb2e0c10b57d291df393d22940c006dea1890c7538349948860c0d2002cb1fe"
+                  },
+                  {
+                    "name": "renderToString",
+                    "query": "renderToString",
+                    "status": "10 entries",
+                    "sameNodes": true,
+                    "visible": 10,
+                    "visibleSha256": "48538e78f8979c98143e1ee31be7758fafb1b035ffc54fddd7f24c75021211d0",
+                    "orderSha256": "e65cdef567dfe44a294998f51976be5f1d3a3586853e71ec8fa3fab73ab62bff"
+                  },
+                  {
+                    "name": "sequenceResponse",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674",
+                    "orderSha256": "a94dfa9db8f34c4c735e07d1cadbe9dc3f7d7b3fed11a55d2539f399e177e888"
+                  },
+                  {
+                    "name": "Suspense",
+                    "query": "Suspense",
+                    "status": "16 entries",
+                    "sameNodes": true,
+                    "visible": 16,
+                    "visibleSha256": "1d6346823e87f6cc234bca528dd2e031bb8f4abc0c509d2705998b2432644125",
+                    "orderSha256": "9581fb628c24ab037212a3486bf0ca1b208b2a06de8d9839e7cd0f8df94f6906"
+                  },
+                  {
+                    "name": "cookie",
+                    "query": "cookie",
+                    "status": "3 entries",
+                    "sameNodes": true,
+                    "visible": 3,
+                    "visibleSha256": "36475f615203012c4e6739b0b347927fa2bc8848cb7a51fecee7f541dd23d614",
+                    "orderSha256": "4a5024d14411e6c93000e59a17927e3e5609b6d74d2bc1d7f9b4a9ffca8ce6b2"
+                  },
+                  {
+                    "name": "zzzz-no-such-result",
+                    "query": "zzzz-no-such-result",
+                    "status": "No matching titles, headings or prose",
+                    "sameNodes": true,
+                    "visible": 0,
+                    "visibleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                    "orderSha256": "397ae13afd41790791ef08b38472eda8d65b582959c014aa1f685be6e3ee6c7d"
+                  },
+                  {
+                    "name": "SEQUENCERESPONSE ",
+                    "query": "SEQUENCERESPONSE ",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674",
+                    "orderSha256": "a94dfa9db8f34c4c735e07d1cadbe9dc3f7d7b3fed11a55d2539f399e177e888"
+                  },
+                  {
+                    "name": "clear",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "389e5161a89a50d2c0789787d397f5a110aa921cd3512d95e61f75423dcec96a",
+                    "orderSha256": "adb2e0c10b57d291df393d22940c006dea1890c7538349948860c0d2002cb1fe"
+                  },
+                  {
+                    "name": "before keyboard result",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674",
+                    "orderSha256": "a94dfa9db8f34c4c735e07d1cadbe9dc3f7d7b3fed11a55d2539f399e177e888"
+                  }
+                ],
+                "clearFocus": "search-query",
+                "back": {
+                  "query": "sequenceResponse",
+                  "status": "7 entries",
+                  "visible": 7,
+                  "focused": "/docs/api-reference/#user-content-sequenceresponseopen-init",
+                  "pageshow": [
+                    false
+                  ],
+                  "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674"
+                }
+              },
+              {
+                "width": 1280,
+                "staticCount": 160,
+                "staticKeyboardTarget": "/"
+              },
+              {
+                "width": 1280,
+                "trace": [
+                  {
+                    "name": "initial",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "389e5161a89a50d2c0789787d397f5a110aa921cd3512d95e61f75423dcec96a",
+                    "orderSha256": "adb2e0c10b57d291df393d22940c006dea1890c7538349948860c0d2002cb1fe"
+                  },
+                  {
+                    "name": "renderToString",
+                    "query": "renderToString",
+                    "status": "10 entries",
+                    "sameNodes": true,
+                    "visible": 10,
+                    "visibleSha256": "48538e78f8979c98143e1ee31be7758fafb1b035ffc54fddd7f24c75021211d0",
+                    "orderSha256": "e65cdef567dfe44a294998f51976be5f1d3a3586853e71ec8fa3fab73ab62bff"
+                  },
+                  {
+                    "name": "sequenceResponse",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674",
+                    "orderSha256": "a94dfa9db8f34c4c735e07d1cadbe9dc3f7d7b3fed11a55d2539f399e177e888"
+                  },
+                  {
+                    "name": "Suspense",
+                    "query": "Suspense",
+                    "status": "16 entries",
+                    "sameNodes": true,
+                    "visible": 16,
+                    "visibleSha256": "1d6346823e87f6cc234bca528dd2e031bb8f4abc0c509d2705998b2432644125",
+                    "orderSha256": "9581fb628c24ab037212a3486bf0ca1b208b2a06de8d9839e7cd0f8df94f6906"
+                  },
+                  {
+                    "name": "cookie",
+                    "query": "cookie",
+                    "status": "3 entries",
+                    "sameNodes": true,
+                    "visible": 3,
+                    "visibleSha256": "36475f615203012c4e6739b0b347927fa2bc8848cb7a51fecee7f541dd23d614",
+                    "orderSha256": "4a5024d14411e6c93000e59a17927e3e5609b6d74d2bc1d7f9b4a9ffca8ce6b2"
+                  },
+                  {
+                    "name": "zzzz-no-such-result",
+                    "query": "zzzz-no-such-result",
+                    "status": "No matching titles, headings or prose",
+                    "sameNodes": true,
+                    "visible": 0,
+                    "visibleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                    "orderSha256": "397ae13afd41790791ef08b38472eda8d65b582959c014aa1f685be6e3ee6c7d"
+                  },
+                  {
+                    "name": "SEQUENCERESPONSE ",
+                    "query": "SEQUENCERESPONSE ",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674",
+                    "orderSha256": "a94dfa9db8f34c4c735e07d1cadbe9dc3f7d7b3fed11a55d2539f399e177e888"
+                  },
+                  {
+                    "name": "clear",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "389e5161a89a50d2c0789787d397f5a110aa921cd3512d95e61f75423dcec96a",
+                    "orderSha256": "adb2e0c10b57d291df393d22940c006dea1890c7538349948860c0d2002cb1fe"
+                  },
+                  {
+                    "name": "before keyboard result",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674",
+                    "orderSha256": "a94dfa9db8f34c4c735e07d1cadbe9dc3f7d7b3fed11a55d2539f399e177e888"
+                  }
+                ],
+                "clearFocus": "search-query",
+                "back": {
+                  "query": "sequenceResponse",
+                  "status": "7 entries",
+                  "visible": 7,
+                  "focused": "/docs/api-reference/#user-content-sequenceresponseopen-init",
+                  "pageshow": [
+                    false
+                  ],
+                  "visibleSha256": "354c4d859244fdc744b96aa8fd2dfadc19fd4c2b06e0f118b5ae16dda05cb674"
+                }
+              },
+              {
+                "runtimeBlocked": {
+                  "controlsHidden": true,
+                  "rows": 160,
+                  "visible": 160
+                }
+              }
+            ],
+            "scans": [
+              {
+                "path": "",
+                "width": 320,
+                "colorScheme": "light",
+                "violations": [],
+                "incomplete": [],
+                "passes": 19
+              },
+              {
+                "path": "examples/",
+                "width": 320,
+                "colorScheme": "light",
+                "violations": [],
+                "incomplete": [
+                  {
+                    "id": "color-contrast",
+                    "nodes": [
+                      [
+                        "tr:nth-child(5) > td:nth-child(2) > a"
+                      ],
+                      [
+                        "tr:nth-child(22) > td:nth-child(2) > a"
+                      ]
+                    ]
+                  }
+                ],
+                "passes": 22
+              },
+              {
+                "path": "_search/",
+                "width": 320,
+                "colorScheme": "light",
+                "violations": [],
+                "incomplete": [],
+                "passes": 24
+              },
+              {
+                "path": "",
+                "width": 1280,
+                "colorScheme": "dark",
+                "violations": [],
+                "incomplete": [],
+                "passes": 18
+              },
+              {
+                "path": "examples/",
+                "width": 1280,
+                "colorScheme": "dark",
+                "violations": [],
+                "incomplete": [],
+                "passes": 21
+              },
+              {
+                "path": "_search/",
+                "width": 1280,
+                "colorScheme": "dark",
+                "violations": [],
+                "incomplete": [],
+                "passes": 24
+              }
+            ]
+          }
+        }
+      },
+      "manifest": {
+        "_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css": "979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898",
+        "_lume/lume-license.txt": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+        "_lume/lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+        "_lume/search-body.js": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+        "_lume/site.css": "f9cfc83491c4396f1b3f5983ee64aeca9cc2391d25f534fced4951016f33458d",
+        "_search/index.html": "5ac2a1cf098a0a96fd2a523ac46e9fef2094805fa987e8d094dffb7e6a335f11",
+        ".lume-docs-output": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+        ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "404.html": "fe82919fc7aba5ca53d20d5a6bd5589e8e02f498317e8264b2ab7fef335b4d07",
+        "CHANGELOG/index.html": "5356bd37780866088c0485415b158629c52455a3057197ace6a7e19d0caa5229",
+        "docs/api-elements/index.html": "2a3066db1581c0f97d0be5a75580b59e5383ba578468df5a671e59587319a2db",
+        "docs/api-reference/index.html": "9ee337e909ef697824df1736118338f97285620c459eeec495d4b8cfe8af03e0",
+        "docs/api-rendering/index.html": "b7f98ff94486568b911157d0429590199576753b871c3210259f3cd060c45359",
+        "docs/api-streams/index.html": "b7214e5441355fd5c96fe1faeaf836284bf73efe29aa497429ec697f1d508a89",
+        "docs/api-utilities/index.html": "3582b8d1b986c9a41b8c2cb28cb22d7499f186183a38dca027043e078b603113",
+        "docs/client-hydration/index.html": "af46131203248f0575cbc3f66f49f25f71315082b3178cd91fd1dcabc0f40a1b",
+        "docs/extending/index.html": "e6d1ad0e167486b23e8508fe3d8a84912e27e1c9b5e0eef94dd756e4e7c3d6bb",
+        "docs/portability/index.html": "5df2b2e8a7161a2f510210d93c05b7332168c6313895703a9c17b375664cba83",
+        "examples/index.html": "c005193304337a715be0370f53747dd2818fbf8f7b05fcb0a60c051c3bfae6c0",
+        "faq/index.html": "107c5e662c8d2863c69e334fea0435d5991594783d3aeb19398e2295113b53f5",
+        "index.html": "bdec15473b0f377092d942684147c8264b4d8b63ad080d6a1947b17d29a25ba1",
+        "manifest.json": "2073620d60641f9651358f957037971a522943eba6f09251c00bfa6cd8db3ff3",
+        "quickstart/index.html": "5e2e7dea317460140108f90d05682ee8f4d6f33c220fbde57fa759edb387537e",
+        "rendering/index.html": "ba1a8cb6fdf36d73f7fb9ae606876826a0e3dfaeedb0df383585fe2b2f5bc3ff",
+        "safety/index.html": "aadbace62ec2da1f3a0b5f1490dee5b66f237e1c2c8931e0ea32eb68a6d1aa8c",
+        "screenshots/dialog-review-open.png": "2fc8a78c5df5e975ca77e590ff8b65687ad966c5d3a80a9fa87c9dd7fb2b7eb5",
+        "screenshots/dialog-review-receipt.png": "aefff1d82883e3486cdf47d90accca29e58015c34bf1e2a58061a4efdd1ac68d",
+        "screenshots/form-complete.png": "d9f085c97a8c4ff7ad8473d37fa44e7eefb317281f99ff8ef657fc7d22c06cf4",
+        "screenshots/form-pending.png": "d16f5dbc5dce5adacca0690d99f7cf33c7208557b9b2d010ea431b7618615588",
+        "screenshots/inventory-search.png": "d982fc0451472c9b1fe0f96e0dc8b9d20618ec25ebf79b544a62b40f60040dad",
+        "screenshots/inventory-validation.png": "d1d42491142b1a735c0897a8e9c5d35db7773012848323e664d7c9e88f5dbfe8",
+        "screenshots/ordered-report-complete.png": "5b485210c637f50eb3a94889ecdc2470541966bcda1b86a6063869a49b410f96",
+        "screenshots/ordered-report-pending.png": "422877b3f5e81485c471628de1837df13dc0eb3ee8ff43512f08e1a1a2c65719",
+        "screenshots/selective-cart.png": "4523e91babe74e5ec798f612b7626c35c39a204a8bbace22476cd92a016a5f2d",
+        "screenshots/srcdoc-report.png": "0a1126a70a91601f5676a5d89fb1c2402af3a26b2b7274d44818b6f89b56c05a",
+        "screenshots/svg-mathml.png": "9dd73dd0f42641f4ff7c09f713343c5e48854e4843fded6bb01243e5c8cfcc5c"
+      },
+      "wholeSite": {
+        "old": {
+          "identity": 633814,
+          "gzip": 408702,
+          "br": 408247
+        },
+        "new": {
+          "identity": 633814,
+          "gzip": 408702,
+          "br": 408247
+        }
+      },
+      "transfers": {
+        "oldPacked": [
+          {
+            "path": "",
+            "encoding": "identity",
+            "raw": 12963,
+            "encoded": 12963,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/",
+                "raw": 4623,
+                "encoded": 4623
+              },
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 1014
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 7326
+              }
+            ]
+          },
+          {
+            "path": "examples/",
+            "encoding": "identity",
+            "raw": 46746,
+            "encoded": 46746,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 1014
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 7326
+              },
+              {
+                "path": "/examples/",
+                "raw": 12174,
+                "encoded": 12174
+              },
+              {
+                "path": "/screenshots/dialog-review-open.png",
+                "raw": 26232,
+                "encoded": 26232
+              }
+            ]
+          },
+          {
+            "path": "_search/",
+            "encoding": "identity",
+            "raw": 130219,
+            "encoded": 130219,
+            "scripts": [
+              {
+                "path": "/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 12820
+              },
+              {
+                "path": "/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 8384
+              }
+            ],
+            "assets": [
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 1014
+              },
+              {
+                "path": "/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 12820
+              },
+              {
+                "path": "/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 8384
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 7326
+              },
+              {
+                "path": "/_search/",
+                "raw": 100675,
+                "encoded": 100675
+              }
+            ]
+          },
+          {
+            "path": "",
+            "encoding": "gzip",
+            "raw": 12963,
+            "encoded": 4796,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/",
+                "raw": 4623,
+                "encoded": 1846
+              },
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 521
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2429
+              }
+            ]
+          },
+          {
+            "path": "examples/",
+            "encoding": "gzip",
+            "raw": 46746,
+            "encoded": 32588,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 521
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2429
+              },
+              {
+                "path": "/examples/",
+                "raw": 12174,
+                "encoded": 3406
+              },
+              {
+                "path": "/screenshots/dialog-review-open.png",
+                "raw": 26232,
+                "encoded": 26232
+              }
+            ]
+          },
+          {
+            "path": "_search/",
+            "encoding": "gzip",
+            "raw": 130219,
+            "encoded": 41224,
+            "scripts": [
+              {
+                "path": "/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5289
+              },
+              {
+                "path": "/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3164
+              }
+            ],
+            "assets": [
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 521
+              },
+              {
+                "path": "/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5289
+              },
+              {
+                "path": "/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3164
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2429
+              },
+              {
+                "path": "/_search/",
+                "raw": 100675,
+                "encoded": 29821
+              }
+            ]
+          },
+          {
+            "path": "",
+            "encoding": "br",
+            "raw": 12963,
+            "encoded": 4698,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/",
+                "raw": 4623,
+                "encoded": 1785
+              },
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 495
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2418
+              }
+            ]
+          },
+          {
+            "path": "examples/",
+            "encoding": "br",
+            "raw": 46746,
+            "encoded": 32510,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 495
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2418
+              },
+              {
+                "path": "/examples/",
+                "raw": 12174,
+                "encoded": 3365
+              },
+              {
+                "path": "/screenshots/dialog-review-open.png",
+                "raw": 26232,
+                "encoded": 26232
+              }
+            ]
+          },
+          {
+            "path": "_search/",
+            "encoding": "br",
+            "raw": 130219,
+            "encoded": 41309,
+            "scripts": [
+              {
+                "path": "/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5408
+              },
+              {
+                "path": "/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3209
+              }
+            ],
+            "assets": [
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 495
+              },
+              {
+                "path": "/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5408
+              },
+              {
+                "path": "/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3209
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2418
+              },
+              {
+                "path": "/_search/",
+                "raw": 100675,
+                "encoded": 29779
+              }
+            ]
+          }
+        ],
+        "newPacked": [
+          {
+            "path": "",
+            "encoding": "identity",
+            "raw": 12963,
+            "encoded": 12963,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/",
+                "raw": 4623,
+                "encoded": 4623
+              },
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 1014
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 7326
+              }
+            ]
+          },
+          {
+            "path": "examples/",
+            "encoding": "identity",
+            "raw": 46746,
+            "encoded": 46746,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 1014
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 7326
+              },
+              {
+                "path": "/examples/",
+                "raw": 12174,
+                "encoded": 12174
+              },
+              {
+                "path": "/screenshots/dialog-review-open.png",
+                "raw": 26232,
+                "encoded": 26232
+              }
+            ]
+          },
+          {
+            "path": "_search/",
+            "encoding": "identity",
+            "raw": 130219,
+            "encoded": 130219,
+            "scripts": [
+              {
+                "path": "/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 12820
+              },
+              {
+                "path": "/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 8384
+              }
+            ],
+            "assets": [
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 1014
+              },
+              {
+                "path": "/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 12820
+              },
+              {
+                "path": "/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 8384
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 7326
+              },
+              {
+                "path": "/_search/",
+                "raw": 100675,
+                "encoded": 100675
+              }
+            ]
+          },
+          {
+            "path": "",
+            "encoding": "gzip",
+            "raw": 12963,
+            "encoded": 4796,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/",
+                "raw": 4623,
+                "encoded": 1846
+              },
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 521
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2429
+              }
+            ]
+          },
+          {
+            "path": "examples/",
+            "encoding": "gzip",
+            "raw": 46746,
+            "encoded": 32588,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 521
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2429
+              },
+              {
+                "path": "/examples/",
+                "raw": 12174,
+                "encoded": 3406
+              },
+              {
+                "path": "/screenshots/dialog-review-open.png",
+                "raw": 26232,
+                "encoded": 26232
+              }
+            ]
+          },
+          {
+            "path": "_search/",
+            "encoding": "gzip",
+            "raw": 130219,
+            "encoded": 41224,
+            "scripts": [
+              {
+                "path": "/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5289
+              },
+              {
+                "path": "/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3164
+              }
+            ],
+            "assets": [
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 521
+              },
+              {
+                "path": "/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5289
+              },
+              {
+                "path": "/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3164
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2429
+              },
+              {
+                "path": "/_search/",
+                "raw": 100675,
+                "encoded": 29821
+              }
+            ]
+          },
+          {
+            "path": "",
+            "encoding": "br",
+            "raw": 12963,
+            "encoded": 4698,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/",
+                "raw": 4623,
+                "encoded": 1785
+              },
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 495
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2418
+              }
+            ]
+          },
+          {
+            "path": "examples/",
+            "encoding": "br",
+            "raw": 46746,
+            "encoded": 32510,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 495
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2418
+              },
+              {
+                "path": "/examples/",
+                "raw": 12174,
+                "encoded": 3365
+              },
+              {
+                "path": "/screenshots/dialog-review-open.png",
+                "raw": 26232,
+                "encoded": 26232
+              }
+            ]
+          },
+          {
+            "path": "_search/",
+            "encoding": "br",
+            "raw": 130219,
+            "encoded": 41309,
+            "scripts": [
+              {
+                "path": "/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5408
+              },
+              {
+                "path": "/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3209
+              }
+            ],
+            "assets": [
+              {
+                "path": "/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 495
+              },
+              {
+                "path": "/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5408
+              },
+              {
+                "path": "/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3209
+              },
+              {
+                "path": "/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2418
+              },
+              {
+                "path": "/_search/",
+                "raw": 100675,
+                "encoded": 29779
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "sub": {
+      "browser": {
+        "oldPacked": {
+          "gallery": {
+            "base": "/lume-ssr/",
+            "browser": "156.0.8078.4",
+            "sourceCommit": "3ad76df9f9feb72b648f0487247a55f9a21f3b59",
+            "contexts": [
+              {
+                "viewport": {
+                  "width": 390,
+                  "height": 844
+                },
+                "javaScriptEnabled": false,
+                "hero": {
+                  "src": "/lume-ssr/screenshots/dialog-review-open.png",
+                  "alt": "Native confirmation dialog with edited quantity, delivery and request note",
+                  "width": 390,
+                  "height": 600
+                },
+                "initialImageRequests": [
+                  "/lume-ssr/screenshots/dialog-review-open.png"
+                ],
+                "scripts": 0,
+                "fitsViewport": true,
+                "guides": [
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/dialog-review/README.md",
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/srcdoc-report/README.md"
+                ],
+                "opened": [
+                  {
+                    "path": "/lume-ssr/screenshots/dialog-review-receipt.png",
+                    "width": 390,
+                    "height": 380
+                  },
+                  {
+                    "path": "/lume-ssr/screenshots/srcdoc-report.png",
+                    "width": 680,
+                    "height": 350
+                  }
+                ]
+              },
+              {
+                "viewport": {
+                  "width": 1280,
+                  "height": 720
+                },
+                "javaScriptEnabled": false,
+                "hero": {
+                  "src": "/lume-ssr/screenshots/dialog-review-open.png",
+                  "alt": "Native confirmation dialog with edited quantity, delivery and request note",
+                  "width": 390,
+                  "height": 600
+                },
+                "initialImageRequests": [
+                  "/lume-ssr/screenshots/dialog-review-open.png"
+                ],
+                "scripts": 0,
+                "fitsViewport": true,
+                "guides": [
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/dialog-review/README.md",
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/srcdoc-report/README.md"
+                ],
+                "opened": [
+                  {
+                    "path": "/lume-ssr/screenshots/dialog-review-receipt.png",
+                    "width": 390,
+                    "height": 380
+                  },
+                  {
+                    "path": "/lume-ssr/screenshots/srcdoc-report.png",
+                    "width": 680,
+                    "height": 350
+                  }
+                ]
+              }
+            ]
+          },
+          "audit": {
+            "reading": [
+              {
+                "file": "404.html",
+                "width": 320,
+                "ids": 0,
+                "links": 2,
+                "sha256": "1511a94b566332c88a362d09e2695003d9254c51891fd0ece01a6076e5667d6c",
+                "scripts": 0
+              },
+              {
+                "file": "CHANGELOG/index.html",
+                "width": 320,
+                "ids": 44,
+                "links": 82,
+                "sha256": "c46638f6d8422fd014a15195d97325e94d7e81aeb91b65390e0d5b8fb343d37b",
+                "scripts": 0
+              },
+              {
+                "file": "_search/index.html",
+                "width": 320,
+                "ids": 5,
+                "links": 161,
+                "sha256": "6ad378e788a40ec6f82d2d95441a49874b171094b155bbb449a9b5149fd05a2c",
+                "scripts": 2
+              },
+              {
+                "file": "docs/api-elements/index.html",
+                "width": 320,
+                "ids": 12,
+                "links": 39,
+                "sha256": "c3554f176da645269f436efb76c780d4769dfa1e2ab50666049ce3777528ead8",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-reference/index.html",
+                "width": 320,
+                "ids": 31,
+                "links": 89,
+                "sha256": "8e9824cfdf2afd25609d9747e00c52c25c5f1376513f07484acd8240b745c2f7",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-rendering/index.html",
+                "width": 320,
+                "ids": 8,
+                "links": 35,
+                "sha256": "15d975f62339ea35a566ade21fc03c12aeb5a2b8c71acec31a4b1ac6a997bcdd",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-streams/index.html",
+                "width": 320,
+                "ids": 15,
+                "links": 62,
+                "sha256": "42eb19c3218c0a381c749155a6646036e129ffb0f1d79d468ba09d23aa481366",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-utilities/index.html",
+                "width": 320,
+                "ids": 9,
+                "links": 34,
+                "sha256": "aec22addd9c5a456e13a323eca2d78474c4b65c1c265b50850f4f87caec478e9",
+                "scripts": 0
+              },
+              {
+                "file": "docs/client-hydration/index.html",
+                "width": 320,
+                "ids": 6,
+                "links": 30,
+                "sha256": "d01d4c6864305c2f9771767dbbf1ec3a6a5aea04e03b8dd4af7fc5402cb3da09",
+                "scripts": 0
+              },
+              {
+                "file": "docs/extending/index.html",
+                "width": 320,
+                "ids": 7,
+                "links": 35,
+                "sha256": "f595242c62b37ae456aba7709944738d8844c01640610e647f3c35c9f68b2e78",
+                "scripts": 0
+              },
+              {
+                "file": "docs/portability/index.html",
+                "width": 320,
+                "ids": 6,
+                "links": 36,
+                "sha256": "1d1beb6b30e3c4e0b2b8f8713e4907ef5266a4f119bc4ad0d3be6ac28fccb46d",
+                "scripts": 0
+              },
+              {
+                "file": "examples/index.html",
+                "width": 320,
+                "ids": 7,
+                "links": 71,
+                "sha256": "0f4f0b2e6c7068671a02a52b0a637504d412c21cb2d493d22a8065f1616a682f",
+                "scripts": 0
+              },
+              {
+                "file": "faq/index.html",
+                "width": 320,
+                "ids": 9,
+                "links": 36,
+                "sha256": "7f66fee840bff33030b7247a93b9d839a786e9545d895acc840c49673b176b1f",
+                "scripts": 0
+              },
+              {
+                "file": "index.html",
+                "width": 320,
+                "ids": 3,
+                "links": 33,
+                "sha256": "07bd5f37a6748f58375d7d564d726f57a60c744f8d7a4945a7e9e72e50cb10a6",
+                "scripts": 0
+              },
+              {
+                "file": "quickstart/index.html",
+                "width": 320,
+                "ids": 5,
+                "links": 30,
+                "sha256": "429ee56b951a6a15f75ea85021b98ecdeb4eccc70e0a65fb2cebf7fa3acbcf50",
+                "scripts": 0
+              },
+              {
+                "file": "rendering/index.html",
+                "width": 320,
+                "ids": 7,
+                "links": 37,
+                "sha256": "c89fda64d0af6053c89696926c576cb51a6fb4c363293728993a890b6352938f",
+                "scripts": 0
+              },
+              {
+                "file": "safety/index.html",
+                "width": 320,
+                "ids": 5,
+                "links": 33,
+                "sha256": "dd95165c56e989378b88275dd42b588334d13b7bba36d59ca81f73a68bae5f3d",
+                "scripts": 0
+              },
+              {
+                "file": "404.html",
+                "width": 1280,
+                "ids": 0,
+                "links": 2,
+                "sha256": "1511a94b566332c88a362d09e2695003d9254c51891fd0ece01a6076e5667d6c",
+                "scripts": 0
+              },
+              {
+                "file": "CHANGELOG/index.html",
+                "width": 1280,
+                "ids": 44,
+                "links": 82,
+                "sha256": "c46638f6d8422fd014a15195d97325e94d7e81aeb91b65390e0d5b8fb343d37b",
+                "scripts": 0
+              },
+              {
+                "file": "_search/index.html",
+                "width": 1280,
+                "ids": 5,
+                "links": 161,
+                "sha256": "6ad378e788a40ec6f82d2d95441a49874b171094b155bbb449a9b5149fd05a2c",
+                "scripts": 2
+              },
+              {
+                "file": "docs/api-elements/index.html",
+                "width": 1280,
+                "ids": 12,
+                "links": 39,
+                "sha256": "c3554f176da645269f436efb76c780d4769dfa1e2ab50666049ce3777528ead8",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-reference/index.html",
+                "width": 1280,
+                "ids": 31,
+                "links": 89,
+                "sha256": "8e9824cfdf2afd25609d9747e00c52c25c5f1376513f07484acd8240b745c2f7",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-rendering/index.html",
+                "width": 1280,
+                "ids": 8,
+                "links": 35,
+                "sha256": "15d975f62339ea35a566ade21fc03c12aeb5a2b8c71acec31a4b1ac6a997bcdd",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-streams/index.html",
+                "width": 1280,
+                "ids": 15,
+                "links": 62,
+                "sha256": "42eb19c3218c0a381c749155a6646036e129ffb0f1d79d468ba09d23aa481366",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-utilities/index.html",
+                "width": 1280,
+                "ids": 9,
+                "links": 34,
+                "sha256": "aec22addd9c5a456e13a323eca2d78474c4b65c1c265b50850f4f87caec478e9",
+                "scripts": 0
+              },
+              {
+                "file": "docs/client-hydration/index.html",
+                "width": 1280,
+                "ids": 6,
+                "links": 30,
+                "sha256": "d01d4c6864305c2f9771767dbbf1ec3a6a5aea04e03b8dd4af7fc5402cb3da09",
+                "scripts": 0
+              },
+              {
+                "file": "docs/extending/index.html",
+                "width": 1280,
+                "ids": 7,
+                "links": 35,
+                "sha256": "f595242c62b37ae456aba7709944738d8844c01640610e647f3c35c9f68b2e78",
+                "scripts": 0
+              },
+              {
+                "file": "docs/portability/index.html",
+                "width": 1280,
+                "ids": 6,
+                "links": 36,
+                "sha256": "1d1beb6b30e3c4e0b2b8f8713e4907ef5266a4f119bc4ad0d3be6ac28fccb46d",
+                "scripts": 0
+              },
+              {
+                "file": "examples/index.html",
+                "width": 1280,
+                "ids": 7,
+                "links": 71,
+                "sha256": "0f4f0b2e6c7068671a02a52b0a637504d412c21cb2d493d22a8065f1616a682f",
+                "scripts": 0
+              },
+              {
+                "file": "faq/index.html",
+                "width": 1280,
+                "ids": 9,
+                "links": 36,
+                "sha256": "7f66fee840bff33030b7247a93b9d839a786e9545d895acc840c49673b176b1f",
+                "scripts": 0
+              },
+              {
+                "file": "index.html",
+                "width": 1280,
+                "ids": 3,
+                "links": 33,
+                "sha256": "07bd5f37a6748f58375d7d564d726f57a60c744f8d7a4945a7e9e72e50cb10a6",
+                "scripts": 0
+              },
+              {
+                "file": "quickstart/index.html",
+                "width": 1280,
+                "ids": 5,
+                "links": 30,
+                "sha256": "429ee56b951a6a15f75ea85021b98ecdeb4eccc70e0a65fb2cebf7fa3acbcf50",
+                "scripts": 0
+              },
+              {
+                "file": "rendering/index.html",
+                "width": 1280,
+                "ids": 7,
+                "links": 37,
+                "sha256": "c89fda64d0af6053c89696926c576cb51a6fb4c363293728993a890b6352938f",
+                "scripts": 0
+              },
+              {
+                "file": "safety/index.html",
+                "width": 1280,
+                "ids": 5,
+                "links": 33,
+                "sha256": "dd95165c56e989378b88275dd42b588334d13b7bba36d59ca81f73a68bae5f3d",
+                "scripts": 0
+              }
+            ],
+            "search": [
+              {
+                "width": 320,
+                "staticCount": 160,
+                "staticKeyboardTarget": "/lume-ssr/"
+              },
+              {
+                "width": 320,
+                "trace": [
+                  {
+                    "name": "initial",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "278110f9144bfef345131b1e22fdf65ad3be9d2f3b44ce4b9f521be69bc15b7c",
+                    "orderSha256": "d9b77ca2f2770835043e9bb1319c929e622b14be4e9850edb8d0ea5aae805147"
+                  },
+                  {
+                    "name": "renderToString",
+                    "query": "renderToString",
+                    "status": "10 entries",
+                    "sameNodes": true,
+                    "visible": 10,
+                    "visibleSha256": "3cc61a3950014898113f575d4b88fbd665bf07fcb4f88f7bb4691d7e1bb0bb47",
+                    "orderSha256": "7be7384ccafd9b0b9deddef0c1872f6fb3b2b0419fca1029680cee0bcfb7c8f4"
+                  },
+                  {
+                    "name": "sequenceResponse",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc",
+                    "orderSha256": "b7ac8bc41de9b9d91dc8b0f745483b589d80caa568abefd3996bf30768481c74"
+                  },
+                  {
+                    "name": "Suspense",
+                    "query": "Suspense",
+                    "status": "16 entries",
+                    "sameNodes": true,
+                    "visible": 16,
+                    "visibleSha256": "085cc2e7e3d3e296ff8890fc8f57ae9339ab960ec4c994d5f6b893da9b4ccbca",
+                    "orderSha256": "0b68f66c2f5a40ac841d8d6b8e41fb98ae1f2cbac9a9befcc669290ed8cc626a"
+                  },
+                  {
+                    "name": "cookie",
+                    "query": "cookie",
+                    "status": "3 entries",
+                    "sameNodes": true,
+                    "visible": 3,
+                    "visibleSha256": "a5031306520256b501c8bcbaa2ae4dcddfc73f147c253268d6ed7cf42e00b0f4",
+                    "orderSha256": "dc6f0541f361dbd412c47cdb3dcdc62871bec3143e8d45450b13aaf307fa4184"
+                  },
+                  {
+                    "name": "zzzz-no-such-result",
+                    "query": "zzzz-no-such-result",
+                    "status": "No matching titles, headings or prose",
+                    "sameNodes": true,
+                    "visible": 0,
+                    "visibleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                    "orderSha256": "9384781f8183f6ab66d9dd061f61045a355750e976226ea5b72f2833534eab5a"
+                  },
+                  {
+                    "name": "SEQUENCERESPONSE ",
+                    "query": "SEQUENCERESPONSE ",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc",
+                    "orderSha256": "b7ac8bc41de9b9d91dc8b0f745483b589d80caa568abefd3996bf30768481c74"
+                  },
+                  {
+                    "name": "clear",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "278110f9144bfef345131b1e22fdf65ad3be9d2f3b44ce4b9f521be69bc15b7c",
+                    "orderSha256": "d9b77ca2f2770835043e9bb1319c929e622b14be4e9850edb8d0ea5aae805147"
+                  },
+                  {
+                    "name": "before keyboard result",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc",
+                    "orderSha256": "b7ac8bc41de9b9d91dc8b0f745483b589d80caa568abefd3996bf30768481c74"
+                  }
+                ],
+                "clearFocus": "search-query",
+                "back": {
+                  "query": "sequenceResponse",
+                  "status": "7 entries",
+                  "visible": 7,
+                  "focused": "/lume-ssr/docs/api-reference/#user-content-sequenceresponseopen-init",
+                  "pageshow": [
+                    false
+                  ],
+                  "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc"
+                }
+              },
+              {
+                "width": 1280,
+                "staticCount": 160,
+                "staticKeyboardTarget": "/lume-ssr/"
+              },
+              {
+                "width": 1280,
+                "trace": [
+                  {
+                    "name": "initial",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "278110f9144bfef345131b1e22fdf65ad3be9d2f3b44ce4b9f521be69bc15b7c",
+                    "orderSha256": "d9b77ca2f2770835043e9bb1319c929e622b14be4e9850edb8d0ea5aae805147"
+                  },
+                  {
+                    "name": "renderToString",
+                    "query": "renderToString",
+                    "status": "10 entries",
+                    "sameNodes": true,
+                    "visible": 10,
+                    "visibleSha256": "3cc61a3950014898113f575d4b88fbd665bf07fcb4f88f7bb4691d7e1bb0bb47",
+                    "orderSha256": "7be7384ccafd9b0b9deddef0c1872f6fb3b2b0419fca1029680cee0bcfb7c8f4"
+                  },
+                  {
+                    "name": "sequenceResponse",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc",
+                    "orderSha256": "b7ac8bc41de9b9d91dc8b0f745483b589d80caa568abefd3996bf30768481c74"
+                  },
+                  {
+                    "name": "Suspense",
+                    "query": "Suspense",
+                    "status": "16 entries",
+                    "sameNodes": true,
+                    "visible": 16,
+                    "visibleSha256": "085cc2e7e3d3e296ff8890fc8f57ae9339ab960ec4c994d5f6b893da9b4ccbca",
+                    "orderSha256": "0b68f66c2f5a40ac841d8d6b8e41fb98ae1f2cbac9a9befcc669290ed8cc626a"
+                  },
+                  {
+                    "name": "cookie",
+                    "query": "cookie",
+                    "status": "3 entries",
+                    "sameNodes": true,
+                    "visible": 3,
+                    "visibleSha256": "a5031306520256b501c8bcbaa2ae4dcddfc73f147c253268d6ed7cf42e00b0f4",
+                    "orderSha256": "dc6f0541f361dbd412c47cdb3dcdc62871bec3143e8d45450b13aaf307fa4184"
+                  },
+                  {
+                    "name": "zzzz-no-such-result",
+                    "query": "zzzz-no-such-result",
+                    "status": "No matching titles, headings or prose",
+                    "sameNodes": true,
+                    "visible": 0,
+                    "visibleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                    "orderSha256": "9384781f8183f6ab66d9dd061f61045a355750e976226ea5b72f2833534eab5a"
+                  },
+                  {
+                    "name": "SEQUENCERESPONSE ",
+                    "query": "SEQUENCERESPONSE ",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc",
+                    "orderSha256": "b7ac8bc41de9b9d91dc8b0f745483b589d80caa568abefd3996bf30768481c74"
+                  },
+                  {
+                    "name": "clear",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "278110f9144bfef345131b1e22fdf65ad3be9d2f3b44ce4b9f521be69bc15b7c",
+                    "orderSha256": "d9b77ca2f2770835043e9bb1319c929e622b14be4e9850edb8d0ea5aae805147"
+                  },
+                  {
+                    "name": "before keyboard result",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc",
+                    "orderSha256": "b7ac8bc41de9b9d91dc8b0f745483b589d80caa568abefd3996bf30768481c74"
+                  }
+                ],
+                "clearFocus": "search-query",
+                "back": {
+                  "query": "sequenceResponse",
+                  "status": "7 entries",
+                  "visible": 7,
+                  "focused": "/lume-ssr/docs/api-reference/#user-content-sequenceresponseopen-init",
+                  "pageshow": [
+                    false
+                  ],
+                  "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc"
+                }
+              },
+              {
+                "runtimeBlocked": {
+                  "controlsHidden": true,
+                  "rows": 160,
+                  "visible": 160
+                }
+              }
+            ],
+            "scans": [
+              {
+                "path": "",
+                "width": 320,
+                "colorScheme": "light",
+                "violations": [],
+                "incomplete": [],
+                "passes": 19
+              },
+              {
+                "path": "examples/",
+                "width": 320,
+                "colorScheme": "light",
+                "violations": [],
+                "incomplete": [
+                  {
+                    "id": "color-contrast",
+                    "nodes": [
+                      [
+                        "tr:nth-child(5) > td:nth-child(2) > a"
+                      ],
+                      [
+                        "tr:nth-child(22) > td:nth-child(2) > a"
+                      ]
+                    ]
+                  }
+                ],
+                "passes": 22
+              },
+              {
+                "path": "_search/",
+                "width": 320,
+                "colorScheme": "light",
+                "violations": [],
+                "incomplete": [],
+                "passes": 24
+              },
+              {
+                "path": "",
+                "width": 1280,
+                "colorScheme": "dark",
+                "violations": [],
+                "incomplete": [],
+                "passes": 18
+              },
+              {
+                "path": "examples/",
+                "width": 1280,
+                "colorScheme": "dark",
+                "violations": [],
+                "incomplete": [],
+                "passes": 21
+              },
+              {
+                "path": "_search/",
+                "width": 1280,
+                "colorScheme": "dark",
+                "violations": [],
+                "incomplete": [],
+                "passes": 24
+              }
+            ]
+          }
+        },
+        "newPacked": {
+          "gallery": {
+            "base": "/lume-ssr/",
+            "browser": "156.0.8078.4",
+            "sourceCommit": "3ad76df9f9feb72b648f0487247a55f9a21f3b59",
+            "contexts": [
+              {
+                "viewport": {
+                  "width": 390,
+                  "height": 844
+                },
+                "javaScriptEnabled": false,
+                "hero": {
+                  "src": "/lume-ssr/screenshots/dialog-review-open.png",
+                  "alt": "Native confirmation dialog with edited quantity, delivery and request note",
+                  "width": 390,
+                  "height": 600
+                },
+                "initialImageRequests": [
+                  "/lume-ssr/screenshots/dialog-review-open.png"
+                ],
+                "scripts": 0,
+                "fitsViewport": true,
+                "guides": [
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/dialog-review/README.md",
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/srcdoc-report/README.md"
+                ],
+                "opened": [
+                  {
+                    "path": "/lume-ssr/screenshots/dialog-review-receipt.png",
+                    "width": 390,
+                    "height": 380
+                  },
+                  {
+                    "path": "/lume-ssr/screenshots/srcdoc-report.png",
+                    "width": 680,
+                    "height": 350
+                  }
+                ]
+              },
+              {
+                "viewport": {
+                  "width": 1280,
+                  "height": 720
+                },
+                "javaScriptEnabled": false,
+                "hero": {
+                  "src": "/lume-ssr/screenshots/dialog-review-open.png",
+                  "alt": "Native confirmation dialog with edited quantity, delivery and request note",
+                  "width": 390,
+                  "height": 600
+                },
+                "initialImageRequests": [
+                  "/lume-ssr/screenshots/dialog-review-open.png"
+                ],
+                "scripts": 0,
+                "fitsViewport": true,
+                "guides": [
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/dialog-review/README.md",
+                  "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/srcdoc-report/README.md"
+                ],
+                "opened": [
+                  {
+                    "path": "/lume-ssr/screenshots/dialog-review-receipt.png",
+                    "width": 390,
+                    "height": 380
+                  },
+                  {
+                    "path": "/lume-ssr/screenshots/srcdoc-report.png",
+                    "width": 680,
+                    "height": 350
+                  }
+                ]
+              }
+            ]
+          },
+          "audit": {
+            "reading": [
+              {
+                "file": "404.html",
+                "width": 320,
+                "ids": 0,
+                "links": 2,
+                "sha256": "1511a94b566332c88a362d09e2695003d9254c51891fd0ece01a6076e5667d6c",
+                "scripts": 0
+              },
+              {
+                "file": "CHANGELOG/index.html",
+                "width": 320,
+                "ids": 44,
+                "links": 82,
+                "sha256": "c46638f6d8422fd014a15195d97325e94d7e81aeb91b65390e0d5b8fb343d37b",
+                "scripts": 0
+              },
+              {
+                "file": "_search/index.html",
+                "width": 320,
+                "ids": 5,
+                "links": 161,
+                "sha256": "6ad378e788a40ec6f82d2d95441a49874b171094b155bbb449a9b5149fd05a2c",
+                "scripts": 2
+              },
+              {
+                "file": "docs/api-elements/index.html",
+                "width": 320,
+                "ids": 12,
+                "links": 39,
+                "sha256": "c3554f176da645269f436efb76c780d4769dfa1e2ab50666049ce3777528ead8",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-reference/index.html",
+                "width": 320,
+                "ids": 31,
+                "links": 89,
+                "sha256": "8e9824cfdf2afd25609d9747e00c52c25c5f1376513f07484acd8240b745c2f7",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-rendering/index.html",
+                "width": 320,
+                "ids": 8,
+                "links": 35,
+                "sha256": "15d975f62339ea35a566ade21fc03c12aeb5a2b8c71acec31a4b1ac6a997bcdd",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-streams/index.html",
+                "width": 320,
+                "ids": 15,
+                "links": 62,
+                "sha256": "42eb19c3218c0a381c749155a6646036e129ffb0f1d79d468ba09d23aa481366",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-utilities/index.html",
+                "width": 320,
+                "ids": 9,
+                "links": 34,
+                "sha256": "aec22addd9c5a456e13a323eca2d78474c4b65c1c265b50850f4f87caec478e9",
+                "scripts": 0
+              },
+              {
+                "file": "docs/client-hydration/index.html",
+                "width": 320,
+                "ids": 6,
+                "links": 30,
+                "sha256": "d01d4c6864305c2f9771767dbbf1ec3a6a5aea04e03b8dd4af7fc5402cb3da09",
+                "scripts": 0
+              },
+              {
+                "file": "docs/extending/index.html",
+                "width": 320,
+                "ids": 7,
+                "links": 35,
+                "sha256": "f595242c62b37ae456aba7709944738d8844c01640610e647f3c35c9f68b2e78",
+                "scripts": 0
+              },
+              {
+                "file": "docs/portability/index.html",
+                "width": 320,
+                "ids": 6,
+                "links": 36,
+                "sha256": "1d1beb6b30e3c4e0b2b8f8713e4907ef5266a4f119bc4ad0d3be6ac28fccb46d",
+                "scripts": 0
+              },
+              {
+                "file": "examples/index.html",
+                "width": 320,
+                "ids": 7,
+                "links": 71,
+                "sha256": "0f4f0b2e6c7068671a02a52b0a637504d412c21cb2d493d22a8065f1616a682f",
+                "scripts": 0
+              },
+              {
+                "file": "faq/index.html",
+                "width": 320,
+                "ids": 9,
+                "links": 36,
+                "sha256": "7f66fee840bff33030b7247a93b9d839a786e9545d895acc840c49673b176b1f",
+                "scripts": 0
+              },
+              {
+                "file": "index.html",
+                "width": 320,
+                "ids": 3,
+                "links": 33,
+                "sha256": "07bd5f37a6748f58375d7d564d726f57a60c744f8d7a4945a7e9e72e50cb10a6",
+                "scripts": 0
+              },
+              {
+                "file": "quickstart/index.html",
+                "width": 320,
+                "ids": 5,
+                "links": 30,
+                "sha256": "429ee56b951a6a15f75ea85021b98ecdeb4eccc70e0a65fb2cebf7fa3acbcf50",
+                "scripts": 0
+              },
+              {
+                "file": "rendering/index.html",
+                "width": 320,
+                "ids": 7,
+                "links": 37,
+                "sha256": "c89fda64d0af6053c89696926c576cb51a6fb4c363293728993a890b6352938f",
+                "scripts": 0
+              },
+              {
+                "file": "safety/index.html",
+                "width": 320,
+                "ids": 5,
+                "links": 33,
+                "sha256": "dd95165c56e989378b88275dd42b588334d13b7bba36d59ca81f73a68bae5f3d",
+                "scripts": 0
+              },
+              {
+                "file": "404.html",
+                "width": 1280,
+                "ids": 0,
+                "links": 2,
+                "sha256": "1511a94b566332c88a362d09e2695003d9254c51891fd0ece01a6076e5667d6c",
+                "scripts": 0
+              },
+              {
+                "file": "CHANGELOG/index.html",
+                "width": 1280,
+                "ids": 44,
+                "links": 82,
+                "sha256": "c46638f6d8422fd014a15195d97325e94d7e81aeb91b65390e0d5b8fb343d37b",
+                "scripts": 0
+              },
+              {
+                "file": "_search/index.html",
+                "width": 1280,
+                "ids": 5,
+                "links": 161,
+                "sha256": "6ad378e788a40ec6f82d2d95441a49874b171094b155bbb449a9b5149fd05a2c",
+                "scripts": 2
+              },
+              {
+                "file": "docs/api-elements/index.html",
+                "width": 1280,
+                "ids": 12,
+                "links": 39,
+                "sha256": "c3554f176da645269f436efb76c780d4769dfa1e2ab50666049ce3777528ead8",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-reference/index.html",
+                "width": 1280,
+                "ids": 31,
+                "links": 89,
+                "sha256": "8e9824cfdf2afd25609d9747e00c52c25c5f1376513f07484acd8240b745c2f7",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-rendering/index.html",
+                "width": 1280,
+                "ids": 8,
+                "links": 35,
+                "sha256": "15d975f62339ea35a566ade21fc03c12aeb5a2b8c71acec31a4b1ac6a997bcdd",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-streams/index.html",
+                "width": 1280,
+                "ids": 15,
+                "links": 62,
+                "sha256": "42eb19c3218c0a381c749155a6646036e129ffb0f1d79d468ba09d23aa481366",
+                "scripts": 0
+              },
+              {
+                "file": "docs/api-utilities/index.html",
+                "width": 1280,
+                "ids": 9,
+                "links": 34,
+                "sha256": "aec22addd9c5a456e13a323eca2d78474c4b65c1c265b50850f4f87caec478e9",
+                "scripts": 0
+              },
+              {
+                "file": "docs/client-hydration/index.html",
+                "width": 1280,
+                "ids": 6,
+                "links": 30,
+                "sha256": "d01d4c6864305c2f9771767dbbf1ec3a6a5aea04e03b8dd4af7fc5402cb3da09",
+                "scripts": 0
+              },
+              {
+                "file": "docs/extending/index.html",
+                "width": 1280,
+                "ids": 7,
+                "links": 35,
+                "sha256": "f595242c62b37ae456aba7709944738d8844c01640610e647f3c35c9f68b2e78",
+                "scripts": 0
+              },
+              {
+                "file": "docs/portability/index.html",
+                "width": 1280,
+                "ids": 6,
+                "links": 36,
+                "sha256": "1d1beb6b30e3c4e0b2b8f8713e4907ef5266a4f119bc4ad0d3be6ac28fccb46d",
+                "scripts": 0
+              },
+              {
+                "file": "examples/index.html",
+                "width": 1280,
+                "ids": 7,
+                "links": 71,
+                "sha256": "0f4f0b2e6c7068671a02a52b0a637504d412c21cb2d493d22a8065f1616a682f",
+                "scripts": 0
+              },
+              {
+                "file": "faq/index.html",
+                "width": 1280,
+                "ids": 9,
+                "links": 36,
+                "sha256": "7f66fee840bff33030b7247a93b9d839a786e9545d895acc840c49673b176b1f",
+                "scripts": 0
+              },
+              {
+                "file": "index.html",
+                "width": 1280,
+                "ids": 3,
+                "links": 33,
+                "sha256": "07bd5f37a6748f58375d7d564d726f57a60c744f8d7a4945a7e9e72e50cb10a6",
+                "scripts": 0
+              },
+              {
+                "file": "quickstart/index.html",
+                "width": 1280,
+                "ids": 5,
+                "links": 30,
+                "sha256": "429ee56b951a6a15f75ea85021b98ecdeb4eccc70e0a65fb2cebf7fa3acbcf50",
+                "scripts": 0
+              },
+              {
+                "file": "rendering/index.html",
+                "width": 1280,
+                "ids": 7,
+                "links": 37,
+                "sha256": "c89fda64d0af6053c89696926c576cb51a6fb4c363293728993a890b6352938f",
+                "scripts": 0
+              },
+              {
+                "file": "safety/index.html",
+                "width": 1280,
+                "ids": 5,
+                "links": 33,
+                "sha256": "dd95165c56e989378b88275dd42b588334d13b7bba36d59ca81f73a68bae5f3d",
+                "scripts": 0
+              }
+            ],
+            "search": [
+              {
+                "width": 320,
+                "staticCount": 160,
+                "staticKeyboardTarget": "/lume-ssr/"
+              },
+              {
+                "width": 320,
+                "trace": [
+                  {
+                    "name": "initial",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "278110f9144bfef345131b1e22fdf65ad3be9d2f3b44ce4b9f521be69bc15b7c",
+                    "orderSha256": "d9b77ca2f2770835043e9bb1319c929e622b14be4e9850edb8d0ea5aae805147"
+                  },
+                  {
+                    "name": "renderToString",
+                    "query": "renderToString",
+                    "status": "10 entries",
+                    "sameNodes": true,
+                    "visible": 10,
+                    "visibleSha256": "3cc61a3950014898113f575d4b88fbd665bf07fcb4f88f7bb4691d7e1bb0bb47",
+                    "orderSha256": "7be7384ccafd9b0b9deddef0c1872f6fb3b2b0419fca1029680cee0bcfb7c8f4"
+                  },
+                  {
+                    "name": "sequenceResponse",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc",
+                    "orderSha256": "b7ac8bc41de9b9d91dc8b0f745483b589d80caa568abefd3996bf30768481c74"
+                  },
+                  {
+                    "name": "Suspense",
+                    "query": "Suspense",
+                    "status": "16 entries",
+                    "sameNodes": true,
+                    "visible": 16,
+                    "visibleSha256": "085cc2e7e3d3e296ff8890fc8f57ae9339ab960ec4c994d5f6b893da9b4ccbca",
+                    "orderSha256": "0b68f66c2f5a40ac841d8d6b8e41fb98ae1f2cbac9a9befcc669290ed8cc626a"
+                  },
+                  {
+                    "name": "cookie",
+                    "query": "cookie",
+                    "status": "3 entries",
+                    "sameNodes": true,
+                    "visible": 3,
+                    "visibleSha256": "a5031306520256b501c8bcbaa2ae4dcddfc73f147c253268d6ed7cf42e00b0f4",
+                    "orderSha256": "dc6f0541f361dbd412c47cdb3dcdc62871bec3143e8d45450b13aaf307fa4184"
+                  },
+                  {
+                    "name": "zzzz-no-such-result",
+                    "query": "zzzz-no-such-result",
+                    "status": "No matching titles, headings or prose",
+                    "sameNodes": true,
+                    "visible": 0,
+                    "visibleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                    "orderSha256": "9384781f8183f6ab66d9dd061f61045a355750e976226ea5b72f2833534eab5a"
+                  },
+                  {
+                    "name": "SEQUENCERESPONSE ",
+                    "query": "SEQUENCERESPONSE ",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc",
+                    "orderSha256": "b7ac8bc41de9b9d91dc8b0f745483b589d80caa568abefd3996bf30768481c74"
+                  },
+                  {
+                    "name": "clear",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "278110f9144bfef345131b1e22fdf65ad3be9d2f3b44ce4b9f521be69bc15b7c",
+                    "orderSha256": "d9b77ca2f2770835043e9bb1319c929e622b14be4e9850edb8d0ea5aae805147"
+                  },
+                  {
+                    "name": "before keyboard result",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc",
+                    "orderSha256": "b7ac8bc41de9b9d91dc8b0f745483b589d80caa568abefd3996bf30768481c74"
+                  }
+                ],
+                "clearFocus": "search-query",
+                "back": {
+                  "query": "sequenceResponse",
+                  "status": "7 entries",
+                  "visible": 7,
+                  "focused": "/lume-ssr/docs/api-reference/#user-content-sequenceresponseopen-init",
+                  "pageshow": [
+                    false
+                  ],
+                  "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc"
+                }
+              },
+              {
+                "width": 1280,
+                "staticCount": 160,
+                "staticKeyboardTarget": "/lume-ssr/"
+              },
+              {
+                "width": 1280,
+                "trace": [
+                  {
+                    "name": "initial",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "278110f9144bfef345131b1e22fdf65ad3be9d2f3b44ce4b9f521be69bc15b7c",
+                    "orderSha256": "d9b77ca2f2770835043e9bb1319c929e622b14be4e9850edb8d0ea5aae805147"
+                  },
+                  {
+                    "name": "renderToString",
+                    "query": "renderToString",
+                    "status": "10 entries",
+                    "sameNodes": true,
+                    "visible": 10,
+                    "visibleSha256": "3cc61a3950014898113f575d4b88fbd665bf07fcb4f88f7bb4691d7e1bb0bb47",
+                    "orderSha256": "7be7384ccafd9b0b9deddef0c1872f6fb3b2b0419fca1029680cee0bcfb7c8f4"
+                  },
+                  {
+                    "name": "sequenceResponse",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc",
+                    "orderSha256": "b7ac8bc41de9b9d91dc8b0f745483b589d80caa568abefd3996bf30768481c74"
+                  },
+                  {
+                    "name": "Suspense",
+                    "query": "Suspense",
+                    "status": "16 entries",
+                    "sameNodes": true,
+                    "visible": 16,
+                    "visibleSha256": "085cc2e7e3d3e296ff8890fc8f57ae9339ab960ec4c994d5f6b893da9b4ccbca",
+                    "orderSha256": "0b68f66c2f5a40ac841d8d6b8e41fb98ae1f2cbac9a9befcc669290ed8cc626a"
+                  },
+                  {
+                    "name": "cookie",
+                    "query": "cookie",
+                    "status": "3 entries",
+                    "sameNodes": true,
+                    "visible": 3,
+                    "visibleSha256": "a5031306520256b501c8bcbaa2ae4dcddfc73f147c253268d6ed7cf42e00b0f4",
+                    "orderSha256": "dc6f0541f361dbd412c47cdb3dcdc62871bec3143e8d45450b13aaf307fa4184"
+                  },
+                  {
+                    "name": "zzzz-no-such-result",
+                    "query": "zzzz-no-such-result",
+                    "status": "No matching titles, headings or prose",
+                    "sameNodes": true,
+                    "visible": 0,
+                    "visibleSha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+                    "orderSha256": "9384781f8183f6ab66d9dd061f61045a355750e976226ea5b72f2833534eab5a"
+                  },
+                  {
+                    "name": "SEQUENCERESPONSE ",
+                    "query": "SEQUENCERESPONSE ",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc",
+                    "orderSha256": "b7ac8bc41de9b9d91dc8b0f745483b589d80caa568abefd3996bf30768481c74"
+                  },
+                  {
+                    "name": "clear",
+                    "query": "",
+                    "status": "160 entries",
+                    "sameNodes": true,
+                    "visible": 160,
+                    "visibleSha256": "278110f9144bfef345131b1e22fdf65ad3be9d2f3b44ce4b9f521be69bc15b7c",
+                    "orderSha256": "d9b77ca2f2770835043e9bb1319c929e622b14be4e9850edb8d0ea5aae805147"
+                  },
+                  {
+                    "name": "before keyboard result",
+                    "query": "sequenceResponse",
+                    "status": "7 entries",
+                    "sameNodes": true,
+                    "visible": 7,
+                    "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc",
+                    "orderSha256": "b7ac8bc41de9b9d91dc8b0f745483b589d80caa568abefd3996bf30768481c74"
+                  }
+                ],
+                "clearFocus": "search-query",
+                "back": {
+                  "query": "sequenceResponse",
+                  "status": "7 entries",
+                  "visible": 7,
+                  "focused": "/lume-ssr/docs/api-reference/#user-content-sequenceresponseopen-init",
+                  "pageshow": [
+                    false
+                  ],
+                  "visibleSha256": "7a7c2b55d86474655e45602ccb626d47039664eded83eceedbb3f698c7ceb8bc"
+                }
+              },
+              {
+                "runtimeBlocked": {
+                  "controlsHidden": true,
+                  "rows": 160,
+                  "visible": 160
+                }
+              }
+            ],
+            "scans": [
+              {
+                "path": "",
+                "width": 320,
+                "colorScheme": "light",
+                "violations": [],
+                "incomplete": [],
+                "passes": 19
+              },
+              {
+                "path": "examples/",
+                "width": 320,
+                "colorScheme": "light",
+                "violations": [],
+                "incomplete": [
+                  {
+                    "id": "color-contrast",
+                    "nodes": [
+                      [
+                        "tr:nth-child(5) > td:nth-child(2) > a"
+                      ],
+                      [
+                        "tr:nth-child(22) > td:nth-child(2) > a"
+                      ]
+                    ]
+                  }
+                ],
+                "passes": 22
+              },
+              {
+                "path": "_search/",
+                "width": 320,
+                "colorScheme": "light",
+                "violations": [],
+                "incomplete": [],
+                "passes": 24
+              },
+              {
+                "path": "",
+                "width": 1280,
+                "colorScheme": "dark",
+                "violations": [],
+                "incomplete": [],
+                "passes": 18
+              },
+              {
+                "path": "examples/",
+                "width": 1280,
+                "colorScheme": "dark",
+                "violations": [],
+                "incomplete": [],
+                "passes": 21
+              },
+              {
+                "path": "_search/",
+                "width": 1280,
+                "colorScheme": "dark",
+                "violations": [],
+                "incomplete": [],
+                "passes": 24
+              }
+            ]
+          }
+        }
+      },
+      "manifest": {
+        "_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css": "979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898",
+        "_lume/lume-license.txt": "81917ca39afa4564ce85952b4538eddd6e178b6f4a497c01277188394fee9604",
+        "_lume/lume.global.js": "cef1dc51cdd3d734a318fe86385d5a9f251f0edfd226006c1d211fb551ca2cef",
+        "_lume/search-body.js": "066437b80220fe1cbc6b0e9b41248cc3ae60b9ba55603c93f78a5119c752d635",
+        "_lume/site.css": "f9cfc83491c4396f1b3f5983ee64aeca9cc2391d25f534fced4951016f33458d",
+        "_search/index.html": "8c0568106a4a40fceed1e968ae1d2328b970a207687bd605c81ad664f8b411f0",
+        ".lume-docs-output": "e3fd7b946c665b506f383a6081be5468766eaf1cb911b8be7f796dbc0843110f",
+        ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "404.html": "aa593f72dab1b84e0b0c6e4c321c96bf81bcbc626947016c822002fc0c2aada5",
+        "CHANGELOG/index.html": "fb5f2391b16ff06c344d5acb62718de19005ef7483b20993db2f2cdd9b243ba6",
+        "docs/api-elements/index.html": "7d4564f313af0d13147780db7095ca02e5b23fbe7f7a4596dd93c7ab550a8f75",
+        "docs/api-reference/index.html": "2d487696775b5074482f11ccd7c646fd68e05ad140acc8690d1491c3253dbd55",
+        "docs/api-rendering/index.html": "b588c103487534503768bf79d041b564bf98987c577b16980c30446a0a8017e9",
+        "docs/api-streams/index.html": "892c347e2f9798b1c20b8cb4b5a6410fa8f1f5fb2af2158f9786f5f36825d493",
+        "docs/api-utilities/index.html": "f66aefa21d9a0bd5bbe33b7ce03d4b6e6287337fa5c56e3979b0b28e7ae28c8a",
+        "docs/client-hydration/index.html": "36e94499fbf0faac7dec4c4c295f0bac8c14e9f897bd362f3b1b8900c0ff6b9e",
+        "docs/extending/index.html": "17b7950d3f5eab529cc433746b522ad01ab53baf66f8fea49e2213c18de96254",
+        "docs/portability/index.html": "61737717dade0cd54bb48c8eec36fe42d10c287c859448b5a00d9886b8f0bef0",
+        "examples/index.html": "e1512cbb7e0839a464dbcd022836fb75f864639e8f6eaad5c15d918a86b4beab",
+        "faq/index.html": "cb9dfb8d9ae6d1340f278d513362eb9b7ed292401f47947582d4767e7ffb21e2",
+        "index.html": "8018c4d5d4c52bff4bf4780ee331e333276836848e9b0d9ac45d00cca20fe0f2",
+        "manifest.json": "2073620d60641f9651358f957037971a522943eba6f09251c00bfa6cd8db3ff3",
+        "quickstart/index.html": "e521e6efa2104c37df6b0bd2495c7ce40bed3ab79f814ccb22ca806fefaf70f0",
+        "rendering/index.html": "9276a2e94ac4c40a75830e8647ee6af686733b86d1b029c2e324e0fc891f1231",
+        "safety/index.html": "df3b6a5e9f6139f5add953f35a5ca2a0cbb03e9f1500d031df5eb61da144c581",
+        "screenshots/dialog-review-open.png": "2fc8a78c5df5e975ca77e590ff8b65687ad966c5d3a80a9fa87c9dd7fb2b7eb5",
+        "screenshots/dialog-review-receipt.png": "aefff1d82883e3486cdf47d90accca29e58015c34bf1e2a58061a4efdd1ac68d",
+        "screenshots/form-complete.png": "d9f085c97a8c4ff7ad8473d37fa44e7eefb317281f99ff8ef657fc7d22c06cf4",
+        "screenshots/form-pending.png": "d16f5dbc5dce5adacca0690d99f7cf33c7208557b9b2d010ea431b7618615588",
+        "screenshots/inventory-search.png": "d982fc0451472c9b1fe0f96e0dc8b9d20618ec25ebf79b544a62b40f60040dad",
+        "screenshots/inventory-validation.png": "d1d42491142b1a735c0897a8e9c5d35db7773012848323e664d7c9e88f5dbfe8",
+        "screenshots/ordered-report-complete.png": "5b485210c637f50eb3a94889ecdc2470541966bcda1b86a6063869a49b410f96",
+        "screenshots/ordered-report-pending.png": "422877b3f5e81485c471628de1837df13dc0eb3ee8ff43512f08e1a1a2c65719",
+        "screenshots/selective-cart.png": "4523e91babe74e5ec798f612b7626c35c39a204a8bbace22476cd92a016a5f2d",
+        "screenshots/srcdoc-report.png": "0a1126a70a91601f5676a5d89fb1c2402af3a26b2b7274d44818b6f89b56c05a",
+        "screenshots/svg-mathml.png": "9dd73dd0f42641f4ff7c09f713343c5e48854e4843fded6bb01243e5c8cfcc5c"
+      },
+      "wholeSite": {
+        "old": {
+          "identity": 639340,
+          "gzip": 408873,
+          "br": 408502
+        },
+        "new": {
+          "identity": 639340,
+          "gzip": 408873,
+          "br": 408502
+        }
+      },
+      "transfers": {
+        "oldPacked": [
+          {
+            "path": "",
+            "encoding": "identity",
+            "raw": 13224,
+            "encoded": 13224,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/lume-ssr/",
+                "raw": 4884,
+                "encoded": 4884
+              },
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 1014
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 7326
+              }
+            ]
+          },
+          {
+            "path": "examples/",
+            "encoding": "identity",
+            "raw": 47079,
+            "encoded": 47079,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 1014
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 7326
+              },
+              {
+                "path": "/lume-ssr/examples/",
+                "raw": 12507,
+                "encoded": 12507
+              },
+              {
+                "path": "/lume-ssr/screenshots/dialog-review-open.png",
+                "raw": 26232,
+                "encoded": 26232
+              }
+            ]
+          },
+          {
+            "path": "_search/",
+            "encoding": "identity",
+            "raw": 131704,
+            "encoded": 131704,
+            "scripts": [
+              {
+                "path": "/lume-ssr/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 12820
+              },
+              {
+                "path": "/lume-ssr/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 8384
+              }
+            ],
+            "assets": [
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 1014
+              },
+              {
+                "path": "/lume-ssr/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 12820
+              },
+              {
+                "path": "/lume-ssr/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 8384
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 7326
+              },
+              {
+                "path": "/lume-ssr/_search/",
+                "raw": 102160,
+                "encoded": 102160
+              }
+            ]
+          },
+          {
+            "path": "",
+            "encoding": "gzip",
+            "raw": 13224,
+            "encoded": 4806,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/lume-ssr/",
+                "raw": 4884,
+                "encoded": 1856
+              },
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 521
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2429
+              }
+            ]
+          },
+          {
+            "path": "examples/",
+            "encoding": "gzip",
+            "raw": 47079,
+            "encoded": 32598,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 521
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2429
+              },
+              {
+                "path": "/lume-ssr/examples/",
+                "raw": 12507,
+                "encoded": 3416
+              },
+              {
+                "path": "/lume-ssr/screenshots/dialog-review-open.png",
+                "raw": 26232,
+                "encoded": 26232
+              }
+            ]
+          },
+          {
+            "path": "_search/",
+            "encoding": "gzip",
+            "raw": 131704,
+            "encoded": 41269,
+            "scripts": [
+              {
+                "path": "/lume-ssr/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5289
+              },
+              {
+                "path": "/lume-ssr/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3164
+              }
+            ],
+            "assets": [
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 521
+              },
+              {
+                "path": "/lume-ssr/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5289
+              },
+              {
+                "path": "/lume-ssr/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3164
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2429
+              },
+              {
+                "path": "/lume-ssr/_search/",
+                "raw": 102160,
+                "encoded": 29866
+              }
+            ]
+          },
+          {
+            "path": "",
+            "encoding": "br",
+            "raw": 13224,
+            "encoded": 4710,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/lume-ssr/",
+                "raw": 4884,
+                "encoded": 1797
+              },
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 495
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2418
+              }
+            ]
+          },
+          {
+            "path": "examples/",
+            "encoding": "br",
+            "raw": 47079,
+            "encoded": 32523,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 495
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2418
+              },
+              {
+                "path": "/lume-ssr/examples/",
+                "raw": 12507,
+                "encoded": 3378
+              },
+              {
+                "path": "/lume-ssr/screenshots/dialog-review-open.png",
+                "raw": 26232,
+                "encoded": 26232
+              }
+            ]
+          },
+          {
+            "path": "_search/",
+            "encoding": "br",
+            "raw": 131704,
+            "encoded": 41345,
+            "scripts": [
+              {
+                "path": "/lume-ssr/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5408
+              },
+              {
+                "path": "/lume-ssr/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3209
+              }
+            ],
+            "assets": [
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 495
+              },
+              {
+                "path": "/lume-ssr/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5408
+              },
+              {
+                "path": "/lume-ssr/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3209
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2418
+              },
+              {
+                "path": "/lume-ssr/_search/",
+                "raw": 102160,
+                "encoded": 29815
+              }
+            ]
+          }
+        ],
+        "newPacked": [
+          {
+            "path": "",
+            "encoding": "identity",
+            "raw": 13224,
+            "encoded": 13224,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/lume-ssr/",
+                "raw": 4884,
+                "encoded": 4884
+              },
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 1014
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 7326
+              }
+            ]
+          },
+          {
+            "path": "examples/",
+            "encoding": "identity",
+            "raw": 47079,
+            "encoded": 47079,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 1014
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 7326
+              },
+              {
+                "path": "/lume-ssr/examples/",
+                "raw": 12507,
+                "encoded": 12507
+              },
+              {
+                "path": "/lume-ssr/screenshots/dialog-review-open.png",
+                "raw": 26232,
+                "encoded": 26232
+              }
+            ]
+          },
+          {
+            "path": "_search/",
+            "encoding": "identity",
+            "raw": 131704,
+            "encoded": 131704,
+            "scripts": [
+              {
+                "path": "/lume-ssr/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 12820
+              },
+              {
+                "path": "/lume-ssr/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 8384
+              }
+            ],
+            "assets": [
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 1014
+              },
+              {
+                "path": "/lume-ssr/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 12820
+              },
+              {
+                "path": "/lume-ssr/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 8384
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 7326
+              },
+              {
+                "path": "/lume-ssr/_search/",
+                "raw": 102160,
+                "encoded": 102160
+              }
+            ]
+          },
+          {
+            "path": "",
+            "encoding": "gzip",
+            "raw": 13224,
+            "encoded": 4806,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/lume-ssr/",
+                "raw": 4884,
+                "encoded": 1856
+              },
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 521
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2429
+              }
+            ]
+          },
+          {
+            "path": "examples/",
+            "encoding": "gzip",
+            "raw": 47079,
+            "encoded": 32598,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 521
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2429
+              },
+              {
+                "path": "/lume-ssr/examples/",
+                "raw": 12507,
+                "encoded": 3416
+              },
+              {
+                "path": "/lume-ssr/screenshots/dialog-review-open.png",
+                "raw": 26232,
+                "encoded": 26232
+              }
+            ]
+          },
+          {
+            "path": "_search/",
+            "encoding": "gzip",
+            "raw": 131704,
+            "encoded": 41269,
+            "scripts": [
+              {
+                "path": "/lume-ssr/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5289
+              },
+              {
+                "path": "/lume-ssr/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3164
+              }
+            ],
+            "assets": [
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 521
+              },
+              {
+                "path": "/lume-ssr/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5289
+              },
+              {
+                "path": "/lume-ssr/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3164
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2429
+              },
+              {
+                "path": "/lume-ssr/_search/",
+                "raw": 102160,
+                "encoded": 29866
+              }
+            ]
+          },
+          {
+            "path": "",
+            "encoding": "br",
+            "raw": 13224,
+            "encoded": 4710,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/lume-ssr/",
+                "raw": 4884,
+                "encoded": 1797
+              },
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 495
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2418
+              }
+            ]
+          },
+          {
+            "path": "examples/",
+            "encoding": "br",
+            "raw": 47079,
+            "encoded": 32523,
+            "scripts": [],
+            "assets": [
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 495
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2418
+              },
+              {
+                "path": "/lume-ssr/examples/",
+                "raw": 12507,
+                "encoded": 3378
+              },
+              {
+                "path": "/lume-ssr/screenshots/dialog-review-open.png",
+                "raw": 26232,
+                "encoded": 26232
+              }
+            ]
+          },
+          {
+            "path": "_search/",
+            "encoding": "br",
+            "raw": 131704,
+            "encoded": 41345,
+            "scripts": [
+              {
+                "path": "/lume-ssr/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5408
+              },
+              {
+                "path": "/lume-ssr/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3209
+              }
+            ],
+            "assets": [
+              {
+                "path": "/lume-ssr/_lume/custom-979209985d3487272fcf5c1b103885d3c4c907c18e7bc11dff05ec10b7dbe898.css",
+                "raw": 1014,
+                "encoded": 495
+              },
+              {
+                "path": "/lume-ssr/_lume/lume.global.js",
+                "raw": 12820,
+                "encoded": 5408
+              },
+              {
+                "path": "/lume-ssr/_lume/search-body.js",
+                "raw": 8384,
+                "encoded": 3209
+              },
+              {
+                "path": "/lume-ssr/_lume/site.css",
+                "raw": 7326,
+                "encoded": 2418
+              },
+              {
+                "path": "/lume-ssr/_search/",
+                "raw": 102160,
+                "encoded": 29815
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "timings": [
+    {
+      "base": "/",
+      "command": "check",
+      "old": [
+        {
+          "ms": 481,
+          "sampledPeakRSSKiB": 95392
+        },
+        {
+          "ms": 636,
+          "sampledPeakRSSKiB": 95356
+        },
+        {
+          "ms": 560,
+          "sampledPeakRSSKiB": 95480
+        },
+        {
+          "ms": 646,
+          "sampledPeakRSSKiB": 94976
+        }
+      ],
+      "new": [
+        {
+          "ms": 458,
+          "sampledPeakRSSKiB": 95308
+        },
+        {
+          "ms": 442,
+          "sampledPeakRSSKiB": 95600
+        },
+        {
+          "ms": 438,
+          "sampledPeakRSSKiB": 95764
+        },
+        {
+          "ms": 671,
+          "sampledPeakRSSKiB": 95864
+        }
+      ]
+    },
+    {
+      "base": "/",
+      "command": "build",
+      "old": [
+        {
+          "ms": 515,
+          "sampledPeakRSSKiB": 94616
+        },
+        {
+          "ms": 536,
+          "sampledPeakRSSKiB": 94052
+        },
+        {
+          "ms": 492,
+          "sampledPeakRSSKiB": 94212
+        },
+        {
+          "ms": 526,
+          "sampledPeakRSSKiB": 93740
+        }
+      ],
+      "new": [
+        {
+          "ms": 557,
+          "sampledPeakRSSKiB": 96376
+        },
+        {
+          "ms": 651,
+          "sampledPeakRSSKiB": 94432
+        },
+        {
+          "ms": 600,
+          "sampledPeakRSSKiB": 96580
+        },
+        {
+          "ms": 561,
+          "sampledPeakRSSKiB": 93920
+        }
+      ]
+    },
+    {
+      "base": "/lume-ssr/",
+      "command": "check",
+      "old": [
+        {
+          "ms": 567,
+          "sampledPeakRSSKiB": 95820
+        },
+        {
+          "ms": 527,
+          "sampledPeakRSSKiB": 93580
+        },
+        {
+          "ms": 457,
+          "sampledPeakRSSKiB": 96196
+        },
+        {
+          "ms": 455,
+          "sampledPeakRSSKiB": 95084
+        }
+      ],
+      "new": [
+        {
+          "ms": 554,
+          "sampledPeakRSSKiB": 94232
+        },
+        {
+          "ms": 547,
+          "sampledPeakRSSKiB": 94124
+        },
+        {
+          "ms": 580,
+          "sampledPeakRSSKiB": 96468
+        },
+        {
+          "ms": 405,
+          "sampledPeakRSSKiB": 98120
+        }
+      ]
+    },
+    {
+      "base": "/lume-ssr/",
+      "command": "build",
+      "old": [
+        {
+          "ms": 618,
+          "sampledPeakRSSKiB": 94336
+        },
+        {
+          "ms": 533,
+          "sampledPeakRSSKiB": 94072
+        },
+        {
+          "ms": 619,
+          "sampledPeakRSSKiB": 95004
+        },
+        {
+          "ms": 581,
+          "sampledPeakRSSKiB": 94444
+        }
+      ],
+      "new": [
+        {
+          "ms": 581,
+          "sampledPeakRSSKiB": 93716
+        },
+        {
+          "ms": 537,
+          "sampledPeakRSSKiB": 94600
+        },
+        {
+          "ms": 477,
+          "sampledPeakRSSKiB": 94524
+        },
+        {
+          "ms": 462,
+          "sampledPeakRSSKiB": 97172
+        }
+      ]
+    }
+  ],
+  "installedRenderer": "<p>Tea &amp; coffee</p>",
+  "browser": "156.0.8078.4"
+}
