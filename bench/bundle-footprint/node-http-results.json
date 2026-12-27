@@ -1,0 +1,72 @@
+{
+  "hosts": [
+    {
+      "version": "v24.24.0",
+      "bundles": 112,
+      "http": 462,
+      "heads": 231,
+      "unbundled": 16,
+      "sourceDigests": {
+        "escape-root": "88f098db1cc5355b07f3feabcf31978150ba95460af9a48a9e6b4d962475508c",
+        "escape-subpath": "88f098db1cc5355b07f3feabcf31978150ba95460af9a48a9e6b4d962475508c",
+        "root-value": "71352935ff2ccea83c969bb8b682eacd0efe777149545c1b1dc6d6666a4c13e2",
+        "subpath-value": "71352935ff2ccea83c969bb8b682eacd0efe777149545c1b1dc6d6666a4c13e2",
+        "sync-root": "e361d1ff18f7a7014a963a167a19f441afe364c842f36190d3b13ad9e4cc61a0",
+        "sync-subpath": "e361d1ff18f7a7014a963a167a19f441afe364c842f36190d3b13ad9e4cc61a0",
+        "auto": "e361d1ff18f7a7014a963a167a19f441afe364c842f36190d3b13ad9e4cc61a0",
+        "dev": "e361d1ff18f7a7014a963a167a19f441afe364c842f36190d3b13ad9e4cc61a0",
+        "buffered-native": "e361d1ff18f7a7014a963a167a19f441afe364c842f36190d3b13ad9e4cc61a0",
+        "ordered": "d8a5c8aeae16dac85ff178993d2bc685cf9179beab00d2620a88f2a6c0ce05ad",
+        "resolved": "e361d1ff18f7a7014a963a167a19f441afe364c842f36190d3b13ad9e4cc61a0",
+        "progressive": "7e1bcdb5fda499b800eeb908e97e8247e73480753061c81c35645146cb7bc7cd",
+        "a11y": "514c8d8f7d4ff3e968525b04aa4b95eeae3210bded1e1e9ae6ea360a49a34304",
+        "mixed": "42f3f8c4f2aa0204c6b724c541299760f15c2c3e8d48707105b9cfd58c6afcd7",
+        "dynamic": "f1de4f4fc89254b2e98e3fcf9254f269fcab25d5faac39b0cda5deb901c373d5",
+        "unused": "d6451cd350ac94ff43fc1a4559c53def00b869539d06763ddcfb918ab13bbf98"
+      }
+    },
+    {
+      "version": "v18.20.8",
+      "bundles": 112,
+      "http": 462,
+      "heads": 231,
+      "unbundled": 16,
+      "sourceDigests": {
+        "escape-root": "88f098db1cc5355b07f3feabcf31978150ba95460af9a48a9e6b4d962475508c",
+        "escape-subpath": "88f098db1cc5355b07f3feabcf31978150ba95460af9a48a9e6b4d962475508c",
+        "root-value": "71352935ff2ccea83c969bb8b682eacd0efe777149545c1b1dc6d6666a4c13e2",
+        "subpath-value": "71352935ff2ccea83c969bb8b682eacd0efe777149545c1b1dc6d6666a4c13e2",
+        "sync-root": "e361d1ff18f7a7014a963a167a19f441afe364c842f36190d3b13ad9e4cc61a0",
+        "sync-subpath": "e361d1ff18f7a7014a963a167a19f441afe364c842f36190d3b13ad9e4cc61a0",
+        "auto": "e361d1ff18f7a7014a963a167a19f441afe364c842f36190d3b13ad9e4cc61a0",
+        "dev": "e361d1ff18f7a7014a963a167a19f441afe364c842f36190d3b13ad9e4cc61a0",
+        "buffered-native": "e361d1ff18f7a7014a963a167a19f441afe364c842f36190d3b13ad9e4cc61a0",
+        "ordered": "d8a5c8aeae16dac85ff178993d2bc685cf9179beab00d2620a88f2a6c0ce05ad",
+        "resolved": "e361d1ff18f7a7014a963a167a19f441afe364c842f36190d3b13ad9e4cc61a0",
+        "progressive": "7e1bcdb5fda499b800eeb908e97e8247e73480753061c81c35645146cb7bc7cd",
+        "a11y": "514c8d8f7d4ff3e968525b04aa4b95eeae3210bded1e1e9ae6ea360a49a34304",
+        "mixed": "42f3f8c4f2aa0204c6b724c541299760f15c2c3e8d48707105b9cfd58c6afcd7",
+        "dynamic": "f1de4f4fc89254b2e98e3fcf9254f269fcab25d5faac39b0cda5deb901c373d5",
+        "unused": "d6451cd350ac94ff43fc1a4559c53def00b869539d06763ddcfb918ab13bbf98"
+      }
+    }
+  ],
+  "bodyChecks": {
+    "escape-root": "&lt;script&gt; &amp; &quot;tea&quot; 😀",
+    "escape-subpath": "&lt;script&gt; &amp; &quot;tea&quot; 😀",
+    "root-value": "<h1>Trusted fixed title</h1><p>Fixed markup</p>",
+    "subpath-value": "<h1>Trusted fixed title</h1><p>Fixed markup</p>",
+    "sync-root": "<main><h1>Report</h1><p title=\"&lt;script&gt; &amp; &quot;tea&quot; 😀\">&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>",
+    "sync-subpath": "<main><h1>Report</h1><p title=\"&lt;script&gt; &amp; &quot;tea&quot; 😀\">&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>",
+    "auto": "<main><h1>Report</h1><p title=\"&lt;script&gt; &amp; &quot;tea&quot; 😀\">&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>",
+    "dev": "<main><h1>Report</h1><p title=\"&lt;script&gt; &amp; &quot;tea&quot; 😀\">&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>",
+    "buffered-native": "<main><h1>Report</h1><p title=\"&lt;script&gt; &amp; &quot;tea&quot; 😀\">&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>",
+    "ordered": "<h1>Report</h1><p>&lt;script&gt; &amp; &quot;tea&quot; 😀</p><p>Ready &amp; checked</p><footer>Done</footer>",
+    "resolved": "<main><h1>Report</h1><p title=\"&lt;script&gt; &amp; &quot;tea&quot; 😀\">&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>",
+    "progressive": "<main><h1>Report</h1><div data-lume-boundary=\"0\" style=\"display:contents\"><p>Loading</p></div></main><script nonce=\"local-probe\">window.$lume=window.$lume||function(i){var s=document.currentScript,t=s&&s.previousElementSibling,p=document.querySelectorAll('div[data-lume-boundary=\"'+i+'\"]');if(t&&t.matches('template[data-lume-chunk=\"'+i+'\"]')){if(p.length===1)p[0].replaceWith(t.content);t.remove();}};</script><template data-lume-chunk=\"0\"><p>&lt;script&gt; &amp; &quot;tea&quot; 😀</p></template><script nonce=\"local-probe\">$lume(0)</script>",
+    "a11y": "<main><img src=\"/logo.png\" /><p>&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>",
+    "mixed": "<p data-probe=\"registered\"><b>Reviewed fixed markup</b>&lt;script&gt; &amp; &quot;tea&quot; 😀</p>",
+    "dynamic": "function",
+    "unused": "Plain native response"
+  }
+}

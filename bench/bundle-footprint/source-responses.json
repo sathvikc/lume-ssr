@@ -1,0 +1,813 @@
+{
+  "escape-root": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "&lt;script&gt; &amp; &quot;tea&quot; 😀"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "ordinary"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "escape-subpath": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "&lt;script&gt; &amp; &quot;tea&quot; 😀"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "ordinary"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "root-value": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<h1>Trusted fixed title</h1><p>Fixed markup</p>"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<h1>Trusted fixed title</h1><p>Fixed markup</p>"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "subpath-value": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<h1>Trusted fixed title</h1><p>Fixed markup</p>"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<h1>Trusted fixed title</h1><p>Fixed markup</p>"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "sync-root": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><p title=\"&lt;script&gt; &amp; &quot;tea&quot; 😀\">&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><p title=\"ordinary\">ordinary</p></main>"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "sync-subpath": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><p title=\"&lt;script&gt; &amp; &quot;tea&quot; 😀\">&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><p title=\"ordinary\">ordinary</p></main>"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "auto": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><p title=\"&lt;script&gt; &amp; &quot;tea&quot; 😀\">&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><p title=\"ordinary\">ordinary</p></main>"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "dev": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><p title=\"&lt;script&gt; &amp; &quot;tea&quot; 😀\">&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><p title=\"ordinary\">ordinary</p></main>"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "buffered-native": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><p title=\"&lt;script&gt; &amp; &quot;tea&quot; 😀\">&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><p title=\"ordinary\">ordinary</p></main>"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "ordered": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<h1>Report</h1><p>&lt;script&gt; &amp; &quot;tea&quot; 😀</p><p>Ready &amp; checked</p><footer>Done</footer>"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<h1>Report</h1><p>ordinary</p><p>Ready &amp; checked</p><footer>Done</footer>"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": [
+      "<h1>Report</h1>",
+      "<p>&lt;script&gt; &amp; &quot;tea&quot; 😀</p>",
+      "<p>Ready &amp; checked</p>",
+      "<footer>Done</footer>"
+    ]
+  },
+  "resolved": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><p title=\"&lt;script&gt; &amp; &quot;tea&quot; 😀\">&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><p title=\"ordinary\">ordinary</p></main>"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "progressive": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": "default-src 'none'; script-src 'nonce-local-probe'",
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><div data-lume-boundary=\"0\" style=\"display:contents\"><p>Loading</p></div></main><script nonce=\"local-probe\">window.$lume=window.$lume||function(i){var s=document.currentScript,t=s&&s.previousElementSibling,p=document.querySelectorAll('div[data-lume-boundary=\"'+i+'\"]');if(t&&t.matches('template[data-lume-chunk=\"'+i+'\"]')){if(p.length===1)p[0].replaceWith(t.content);t.remove();}};</script><template data-lume-chunk=\"0\"><p>&lt;script&gt; &amp; &quot;tea&quot; 😀</p></template><script nonce=\"local-probe\">$lume(0)</script>"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": "default-src 'none'; script-src 'nonce-local-probe'",
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": "default-src 'none'; script-src 'nonce-local-probe'",
+          "x-warning-count": null
+        },
+        "body": "<main><h1>Report</h1><div data-lume-boundary=\"0\" style=\"display:contents\"><p>Loading</p></div></main><script nonce=\"local-probe\">window.$lume=window.$lume||function(i){var s=document.currentScript,t=s&&s.previousElementSibling,p=document.querySelectorAll('div[data-lume-boundary=\"'+i+'\"]');if(t&&t.matches('template[data-lume-chunk=\"'+i+'\"]')){if(p.length===1)p[0].replaceWith(t.content);t.remove();}};</script><template data-lume-chunk=\"0\"><p>ordinary</p></template><script nonce=\"local-probe\">$lume(0)</script>"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": "default-src 'none'; script-src 'nonce-local-probe'",
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "a11y": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": "1"
+        },
+        "body": "<main><img src=\"/logo.png\" /><p>&lt;script&gt; &amp; &quot;tea&quot; 😀</p></main>"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": "1"
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": "1"
+        },
+        "body": "<main><img src=\"/logo.png\" /><p>ordinary</p></main>"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": "1"
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "mixed": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<p data-probe=\"registered\"><b>Reviewed fixed markup</b>&lt;script&gt; &amp; &quot;tea&quot; 😀</p>"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "<p data-probe=\"registered\"><b>Reviewed fixed markup</b>ordinary</p>"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/html; charset=utf-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "dynamic": {
+    "results": [
+      {
+        "q": "renderToString",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "function"
+      },
+      {
+        "q": "renderToString",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "sequenceResponse",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "function"
+      },
+      {
+        "q": "sequenceResponse",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "not-an-export",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "undefined"
+      },
+      {
+        "q": "not-an-export",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  },
+  "unused": {
+    "results": [
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "Plain native response"
+      },
+      {
+        "q": "<script> & \"tea\" 😀",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      },
+      {
+        "q": "ordinary",
+        "method": "GET",
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": "Plain native response"
+      },
+      {
+        "q": "ordinary",
+        "method": "HEAD",
+        "status": 200,
+        "headers": {
+          "content-type": "text/plain;charset=UTF-8",
+          "content-security-policy": null,
+          "x-warning-count": null
+        },
+        "body": ""
+      }
+    ],
+    "chunks": []
+  }
+}

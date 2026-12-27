@@ -1,0 +1,5341 @@
+{
+  "node": "v24.24.0",
+  "esbuild": "0.28.2",
+  "rollup": "4.53.3",
+  "vite": "5.4.21",
+  "resolver": "16.0.3",
+  "results": [
+    {
+      "name": "escape-root",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-escape-root.mjs",
+      "min": {
+        "raw": 880,
+        "gzip": 530,
+        "br": 444,
+        "sha256": "9e103fbd8783dd2d4365bfc34a3f3f020b0c3fa443e7be6fa3f61f7badaf7db1"
+      },
+      "unmin": {
+        "raw": 1963,
+        "gzip": 781,
+        "br": 659,
+        "sha256": "77a88a4b607b85be6ed5afcf0de9b77063486a792e13aa51eb6c06d47786a936"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          721
+        ],
+        [
+          "fixtures/escape-root.mjs",
+          137
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-root",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-escape-root.mjs",
+      "min": {
+        "raw": 880,
+        "gzip": 530,
+        "br": 444,
+        "sha256": "9e103fbd8783dd2d4365bfc34a3f3f020b0c3fa443e7be6fa3f61f7badaf7db1"
+      },
+      "unmin": {
+        "raw": 1963,
+        "gzip": 781,
+        "br": 659,
+        "sha256": "77a88a4b607b85be6ed5afcf0de9b77063486a792e13aa51eb6c06d47786a936"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          721
+        ],
+        [
+          "fixtures/escape-root.mjs",
+          137
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-root",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-escape-root.mjs",
+      "min": {
+        "raw": 879,
+        "gzip": 528,
+        "br": 441,
+        "sha256": "5f68f3267eaab9ecd464742708c5d907c0bedba9c919d0a2d8bd023801801833"
+      },
+      "unmin": {
+        "raw": 2158,
+        "gzip": 865,
+        "br": 711,
+        "sha256": "65014d9dabe5ccc72210cef61082b155fc73c4ffedb343c98775b427e7b0eae1"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          1931
+        ],
+        [
+          "fixtures/escape-root.mjs",
+          189
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-root",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-escape-root.mjs",
+      "min": {
+        "raw": 879,
+        "gzip": 528,
+        "br": 441,
+        "sha256": "5f68f3267eaab9ecd464742708c5d907c0bedba9c919d0a2d8bd023801801833"
+      },
+      "unmin": {
+        "raw": 2158,
+        "gzip": 865,
+        "br": 711,
+        "sha256": "65014d9dabe5ccc72210cef61082b155fc73c4ffedb343c98775b427e7b0eae1"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          1931
+        ],
+        [
+          "fixtures/escape-root.mjs",
+          189
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-root",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-escape-root.mjs",
+      "min": {
+        "raw": 199,
+        "gzip": 181,
+        "br": 138,
+        "sha256": "b246f5e73e61c36cba0b2a5b651f60fad20dcd147feb3a9be475c500ef8ead17"
+      },
+      "unmin": {
+        "raw": 276,
+        "gzip": 213,
+        "br": 171,
+        "sha256": "c9c6b7bff884b08882da728c49b963a6d2c212d7780dfe149b801e94e2a419ea"
+      },
+      "imports": [
+        "lume-ssr"
+      ],
+      "retained": [
+        [
+          "fixtures/escape-root.mjs",
+          191
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-root",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-escape-root.mjs",
+      "min": {
+        "raw": 881,
+        "gzip": 527,
+        "br": 439,
+        "sha256": "8f99e045d7d35a986fc5c1da5ec54e00bcca3aa7217ceeabff9f238b6f7862f2"
+      },
+      "unmin": {
+        "raw": 1819,
+        "gzip": 711,
+        "br": 625,
+        "sha256": "1a8bb6ff6e8e7df9e14614899d5ac3ec8db5635866812b8fc7d56b41b2ae7a34"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          1931
+        ],
+        [
+          "fixtures/escape-root.mjs",
+          191
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-root",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-escape-root.mjs",
+      "min": {
+        "raw": 881,
+        "gzip": 527,
+        "br": 439,
+        "sha256": "8f99e045d7d35a986fc5c1da5ec54e00bcca3aa7217ceeabff9f238b6f7862f2"
+      },
+      "unmin": {
+        "raw": 1819,
+        "gzip": 711,
+        "br": 625,
+        "sha256": "1a8bb6ff6e8e7df9e14614899d5ac3ec8db5635866812b8fc7d56b41b2ae7a34"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          1931
+        ],
+        [
+          "fixtures/escape-root.mjs",
+          191
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-subpath",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-escape-subpath.mjs",
+      "min": {
+        "raw": 880,
+        "gzip": 530,
+        "br": 439,
+        "sha256": "61e8b15cedfad4dc8fdfb865331474da017b9424580202852f82703434ec74b7"
+      },
+      "unmin": {
+        "raw": 1972,
+        "gzip": 784,
+        "br": 661,
+        "sha256": "ea646c991b51ccdd2ec106aadd427a727bda829d948b849cd186c308d296a5f8"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          721
+        ],
+        [
+          "fixtures/escape-subpath.mjs",
+          137
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-subpath",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-escape-subpath.mjs",
+      "min": {
+        "raw": 880,
+        "gzip": 530,
+        "br": 439,
+        "sha256": "61e8b15cedfad4dc8fdfb865331474da017b9424580202852f82703434ec74b7"
+      },
+      "unmin": {
+        "raw": 1972,
+        "gzip": 784,
+        "br": 661,
+        "sha256": "ea646c991b51ccdd2ec106aadd427a727bda829d948b849cd186c308d296a5f8"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          721
+        ],
+        [
+          "fixtures/escape-subpath.mjs",
+          137
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-subpath",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-escape-subpath.mjs",
+      "min": {
+        "raw": 879,
+        "gzip": 528,
+        "br": 441,
+        "sha256": "319fe783ad7e8974c52335852cfb1a80ab6831dbcb56f95cab4d4ccd6dd92138"
+      },
+      "unmin": {
+        "raw": 2164,
+        "gzip": 868,
+        "br": 713,
+        "sha256": "4b17e30e0eefd90d1d7c49e8a301e412077f703d72e0b71a27034548865501e2"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          1931
+        ],
+        [
+          "fixtures/escape-subpath.mjs",
+          192
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-subpath",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-escape-subpath.mjs",
+      "min": {
+        "raw": 879,
+        "gzip": 528,
+        "br": 441,
+        "sha256": "319fe783ad7e8974c52335852cfb1a80ab6831dbcb56f95cab4d4ccd6dd92138"
+      },
+      "unmin": {
+        "raw": 2164,
+        "gzip": 868,
+        "br": 713,
+        "sha256": "4b17e30e0eefd90d1d7c49e8a301e412077f703d72e0b71a27034548865501e2"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          1931
+        ],
+        [
+          "fixtures/escape-subpath.mjs",
+          192
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-subpath",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-escape-subpath.mjs",
+      "min": {
+        "raw": 205,
+        "gzip": 185,
+        "br": 138,
+        "sha256": "e394ae01970814b1d5d7d0ca022e12c29b3c8cdc189decf09401b9904f52d315"
+      },
+      "unmin": {
+        "raw": 288,
+        "gzip": 221,
+        "br": 179,
+        "sha256": "a605252ebff81de009de728f58f2070fd10c9fa21608eb23e91d751592be4ca1"
+      },
+      "imports": [
+        "lume-ssr/utils"
+      ],
+      "retained": [
+        [
+          "fixtures/escape-subpath.mjs",
+          194
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-subpath",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-escape-subpath.mjs",
+      "min": {
+        "raw": 881,
+        "gzip": 527,
+        "br": 438,
+        "sha256": "865406fca6ce4db077f96b3b270b0d8acf8c9f85bb23e1f61240a4d584b83748"
+      },
+      "unmin": {
+        "raw": 1825,
+        "gzip": 713,
+        "br": 622,
+        "sha256": "a03e91a6810bfcc5a80aa2aeab2232f743d8499604d7be9d83ed09e0280e2efb"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          1931
+        ],
+        [
+          "fixtures/escape-subpath.mjs",
+          194
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "escape-subpath",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-escape-subpath.mjs",
+      "min": {
+        "raw": 881,
+        "gzip": 527,
+        "br": 438,
+        "sha256": "865406fca6ce4db077f96b3b270b0d8acf8c9f85bb23e1f61240a4d584b83748"
+      },
+      "unmin": {
+        "raw": 1825,
+        "gzip": 713,
+        "br": 622,
+        "sha256": "a03e91a6810bfcc5a80aa2aeab2232f743d8499604d7be9d83ed09e0280e2efb"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          1931
+        ],
+        [
+          "fixtures/escape-subpath.mjs",
+          194
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "root-value",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-root-value.mjs",
+      "min": {
+        "raw": 1760,
+        "gzip": 925,
+        "br": 812,
+        "sha256": "2a2803cb3e398d8f705ee57cca56a70eb04c91103d7e76c0e6051ccf3817e43c"
+      },
+      "unmin": {
+        "raw": 3959,
+        "gzip": 1404,
+        "br": 1205,
+        "sha256": "a7e6d29b1c0f230eec27e60140bb034b54b9122ec3f4ecfff466c3780a0f077b"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          67
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "fixtures/root-value.mjs",
+          179
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "root-value",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-root-value.mjs",
+      "min": {
+        "raw": 1760,
+        "gzip": 925,
+        "br": 812,
+        "sha256": "2a2803cb3e398d8f705ee57cca56a70eb04c91103d7e76c0e6051ccf3817e43c"
+      },
+      "unmin": {
+        "raw": 3959,
+        "gzip": 1404,
+        "br": 1205,
+        "sha256": "a7e6d29b1c0f230eec27e60140bb034b54b9122ec3f4ecfff466c3780a0f077b"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          67
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "fixtures/root-value.mjs",
+          179
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "root-value",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-root-value.mjs",
+      "min": {
+        "raw": 1660,
+        "gzip": 870,
+        "br": 760,
+        "sha256": "ea5ce31014dcf8fb4466a256ecd00a90a07438fa157c2072835d2487f45b6450"
+      },
+      "unmin": {
+        "raw": 5319,
+        "gzip": 1983,
+        "br": 1662,
+        "sha256": "85b0cf8a836ee72c54f4d3abf8f5ad3afe25ebebad0608b64ac4eb00ad5976ee"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          121
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/root-value.mjs",
+          221
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "root-value",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-root-value.mjs",
+      "min": {
+        "raw": 1660,
+        "gzip": 870,
+        "br": 760,
+        "sha256": "ea5ce31014dcf8fb4466a256ecd00a90a07438fa157c2072835d2487f45b6450"
+      },
+      "unmin": {
+        "raw": 5319,
+        "gzip": 1983,
+        "br": 1662,
+        "sha256": "85b0cf8a836ee72c54f4d3abf8f5ad3afe25ebebad0608b64ac4eb00ad5976ee"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          121
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/root-value.mjs",
+          221
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "root-value",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-root-value.mjs",
+      "min": {
+        "raw": 245,
+        "gzip": 214,
+        "br": 154,
+        "sha256": "d18b5d470f8734dddc7208cf83184a943bd19257169e7039cf936575607f50db"
+      },
+      "unmin": {
+        "raw": 311,
+        "gzip": 245,
+        "br": 180,
+        "sha256": "f4196872d5d2224898995b424b9a84077f55b03147b6bae84c18e814af81e93f"
+      },
+      "imports": [
+        "lume-ssr"
+      ],
+      "retained": [
+        [
+          "fixtures/root-value.mjs",
+          223
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "root-value",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-root-value.mjs",
+      "min": {
+        "raw": 1662,
+        "gzip": 867,
+        "br": 757,
+        "sha256": "8dfde8b03e550d34a3d775ac8d42f0a9a17c61241ea1911877d65cb2d0c0bf80"
+      },
+      "unmin": {
+        "raw": 3394,
+        "gzip": 1225,
+        "br": 1046,
+        "sha256": "32df2910e2044b4b15eff36f929a0708839d83ad5dade5668455fe3002b7f843"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          121
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/root-value.mjs",
+          223
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "root-value",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-root-value.mjs",
+      "min": {
+        "raw": 1662,
+        "gzip": 867,
+        "br": 757,
+        "sha256": "8dfde8b03e550d34a3d775ac8d42f0a9a17c61241ea1911877d65cb2d0c0bf80"
+      },
+      "unmin": {
+        "raw": 3394,
+        "gzip": 1225,
+        "br": 1046,
+        "sha256": "32df2910e2044b4b15eff36f929a0708839d83ad5dade5668455fe3002b7f843"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          121
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/root-value.mjs",
+          223
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "subpath-value",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-subpath-value.mjs",
+      "min": {
+        "raw": 1760,
+        "gzip": 922,
+        "br": 802,
+        "sha256": "b0dee0415429d58cd7286d13b61ea5ca1bec2afc8bd925d44b0a2827c12bb6c3"
+      },
+      "unmin": {
+        "raw": 3968,
+        "gzip": 1401,
+        "br": 1214,
+        "sha256": "e55a75e2715874c84fe061bf96780fd5297226d31aa90035b7ff803b69024051"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          67
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "fixtures/subpath-value.mjs",
+          179
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "subpath-value",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-subpath-value.mjs",
+      "min": {
+        "raw": 1760,
+        "gzip": 922,
+        "br": 802,
+        "sha256": "b0dee0415429d58cd7286d13b61ea5ca1bec2afc8bd925d44b0a2827c12bb6c3"
+      },
+      "unmin": {
+        "raw": 3968,
+        "gzip": 1401,
+        "br": 1214,
+        "sha256": "e55a75e2715874c84fe061bf96780fd5297226d31aa90035b7ff803b69024051"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          67
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "fixtures/subpath-value.mjs",
+          179
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "subpath-value",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-subpath-value.mjs",
+      "min": {
+        "raw": 1660,
+        "gzip": 871,
+        "br": 759,
+        "sha256": "78c34b47206fa92c28a90952db2fa52a57d1bf01982041fe3aa8206d6e480a0d"
+      },
+      "unmin": {
+        "raw": 5325,
+        "gzip": 1986,
+        "br": 1663,
+        "sha256": "8f3bac6edc9907eb1093db172f50bbf4d43b7c4538102f56abc35aa83876a030"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          121
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/subpath-value.mjs",
+          224
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "subpath-value",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-subpath-value.mjs",
+      "min": {
+        "raw": 1660,
+        "gzip": 871,
+        "br": 759,
+        "sha256": "78c34b47206fa92c28a90952db2fa52a57d1bf01982041fe3aa8206d6e480a0d"
+      },
+      "unmin": {
+        "raw": 5325,
+        "gzip": 1986,
+        "br": 1663,
+        "sha256": "8f3bac6edc9907eb1093db172f50bbf4d43b7c4538102f56abc35aa83876a030"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          121
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/subpath-value.mjs",
+          224
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "subpath-value",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-subpath-value.mjs",
+      "min": {
+        "raw": 252,
+        "gzip": 216,
+        "br": 158,
+        "sha256": "54d2835a7382e15be3f6484f9bc571eacbd72d905cad4f639d5e576e9870336c"
+      },
+      "unmin": {
+        "raw": 324,
+        "gzip": 249,
+        "br": 181,
+        "sha256": "1e5244b2d610065278f6ae215fc2c3e4c0c92681e608c652165858a46672fd67"
+      },
+      "imports": [
+        "lume-ssr/render"
+      ],
+      "retained": [
+        [
+          "fixtures/subpath-value.mjs",
+          226
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "subpath-value",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-subpath-value.mjs",
+      "min": {
+        "raw": 1662,
+        "gzip": 868,
+        "br": 758,
+        "sha256": "dc47b1a30988f3acb10e63b2d1bd3adfe3431951a639d63e7d7baee6a8e352bf"
+      },
+      "unmin": {
+        "raw": 3400,
+        "gzip": 1230,
+        "br": 1050,
+        "sha256": "22c7fc97b714f95b87b39802128649380ec54c6e269c0af1254446445b1a5feb"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          121
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/subpath-value.mjs",
+          226
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "subpath-value",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-subpath-value.mjs",
+      "min": {
+        "raw": 1662,
+        "gzip": 868,
+        "br": 758,
+        "sha256": "dc47b1a30988f3acb10e63b2d1bd3adfe3431951a639d63e7d7baee6a8e352bf"
+      },
+      "unmin": {
+        "raw": 3400,
+        "gzip": 1230,
+        "br": 1050,
+        "sha256": "22c7fc97b714f95b87b39802128649380ec54c6e269c0af1254446445b1a5feb"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          121
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/subpath-value.mjs",
+          226
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-root",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-sync-root.mjs",
+      "min": {
+        "raw": 6371,
+        "gzip": 2828,
+        "br": 2531,
+        "sha256": "f4baffe8505c6d6acad69e92ba0cc949aa03e459b08a5ab645a6501a8e8942ef"
+      },
+      "unmin": {
+        "raw": 14560,
+        "gzip": 4174,
+        "br": 3645,
+        "sha256": "d3e59777f9ee93bb878e3c5ebf6aa395021c6eaeaedac74885c62b0bb3302df9"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2229
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2189
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "fixtures/sync-root.mjs",
+          200
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-root",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-sync-root.mjs",
+      "min": {
+        "raw": 6371,
+        "gzip": 2828,
+        "br": 2531,
+        "sha256": "f4baffe8505c6d6acad69e92ba0cc949aa03e459b08a5ab645a6501a8e8942ef"
+      },
+      "unmin": {
+        "raw": 14560,
+        "gzip": 4174,
+        "br": 3645,
+        "sha256": "d3e59777f9ee93bb878e3c5ebf6aa395021c6eaeaedac74885c62b0bb3302df9"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2229
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2189
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "fixtures/sync-root.mjs",
+          200
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-root",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-sync-root.mjs",
+      "min": {
+        "raw": 6291,
+        "gzip": 2787,
+        "br": 2491,
+        "sha256": "59d3795a7d5c0ca36db29b73fc2d55d1502c17e54f70872acbbfa677441c2459"
+      },
+      "unmin": {
+        "raw": 22498,
+        "gzip": 7068,
+        "br": 6112,
+        "sha256": "e6529125438c56eaff30fb7bfbff411e1bb8589d6a8b5a038bb60d834988b1c8"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/sync-root.mjs",
+          272
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-root",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-sync-root.mjs",
+      "min": {
+        "raw": 6291,
+        "gzip": 2787,
+        "br": 2491,
+        "sha256": "59d3795a7d5c0ca36db29b73fc2d55d1502c17e54f70872acbbfa677441c2459"
+      },
+      "unmin": {
+        "raw": 22498,
+        "gzip": 7068,
+        "br": 6112,
+        "sha256": "e6529125438c56eaff30fb7bfbff411e1bb8589d6a8b5a038bb60d834988b1c8"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/sync-root.mjs",
+          272
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-root",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-sync-root.mjs",
+      "min": {
+        "raw": 274,
+        "gzip": 225,
+        "br": 173,
+        "sha256": "67b7e593e5b758860604d86c4003deaf76fddb8c3e6ec348d02429b24880a90c"
+      },
+      "unmin": {
+        "raw": 362,
+        "gzip": 262,
+        "br": 206,
+        "sha256": "a6feeb6081322659b0c03e403dca46abcc3b896d9ef98a410ceb362fc333a6eb"
+      },
+      "imports": [
+        "lume-ssr"
+      ],
+      "retained": [
+        [
+          "fixtures/sync-root.mjs",
+          274
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-root",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-sync-root.mjs",
+      "min": {
+        "raw": 5979,
+        "gzip": 2627,
+        "br": 2370,
+        "sha256": "72d14124b6048d00ad9c03ec6fa58fe50e42c4c5883d661f2b9b282de2044ede"
+      },
+      "unmin": {
+        "raw": 13715,
+        "gzip": 3959,
+        "br": 3453,
+        "sha256": "195e2e02f792a19e71198eccfb5134fee96d5a0846dd038eeeb102e3bc94a319"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/sync-root.mjs",
+          274
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-root",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-sync-root.mjs",
+      "min": {
+        "raw": 5979,
+        "gzip": 2627,
+        "br": 2370,
+        "sha256": "72d14124b6048d00ad9c03ec6fa58fe50e42c4c5883d661f2b9b282de2044ede"
+      },
+      "unmin": {
+        "raw": 13715,
+        "gzip": 3959,
+        "br": 3453,
+        "sha256": "195e2e02f792a19e71198eccfb5134fee96d5a0846dd038eeeb102e3bc94a319"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/sync-root.mjs",
+          274
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-subpath",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-sync-subpath.mjs",
+      "min": {
+        "raw": 6371,
+        "gzip": 2831,
+        "br": 2529,
+        "sha256": "c6ba55a013a998fd718f609f464682ef812fea56459ecfa100a00c6f3680f56a"
+      },
+      "unmin": {
+        "raw": 14569,
+        "gzip": 4175,
+        "br": 3647,
+        "sha256": "3649807d97d9ff588c75275a37bf3dff9ef3f714cb884b246cfde1573a00d293"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2229
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2189
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "fixtures/sync-subpath.mjs",
+          200
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-subpath",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-sync-subpath.mjs",
+      "min": {
+        "raw": 6371,
+        "gzip": 2831,
+        "br": 2529,
+        "sha256": "c6ba55a013a998fd718f609f464682ef812fea56459ecfa100a00c6f3680f56a"
+      },
+      "unmin": {
+        "raw": 14569,
+        "gzip": 4175,
+        "br": 3647,
+        "sha256": "3649807d97d9ff588c75275a37bf3dff9ef3f714cb884b246cfde1573a00d293"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2229
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2189
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "fixtures/sync-subpath.mjs",
+          200
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-subpath",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-sync-subpath.mjs",
+      "min": {
+        "raw": 6291,
+        "gzip": 2787,
+        "br": 2491,
+        "sha256": "36ee752b2f3fa3fe2607f32a69ec805b22cbcf3214d817ae667beaa8bb752285"
+      },
+      "unmin": {
+        "raw": 22504,
+        "gzip": 7070,
+        "br": 6111,
+        "sha256": "f0caff642caf88e7c0fc77a0c7845502f11d60a7b6668d404863c80f61c5d8b2"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/sync-subpath.mjs",
+          275
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-subpath",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-sync-subpath.mjs",
+      "min": {
+        "raw": 6291,
+        "gzip": 2787,
+        "br": 2491,
+        "sha256": "36ee752b2f3fa3fe2607f32a69ec805b22cbcf3214d817ae667beaa8bb752285"
+      },
+      "unmin": {
+        "raw": 22504,
+        "gzip": 7070,
+        "br": 6111,
+        "sha256": "f0caff642caf88e7c0fc77a0c7845502f11d60a7b6668d404863c80f61c5d8b2"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/sync-subpath.mjs",
+          275
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-subpath",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-sync-subpath.mjs",
+      "min": {
+        "raw": 307,
+        "gzip": 236,
+        "br": 181,
+        "sha256": "a8f4bc3884de10473536ed597dd770c603ec511ead981289158eee92f0e38197"
+      },
+      "unmin": {
+        "raw": 406,
+        "gzip": 278,
+        "br": 226,
+        "sha256": "5225620fb01878796b9e3f5afacfcae6755c6f4835ab6b109feed8bb4515eca0"
+      },
+      "imports": [
+        "lume-ssr/jsx",
+        "lume-ssr/render"
+      ],
+      "retained": [
+        [
+          "fixtures/sync-subpath.mjs",
+          277
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-subpath",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-sync-subpath.mjs",
+      "min": {
+        "raw": 5979,
+        "gzip": 2627,
+        "br": 2374,
+        "sha256": "69331c18008455615c7c2ad84d3ea6f42da8ac35a034979445a0c10cdb84cfd7"
+      },
+      "unmin": {
+        "raw": 13721,
+        "gzip": 3961,
+        "br": 3451,
+        "sha256": "258b24626d1ec8adf47d6dee12bd2a6d5815b42349a03e0efb5a7a269bae87cb"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/sync-subpath.mjs",
+          277
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "sync-subpath",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-sync-subpath.mjs",
+      "min": {
+        "raw": 5979,
+        "gzip": 2627,
+        "br": 2374,
+        "sha256": "69331c18008455615c7c2ad84d3ea6f42da8ac35a034979445a0c10cdb84cfd7"
+      },
+      "unmin": {
+        "raw": 13721,
+        "gzip": 3961,
+        "br": 3451,
+        "sha256": "258b24626d1ec8adf47d6dee12bd2a6d5815b42349a03e0efb5a7a269bae87cb"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/sync-subpath.mjs",
+          277
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "auto",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-auto.mjs",
+      "min": {
+        "raw": 6495,
+        "gzip": 2872,
+        "br": 2560,
+        "sha256": "eab3f5bdeaac92b0b70654e242bc51b470fe901c73cf0ae94896b2c34d1890c5"
+      },
+      "unmin": {
+        "raw": 14892,
+        "gzip": 4258,
+        "br": 3718,
+        "sha256": "cd27827a4ebc4eef8bf96fd9773235dbf4cfc7a53ad15378a7a1ac3cac5384dd"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2229
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2191
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-runtime.js",
+          87
+        ],
+        [
+          "fixtures/auto.tsx",
+          235
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "auto",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-auto.mjs",
+      "min": {
+        "raw": 6495,
+        "gzip": 2872,
+        "br": 2560,
+        "sha256": "eab3f5bdeaac92b0b70654e242bc51b470fe901c73cf0ae94896b2c34d1890c5"
+      },
+      "unmin": {
+        "raw": 14892,
+        "gzip": 4258,
+        "br": 3718,
+        "sha256": "cd27827a4ebc4eef8bf96fd9773235dbf4cfc7a53ad15378a7a1ac3cac5384dd"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2229
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2191
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-runtime.js",
+          87
+        ],
+        [
+          "fixtures/auto.tsx",
+          235
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "auto",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-auto.mjs",
+      "min": {
+        "raw": 6418,
+        "gzip": 2829,
+        "br": 2530,
+        "sha256": "8c27689db20cc2c4156af699cc00a3636db7a42c2e3391a8921468cee629c35d"
+      },
+      "unmin": {
+        "raw": 23357,
+        "gzip": 7404,
+        "br": 6407,
+        "sha256": "6db670c33e27b99eb40287f9620d26c50e545749f43a9419f1d424f3deb227a7"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-runtime.js",
+          727
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/auto.tsx",
+          397
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "auto",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-auto.mjs",
+      "min": {
+        "raw": 6418,
+        "gzip": 2829,
+        "br": 2530,
+        "sha256": "8c27689db20cc2c4156af699cc00a3636db7a42c2e3391a8921468cee629c35d"
+      },
+      "unmin": {
+        "raw": 23357,
+        "gzip": 7404,
+        "br": 6407,
+        "sha256": "6db670c33e27b99eb40287f9620d26c50e545749f43a9419f1d424f3deb227a7"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-runtime.js",
+          727
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/auto.tsx",
+          397
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "auto",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-auto.mjs",
+      "min": {
+        "raw": 355,
+        "gzip": 267,
+        "br": 205,
+        "sha256": "9136408d376f38221e97f85af718633c1ca3ca34b73a0c05f78238577ae8e25c"
+      },
+      "unmin": {
+        "raw": 514,
+        "gzip": 322,
+        "br": 268,
+        "sha256": "50574ce834a68b63cd3113e09afd9929c62dce24314cc6deade55348d169d9ea"
+      },
+      "imports": [
+        "lume-ssr/jsx-runtime",
+        "lume-ssr"
+      ],
+      "retained": [
+        [
+          "fixtures/auto.tsx",
+          390
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "auto",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-auto.mjs",
+      "min": {
+        "raw": 6105,
+        "gzip": 2672,
+        "br": 2403,
+        "sha256": "27a82b8f135fabfeb9ec4eb02ad11ac5f3a5913007f145a828e5c89873808c1f"
+      },
+      "unmin": {
+        "raw": 14011,
+        "gzip": 4028,
+        "br": 3519,
+        "sha256": "ecdc2ef02d0d65790e2475a0784191c5c800d381433c2311b4c075ec09747dea"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-runtime.js",
+          727
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/auto.tsx",
+          390
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "auto",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-auto.mjs",
+      "min": {
+        "raw": 6105,
+        "gzip": 2672,
+        "br": 2403,
+        "sha256": "27a82b8f135fabfeb9ec4eb02ad11ac5f3a5913007f145a828e5c89873808c1f"
+      },
+      "unmin": {
+        "raw": 14011,
+        "gzip": 4028,
+        "br": 3519,
+        "sha256": "ecdc2ef02d0d65790e2475a0784191c5c800d381433c2311b4c075ec09747dea"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-runtime.js",
+          727
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/auto.tsx",
+          390
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "dev",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-dev.mjs",
+      "min": {
+        "raw": 6599,
+        "gzip": 2890,
+        "br": 2586,
+        "sha256": "e86a2dc6a61a471113cbb1420a040f302f55f33223c15e9bb121a846b4752bec"
+      },
+      "unmin": {
+        "raw": 15058,
+        "gzip": 4284,
+        "br": 3753,
+        "sha256": "06f3f9b286d5e28c579cc22434a51ab7c9984c8e60a334ed63b5bbec976d29be"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2229
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2189
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-runtime.js",
+          79
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-dev-runtime.js",
+          40
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          600
+        ],
+        [
+          "fixtures/dev.mjs",
+          307
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "dev",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-dev.mjs",
+      "min": {
+        "raw": 6599,
+        "gzip": 2890,
+        "br": 2586,
+        "sha256": "e86a2dc6a61a471113cbb1420a040f302f55f33223c15e9bb121a846b4752bec"
+      },
+      "unmin": {
+        "raw": 15058,
+        "gzip": 4284,
+        "br": 3753,
+        "sha256": "06f3f9b286d5e28c579cc22434a51ab7c9984c8e60a334ed63b5bbec976d29be"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2229
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2189
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-runtime.js",
+          79
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-dev-runtime.js",
+          40
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          600
+        ],
+        [
+          "fixtures/dev.mjs",
+          307
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "dev",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-dev.mjs",
+      "min": {
+        "raw": 6494,
+        "gzip": 2843,
+        "br": 2552,
+        "sha256": "24f65adc7c9d6333b3f54613c17e0fa8f1abe30056ecbf932d170a125031fb78"
+      },
+      "unmin": {
+        "raw": 23401,
+        "gzip": 7386,
+        "br": 6399,
+        "sha256": "da8fae76ce82b6aa248bcccffadac80d197e15323d8c5855a7d70615a0c78650"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-runtime.js",
+          598
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-dev-runtime.js",
+          185
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/dev.mjs",
+          393
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "dev",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-dev.mjs",
+      "min": {
+        "raw": 6494,
+        "gzip": 2843,
+        "br": 2552,
+        "sha256": "24f65adc7c9d6333b3f54613c17e0fa8f1abe30056ecbf932d170a125031fb78"
+      },
+      "unmin": {
+        "raw": 23401,
+        "gzip": 7386,
+        "br": 6399,
+        "sha256": "da8fae76ce82b6aa248bcccffadac80d197e15323d8c5855a7d70615a0c78650"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-runtime.js",
+          598
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-dev-runtime.js",
+          185
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/dev.mjs",
+          393
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "dev",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-dev.mjs",
+      "min": {
+        "raw": 431,
+        "gzip": 291,
+        "br": 229,
+        "sha256": "ba1b2edd430b99af5221efcde1b62cdb855d839bd791fa572a3f5b623b60ac83"
+      },
+      "unmin": {
+        "raw": 554,
+        "gzip": 324,
+        "br": 255,
+        "sha256": "73ed15a82c4c19723d48abe8feb855424111d1ff102975b4b92e269ce5c807bb"
+      },
+      "imports": [
+        "lume-ssr/jsx-dev-runtime",
+        "lume-ssr/render"
+      ],
+      "retained": [
+        [
+          "fixtures/dev.mjs",
+          430
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "dev",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-dev.mjs",
+      "min": {
+        "raw": 6181,
+        "gzip": 2687,
+        "br": 2424,
+        "sha256": "648c27cd0e1021fb11389e0c4be9ddf2333172bb02b8f770dfbd80c745d3e373"
+      },
+      "unmin": {
+        "raw": 14092,
+        "gzip": 4049,
+        "br": 3537,
+        "sha256": "610565aec63e666525287730fd6a6ba96d13e67a090e4be7fb58e87608b63e61"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-runtime.js",
+          598
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-dev-runtime.js",
+          185
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/dev.mjs",
+          395
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "dev",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-dev.mjs",
+      "min": {
+        "raw": 6181,
+        "gzip": 2687,
+        "br": 2424,
+        "sha256": "648c27cd0e1021fb11389e0c4be9ddf2333172bb02b8f770dfbd80c745d3e373"
+      },
+      "unmin": {
+        "raw": 14092,
+        "gzip": 4049,
+        "br": 3537,
+        "sha256": "610565aec63e666525287730fd6a6ba96d13e67a090e4be7fb58e87608b63e61"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-runtime.js",
+          598
+        ],
+        [
+          "node_modules/lume-ssr/src/jsx-dev-runtime.js",
+          185
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/dev.mjs",
+          395
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "buffered-native",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-buffered-native.mjs",
+      "min": {
+        "raw": 6400,
+        "gzip": 2838,
+        "br": 2538,
+        "sha256": "524af6fc4bdad87b7e7870ec69e98b784a33947c0ec98967656c4e528e2a8e5f"
+      },
+      "unmin": {
+        "raw": 14607,
+        "gzip": 4188,
+        "br": 3665,
+        "sha256": "2c4e7f445c9395fa45ae8a89cd12fb6a71687ecadc4a63a536da84f47687e2d6"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2229
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2189
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "fixtures/buffered-native.mjs",
+          229
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "buffered-native",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-buffered-native.mjs",
+      "min": {
+        "raw": 6400,
+        "gzip": 2838,
+        "br": 2538,
+        "sha256": "524af6fc4bdad87b7e7870ec69e98b784a33947c0ec98967656c4e528e2a8e5f"
+      },
+      "unmin": {
+        "raw": 14607,
+        "gzip": 4188,
+        "br": 3665,
+        "sha256": "2c4e7f445c9395fa45ae8a89cd12fb6a71687ecadc4a63a536da84f47687e2d6"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2229
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2189
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "fixtures/buffered-native.mjs",
+          229
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "buffered-native",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-buffered-native.mjs",
+      "min": {
+        "raw": 6320,
+        "gzip": 2798,
+        "br": 2504,
+        "sha256": "d89348dd3f7ff46d7c09106351d3107acc5ae4303512c769b42f0549840496ca"
+      },
+      "unmin": {
+        "raw": 22529,
+        "gzip": 7078,
+        "br": 6119,
+        "sha256": "abbf53a34a67a6818a2f7041d0d17e18ca6e4f1e54a1ff3aebb66937e2f3bb70"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/buffered-native.mjs",
+          297
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "buffered-native",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-buffered-native.mjs",
+      "min": {
+        "raw": 6320,
+        "gzip": 2798,
+        "br": 2504,
+        "sha256": "d89348dd3f7ff46d7c09106351d3107acc5ae4303512c769b42f0549840496ca"
+      },
+      "unmin": {
+        "raw": 22529,
+        "gzip": 7078,
+        "br": 6119,
+        "sha256": "abbf53a34a67a6818a2f7041d0d17e18ca6e4f1e54a1ff3aebb66937e2f3bb70"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/buffered-native.mjs",
+          297
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "buffered-native",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-buffered-native.mjs",
+      "min": {
+        "raw": 303,
+        "gzip": 245,
+        "br": 181,
+        "sha256": "a3e6df0676512248fb3fb03f2ada1fe37813826eb791eb544d57b02b836395d4"
+      },
+      "unmin": {
+        "raw": 403,
+        "gzip": 287,
+        "br": 231,
+        "sha256": "5123d41a1104499a5e3f8571538573227db816bb2ec2d2678d65ea77e57f37ed"
+      },
+      "imports": [
+        "lume-ssr"
+      ],
+      "retained": [
+        [
+          "fixtures/buffered-native.mjs",
+          299
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "buffered-native",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-buffered-native.mjs",
+      "min": {
+        "raw": 6008,
+        "gzip": 2638,
+        "br": 2379,
+        "sha256": "350d2c4eb9bb4626106445ac44812a6efdd095b6c6497080f6d3fc8b7c920a89"
+      },
+      "unmin": {
+        "raw": 13756,
+        "gzip": 3972,
+        "br": 3464,
+        "sha256": "e1eaa9a0438a45388a5d66eeb0a925a6c358a0e37edc9bfa790bf91078f34f2c"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/buffered-native.mjs",
+          299
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "buffered-native",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-buffered-native.mjs",
+      "min": {
+        "raw": 6008,
+        "gzip": 2638,
+        "br": 2379,
+        "sha256": "350d2c4eb9bb4626106445ac44812a6efdd095b6c6497080f6d3fc8b7c920a89"
+      },
+      "unmin": {
+        "raw": 13756,
+        "gzip": 3972,
+        "br": 3464,
+        "sha256": "e1eaa9a0438a45388a5d66eeb0a925a6c358a0e37edc9bfa790bf91078f34f2c"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/buffered-native.mjs",
+          299
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "ordered",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-ordered.mjs",
+      "min": {
+        "raw": 8727,
+        "gzip": 3822,
+        "br": 3427,
+        "sha256": "a2682b6807e14afce91f4c86b4556bdb7a5313e72210ebd0dadd7a7d06685ed0"
+      },
+      "unmin": {
+        "raw": 19932,
+        "gzip": 5484,
+        "br": 4791,
+        "sha256": "e9dcf1f9b9b2196552c5a371880eab5808890795a269b015f4ff01a6c8f6c559"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2247
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2199
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          659
+        ],
+        [
+          "node_modules/lume-ssr/src/core/sequence.js",
+          2224
+        ],
+        [
+          "fixtures/ordered.mjs",
+          243
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "ordered",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-ordered.mjs",
+      "min": {
+        "raw": 8727,
+        "gzip": 3822,
+        "br": 3427,
+        "sha256": "a2682b6807e14afce91f4c86b4556bdb7a5313e72210ebd0dadd7a7d06685ed0"
+      },
+      "unmin": {
+        "raw": 19932,
+        "gzip": 5484,
+        "br": 4791,
+        "sha256": "e9dcf1f9b9b2196552c5a371880eab5808890795a269b015f4ff01a6c8f6c559"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2247
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2199
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          659
+        ],
+        [
+          "node_modules/lume-ssr/src/core/sequence.js",
+          2224
+        ],
+        [
+          "fixtures/ordered.mjs",
+          243
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "ordered",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-ordered.mjs",
+      "min": {
+        "raw": 8818,
+        "gzip": 3841,
+        "br": 3441,
+        "sha256": "6c12d60dc1eab25aa173039470492ceafa7f136666ad0cec21a89c29d13da6d0"
+      },
+      "unmin": {
+        "raw": 29974,
+        "gzip": 8967,
+        "br": 7768,
+        "sha256": "055e7a70e31457eb5f68597dbbdd20beabeea7044bf875b92aded4d855db25a3"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8100
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/sequence.js",
+          7515
+        ],
+        [
+          "fixtures/ordered.mjs",
+          370
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "ordered",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-ordered.mjs",
+      "min": {
+        "raw": 8818,
+        "gzip": 3841,
+        "br": 3441,
+        "sha256": "6c12d60dc1eab25aa173039470492ceafa7f136666ad0cec21a89c29d13da6d0"
+      },
+      "unmin": {
+        "raw": 29974,
+        "gzip": 8967,
+        "br": 7768,
+        "sha256": "055e7a70e31457eb5f68597dbbdd20beabeea7044bf875b92aded4d855db25a3"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8100
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/sequence.js",
+          7515
+        ],
+        [
+          "fixtures/ordered.mjs",
+          370
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "ordered",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-ordered.mjs",
+      "min": {
+        "raw": 317,
+        "gzip": 244,
+        "br": 195,
+        "sha256": "4b0e2f77d4275fec464fb04ab8f59624ea8d6d3dda46fc64d62984760b940f78"
+      },
+      "unmin": {
+        "raw": 447,
+        "gzip": 286,
+        "br": 247,
+        "sha256": "a053b129946842e5ef6f56dca1ff2907d7ab44594a621b908bb0611dc9bf12be"
+      },
+      "imports": [
+        "lume-ssr"
+      ],
+      "retained": [
+        [
+          "fixtures/ordered.mjs",
+          372
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "ordered",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-ordered.mjs",
+      "min": {
+        "raw": 8818,
+        "gzip": 3839,
+        "br": 3439,
+        "sha256": "f2bc26fe6dafc0bb2e0571fd09d13df2610651f23e759bb281064386bfe02717"
+      },
+      "unmin": {
+        "raw": 19539,
+        "gzip": 5374,
+        "br": 4690,
+        "sha256": "9acdf5cba9579f981cd93362fda2c9b3c3cf138e6d82a2caa3d13cfa0e6c1c3c"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8100
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/sequence.js",
+          7515
+        ],
+        [
+          "fixtures/ordered.mjs",
+          372
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "ordered",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-ordered.mjs",
+      "min": {
+        "raw": 8818,
+        "gzip": 3839,
+        "br": 3439,
+        "sha256": "f2bc26fe6dafc0bb2e0571fd09d13df2610651f23e759bb281064386bfe02717"
+      },
+      "unmin": {
+        "raw": 19539,
+        "gzip": 5374,
+        "br": 4690,
+        "sha256": "9acdf5cba9579f981cd93362fda2c9b3c3cf138e6d82a2caa3d13cfa0e6c1c3c"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8100
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/sequence.js",
+          7515
+        ],
+        [
+          "fixtures/ordered.mjs",
+          372
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "resolved",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-resolved.mjs",
+      "min": {
+        "raw": 9916,
+        "gzip": 4295,
+        "br": 3885,
+        "sha256": "27e8ede5db5562abc69c19f803c1607cc43e7c6f67686ddf802104d51633106e"
+      },
+      "unmin": {
+        "raw": 21622,
+        "gzip": 6142,
+        "br": 5395,
+        "sha256": "981deeba1875053e9567eee9e2c1a184da3e9b73ef3d18debe7260109edaa6f1"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2247
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2199
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          658
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          2868
+        ],
+        [
+          "fixtures/resolved.mjs",
+          186
+        ]
+      ],
+      "swap": true,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "resolved",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-resolved.mjs",
+      "min": {
+        "raw": 9914,
+        "gzip": 4294,
+        "br": 3883,
+        "sha256": "db21068d350ddfb3807ca36f96375783dc8ebfe48b6273645f8f1ff5a0bdf4dc"
+      },
+      "unmin": {
+        "raw": 21620,
+        "gzip": 6141,
+        "br": 5390,
+        "sha256": "0ce308a9c338d5f5e36dac14c94a0d4bd981ccc52c2c933062ff223bd8e41077"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2247
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2199
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          658
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          2866
+        ],
+        [
+          "fixtures/resolved.mjs",
+          186
+        ]
+      ],
+      "swap": true,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "resolved",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-resolved.mjs",
+      "min": {
+        "raw": 10014,
+        "gzip": 4310,
+        "br": 3907,
+        "sha256": "33ef233573a17206f15b08966033d68d42372f5b19b4d3a347ee03e80ad79884"
+      },
+      "unmin": {
+        "raw": 34060,
+        "gzip": 10334,
+        "br": 8996,
+        "sha256": "9570c4cc5b7baa279c025f89c35ac3918a903d9a2950740bf5e18ad120585310"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8100
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          2061
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          9650
+        ],
+        [
+          "fixtures/resolved.mjs",
+          257
+        ]
+      ],
+      "swap": true,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "resolved",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-resolved.mjs",
+      "min": {
+        "raw": 10014,
+        "gzip": 4310,
+        "br": 3907,
+        "sha256": "33ef233573a17206f15b08966033d68d42372f5b19b4d3a347ee03e80ad79884"
+      },
+      "unmin": {
+        "raw": 34060,
+        "gzip": 10334,
+        "br": 8996,
+        "sha256": "9570c4cc5b7baa279c025f89c35ac3918a903d9a2950740bf5e18ad120585310"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8100
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          2061
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          9650
+        ],
+        [
+          "fixtures/resolved.mjs",
+          257
+        ]
+      ],
+      "swap": true,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "resolved",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-resolved.mjs",
+      "min": {
+        "raw": 258,
+        "gzip": 213,
+        "br": 174,
+        "sha256": "55715b1b72a309511c47acfbff8e72afe3b9246a964d2a51a2135210440b2d7f"
+      },
+      "unmin": {
+        "raw": 354,
+        "gzip": 251,
+        "br": 218,
+        "sha256": "a15b373177d09046993cdcb2b2a0e1dec8c74762eb01a44595f9a99cbc51d572"
+      },
+      "imports": [
+        "lume-ssr"
+      ],
+      "retained": [
+        [
+          "fixtures/resolved.mjs",
+          259
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "resolved",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-resolved.mjs",
+      "min": {
+        "raw": 10016,
+        "gzip": 4313,
+        "br": 3904,
+        "sha256": "dd90cb2e91662b573ace914fa3074fdcd4327dd9c4ac38199fbd199ab720dc57"
+      },
+      "unmin": {
+        "raw": 21189,
+        "gzip": 6028,
+        "br": 5296,
+        "sha256": "9cc4e96af9803cfb20eab58f5faef6aef96d2cf246c9ee0144b534660bc90c86"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8100
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          2061
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          9650
+        ],
+        [
+          "fixtures/resolved.mjs",
+          259
+        ]
+      ],
+      "swap": true,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "resolved",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-resolved.mjs",
+      "min": {
+        "raw": 10016,
+        "gzip": 4313,
+        "br": 3904,
+        "sha256": "dd90cb2e91662b573ace914fa3074fdcd4327dd9c4ac38199fbd199ab720dc57"
+      },
+      "unmin": {
+        "raw": 21189,
+        "gzip": 6028,
+        "br": 5296,
+        "sha256": "9cc4e96af9803cfb20eab58f5faef6aef96d2cf246c9ee0144b534660bc90c86"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8100
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          2061
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          9650
+        ],
+        [
+          "fixtures/resolved.mjs",
+          259
+        ]
+      ],
+      "swap": true,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "progressive",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-progressive.mjs",
+      "min": {
+        "raw": 10665,
+        "gzip": 4560,
+        "br": 4120,
+        "sha256": "6ff6fbc4d4ace870c182b27a4f93865588195de3ad186c28ef1fece9c323c440"
+      },
+      "unmin": {
+        "raw": 23092,
+        "gzip": 6485,
+        "br": 5689,
+        "sha256": "8e04cb462412e5d49effc3b25803a85cd6aa9c35aac424d7ec94d5181b1af912"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2247
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2199
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          660
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          3461
+        ],
+        [
+          "fixtures/progressive.mjs",
+          340
+        ]
+      ],
+      "swap": true,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "progressive",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-progressive.mjs",
+      "min": {
+        "raw": 10663,
+        "gzip": 4558,
+        "br": 4115,
+        "sha256": "22384798dad87eb6a057d70be01a197878fbfc748d208e826b2acaaa5fdb5c82"
+      },
+      "unmin": {
+        "raw": 23090,
+        "gzip": 6484,
+        "br": 5686,
+        "sha256": "64490d5dc636e2a1f9250c6730c7f857b76c02d81df472c6c7cb711a37a6a90e"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2247
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          238
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2199
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          660
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          3459
+        ],
+        [
+          "fixtures/progressive.mjs",
+          340
+        ]
+      ],
+      "swap": true,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "progressive",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-progressive.mjs",
+      "min": {
+        "raw": 10774,
+        "gzip": 4579,
+        "br": 4138,
+        "sha256": "f66aa4c4de296c62e417350d15adaef033858649dd65647e431090b765d354f0"
+      },
+      "unmin": {
+        "raw": 37042,
+        "gzip": 11173,
+        "br": 9730,
+        "sha256": "2734f629ed2a8b844a1c69f0e06f5fded7a3693825dc62b04167c4b6064dff0a"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8100
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          2061
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          12437
+        ],
+        [
+          "fixtures/progressive.mjs",
+          449
+        ]
+      ],
+      "swap": true,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "progressive",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-progressive.mjs",
+      "min": {
+        "raw": 10774,
+        "gzip": 4579,
+        "br": 4138,
+        "sha256": "f66aa4c4de296c62e417350d15adaef033858649dd65647e431090b765d354f0"
+      },
+      "unmin": {
+        "raw": 37042,
+        "gzip": 11173,
+        "br": 9730,
+        "sha256": "2734f629ed2a8b844a1c69f0e06f5fded7a3693825dc62b04167c4b6064dff0a"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8100
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          2061
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          12437
+        ],
+        [
+          "fixtures/progressive.mjs",
+          449
+        ]
+      ],
+      "swap": true,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "progressive",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-progressive.mjs",
+      "min": {
+        "raw": 426,
+        "gzip": 305,
+        "br": 251,
+        "sha256": "b7f95cb7b38444f049bdfd39428da1968d3907deddcbf972f795ab0f5e1bbe7f"
+      },
+      "unmin": {
+        "raw": 608,
+        "gzip": 368,
+        "br": 302,
+        "sha256": "fdee3145536e8e59103b59034d3b57a0b8afa8f07c13abafdd2eacbfef5b00a8"
+      },
+      "imports": [
+        "lume-ssr"
+      ],
+      "retained": [
+        [
+          "fixtures/progressive.mjs",
+          451
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "progressive",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-progressive.mjs",
+      "min": {
+        "raw": 10776,
+        "gzip": 4579,
+        "br": 4137,
+        "sha256": "d589350019db993040673d20ae6b5681f52c262a0ccaac62d6af96b983a4c4bb"
+      },
+      "unmin": {
+        "raw": 22688,
+        "gzip": 6376,
+        "br": 5596,
+        "sha256": "d9065ec845dfafd56cbbfe12cba4f678f9e91cb17d49dc3c06f9487445105d9f"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8100
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          2061
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          12437
+        ],
+        [
+          "fixtures/progressive.mjs",
+          451
+        ]
+      ],
+      "swap": true,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "progressive",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-progressive.mjs",
+      "min": {
+        "raw": 10776,
+        "gzip": 4579,
+        "br": 4137,
+        "sha256": "d589350019db993040673d20ae6b5681f52c262a0ccaac62d6af96b983a4c4bb"
+      },
+      "unmin": {
+        "raw": 22688,
+        "gzip": 6376,
+        "br": 5596,
+        "sha256": "d9065ec845dfafd56cbbfe12cba4f678f9e91cb17d49dc3c06f9487445105d9f"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          1603
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8100
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          2061
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          12437
+        ],
+        [
+          "fixtures/progressive.mjs",
+          451
+        ]
+      ],
+      "swap": true,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "a11y",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-a11y.mjs",
+      "min": {
+        "raw": 8543,
+        "gzip": 3644,
+        "br": 3242,
+        "sha256": "7d49346c9b09b739c60bc4a10d3975cd2fcabdbf926fea1d92835b61a73e08e5"
+      },
+      "unmin": {
+        "raw": 18177,
+        "gzip": 5169,
+        "br": 4511,
+        "sha256": "abdc679d14dae305e5d39e0fb5b73ca1b883312af973767edbda39912044b409"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2229
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          583
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2197
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "node_modules/lume-ssr/src/core/a11y.js",
+          1764
+        ],
+        [
+          "fixtures/a11y.mjs",
+          255
+        ]
+      ],
+      "swap": false,
+      "diagnostic": true,
+      "plugin": false
+    },
+    {
+      "name": "a11y",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-a11y.mjs",
+      "min": {
+        "raw": 8543,
+        "gzip": 3644,
+        "br": 3242,
+        "sha256": "7d49346c9b09b739c60bc4a10d3975cd2fcabdbf926fea1d92835b61a73e08e5"
+      },
+      "unmin": {
+        "raw": 18177,
+        "gzip": 5169,
+        "br": 4511,
+        "sha256": "abdc679d14dae305e5d39e0fb5b73ca1b883312af973767edbda39912044b409"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2229
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          583
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2197
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          598
+        ],
+        [
+          "node_modules/lume-ssr/src/core/a11y.js",
+          1764
+        ],
+        [
+          "fixtures/a11y.mjs",
+          255
+        ]
+      ],
+      "swap": false,
+      "diagnostic": true,
+      "plugin": false
+    },
+    {
+      "name": "a11y",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-a11y.mjs",
+      "min": {
+        "raw": 8488,
+        "gzip": 3601,
+        "br": 3212,
+        "sha256": "7e77172e0ba8b3dde69c0385523c143267eea6951e0e36284680de307f579ebc"
+      },
+      "unmin": {
+        "raw": 27818,
+        "gzip": 8579,
+        "br": 7467,
+        "sha256": "4e582fbb163f48888f78aa1bd47bc50e25516dea74d3fbb43e9f5dbc7973c407"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          2469
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "node_modules/lume-ssr/src/core/a11y.js",
+          4365
+        ],
+        [
+          "fixtures/a11y.mjs",
+          363
+        ]
+      ],
+      "swap": false,
+      "diagnostic": true,
+      "plugin": false
+    },
+    {
+      "name": "a11y",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-a11y.mjs",
+      "min": {
+        "raw": 8488,
+        "gzip": 3601,
+        "br": 3212,
+        "sha256": "7e77172e0ba8b3dde69c0385523c143267eea6951e0e36284680de307f579ebc"
+      },
+      "unmin": {
+        "raw": 27818,
+        "gzip": 8579,
+        "br": 7467,
+        "sha256": "4e582fbb163f48888f78aa1bd47bc50e25516dea74d3fbb43e9f5dbc7973c407"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          2469
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "node_modules/lume-ssr/src/core/a11y.js",
+          4365
+        ],
+        [
+          "fixtures/a11y.mjs",
+          363
+        ]
+      ],
+      "swap": false,
+      "diagnostic": true,
+      "plugin": false
+    },
+    {
+      "name": "a11y",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-a11y.mjs",
+      "min": {
+        "raw": 353,
+        "gzip": 278,
+        "br": 219,
+        "sha256": "16d16cdeeb47ff73c523234128b9a9ac5726e5fcb8e42da1425a24cfc81e11b7"
+      },
+      "unmin": {
+        "raw": 479,
+        "gzip": 323,
+        "br": 263,
+        "sha256": "9f96cc51fb8e650c6e4d40ae494856796d81c1495dbc49c5168924f6423e2db6"
+      },
+      "imports": [
+        "lume-ssr"
+      ],
+      "retained": [
+        [
+          "fixtures/a11y.mjs",
+          365
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "a11y",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-a11y.mjs",
+      "min": {
+        "raw": 8173,
+        "gzip": 3443,
+        "br": 3094,
+        "sha256": "aac1153e1ca31b0ede3e1fdcbc535e140aff8579f44a1343b88bc5f86d4ac735"
+      },
+      "unmin": {
+        "raw": 17296,
+        "gzip": 4949,
+        "br": 4330,
+        "sha256": "22695325bfd6e8c3921f61fd9b35f75cd2398caac5d0cbf6ed53eaa1c81fda49"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          2469
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "node_modules/lume-ssr/src/core/a11y.js",
+          4365
+        ],
+        [
+          "fixtures/a11y.mjs",
+          365
+        ]
+      ],
+      "swap": false,
+      "diagnostic": true,
+      "plugin": false
+    },
+    {
+      "name": "a11y",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-a11y.mjs",
+      "min": {
+        "raw": 8173,
+        "gzip": 3443,
+        "br": 3094,
+        "sha256": "aac1153e1ca31b0ede3e1fdcbc535e140aff8579f44a1343b88bc5f86d4ac735"
+      },
+      "unmin": {
+        "raw": 17296,
+        "gzip": 4949,
+        "br": 4330,
+        "sha256": "22695325bfd6e8c3921f61fd9b35f75cd2398caac5d0cbf6ed53eaa1c81fda49"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7592
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          2469
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "node_modules/lume-ssr/src/core/a11y.js",
+          4365
+        ],
+        [
+          "fixtures/a11y.mjs",
+          365
+        ]
+      ],
+      "swap": false,
+      "diagnostic": true,
+      "plugin": false
+    },
+    {
+      "name": "mixed",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-mixed.mjs",
+      "min": {
+        "raw": 6964,
+        "gzip": 3067,
+        "br": 2742,
+        "sha256": "dbedceb8b870f1a079283ff1bef1e3a1f5d02cf10d303c568f61759e1a711811"
+      },
+      "unmin": {
+        "raw": 15476,
+        "gzip": 4447,
+        "br": 3879,
+        "sha256": "a96349dff2838ba9619593bf00b72a09f592bfde5fc760ec804d1a714ad52957"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2284
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          583
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2191
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          600
+        ],
+        [
+          "fixtures/register.mjs",
+          104
+        ],
+        [
+          "fixtures/mixed.mjs",
+          285
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": true
+    },
+    {
+      "name": "mixed",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-mixed.mjs",
+      "min": {
+        "raw": 6964,
+        "gzip": 3067,
+        "br": 2742,
+        "sha256": "dbedceb8b870f1a079283ff1bef1e3a1f5d02cf10d303c568f61759e1a711811"
+      },
+      "unmin": {
+        "raw": 15476,
+        "gzip": 4447,
+        "br": 3879,
+        "sha256": "a96349dff2838ba9619593bf00b72a09f592bfde5fc760ec804d1a714ad52957"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2284
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          583
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2191
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          600
+        ],
+        [
+          "fixtures/register.mjs",
+          104
+        ],
+        [
+          "fixtures/mixed.mjs",
+          285
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": true
+    },
+    {
+      "name": "mixed",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-mixed.mjs",
+      "min": {
+        "raw": 6885,
+        "gzip": 3022,
+        "br": 2702,
+        "sha256": "7521ccfd5fa26228d036aece8ceafeeb22fc61b9b430ac8e8365fb8c675fb867"
+      },
+      "unmin": {
+        "raw": 23905,
+        "gzip": 7495,
+        "br": 6504,
+        "sha256": "80bf0991a0a40876e74fb32d40a133bd41b26f07a69d77f1303cd3f58d761f64"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7862
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          2469
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/register.mjs",
+          129
+        ],
+        [
+          "fixtures/mixed.mjs",
+          415
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": true
+    },
+    {
+      "name": "mixed",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-mixed.mjs",
+      "min": {
+        "raw": 6885,
+        "gzip": 3022,
+        "br": 2702,
+        "sha256": "7521ccfd5fa26228d036aece8ceafeeb22fc61b9b430ac8e8365fb8c675fb867"
+      },
+      "unmin": {
+        "raw": 23905,
+        "gzip": 7495,
+        "br": 6504,
+        "sha256": "80bf0991a0a40876e74fb32d40a133bd41b26f07a69d77f1303cd3f58d761f64"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7862
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          2469
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/register.mjs",
+          129
+        ],
+        [
+          "fixtures/mixed.mjs",
+          415
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": true
+    },
+    {
+      "name": "mixed",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-mixed.mjs",
+      "min": {
+        "raw": 596,
+        "gzip": 384,
+        "br": 309,
+        "sha256": "6aae403d62d56d02e32b6d339fd061cda9c2a5d0010e18323a9d53b0c13a811b"
+      },
+      "unmin": {
+        "raw": 797,
+        "gzip": 444,
+        "br": 365,
+        "sha256": "8eddd7973040b6a6fae6407717e02d0a1cd475ac1c36baff4e56e86ccb71ee52"
+      },
+      "imports": [
+        "lume-ssr",
+        "lume-ssr/jsx",
+        "lume-ssr/render",
+        "lume-ssr/utils"
+      ],
+      "retained": [
+        [
+          "fixtures/register.mjs",
+          129
+        ],
+        [
+          "fixtures/mixed.mjs",
+          421
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": true
+    },
+    {
+      "name": "mixed",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-mixed.mjs",
+      "min": {
+        "raw": 6570,
+        "gzip": 2864,
+        "br": 2571,
+        "sha256": "6dad1059d053035110ca1834ee1c3692ea48faf629c3537dd8d7645a8ce49a1d"
+      },
+      "unmin": {
+        "raw": 14611,
+        "gzip": 4229,
+        "br": 3687,
+        "sha256": "ff198934680d412c0ee2dd370764eea862e988f61d55bc1833bd1f61c3bc84e1"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7862
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          2469
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/register.mjs",
+          129
+        ],
+        [
+          "fixtures/mixed.mjs",
+          417
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": true
+    },
+    {
+      "name": "mixed",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-mixed.mjs",
+      "min": {
+        "raw": 6570,
+        "gzip": 2864,
+        "br": 2571,
+        "sha256": "6dad1059d053035110ca1834ee1c3692ea48faf629c3537dd8d7645a8ce49a1d"
+      },
+      "unmin": {
+        "raw": 14611,
+        "gzip": 4229,
+        "br": 3687,
+        "sha256": "ff198934680d412c0ee2dd370764eea862e988f61d55bc1833bd1f61c3bc84e1"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7862
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          2469
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          184
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          7865
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1873
+        ],
+        [
+          "fixtures/register.mjs",
+          129
+        ],
+        [
+          "fixtures/mixed.mjs",
+          417
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": true
+    },
+    {
+      "name": "dynamic",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-dynamic.mjs",
+      "min": {
+        "raw": 16698,
+        "gzip": 6773,
+        "br": 6043,
+        "sha256": "455ef60abdb4a2f35c5a0affd410bb21d4cf3571a116b086120a9a2aab029cc6"
+      },
+      "unmin": {
+        "raw": 35536,
+        "gzip": 9265,
+        "br": 8130,
+        "sha256": "caa01e85a95fdf16e18a426ad405d13155bd859b89843f75c65216053db0b315"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/index.js",
+          551
+        ],
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2311
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          584
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2327
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          658
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1669
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          3457
+        ],
+        [
+          "node_modules/lume-ssr/src/core/sequence.js",
+          2224
+        ],
+        [
+          "node_modules/lume-ssr/src/core/a11y.js",
+          1793
+        ],
+        [
+          "fixtures/dynamic.mjs",
+          114
+        ]
+      ],
+      "swap": true,
+      "diagnostic": true,
+      "plugin": false
+    },
+    {
+      "name": "dynamic",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-dynamic.mjs",
+      "min": {
+        "raw": 16695,
+        "gzip": 6771,
+        "br": 6066,
+        "sha256": "732e693bae6ef638219c8d327e89af11eb440b288367cc48eb33c832830d4096"
+      },
+      "unmin": {
+        "raw": 35533,
+        "gzip": 9264,
+        "br": 8128,
+        "sha256": "6973f316a4eb5ec437b6fb8492f79bf7eefe119e0b813e163a156e99a41ca1af"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/index.js",
+          551
+        ],
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          2311
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          818
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          584
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          76
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          2327
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          658
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          1668
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          3455
+        ],
+        [
+          "node_modules/lume-ssr/src/core/sequence.js",
+          2224
+        ],
+        [
+          "node_modules/lume-ssr/src/core/a11y.js",
+          1793
+        ],
+        [
+          "fixtures/dynamic.mjs",
+          114
+        ]
+      ],
+      "swap": true,
+      "diagnostic": true,
+      "plugin": false
+    },
+    {
+      "name": "dynamic",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-dynamic.mjs",
+      "min": {
+        "raw": 16709,
+        "gzip": 6742,
+        "br": 6032,
+        "sha256": "8705f83c69c817aa59bcd8299375b47caaef76b97c1a899c9bb4786298b4a376"
+      },
+      "unmin": {
+        "raw": 54349,
+        "gzip": 15348,
+        "br": 13320,
+        "sha256": "c1dc821a66ab16b5da222d08e4f7d07a139061385525bba91223aa193b467a65"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7862
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          2469
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8470
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          5044
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          12437
+        ],
+        [
+          "node_modules/lume-ssr/src/core/sequence.js",
+          7515
+        ],
+        [
+          "node_modules/lume-ssr/src/core/a11y.js",
+          4420
+        ],
+        [
+          "node_modules/lume-ssr/src/index.js",
+          404
+        ],
+        [
+          "fixtures/dynamic.mjs",
+          165
+        ]
+      ],
+      "swap": true,
+      "diagnostic": true,
+      "plugin": false
+    },
+    {
+      "name": "dynamic",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-dynamic.mjs",
+      "min": {
+        "raw": 16709,
+        "gzip": 6742,
+        "br": 6032,
+        "sha256": "8705f83c69c817aa59bcd8299375b47caaef76b97c1a899c9bb4786298b4a376"
+      },
+      "unmin": {
+        "raw": 54349,
+        "gzip": 15348,
+        "br": 13320,
+        "sha256": "c1dc821a66ab16b5da222d08e4f7d07a139061385525bba91223aa193b467a65"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7862
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          2469
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8470
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          5044
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          12437
+        ],
+        [
+          "node_modules/lume-ssr/src/core/sequence.js",
+          7515
+        ],
+        [
+          "node_modules/lume-ssr/src/core/a11y.js",
+          4420
+        ],
+        [
+          "node_modules/lume-ssr/src/index.js",
+          404
+        ],
+        [
+          "fixtures/dynamic.mjs",
+          165
+        ]
+      ],
+      "swap": true,
+      "diagnostic": true,
+      "plugin": false
+    },
+    {
+      "name": "dynamic",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-dynamic.mjs",
+      "min": {
+        "raw": 165,
+        "gzip": 159,
+        "br": 128,
+        "sha256": "fcf8606b051867054b589e03431dbb2391e4cde03de1b58d18b171d81b65958e"
+      },
+      "unmin": {
+        "raw": 236,
+        "gzip": 191,
+        "br": 155,
+        "sha256": "f163a18481994cfe2c6585789a7a5f650a06f23aacbcb3cf336d05be41147cf0"
+      },
+      "imports": [
+        "lume-ssr"
+      ],
+      "retained": [
+        [
+          "fixtures/dynamic.mjs",
+          167
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "dynamic",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-dynamic.mjs",
+      "min": {
+        "raw": 16770,
+        "gzip": 6778,
+        "br": 6059,
+        "sha256": "9e6f90d0fbe39751ec0160d4563fe126195733be1c2de2c4c6f878fa57c2a936"
+      },
+      "unmin": {
+        "raw": 34443,
+        "gzip": 8998,
+        "br": 7909,
+        "sha256": "1c777073d740ab7a96d2e22335b6df1d1e20ad807b7978197cfb9b2b4cc676cd"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7862
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          2469
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8470
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          5044
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          12437
+        ],
+        [
+          "node_modules/lume-ssr/src/core/sequence.js",
+          7515
+        ],
+        [
+          "node_modules/lume-ssr/src/core/a11y.js",
+          4420
+        ],
+        [
+          "node_modules/lume-ssr/src/index.js",
+          406
+        ],
+        [
+          "fixtures/dynamic.mjs",
+          167
+        ]
+      ],
+      "swap": true,
+      "diagnostic": true,
+      "plugin": false
+    },
+    {
+      "name": "dynamic",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-dynamic.mjs",
+      "min": {
+        "raw": 16770,
+        "gzip": 6778,
+        "br": 6059,
+        "sha256": "9e6f90d0fbe39751ec0160d4563fe126195733be1c2de2c4c6f878fa57c2a936"
+      },
+      "unmin": {
+        "raw": 34443,
+        "gzip": 8998,
+        "br": 7909,
+        "sha256": "1c777073d740ab7a96d2e22335b6df1d1e20ad807b7978197cfb9b2b4cc676cd"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "node_modules/lume-ssr/src/core/utils.js",
+          7862
+        ],
+        [
+          "node_modules/lume-ssr/src/core/async.js",
+          3063
+        ],
+        [
+          "node_modules/lume-ssr/src/core/plugins.js",
+          2469
+        ],
+        [
+          "node_modules/lume-ssr/src/core/registration.js",
+          403
+        ],
+        [
+          "node_modules/lume-ssr/src/core/jsx.js",
+          8470
+        ],
+        [
+          "node_modules/lume-ssr/src/core/response.js",
+          1281
+        ],
+        [
+          "node_modules/lume-ssr/src/core/render.js",
+          5044
+        ],
+        [
+          "node_modules/lume-ssr/src/core/stream.js",
+          12437
+        ],
+        [
+          "node_modules/lume-ssr/src/core/sequence.js",
+          7515
+        ],
+        [
+          "node_modules/lume-ssr/src/core/a11y.js",
+          4420
+        ],
+        [
+          "node_modules/lume-ssr/src/index.js",
+          406
+        ],
+        [
+          "fixtures/dynamic.mjs",
+          167
+        ]
+      ],
+      "swap": true,
+      "diagnostic": true,
+      "plugin": false
+    },
+    {
+      "name": "unused",
+      "tool": "esbuild",
+      "condition": "browser",
+      "file": "esbuild-browser-unused.mjs",
+      "min": {
+        "raw": 84,
+        "gzip": 97,
+        "br": 79,
+        "sha256": "0b207b0e914ea3b6e230aad865b30a3f647efa0a3164e13ec2fe3f78fea6be16"
+      },
+      "unmin": {
+        "raw": 149,
+        "gzip": 132,
+        "br": 112,
+        "sha256": "606bf630fc4d7caeb5aca1e2659c4ee78fa4940f6c3c340bfd713a712a21e7b4"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "fixtures/unused.mjs",
+          62
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "unused",
+      "tool": "esbuild",
+      "condition": "node",
+      "file": "esbuild-node-unused.mjs",
+      "min": {
+        "raw": 84,
+        "gzip": 97,
+        "br": 79,
+        "sha256": "0b207b0e914ea3b6e230aad865b30a3f647efa0a3164e13ec2fe3f78fea6be16"
+      },
+      "unmin": {
+        "raw": 149,
+        "gzip": 132,
+        "br": 112,
+        "sha256": "606bf630fc4d7caeb5aca1e2659c4ee78fa4940f6c3c340bfd713a712a21e7b4"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "fixtures/unused.mjs",
+          62
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "unused",
+      "tool": "rollup",
+      "condition": "worker",
+      "file": "rollup-worker-unused.mjs",
+      "min": {
+        "raw": 84,
+        "gzip": 97,
+        "br": 79,
+        "sha256": "0b207b0e914ea3b6e230aad865b30a3f647efa0a3164e13ec2fe3f78fea6be16"
+      },
+      "unmin": {
+        "raw": 105,
+        "gzip": 107,
+        "br": 91,
+        "sha256": "227ae448a6fe25d18a85539f116e49e4434a1b9ef0592fd92f1ed86e5fe11927"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "fixtures/unused.mjs",
+          73
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "unused",
+      "tool": "rollup",
+      "condition": "node",
+      "file": "rollup-node-unused.mjs",
+      "min": {
+        "raw": 84,
+        "gzip": 97,
+        "br": 79,
+        "sha256": "0b207b0e914ea3b6e230aad865b30a3f647efa0a3164e13ec2fe3f78fea6be16"
+      },
+      "unmin": {
+        "raw": 105,
+        "gzip": 107,
+        "br": 91,
+        "sha256": "227ae448a6fe25d18a85539f116e49e4434a1b9ef0592fd92f1ed86e5fe11927"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "fixtures/unused.mjs",
+          73
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "unused",
+      "tool": "vite",
+      "condition": "external",
+      "file": "vite-external-unused.mjs",
+      "min": {
+        "raw": 86,
+        "gzip": 98,
+        "br": 71,
+        "sha256": "ccd8296fad6902b7a22545edbf76dd2f655736bd911a7c3334136c7b63f9e9be"
+      },
+      "unmin": {
+        "raw": 112,
+        "gzip": 111,
+        "br": 87,
+        "sha256": "779527e2b0c99e63d38955c634addeb72679e97df55c94575959c46ebbc48676"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "fixtures/unused.mjs",
+          75
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "unused",
+      "tool": "vite",
+      "condition": "node",
+      "file": "vite-node-unused.mjs",
+      "min": {
+        "raw": 86,
+        "gzip": 98,
+        "br": 71,
+        "sha256": "ccd8296fad6902b7a22545edbf76dd2f655736bd911a7c3334136c7b63f9e9be"
+      },
+      "unmin": {
+        "raw": 112,
+        "gzip": 111,
+        "br": 87,
+        "sha256": "779527e2b0c99e63d38955c634addeb72679e97df55c94575959c46ebbc48676"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "fixtures/unused.mjs",
+          75
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    },
+    {
+      "name": "unused",
+      "tool": "vite",
+      "condition": "worker",
+      "file": "vite-worker-unused.mjs",
+      "min": {
+        "raw": 86,
+        "gzip": 98,
+        "br": 71,
+        "sha256": "ccd8296fad6902b7a22545edbf76dd2f655736bd911a7c3334136c7b63f9e9be"
+      },
+      "unmin": {
+        "raw": 112,
+        "gzip": 111,
+        "br": 87,
+        "sha256": "779527e2b0c99e63d38955c634addeb72679e97df55c94575959c46ebbc48676"
+      },
+      "imports": [],
+      "retained": [
+        [
+          "fixtures/unused.mjs",
+          75
+        ]
+      ],
+      "swap": false,
+      "diagnostic": false,
+      "plugin": false
+    }
+  ],
+  "negative": {
+    "esbuildNodeBuiltinRejected": true,
+    "unsafeGlobalModuleSideEffectsDropsAppSetup": true
+  }
+}

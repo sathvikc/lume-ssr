@@ -1,0 +1,131 @@
+{
+  "node": "v24.24.0",
+  "miniflare": "5.20261217.1",
+  "environment": {
+    "process": "undefined",
+    "Buffer": "undefined",
+    "signal": true
+  },
+  "tested": [
+    {
+      "file": "esbuild-browser-escape-root.mjs",
+      "requests": 4,
+      "sha256": "4bd13c44d4e84c60dd65738f5d62e110aa64117c63adecf740e0033a90b63c84"
+    },
+    {
+      "file": "rollup-worker-escape-root.mjs",
+      "requests": 4,
+      "sha256": "4bd13c44d4e84c60dd65738f5d62e110aa64117c63adecf740e0033a90b63c84"
+    },
+    {
+      "file": "vite-worker-escape-root.mjs",
+      "requests": 4,
+      "sha256": "4bd13c44d4e84c60dd65738f5d62e110aa64117c63adecf740e0033a90b63c84"
+    },
+    {
+      "file": "esbuild-browser-sync-root.mjs",
+      "requests": 4,
+      "sha256": "30b4df69fdc72978868c0909f320ac6f722eaa28b6f31432657db7ac6a7cbe8e"
+    },
+    {
+      "file": "rollup-worker-sync-root.mjs",
+      "requests": 4,
+      "sha256": "30b4df69fdc72978868c0909f320ac6f722eaa28b6f31432657db7ac6a7cbe8e"
+    },
+    {
+      "file": "vite-worker-sync-root.mjs",
+      "requests": 4,
+      "sha256": "30b4df69fdc72978868c0909f320ac6f722eaa28b6f31432657db7ac6a7cbe8e"
+    },
+    {
+      "file": "esbuild-browser-auto.mjs",
+      "requests": 4,
+      "sha256": "30b4df69fdc72978868c0909f320ac6f722eaa28b6f31432657db7ac6a7cbe8e"
+    },
+    {
+      "file": "rollup-worker-auto.mjs",
+      "requests": 4,
+      "sha256": "30b4df69fdc72978868c0909f320ac6f722eaa28b6f31432657db7ac6a7cbe8e"
+    },
+    {
+      "file": "vite-worker-auto.mjs",
+      "requests": 4,
+      "sha256": "30b4df69fdc72978868c0909f320ac6f722eaa28b6f31432657db7ac6a7cbe8e"
+    },
+    {
+      "file": "esbuild-browser-ordered.mjs",
+      "requests": 4,
+      "sha256": "b00d16610cbea8d1cf1b9c9f2e875f7ef0aa8f76ff1110e00fa91d25823f45b6"
+    },
+    {
+      "file": "rollup-worker-ordered.mjs",
+      "requests": 4,
+      "sha256": "b00d16610cbea8d1cf1b9c9f2e875f7ef0aa8f76ff1110e00fa91d25823f45b6"
+    },
+    {
+      "file": "vite-worker-ordered.mjs",
+      "requests": 4,
+      "sha256": "b00d16610cbea8d1cf1b9c9f2e875f7ef0aa8f76ff1110e00fa91d25823f45b6"
+    },
+    {
+      "file": "esbuild-browser-resolved.mjs",
+      "requests": 4,
+      "sha256": "30b4df69fdc72978868c0909f320ac6f722eaa28b6f31432657db7ac6a7cbe8e"
+    },
+    {
+      "file": "rollup-worker-resolved.mjs",
+      "requests": 4,
+      "sha256": "30b4df69fdc72978868c0909f320ac6f722eaa28b6f31432657db7ac6a7cbe8e"
+    },
+    {
+      "file": "vite-worker-resolved.mjs",
+      "requests": 4,
+      "sha256": "30b4df69fdc72978868c0909f320ac6f722eaa28b6f31432657db7ac6a7cbe8e"
+    },
+    {
+      "file": "esbuild-browser-progressive.mjs",
+      "requests": 4,
+      "sha256": "80447acaa00a4794a630dd04e30e179989cd06af5461c49196eb004f5c404441"
+    },
+    {
+      "file": "rollup-worker-progressive.mjs",
+      "requests": 4,
+      "sha256": "80447acaa00a4794a630dd04e30e179989cd06af5461c49196eb004f5c404441"
+    },
+    {
+      "file": "vite-worker-progressive.mjs",
+      "requests": 4,
+      "sha256": "80447acaa00a4794a630dd04e30e179989cd06af5461c49196eb004f5c404441"
+    },
+    {
+      "file": "esbuild-browser-a11y.mjs",
+      "requests": 4,
+      "sha256": "c1a073abd3f234fde06b8140bd39972c5f3d1f99bc7a471109b6195402ffb92b"
+    },
+    {
+      "file": "rollup-worker-a11y.mjs",
+      "requests": 4,
+      "sha256": "c1a073abd3f234fde06b8140bd39972c5f3d1f99bc7a471109b6195402ffb92b"
+    },
+    {
+      "file": "vite-worker-a11y.mjs",
+      "requests": 4,
+      "sha256": "c1a073abd3f234fde06b8140bd39972c5f3d1f99bc7a471109b6195402ffb92b"
+    },
+    {
+      "file": "esbuild-browser-mixed.mjs",
+      "requests": 4,
+      "sha256": "6a0bab1a2de55b8e44b93401de6b00e723209c36878adbad856eaf47ca67d02a"
+    },
+    {
+      "file": "rollup-worker-mixed.mjs",
+      "requests": 4,
+      "sha256": "6a0bab1a2de55b8e44b93401de6b00e723209c36878adbad856eaf47ca67d02a"
+    },
+    {
+      "file": "vite-worker-mixed.mjs",
+      "requests": 4,
+      "sha256": "6a0bab1a2de55b8e44b93401de6b00e723209c36878adbad856eaf47ca67d02a"
+    }
+  ]
+}
