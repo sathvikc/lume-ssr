@@ -7,7 +7,8 @@ import { Report, Preview, label } from './view.js';
 
 export const head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Stock preview</title></head><body><h1>Stock preview</h1>';
 export const tail = '</body></html>';
-export const innerDocument = () => renderDocument({ head: h('title', null, 'Stock report'), body: h(Report, { name: label }) });
+export const previewLabel = 'Tea & <coffee>';
+export const innerDocument = (name = label) => renderDocument({ head: h('title', null, 'Stock report'), body: h(Report, { name }) });
 export async function startServer(comparisons = {}, hold = false) {
     const inner = await innerDocument();
     const preview = () => h(Preview, { document: inner, name: label });
@@ -35,6 +36,11 @@ export async function startServer(comparisons = {}, hold = false) {
             if (req.method !== 'GET') return send(405, 'GET required');
             if (Object.hasOwn(comparisons, path)) return send(200, comparisons[path]);
             if (path === '/report') return send(200, inner);
+            // Readable fictional data for the same report, separate from
+            // the deliberately adversarial label on the verification routes.
+            if (path === '/preview') return send(200, head + await renderToString(h(Preview, {
+                document: await innerDocument(previewLabel), name: previewLabel
+            })) + tail);
             if (path === '/sync') return send(200, head + await renderToString(preview()) + tail);
             if (path === '/resolved') return await stream(htmlResponse(preview, { progressive: false, signal: controller.signal }), true);
             if (path === '/ordered') return await stream(sequenceResponse(async function* () { yield preview(); },

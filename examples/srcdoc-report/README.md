@@ -2,6 +2,11 @@
 
 Use a normal document renderer to build a small, self-contained read-only report, then pass that serialized document to an iframe's `srcdoc` attribute. There are two HTML parsing contexts: the outer attribute and the inner document. Escape data in the report first; the iframe's attribute serializer handles the second layer.
 
+![Sandboxed stock report showing Tea and coffee with literal angle brackets, a teal SVG bar and an HTML table with count 8](../screenshots/images/srcdoc-report.png)
+
+Actual local Chrome capture with page JavaScript disabled. The readable `/preview` route uses the same JSX as the escaping stress test. [Run it](#try-the-fixture).
+
+
 ```tsx
 import { renderDocument } from 'lume-ssr';
 
@@ -20,7 +25,7 @@ The [HTML Standard's iframe example](https://html.spec.whatwg.org/multipage/ifra
 
 ## Try the fixture
 
-The [typed view](view.tsx) includes an inline SVG bar, its text/title, and an equivalent native table, with one deliberately markup-looking fictional label. The [local HTTP server](server.mjs) serves synchronized, resolved, ordered and progressive variants. The progressive variant replaces the entire iframe from normal HTML flow with a nonce-based swap; the no-JavaScript fallback links to the direct report. No inner iframe script is needed.
+The [typed view](view.tsx) includes an inline SVG bar, its text/title, and an equivalent native table. The [local HTTP server](server.mjs) serves a short fictional label at /preview and a deliberately markup-looking label on the unchanged /sync, /resolved, /ordered and /progressive verification routes. The progressive variant replaces the entire iframe from normal HTML flow with a nonce-based swap; the no-JavaScript fallback links to the direct report. No inner iframe script is needed.
 
 From the checkout, make a disposable installed consumer (Node 24 for the browser controller; the server also runs on Node 18). The browser path below is the local Chrome for Testing 156.0.8078.4 headless shell.
 
@@ -36,7 +41,7 @@ npm install "$tarball" typescript@5.4.5 typescript59@npm:typescript@5.9.3 \
 cp "$checkout"/examples/srcdoc-report/{view.tsx,server.mjs,verify.mjs,typed-check.mjs} .
 node node_modules/typescript59/bin/tsc --strict --target ES2022 --module NodeNext \
   --moduleResolution NodeNext --jsx react-jsx --jsxImportSource lume-ssr view.tsx
-node --input-type=module -e "import {startServer} from './server.mjs'; console.log((await startServer()).origin+'/sync')"
+node --input-type=module -e "import {startServer} from './server.mjs'; console.log((await startServer()).origin+'/preview')"
 # In a separate terminal, or after stopping the preview:
 node --unhandled-rejections=strict verify.mjs "$demo" "$demo/node_modules/playwright-core/index.mjs" /absolute/path/chrome-headless-shell
 node --unhandled-rejections=strict verify.mjs "$demo" "$demo/node_modules/playwright-core/index.mjs" /absolute/path/chrome-headless-shell "$demo/node_modules/node-linux-x64/bin/node"

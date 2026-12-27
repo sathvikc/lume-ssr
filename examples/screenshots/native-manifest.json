@@ -1,0 +1,111 @@
+{
+  "renderer": "0.9.2",
+  "archiveSha256": "8e3777b2408476c0ad8be5b8d7e534c26816260284fb1b4e07539fbaef8bf466",
+  "baseCommit": "6171568b3bba2d8cd5b0ec6d54017f333ffd3b27",
+  "node": "v24.24.0",
+  "compiler": "5.9.3",
+  "playwright": "1.64.1",
+  "deviceScaleFactor": 1,
+  "sources": {
+    "dialog-review/view.tsx": "7863011495b86fdc5c961fddb6a0543b398ca300b92a347c4606912c9ec18a4e",
+    "dialog-review/server.mjs": "1e607881ac7a77f1060df7780c3c616b03eac771a75eb3b9a0975352e2154e4b",
+    "dialog-review/view.js": "39ebd5b4c26dab922911e69a093b0b62bfe8877d3395b887fad2cddbc126e568",
+    "srcdoc-report/view.tsx": "807bb700a147c0bc60a607b3b9123fcb09e55ee07cb3263fb8b42299a214b22d",
+    "srcdoc-report/server.mjs": "49d2bdcad7e943200967b84f14bc6723aa5026e28b5579644e8e7572280c4eae",
+    "srcdoc-report/view.js": "0cb1de190128cb28e2fc3225ae4a2d7073b344383b12ed0ace1518d010099558"
+  },
+  "screenshots": [
+    {
+      "file": "images/dialog-review-open.png",
+      "route": "/sync",
+      "viewport": {
+        "width": 390,
+        "height": 600
+      },
+      "javaScriptEnabled": false,
+      "state": "Native modal opened by Enter, edited quantity/delivery/note and confirmation focused.",
+      "assertions": {
+        "nativeModal": true,
+        "accessibleName": "Review supply request",
+        "modalAX": true,
+        "appRequests": 0,
+        "quantity": "3",
+        "delivery": "ship",
+        "notify": false,
+        "note": "Deliver before noon.",
+        "focused": "confirm"
+      },
+      "bytes": 26232,
+      "sha256": "2fc8a78c5df5e975ca77e590ff8b65687ad966c5d3a80a9fa87c9dd7fb2b7eb5"
+    },
+    {
+      "file": "images/dialog-review-receipt.png",
+      "route": "/receipt",
+      "viewport": {
+        "width": 390,
+        "height": 380
+      },
+      "javaScriptEnabled": false,
+      "state": "Actual native POST returned the escaped request preview; nothing saved.",
+      "assertions": {
+        "posts": 1,
+        "valid": true,
+        "fields": [
+          [
+            "item",
+            "Tea & <coffee>"
+          ],
+          [
+            "quantity",
+            "3"
+          ],
+          [
+            "delivery",
+            "ship"
+          ],
+          [
+            "note",
+            "Deliver before noon."
+          ],
+          [
+            "intent",
+            "confirm"
+          ]
+        ],
+        "scripts": 0
+      },
+      "bytes": 15173,
+      "sha256": "aefff1d82883e3486cdf47d90accca29e58015c34bf1e2a58061a4efdd1ac68d"
+    },
+    {
+      "file": "images/srcdoc-report.png",
+      "route": "/preview",
+      "viewport": {
+        "width": 680,
+        "height": 350
+      },
+      "javaScriptEnabled": false,
+      "state": "Nested HTML/SVG report with short fictional data and literal angle brackets.",
+      "assertions": {
+        "label": "Tea & <coffee>",
+        "title": "Tea & <coffee>",
+        "count": "8",
+        "svgNamespace": "http://www.w3.org/2000/svg",
+        "barWidth": 80,
+        "unexpected": 0,
+        "scripts": 0,
+        "sandbox": "",
+        "parentCanAccessDocument": false,
+        "outerScripts": 0
+      },
+      "bytes": 13284,
+      "sha256": "0a1126a70a91601f5676a5d89fb1c2402af3a26b2b7274d44818b6f89b56c05a"
+    }
+  ],
+  "browser": "156.0.8078.4",
+  "control": {
+    "route": "/sync",
+    "bytes": 2463,
+    "sha256": "57385820bf20842aa151ca1fd65b8f10fa8cef3f7e455acae34573456e9e5a5c"
+  }
+}

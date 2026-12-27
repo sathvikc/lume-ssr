@@ -2,6 +2,11 @@
 
 A server-rendered confirmation form can open a real modal, validate required fields, cancel without sending a request, reset its original values and submit a normal POST without any application JavaScript. Use ordinary HTML attributes in typed JSX; Lume SSR needs no new API.
 
+![Native confirmation dialog showing quantity 3, Ship delivery, a note and the Reset, Confirm and Cancel buttons](../screenshots/images/dialog-review-open.png)
+
+Actual local Chrome capture with page JavaScript disabled. Enter opens the dialog; confirming sends a normal POST. [See the actual receipt](../screenshots/images/dialog-review-receipt.png). [Run the preview](#run-the-preview).
+
+
 ```tsx
 <button type="button" commandfor="review" command="show-modal">Review request</button>
 <a href="/review">Open review page instead</a>
@@ -28,13 +33,13 @@ With Node18+ and the checkout root:
 ```sh
 checkout="$PWD"
 work="$(mktemp -d)"
-npm pack --ignore-scripts --pack-destination "$work"
+tarball="$work/$(npm pack --ignore-scripts --pack-destination "$work" --silent)"
 mkdir "$work/demo"
 cp "$checkout"/examples/dialog-review/{view.tsx,server.mjs} "$work/demo/"
 cd "$work/demo"
 npm init -y
 npm pkg set type=module
-npm install --ignore-scripts "$work/lume-ssr-0.9.1.tgz"
+npm install --ignore-scripts "$tarball"
 npm install --save-dev --ignore-scripts typescript@5.9.3
 npx tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext --jsx react-jsx --jsxImportSource lume-ssr view.tsx
 node server.mjs
