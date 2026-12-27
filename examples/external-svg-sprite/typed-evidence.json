@@ -1,0 +1,200 @@
+{
+  "expected": {
+    "bytes": 4836,
+    "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+  },
+  "results": [
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "host": "v24.24.0",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "host": "v18.20.8",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "host": "v24.24.0",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "host": "v18.20.8",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "host": "v24.24.0",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "host": "v18.20.8",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "host": "v24.24.0",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "host": "v18.20.8",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "host": "v24.24.0",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "host": "v18.20.8",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "host": "v24.24.0",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "host": "v18.20.8",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "host": "v24.24.0",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "host": "v18.20.8",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "host": "v24.24.0",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "host": "v18.20.8",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "host": "v24.24.0",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "host": "v18.20.8",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "host": "v24.24.0",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "host": "v18.20.8",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "host": "v24.24.0",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "host": "v18.20.8",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "host": "v24.24.0",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "host": "v18.20.8",
+      "bytes": 4836,
+      "sha256": "d68f65988b63fd10174bd2dcf49d2ef08a764232bc5089cdf27f9ee7d1b27b18"
+    }
+  ]
+}

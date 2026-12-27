@@ -1,0 +1,2038 @@
+{
+  "serverNode": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "cases": {
+    "native-inline": {
+      "state": [
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            4,
+            12,
+            8
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#next",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        }
+      ],
+      "sampled": [
+        [
+          25,
+          135,
+          84
+        ],
+        [
+          194,
+          103,
+          27
+        ],
+        [
+          36,
+          87,
+          214
+        ]
+      ],
+      "coldSpriteGETs": 0,
+      "nextPageSpriteGETs": 0,
+      "linkName": 1,
+      "keyboard": true
+    },
+    "native-external": {
+      "state": [
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            4,
+            12,
+            8
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#next",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        }
+      ],
+      "sampled": [
+        [
+          25,
+          135,
+          84
+        ],
+        [
+          194,
+          103,
+          27
+        ],
+        [
+          36,
+          87,
+          214
+        ]
+      ],
+      "coldSpriteGETs": 1,
+      "nextPageSpriteGETs": 0,
+      "linkName": 1,
+      "keyboard": true
+    },
+    "native-migration": {
+      "state": [
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": null,
+          "legacy": "/icons-v1.svg#waiting",
+          "wrong": null,
+          "declaration": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": "/icons-v1.svg#waiting",
+          "wrong": null,
+          "declaration": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": null,
+          "legacy": null,
+          "wrong": "/icons-v1.svg#ready",
+          "declaration": null
+        }
+      ],
+      "precedencePixel": [
+        25,
+        135,
+        84
+      ],
+      "accessibleName": "Ready & <review> 🍵",
+      "spriteGETs": 1
+    },
+    "native-blocked": {
+      "state": [
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#next",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        }
+      ],
+      "sampled": [
+        255,
+        255,
+        255
+      ],
+      "spriteGETs": 0,
+      "visibleText": "Ready & <review> 🍵",
+      "linkName": true,
+      "cspError": true
+    },
+    "sync-inline": {
+      "state": [
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            4,
+            12,
+            8
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#next",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        }
+      ],
+      "sampled": [
+        [
+          25,
+          135,
+          84
+        ],
+        [
+          194,
+          103,
+          27
+        ],
+        [
+          36,
+          87,
+          214
+        ]
+      ],
+      "coldSpriteGETs": 0,
+      "nextPageSpriteGETs": 0,
+      "linkName": 1,
+      "keyboard": true
+    },
+    "sync-external": {
+      "state": [
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            4,
+            12,
+            8
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#next",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        }
+      ],
+      "sampled": [
+        [
+          25,
+          135,
+          84
+        ],
+        [
+          194,
+          103,
+          27
+        ],
+        [
+          36,
+          87,
+          214
+        ]
+      ],
+      "coldSpriteGETs": 1,
+      "nextPageSpriteGETs": 0,
+      "linkName": 1,
+      "keyboard": true
+    },
+    "sync-migration": {
+      "state": [
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": null,
+          "legacy": "/icons-v1.svg#waiting",
+          "wrong": null,
+          "declaration": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": "/icons-v1.svg#waiting",
+          "wrong": null,
+          "declaration": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": null,
+          "legacy": null,
+          "wrong": "/icons-v1.svg#ready",
+          "declaration": null
+        }
+      ],
+      "precedencePixel": [
+        25,
+        135,
+        84
+      ],
+      "accessibleName": "Ready & <review> 🍵",
+      "spriteGETs": 1
+    },
+    "sync-blocked": {
+      "state": [
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#next",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        }
+      ],
+      "sampled": [
+        255,
+        255,
+        255
+      ],
+      "spriteGETs": 0,
+      "visibleText": "Ready & <review> 🍵",
+      "linkName": true,
+      "cspError": true
+    },
+    "resolved-inline": {
+      "state": [
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            4,
+            12,
+            8
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#next",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        }
+      ],
+      "sampled": [
+        [
+          25,
+          135,
+          84
+        ],
+        [
+          194,
+          103,
+          27
+        ],
+        [
+          36,
+          87,
+          214
+        ]
+      ],
+      "coldSpriteGETs": 0,
+      "nextPageSpriteGETs": 0,
+      "linkName": 1,
+      "keyboard": true
+    },
+    "resolved-external": {
+      "state": [
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            4,
+            12,
+            8
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#next",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        }
+      ],
+      "sampled": [
+        [
+          25,
+          135,
+          84
+        ],
+        [
+          194,
+          103,
+          27
+        ],
+        [
+          36,
+          87,
+          214
+        ]
+      ],
+      "coldSpriteGETs": 1,
+      "nextPageSpriteGETs": 0,
+      "linkName": 1,
+      "keyboard": true
+    },
+    "resolved-migration": {
+      "state": [
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": null,
+          "legacy": "/icons-v1.svg#waiting",
+          "wrong": null,
+          "declaration": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": "/icons-v1.svg#waiting",
+          "wrong": null,
+          "declaration": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": null,
+          "legacy": null,
+          "wrong": "/icons-v1.svg#ready",
+          "declaration": null
+        }
+      ],
+      "precedencePixel": [
+        25,
+        135,
+        84
+      ],
+      "accessibleName": "Ready & <review> 🍵",
+      "spriteGETs": 1
+    },
+    "resolved-blocked": {
+      "state": [
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#next",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        }
+      ],
+      "sampled": [
+        255,
+        255,
+        255
+      ],
+      "spriteGETs": 0,
+      "visibleText": "Ready & <review> 🍵",
+      "linkName": true,
+      "cspError": true
+    },
+    "ordered-inline": {
+      "state": [
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            4,
+            12,
+            8
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "#next",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        }
+      ],
+      "sampled": [
+        [
+          25,
+          135,
+          84
+        ],
+        [
+          194,
+          103,
+          27
+        ],
+        [
+          36,
+          87,
+          214
+        ]
+      ],
+      "coldSpriteGETs": 0,
+      "nextPageSpriteGETs": 0,
+      "linkName": 1,
+      "keyboard": true
+    },
+    "ordered-external": {
+      "state": [
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            2,
+            4,
+            12,
+            8
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#next",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        }
+      ],
+      "sampled": [
+        [
+          25,
+          135,
+          84
+        ],
+        [
+          194,
+          103,
+          27
+        ],
+        [
+          36,
+          87,
+          214
+        ]
+      ],
+      "coldSpriteGETs": 1,
+      "nextPageSpriteGETs": 0,
+      "linkName": 1,
+      "keyboard": true
+    },
+    "ordered-migration": {
+      "state": [
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "box": [
+            6,
+            2,
+            4,
+            12
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": null,
+          "legacy": "/icons-v1.svg#waiting",
+          "wrong": null,
+          "declaration": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "box": [
+            2,
+            3,
+            12,
+            6
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": "/icons-v1.svg#waiting",
+          "wrong": null,
+          "declaration": "http://www.w3.org/1999/xlink"
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": null,
+          "legacy": null,
+          "wrong": "/icons-v1.svg#ready",
+          "declaration": null
+        }
+      ],
+      "precedencePixel": [
+        25,
+        135,
+        84
+      ],
+      "accessibleName": "Ready & <review> 🍵",
+      "spriteGETs": 1
+    },
+    "ordered-blocked": {
+      "state": [
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#ready",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#waiting",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        },
+        {
+          "box": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "namespace": "http://www.w3.org/2000/svg",
+          "outer": "http://www.w3.org/2000/svg",
+          "viewBox": "0 0 16 16",
+          "aspect": "xMidYMid meet",
+          "href": "/icons-v1.svg#next",
+          "legacy": null,
+          "wrong": null,
+          "declaration": null
+        }
+      ],
+      "sampled": [
+        255,
+        255,
+        255
+      ],
+      "spriteGETs": 0,
+      "visibleText": "Ready & <review> 🍵",
+      "linkName": true,
+      "cspError": true
+    }
+  },
+  "bodies": {
+    "native-inline": {
+      "pages": [
+        {
+          "bytes": 1937,
+          "gzip": 510,
+          "brotli": 373,
+          "sha256": "6e4176f2d5759b58dcfbe2dd20488a6f62b9a37b37afdecc7e4e10f678dd88f7"
+        },
+        {
+          "bytes": 1937,
+          "gzip": 510,
+          "brotli": 372,
+          "sha256": "edfae19ab76a44be56c44432cefaeb3e3f11db46d8a5fe3a5d5136bc93c40fe9"
+        }
+      ]
+    },
+    "native-external": {
+      "pages": [
+        {
+          "bytes": 1656,
+          "gzip": 388,
+          "brotli": 270,
+          "sha256": "d647e2843061ac515642ba150c3d80b328a12032ef115e5e7396f503141d42c1"
+        },
+        {
+          "bytes": 1656,
+          "gzip": 389,
+          "brotli": 270,
+          "sha256": "9dbcead14ea33b5b45bb16975e519d4c345df622eaa2ccbaffe67291e3781649"
+        }
+      ]
+    },
+    "sync-inline": {
+      "pages": [
+        {
+          "bytes": 1935,
+          "gzip": 509,
+          "brotli": 373,
+          "sha256": "558a81f7046e4ff83b8898760573352161013ca8f961f81a7b841be7a79697bb"
+        },
+        {
+          "bytes": 1935,
+          "gzip": 510,
+          "brotli": 373,
+          "sha256": "0c33ce01c5d827a8304cea6ebd3326544a5b7067205c9b7da1f66342aee023cb"
+        }
+      ]
+    },
+    "sync-external": {
+      "pages": [
+        {
+          "bytes": 1654,
+          "gzip": 388,
+          "brotli": 269,
+          "sha256": "b91940b587451f6dd452e87392e7b6f87fa633a7c425350ac4bbc9e3e650c9bd"
+        },
+        {
+          "bytes": 1654,
+          "gzip": 388,
+          "brotli": 269,
+          "sha256": "f9a86098d1d42344c834843bb76e455253184ccc3aa25161854a728718777917"
+        }
+      ]
+    },
+    "resolved-inline": {
+      "pages": [
+        {
+          "bytes": 1939,
+          "gzip": 511,
+          "brotli": 374,
+          "sha256": "e916b45da5206df449bd6d7c117a2bc0cc271c18c63674807e26f0463afcb704"
+        },
+        {
+          "bytes": 1939,
+          "gzip": 512,
+          "brotli": 373,
+          "sha256": "2a75957cc7b43cfdd06f8e043ec4ef023b28f451735caff89599cdb35ab26167"
+        }
+      ]
+    },
+    "resolved-external": {
+      "pages": [
+        {
+          "bytes": 1658,
+          "gzip": 390,
+          "brotli": 272,
+          "sha256": "35c7de07ef3bf6e4bb48a75e95028a74d2649e0c48952722de23af0a9c4656d3"
+        },
+        {
+          "bytes": 1658,
+          "gzip": 390,
+          "brotli": 271,
+          "sha256": "25b792138cfd38cfab498644db033c0f0f00abecd80054b56a4905ca0167a6b8"
+        }
+      ]
+    },
+    "ordered-inline": {
+      "pages": [
+        {
+          "bytes": 1938,
+          "gzip": 510,
+          "brotli": 373,
+          "sha256": "c287277ff2ba144b8acf6cac5d6ceee261b1fac39f859102d1e51029b9a4330f"
+        },
+        {
+          "bytes": 1938,
+          "gzip": 511,
+          "brotli": 372,
+          "sha256": "5938996e8ef4d5467cdeb34d6181421edd6546b9c26cbfd0908da386e34d8f21"
+        }
+      ]
+    },
+    "ordered-external": {
+      "pages": [
+        {
+          "bytes": 1657,
+          "gzip": 389,
+          "brotli": 270,
+          "sha256": "7c9737e6dd2dc09889d5b3877a6f4413623c5aec6bbc3a9cabb2c9acbaac573e"
+        },
+        {
+          "bytes": 1657,
+          "gzip": 389,
+          "brotli": 270,
+          "sha256": "4b0969a37e52b64263f6b5b73301cf79f2fd197ab2af42997e4eb92bc6609762"
+        }
+      ]
+    }
+  },
+  "sprite": {
+    "bytes": 356,
+    "gzip": 216,
+    "brotli": 183,
+    "sha256": "e872c31e1b412dd8c78adfb09ca12395e54370d4d1469e3c7706a1ea89ffaf19"
+  }
+}
