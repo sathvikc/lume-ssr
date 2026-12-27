@@ -1,0 +1,494 @@
+{
+  "phase": "baseline",
+  "expected": {
+    "cases": [
+      "<main>Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;</main>",
+      "<main>Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;</main>",
+      "<main>Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;</main>",
+      "<main>Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;</main>",
+      "Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;",
+      "Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;",
+      "<section title=\"immutable\">Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;!</section>",
+      "<section title=\"deferred\">Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;!</section>",
+      "<ul><li>1: Tea &amp; &lt;coffee&gt;</li><li>next</li><li>2: Milk</li><li>next</li></ul>",
+      "<p>one,two</p>",
+      "<p>one,two</p>",
+      "<p>one,two</p>",
+      "<p>1,2</p>"
+    ],
+    "helper": "Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;",
+    "resolved": "<main>Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;</main>",
+    "ordered": "Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;",
+    "callbacks": "Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;Tea &amp; &lt;coffee&gt;<b>fixed</b> &amp;copy;<i>done</i>"
+  },
+  "results": [
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "diagnostics": [
+        "probe.tsx(7,7): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(8,7): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child'.",
+        "probe.tsx(28,11): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(29,11): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(30,5): error TS2769: No overload matches this call.",
+        "probe.tsx(32,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(33,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(33,36): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(34,35): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(35,34): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(36,37): error TS2322: Type 'readonly [ComponentResult, ComponentResult]' is not assignable to type 'Child'.",
+        "probe.tsx(37,6): error TS2745: This JSX tag's 'children' prop expects type 'string | string[]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(38,6): error TS2745: This JSX tag's 'children' prop expects type '[string, string]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(52,25): error TS2345: Argument of type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to parameter of type 'Child[]'.",
+        "probe.tsx(55,33): error TS2345: Argument of type '() => AsyncGenerator<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]], void, undefined>' is not assignable to parameter of type '(signal: AbortSignal) => AsyncIterator<Child, any, undefined>'.",
+        "probe.tsx(57,48): error TS2322: Type '() => readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type '(signal: AbortSignal) => Child'.",
+        "probe.tsx(57,69): error TS2322: Type '() => Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type '(value: number, signal: AbortSignal) => Child'.",
+        "probe.tsx(57,88): error TS2322: Type '() => readonly [SafeString]' is not assignable to type '(signal: AbortSignal) => Child'."
+      ],
+      "diagnosticSha256": "1e06cd36ce99c062a72b0206929833f029f749da4274657f4629d0bfbb15420c",
+      "negativeControls": true,
+      "readSideDiagnostic": [],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "diagnostics": [
+        "probe.tsx(7,7): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(8,7): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child'.",
+        "probe.tsx(28,11): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(29,11): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(30,5): error TS2769: No overload matches this call.",
+        "probe.tsx(32,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(33,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(33,36): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(34,35): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(35,34): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(36,37): error TS2322: Type 'readonly [ComponentResult, ComponentResult]' is not assignable to type 'Child'.",
+        "probe.tsx(37,6): error TS2745: This JSX tag's 'children' prop expects type 'string | string[]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(38,6): error TS2745: This JSX tag's 'children' prop expects type '[string, string]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(52,25): error TS2345: Argument of type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to parameter of type 'Child[]'.",
+        "probe.tsx(55,33): error TS2345: Argument of type '() => AsyncGenerator<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]], void, undefined>' is not assignable to parameter of type '(signal: AbortSignal) => AsyncIterator<Child, any, undefined>'.",
+        "probe.tsx(57,48): error TS2322: Type '() => readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type '(signal: AbortSignal) => Child'.",
+        "probe.tsx(57,69): error TS2322: Type '() => Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type '(value: number, signal: AbortSignal) => Child'.",
+        "probe.tsx(57,88): error TS2322: Type '() => readonly [SafeString]' is not assignable to type '(signal: AbortSignal) => Child'."
+      ],
+      "diagnosticSha256": "1e06cd36ce99c062a72b0206929833f029f749da4274657f4629d0bfbb15420c",
+      "negativeControls": true,
+      "readSideDiagnostic": [],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "diagnostics": [
+        "probe.tsx(7,7): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(8,7): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child'.",
+        "probe.tsx(28,11): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(29,11): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(30,5): error TS2769: No overload matches this call.",
+        "probe.tsx(32,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(33,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(33,36): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(34,35): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(35,34): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(36,37): error TS2322: Type 'readonly [ComponentResult, ComponentResult]' is not assignable to type 'Child'.",
+        "probe.tsx(37,6): error TS2745: This JSX tag's 'children' prop expects type 'string | string[]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(38,6): error TS2745: This JSX tag's 'children' prop expects type '[string, string]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(52,25): error TS2345: Argument of type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to parameter of type 'Child[]'.",
+        "probe.tsx(55,33): error TS2345: Argument of type '() => AsyncGenerator<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]], void, undefined>' is not assignable to parameter of type '(signal: AbortSignal) => AsyncIterator<Child, any, undefined>'.",
+        "probe.tsx(57,48): error TS2322: Type '() => readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type '(signal: AbortSignal) => Child'.",
+        "probe.tsx(57,69): error TS2322: Type '() => Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type '(value: number, signal: AbortSignal) => Child'.",
+        "probe.tsx(57,88): error TS2322: Type '() => readonly [SafeString]' is not assignable to type '(signal: AbortSignal) => Child'."
+      ],
+      "diagnosticSha256": "1e06cd36ce99c062a72b0206929833f029f749da4274657f4629d0bfbb15420c",
+      "negativeControls": true,
+      "readSideDiagnostic": [],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "diagnostics": [
+        "probe.tsx(7,7): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(8,7): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child'.",
+        "probe.tsx(28,11): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(29,11): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(30,5): error TS2769: No overload matches this call.",
+        "probe.tsx(32,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(33,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(33,36): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(34,35): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(35,34): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(36,37): error TS2322: Type 'readonly [ComponentResult, ComponentResult]' is not assignable to type 'Child'.",
+        "probe.tsx(37,6): error TS2745: This JSX tag's 'children' prop expects type 'string | string[]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(38,6): error TS2745: This JSX tag's 'children' prop expects type '[string, string]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(52,25): error TS2345: Argument of type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to parameter of type 'Child[]'.",
+        "probe.tsx(55,33): error TS2345: Argument of type '() => AsyncGenerator<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]], void, undefined>' is not assignable to parameter of type '(signal: AbortSignal) => AsyncIterator<Child, any, undefined>'.",
+        "probe.tsx(57,48): error TS2322: Type '() => readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type '(signal: AbortSignal) => Child'.",
+        "probe.tsx(57,69): error TS2322: Type '() => Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type '(value: number, signal: AbortSignal) => Child'.",
+        "probe.tsx(57,88): error TS2322: Type '() => readonly [SafeString]' is not assignable to type '(signal: AbortSignal) => Child'."
+      ],
+      "diagnosticSha256": "1e06cd36ce99c062a72b0206929833f029f749da4274657f4629d0bfbb15420c",
+      "negativeControls": true,
+      "readSideDiagnostic": [],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "diagnostics": [
+        "probe.tsx(7,7): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(8,7): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child'.",
+        "probe.tsx(28,11): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(29,11): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(30,5): error TS2769: No overload matches this call.",
+        "probe.tsx(32,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(33,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(33,36): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(34,35): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(35,34): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(36,37): error TS2322: Type 'readonly [ComponentResult, ComponentResult]' is not assignable to type 'Child'.",
+        "probe.tsx(37,6): error TS2745: This JSX tag's 'children' prop expects type 'string | string[]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(38,6): error TS2745: This JSX tag's 'children' prop expects type '[string, string]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(52,25): error TS2345: Argument of type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to parameter of type 'Child[]'.",
+        "probe.tsx(55,33): error TS2345: Argument of type '() => AsyncGenerator<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]], void, undefined>' is not assignable to parameter of type '(signal: AbortSignal) => AsyncIterator<Child, any, undefined>'.",
+        "probe.tsx(57,48): error TS2322: Type '() => readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type '(signal: AbortSignal) => Child'.",
+        "probe.tsx(57,69): error TS2322: Type '() => Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type '(value: number, signal: AbortSignal) => Child'.",
+        "probe.tsx(57,88): error TS2322: Type '() => readonly [SafeString]' is not assignable to type '(signal: AbortSignal) => Child'."
+      ],
+      "diagnosticSha256": "1e06cd36ce99c062a72b0206929833f029f749da4274657f4629d0bfbb15420c",
+      "negativeControls": true,
+      "readSideDiagnostic": [],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "diagnostics": [
+        "probe.tsx(7,7): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(8,7): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child'.",
+        "probe.tsx(28,11): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(29,11): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(30,5): error TS2769: No overload matches this call.",
+        "probe.tsx(32,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(33,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(33,36): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(34,35): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(35,34): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(36,37): error TS2322: Type 'readonly [ComponentResult, ComponentResult]' is not assignable to type 'Child'.",
+        "probe.tsx(37,6): error TS2745: This JSX tag's 'children' prop expects type 'string | string[]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(38,6): error TS2745: This JSX tag's 'children' prop expects type '[string, string]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(52,25): error TS2345: Argument of type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to parameter of type 'Child[]'.",
+        "probe.tsx(55,33): error TS2345: Argument of type '() => AsyncGenerator<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]], void, undefined>' is not assignable to parameter of type '(signal: AbortSignal) => AsyncIterator<Child, any, undefined>'.",
+        "probe.tsx(57,48): error TS2322: Type '() => readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type '(signal: AbortSignal) => Child'.",
+        "probe.tsx(57,69): error TS2322: Type '() => Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type '(value: number, signal: AbortSignal) => Child'.",
+        "probe.tsx(57,88): error TS2322: Type '() => readonly [SafeString]' is not assignable to type '(signal: AbortSignal) => Child'."
+      ],
+      "diagnosticSha256": "1e06cd36ce99c062a72b0206929833f029f749da4274657f4629d0bfbb15420c",
+      "negativeControls": true,
+      "readSideDiagnostic": [],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react",
+      "diagnostics": [
+        "probe.tsx(7,7): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(8,7): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child'.",
+        "probe.tsx(28,11): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(29,11): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(30,5): error TS2769: No overload matches this call.",
+        "probe.tsx(32,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(33,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(33,36): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(34,35): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(35,34): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(36,37): error TS2322: Type 'readonly [ComponentResult, ComponentResult]' is not assignable to type 'Child'.",
+        "probe.tsx(37,6): error TS2745: This JSX tag's 'children' prop expects type 'string | string[]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(38,6): error TS2745: This JSX tag's 'children' prop expects type '[string, string]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(52,25): error TS2345: Argument of type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to parameter of type 'Child[]'.",
+        "probe.tsx(55,33): error TS2345: Argument of type '() => AsyncGenerator<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]], void, any>' is not assignable to parameter of type '(signal: AbortSignal) => AsyncIterator<Child, any, any>'.",
+        "probe.tsx(57,48): error TS2322: Type '() => readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type '(signal: AbortSignal) => Child'.",
+        "probe.tsx(57,69): error TS2322: Type '() => Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type '(value: number, signal: AbortSignal) => Child'.",
+        "probe.tsx(57,88): error TS2322: Type '() => readonly [SafeString]' is not assignable to type '(signal: AbortSignal) => Child'."
+      ],
+      "diagnosticSha256": "5eb8981eaa22edafd30f82e8261ddd34ed73865ab578d56b2377ceeff6838fff",
+      "negativeControls": true,
+      "readSideDiagnostic": [],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react-jsx",
+      "diagnostics": [
+        "probe.tsx(7,7): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(8,7): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child'.",
+        "probe.tsx(28,11): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(29,11): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(30,5): error TS2769: No overload matches this call.",
+        "probe.tsx(32,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(33,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(33,36): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(34,35): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(35,34): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(36,37): error TS2322: Type 'readonly [ComponentResult, ComponentResult]' is not assignable to type 'Child'.",
+        "probe.tsx(37,6): error TS2745: This JSX tag's 'children' prop expects type 'string | string[]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(38,6): error TS2745: This JSX tag's 'children' prop expects type '[string, string]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(52,25): error TS2345: Argument of type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to parameter of type 'Child[]'.",
+        "probe.tsx(55,33): error TS2345: Argument of type '() => AsyncGenerator<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]], void, any>' is not assignable to parameter of type '(signal: AbortSignal) => AsyncIterator<Child, any, any>'.",
+        "probe.tsx(57,48): error TS2322: Type '() => readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type '(signal: AbortSignal) => Child'.",
+        "probe.tsx(57,69): error TS2322: Type '() => Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type '(value: number, signal: AbortSignal) => Child'.",
+        "probe.tsx(57,88): error TS2322: Type '() => readonly [SafeString]' is not assignable to type '(signal: AbortSignal) => Child'."
+      ],
+      "diagnosticSha256": "5eb8981eaa22edafd30f82e8261ddd34ed73865ab578d56b2377ceeff6838fff",
+      "negativeControls": true,
+      "readSideDiagnostic": [],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "NodeNext",
+      "jsx": "react-jsxdev",
+      "diagnostics": [
+        "probe.tsx(7,7): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(8,7): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child'.",
+        "probe.tsx(28,11): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(29,11): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(30,5): error TS2769: No overload matches this call.",
+        "probe.tsx(32,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(33,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(33,36): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(34,35): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(35,34): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(36,37): error TS2322: Type 'readonly [ComponentResult, ComponentResult]' is not assignable to type 'Child'.",
+        "probe.tsx(37,6): error TS2745: This JSX tag's 'children' prop expects type 'string | string[]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(38,6): error TS2745: This JSX tag's 'children' prop expects type '[string, string]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(52,25): error TS2345: Argument of type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to parameter of type 'Child[]'.",
+        "probe.tsx(55,33): error TS2345: Argument of type '() => AsyncGenerator<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]], void, any>' is not assignable to parameter of type '(signal: AbortSignal) => AsyncIterator<Child, any, any>'.",
+        "probe.tsx(57,48): error TS2322: Type '() => readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type '(signal: AbortSignal) => Child'.",
+        "probe.tsx(57,69): error TS2322: Type '() => Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type '(value: number, signal: AbortSignal) => Child'.",
+        "probe.tsx(57,88): error TS2322: Type '() => readonly [SafeString]' is not assignable to type '(signal: AbortSignal) => Child'."
+      ],
+      "diagnosticSha256": "5eb8981eaa22edafd30f82e8261ddd34ed73865ab578d56b2377ceeff6838fff",
+      "negativeControls": true,
+      "readSideDiagnostic": [],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react",
+      "diagnostics": [
+        "probe.tsx(7,7): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(8,7): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child'.",
+        "probe.tsx(28,11): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(29,11): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(30,5): error TS2769: No overload matches this call.",
+        "probe.tsx(32,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(33,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(33,36): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(34,35): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(35,34): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(36,37): error TS2322: Type 'readonly [ComponentResult, ComponentResult]' is not assignable to type 'Child'.",
+        "probe.tsx(37,6): error TS2745: This JSX tag's 'children' prop expects type 'string | string[]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(38,6): error TS2745: This JSX tag's 'children' prop expects type '[string, string]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(52,25): error TS2345: Argument of type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to parameter of type 'Child[]'.",
+        "probe.tsx(55,33): error TS2345: Argument of type '() => AsyncGenerator<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]], void, any>' is not assignable to parameter of type '(signal: AbortSignal) => AsyncIterator<Child, any, any>'.",
+        "probe.tsx(57,48): error TS2322: Type '() => readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type '(signal: AbortSignal) => Child'.",
+        "probe.tsx(57,69): error TS2322: Type '() => Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type '(value: number, signal: AbortSignal) => Child'.",
+        "probe.tsx(57,88): error TS2322: Type '() => readonly [SafeString]' is not assignable to type '(signal: AbortSignal) => Child'."
+      ],
+      "diagnosticSha256": "5eb8981eaa22edafd30f82e8261ddd34ed73865ab578d56b2377ceeff6838fff",
+      "negativeControls": true,
+      "readSideDiagnostic": [],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react-jsx",
+      "diagnostics": [
+        "probe.tsx(7,7): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(8,7): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child'.",
+        "probe.tsx(28,11): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(29,11): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(30,5): error TS2769: No overload matches this call.",
+        "probe.tsx(32,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(33,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(33,36): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(34,35): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(35,34): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(36,37): error TS2322: Type 'readonly [ComponentResult, ComponentResult]' is not assignable to type 'Child'.",
+        "probe.tsx(37,6): error TS2745: This JSX tag's 'children' prop expects type 'string | string[]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(38,6): error TS2745: This JSX tag's 'children' prop expects type '[string, string]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(52,25): error TS2345: Argument of type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to parameter of type 'Child[]'.",
+        "probe.tsx(55,33): error TS2345: Argument of type '() => AsyncGenerator<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]], void, any>' is not assignable to parameter of type '(signal: AbortSignal) => AsyncIterator<Child, any, any>'.",
+        "probe.tsx(57,48): error TS2322: Type '() => readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type '(signal: AbortSignal) => Child'.",
+        "probe.tsx(57,69): error TS2322: Type '() => Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type '(value: number, signal: AbortSignal) => Child'.",
+        "probe.tsx(57,88): error TS2322: Type '() => readonly [SafeString]' is not assignable to type '(signal: AbortSignal) => Child'."
+      ],
+      "diagnosticSha256": "5eb8981eaa22edafd30f82e8261ddd34ed73865ab578d56b2377ceeff6838fff",
+      "negativeControls": true,
+      "readSideDiagnostic": [],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    },
+    {
+      "compiler": "typescript59",
+      "resolution": "Bundler",
+      "jsx": "react-jsxdev",
+      "diagnostics": [
+        "probe.tsx(7,7): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(8,7): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child'.",
+        "probe.tsx(28,11): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(29,11): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'Child | Child[]'.",
+        "probe.tsx(30,5): error TS2769: No overload matches this call.",
+        "probe.tsx(32,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(33,15): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'Child'.",
+        "probe.tsx(33,36): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | Child[] | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(34,35): error TS2322: Type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(35,34): error TS2322: Type 'Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type 'string | number | boolean | SafeString | PromiseLike<ResolvedChild> | Child[] | null | undefined'.",
+        "probe.tsx(36,37): error TS2322: Type 'readonly [ComponentResult, ComponentResult]' is not assignable to type 'Child'.",
+        "probe.tsx(37,6): error TS2745: This JSX tag's 'children' prop expects type 'string | string[]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(38,6): error TS2745: This JSX tag's 'children' prop expects type '[string, string]' which requires multiple children, but only a single child was provided.",
+        "probe.tsx(52,25): error TS2345: Argument of type 'readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to parameter of type 'Child[]'.",
+        "probe.tsx(55,33): error TS2345: Argument of type '() => AsyncGenerator<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]], void, any>' is not assignable to parameter of type '(signal: AbortSignal) => AsyncIterator<Child, any, any>'.",
+        "probe.tsx(57,48): error TS2322: Type '() => readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]' is not assignable to type '(signal: AbortSignal) => Child'.",
+        "probe.tsx(57,69): error TS2322: Type '() => Promise<readonly [\"Tea & <coffee>\", ComponentResult, readonly (boolean | Promise<string> | null)[]]>' is not assignable to type '(value: number, signal: AbortSignal) => Child'.",
+        "probe.tsx(57,88): error TS2322: Type '() => readonly [SafeString]' is not assignable to type '(signal: AbortSignal) => Child'."
+      ],
+      "diagnosticSha256": "5eb8981eaa22edafd30f82e8261ddd34ed73865ab578d56b2377ceeff6838fff",
+      "negativeControls": true,
+      "readSideDiagnostic": [],
+      "migration": true,
+      "outputs": [
+        {
+          "host": "v24.24.0",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        },
+        {
+          "host": "v18.20.8",
+          "sha256": "c9132d70a8608ad0d38af434adad656c65c8d031d8650fc09a50c932d159a2ec"
+        }
+      ]
+    }
+  ]
+}

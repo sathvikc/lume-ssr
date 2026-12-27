@@ -8,7 +8,7 @@ export class SafeString {
     toString(): string;
 }
 
-/** A text, number, boolean, null, undefined, SafeString, nested child array, or a promise-like value resolving to one of these. Text is escaped. */
+/** A text, number, boolean, null, undefined, SafeString, nested readonly or mutable child array, or a promise-like value resolving to one of these. Text is escaped. */
 export type Child = ResolvedChild | PromiseLike<ResolvedChild>;
 type ResolvedChild =
     | string
@@ -17,7 +17,7 @@ type ResolvedChild =
     | null
     | undefined
     | SafeString
-    | Child[];
+    | readonly Child[];
 
 /** The result of rendering a JSX element. */
 export type Element = ComponentResult;
@@ -75,7 +75,7 @@ export function createElement(type: string, props?: Record<string, unknown> | nu
 export function Fragment(props?: { children?: Child | Child[] }): RenderedElement;
 
 /** Render a list of children; Promise when any child is async. */
-export function renderChildren(children: Child[]): string | Promise<string>;
+export function renderChildren(children: readonly Child[]): string | Promise<string>;
 
 /** Plain strings here are trusted HTML. Put data inside h() or Fragment. */
 export function renderToString(component: string | SafeString): string;
@@ -267,11 +267,14 @@ declare const _default: {
 export default _default;
 
 // JSX can supply one child before h normalizes it to an array. Preserve
-// tuple cardinality but accept a single compatible non-array member. Nested
+// tuple cardinality and accept readonly input because the factory produces
+// a new mutable array. Accept a single compatible non-array member. Nested
 // arrays are flattened, not passed as one member. Indexed access preserves
 // the element of intersections such as string[] & Child[] from Component.
 type JSXChildren<T> = T extends readonly unknown[]
-    ? T[number][] extends T ? T | Exclude<T[number], readonly unknown[]> : T
+    ? T[number][] extends T
+        ? T | readonly T[number][] | Exclude<T[number], readonly unknown[]>
+        : T | Readonly<T>
     : T;
 
 type ManagedFactoryProps<P> = P extends unknown ? {

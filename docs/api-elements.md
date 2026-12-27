@@ -62,7 +62,9 @@ const one = <Labels>Tea &amp; coffee</Labels>;
 const many = <Labels>Tea{'Coffee'}</Labels>;
 ```
 
-A scalar-only declaration such as `children: string` or `children?: string` is rejected in JSX, because the factory passes an array even for one or zero children. Change it to `children: string[]`, or use a named scalar prop such as `label`. Direct calls with explicitly supplied props still work as declared. Fixed and required variadic tuples retain their declared shape in JSX. Arrays of arrays are not treated as a single child because the factory flattens them; flattening and filtering happen at runtime, so check narrower tuple lengths and element types when the input comes from dynamic data. This is a component-prop type check, not an HTML validator or sanitizer.
+A scalar-only declaration such as `children: string` or `children?: string` is rejected in JSX, because the factory passes an array even for one or zero children. Change it to `children: string[]`, or use a named scalar prop such as `label`. Direct calls with explicitly supplied props still work as declared. Fixed and required variadic tuples retain their declared shape in JSX, including readonly tuple inputs. Arrays of arrays are not treated as a single child because the factory flattens them; flattening and filtering happen at runtime, so check narrower tuple lengths and element types when the input comes from dynamic data. This is a component-prop type check, not an HTML validator or sanitizer.
+
+Readonly arrays and tuples (including `as const` and frozen lists) can be supplied directly as children, including inside promises and ordered sequence callbacks. For example, `const labels = ['Tea', 'Coffee'] as const; <Panel title="Menu">{labels}</Panel>`. No copy or cast is needed. The factory still gives components a fresh mutable normalized children array; it does not mutate the source array. Keep render trees finite and stable. Since Child now includes readonly array members, downstream code that explicitly assigned a resolved Child to a union containing only mutable arrays should accept readonly Child[] instead (or copy intentionally before mutation).
 
 ### Using more than one JSX provider
 
@@ -76,7 +78,7 @@ import { renderToString } from 'lume-ssr';
 export const html = await renderToString(<p>Hello</p>);
 ```
 
-Keep each JSX tree and its return values with the chosen provider. This supports coexisting type declarations; it does not make other providers' component or virtual-node values valid lume-ssr children. For classic JSX, use the named `h` factory shown above rather than relying on a global type fallback.
+Keep each JSX tree and its return values with the chosen provider. This supports coexisting type declarations; it does not make other providers' component or virtual-node values valid lume-ssr children. For classic JSX, use the named `h` factory shown above rather than relying on a global type fallback. With TypeScript 5.4.5, use a separate classic JSX configuration (`jsx: "react"`) rather than mixing a file-level classic pragma with another provider's automatic `jsxImportSource` in one configuration; the mixed per-file case is verified with TypeScript 5.9.3.
 
 ## `h(type, props, ...children)`
 
@@ -127,4 +129,4 @@ Render children without a wrapper. Pass data here for escaped text at the root.
 
 ## `renderChildren(children)`
 
-Join an array using child semantics. Strings escape, rendered elements pass through, and booleans, null and undefined disappear. Nested arrays and promises retain input order. Returns a string for synchronous children. If any child is asynchronous, it returns a promise. A rejected child rejects the result. An array repeatedly revealed by asynchronous resolution along the same render branch rejects with a TypeError. Reusing the same array or promise in independent sibling branches is allowed. Supply a finite, acyclic tree that stays stable while rendering; there is no general recursion or resource limit.
+Join a readonly or mutable array using child semantics. Strings escape, rendered elements pass through, and booleans, null and undefined disappear. Nested arrays and promises retain input order. Returns a string for synchronous children. If any child is asynchronous, it returns a promise. A rejected child rejects the result. An array repeatedly revealed by asynchronous resolution along the same render branch rejects with a TypeError. Reusing the same array or promise in independent sibling branches is allowed. Supply a finite, acyclic tree that stays stable while rendering; there is no general recursion or resource limit.

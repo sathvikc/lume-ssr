@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.0 · 2026-12-27 · unpublished
+
+- **Types:** Accept readonly child arrays and tuples, including asynchronous children, without copying or casting. JSX component children still receive a mutable normalized array. The public Child union now includes readonly arrays, so callers reading a child into an explicitly mutable array union may need to widen that type. Runtime unchanged.
+
 ## 0.9.3 · 2026-12-27 · unpublished
 
 - **Async array cycles:** Reject a repeated array along the same asynchronous render chain instead of continuing to resolve it indefinitely; shared sibling arrays still render normally.

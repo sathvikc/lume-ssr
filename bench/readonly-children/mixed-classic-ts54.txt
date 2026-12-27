@@ -1,0 +1,6 @@
+classic.tsx(6,22): error TS2786: 'Label' cannot be used as a JSX component.
+  Its type '({ title }: {    title: string;}) => RenderedElement' is not a valid JSX element type.
+    Type '({ title }: {    title: string;}) => RenderedElement' is not assignable to type '(props: any, deprecatedLegacyContext?: any) => ReactNode'.
+      Type 'RenderedElement' is not assignable to type 'ReactNode'.
+        Type 'SafeString' is not assignable to type 'ReactNode'.
+classic.tsx(6,45): error TS2339: Property 'custom-element' does not exist on type 'JSX.IntrinsicElements'.

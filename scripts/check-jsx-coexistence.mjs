@@ -14,6 +14,7 @@ const consumers = [
 
 const temporary = mkdtempSync(join(tmpdir(), 'lume-jsx-coexist-'));
 const offline = process.argv.includes('--offline') ? ['--offline'] : [];
+const compiler = process.env.TYPESCRIPT_VERSION || '5.9.3';
 try {
     const [{ filename }] = JSON.parse(execFileSync('npm', [
         'pack', '--ignore-scripts', '--json', '--pack-destination', temporary
@@ -25,7 +26,7 @@ try {
         const run = (command, args) => execFileSync(command, args, { cwd, stdio: 'inherit' });
         write('package.json', JSON.stringify({ name: 'check-' + name, private: true, type: 'module' }));
         run('npm', ['install', '--ignore-scripts', '--no-audit', '--no-fund',
-            '--save-exact', ...offline, join(temporary, filename), 'typescript@5.9.3', ...packages]);
+            '--save-exact', ...offline, join(temporary, filename), 'typescript@' + compiler, ...packages]);
 
         // A provider-only control must compile before importing lume-ssr.
         write('provider.tsx', `/** @jsxImportSource ${source} */
@@ -45,7 +46,8 @@ export type GlobalTag = JSX.IntrinsicElements['unregistered-test-tag'];
         write('lume.tsx', `/** @jsxImportSource lume-ssr */
 import { h, renderToString } from 'lume-ssr';
 const Label = ({ title }: { title: string }) => h('label', null, title);
-export const html = renderToString(<Label title="Lume"/>);
+const labels = Object.freeze([<Label title="Lume"/>, Promise.resolve("Tea & coffee")] as const);
+export const html = renderToString(<section>{labels}</section>);
 `);
         write('classic.tsx', `/** @jsxRuntime classic */
 /** @jsx h */
@@ -53,7 +55,8 @@ export const html = renderToString(<Label title="Lume"/>);
 import { h, Fragment } from 'lume-ssr/jsx';
 import { renderToString } from 'lume-ssr/render';
 const Label = ({ title }: { title: string }) => h('label', null, title);
-export const html = renderToString(<><Label title="Classic"/><custom-element data-ok={true}/></>);
+const labels = Object.freeze([<Label title="Classic"/>, "Tea & coffee"] as const);
+export const html = renderToString(<>{labels}<custom-element data-ok={true}/></>);
 `);
         write('alias.tsx', `/** @jsxRuntime classic */
 /** @jsx create */
@@ -79,12 +82,12 @@ export const invalid = <not-a-react-tag />;
 
         for (const [module, moduleResolution] of [['NodeNext', 'NodeNext'], ['ESNext', 'Bundler']]) {
             for (const jsx of ['react-jsx', 'react-jsxdev']) {
-                const compile = files => {
+                const compile = (files, mode = jsx) => {
                     write('tsconfig.json', JSON.stringify({
                         compilerOptions: {
                             strict: true, noEmit: true, skipLibCheck: false,
                             target: 'ES2022', lib: ['ES2022', 'DOM', 'DOM.Iterable'],
-                            jsx, jsxImportSource: source, module, moduleResolution
+                            jsx: mode, ...(mode === 'react' ? {} : { jsxImportSource: source }), module, moduleResolution
                         },
                         files
                     }));
@@ -92,9 +95,19 @@ export const invalid = <not-a-react-tag />;
                 };
                 compile(['provider.tsx', 'global-control.ts']);
                 compile(['provider.tsx', 'plain.ts', 'global-with-renderer.ts']);
-                compile(['provider.tsx', 'lume.tsx', 'classic.tsx', 'alias.tsx', 'migration.ts',
-                    'global-with-renderer.ts', ...(source === 'react' ? ['react-strict.tsx'] : [])]);
-                console.log(name, moduleResolution, jsx, 'provider-only, plain import and mixed JSX passed');
+                const mixed = ['provider.tsx', 'lume.tsx', 'migration.ts',
+                    'global-with-renderer.ts', ...(source === 'react' ? ['react-strict.tsx'] : [])];
+                if (compiler === '5.4.5') {
+                    // TS5.4's mixed per-file classic pragma selects the global
+                    // automatic provider's JSX namespace. Use a separate classic
+                    // config; retain the historical mixed-file gate below for TS5.9.
+                    compile(mixed);
+                    compile(['classic.tsx', 'alias.tsx', 'migration.ts', 'global-with-renderer.ts'], 'react');
+                    console.log(name, moduleResolution, jsx, 'provider-only, plain import, scoped automatic and separate classic passed');
+                } else {
+                    compile([...mixed, 'classic.tsx', 'alias.tsx']);
+                    console.log(name, moduleResolution, jsx, 'provider-only, plain import and mixed JSX passed');
+                }
             }
         }
     }
