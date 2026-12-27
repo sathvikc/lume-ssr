@@ -32,12 +32,7 @@ function renderRoot(component, props = {}, path) {
         return Promise.resolve(component).then(path ? value => renderResolvedRoot(value, path) : renderResolvedRoot);
     }
     if (Array.isArray(component)) {
-        try {
-            return renderArray(component, path ? item => renderRoot(item, undefined, path) : renderToString);
-        } catch (error) {
-            observeDiscardedPromises(component);
-            throw error;
-        }
+        return renderArray(component, path ? item => renderRoot(item, undefined, path) : renderToString);
     }
     return String(component);
 }
@@ -52,16 +47,23 @@ export function renderArray(items, renderFn) {
     if (!Array.isArray(items)) {
         return '';
     }
-    let out = '';
-    for (let i = 0, length = items.length; i < length; i++) {
-        if (!(i in items)) continue;
-        const result = renderFn(items[i]);
-        if (isThenable(result)) {
-            return joinAsync(items, i, result, renderFn).then(rest => out + rest);
+    try {
+        let out = '';
+        for (let i = 0, length = items.length; i < length; i++) {
+            if (!(i in items)) continue;
+            const result = renderFn(items[i]);
+            if (isThenable(result)) {
+                return joinAsync(items, i, result, renderFn).then(rest => out + rest);
+            }
+            out += String(result);
         }
-        out += String(result);
+        return out;
+    } catch (error) {
+        // Direct callers and root arrays share the same failure cleanup.
+        // Observe native promises already supplied in the list, not new work.
+        observeDiscardedPromises(items);
+        throw error;
     }
-    return out;
 }
 
 /**

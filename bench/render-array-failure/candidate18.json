@@ -1,0 +1,138 @@
+{
+  "phase": "candidate",
+  "node": "v18.20.8",
+  "cases": [
+    {
+      "mode": "mapper",
+      "valid": {
+        "status": 200,
+        "body": "{\"sync\":\"<li>Tea &amp; coffee</li><li>&lt;data&gt;</li>\",\"calls\":[\"Tea & coffee\",\"<data>\"]}",
+        "complete": true
+      },
+      "broken": {
+        "status": 500,
+        "body": "row validation failed",
+        "complete": true
+      },
+      "caught": {
+        "kind": "primary",
+        "exact": true,
+        "calls": 2,
+        "getterReads": 0,
+        "lazyReads": 0
+      },
+      "settled": {
+        "kind": "settled",
+        "calls": 2,
+        "getterReads": 0,
+        "lazyReads": 0
+      },
+      "other": {
+        "status": 200,
+        "body": "first;last",
+        "complete": true
+      },
+      "code": 0,
+      "secondaryRejection": null
+    },
+    {
+      "mode": "subpath",
+      "valid": {
+        "status": 200,
+        "body": "{\"sync\":\"<li>Tea &amp; coffee</li><li>&lt;data&gt;</li>\",\"calls\":[\"Tea & coffee\",\"<data>\"]}",
+        "complete": true
+      },
+      "broken": {
+        "status": 500,
+        "body": "row validation failed",
+        "complete": true
+      },
+      "caught": {
+        "kind": "primary",
+        "exact": true,
+        "calls": 2,
+        "getterReads": 0,
+        "lazyReads": 0
+      },
+      "settled": {
+        "kind": "settled",
+        "calls": 2,
+        "getterReads": 0,
+        "lazyReads": 0
+      },
+      "other": {
+        "status": 200,
+        "body": "first;last",
+        "complete": true
+      },
+      "code": 0,
+      "secondaryRejection": null
+    },
+    {
+      "mode": "getter",
+      "valid": {
+        "status": 200,
+        "body": "{\"sync\":\"<li>Tea &amp; coffee</li><li>&lt;data&gt;</li>\",\"calls\":[\"Tea & coffee\",\"<data>\"]}",
+        "complete": true
+      },
+      "broken": {
+        "status": 500,
+        "body": "row validation failed",
+        "complete": true
+      },
+      "caught": {
+        "kind": "primary",
+        "exact": true,
+        "calls": 1,
+        "getterReads": 0,
+        "lazyReads": 0
+      },
+      "settled": {
+        "kind": "settled",
+        "calls": 1,
+        "getterReads": 0,
+        "lazyReads": 0
+      },
+      "other": {
+        "status": 200,
+        "body": "first;last",
+        "complete": true
+      },
+      "code": 0,
+      "secondaryRejection": null
+    },
+    {
+      "mode": "root-control",
+      "valid": {
+        "status": 200,
+        "body": "{\"sync\":\"<li>Tea &amp; coffee</li><li>&lt;data&gt;</li>\",\"calls\":[\"Tea & coffee\",\"<data>\"]}",
+        "complete": true
+      },
+      "broken": {
+        "status": 500,
+        "body": "row validation failed",
+        "complete": true
+      },
+      "caught": {
+        "kind": "primary",
+        "exact": true,
+        "calls": 1,
+        "getterReads": 0,
+        "lazyReads": 0
+      },
+      "settled": {
+        "kind": "settled",
+        "calls": 1,
+        "getterReads": 0,
+        "lazyReads": 0
+      },
+      "other": {
+        "status": 200,
+        "body": "first;last",
+        "complete": true
+      },
+      "code": 0,
+      "secondaryRejection": null
+    }
+  ]
+}

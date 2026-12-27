@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.2 · 2026-12-27 · unpublished
+
+- **Array rendering:** Observe already-started native promises in a failed renderArray list when traversal throws synchronously, preserving the original error and leaving unused lazy inputs untouched.
+
 ## 0.11.1 · 2026-12-27 · unpublished
 
 - **Accessibility warnings** now recognize missing or empty language on HTML elements using the first emitted `lang` attribute regardless of casing, while leaving getter evaluation to the renderer.

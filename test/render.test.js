@@ -196,6 +196,55 @@ test('renderArray converts throws after asynchronous work to rejections', async 
     assert.throws(() => renderArray([1], () => { throw reason; }), err => err === reason);
 });
 
+test('direct renderArray observes supplied eager promises after a synchronous mapper or getter failure', async () => {
+    const primary = Error('row failed');
+    for (const failsAtGetter of [false, true]) {
+        let reject, reads = 0, lazyReads = 0;
+        const pending = new Promise((_, fail) => { reject = fail; });
+        const nested = Promise.resolve([Promise.reject(Error('discarded nested row'))]);
+        const items = ['first', 'broken', pending, nested];
+        if (failsAtGetter) Object.defineProperty(items, 1, { get() { throw primary; } });
+        Object.defineProperty(items, 4, { get() { reads++; return 'unused'; } });
+        items[6] = { get then() { lazyReads++; throw Error('unused thenable'); } };
+        const calls = [];
+        assert.throws(() => renderArray(items, value => {
+            calls.push(value);
+            if (value === 'broken') throw primary;
+            return value;
+        }), error => error === primary);
+        reject(Error('discarded eager row'));
+        await new Promise(resolve => setImmediate(resolve));
+        assert.deepEqual(calls, failsAtGetter ? ['first'] : ['first', 'broken']);
+        assert.equal(reads, 0);
+        assert.equal(lazyReads, 0);
+    }
+});
+
+test('a flat failed root or direct renderArray observes each native promise only once', async () => {
+    const primary = Error('primary');
+    for (const root of [false, true]) {
+        let reject, observations = 0;
+        const pending = new Promise((_, fail) => { reject = fail; });
+        // Count calls to the existing native promise observer without changing its result.
+        Object.defineProperty(pending, 'constructor', { get() { observations++; return Promise; } });
+        const fail = () => { throw primary; };
+        assert.throws(() => root ? renderToString([fail, pending, pending])
+            : renderArray(['broken', pending, pending], fail), error => error === primary);
+        reject(Error('discarded'));
+        await new Promise(resolve => setImmediate(resolve));
+        assert.equal(observations, 1);
+    }
+});
+
+test('successful direct renderArray does not inspect promises or data discarded by its mapper', () => {
+    let reads = 0;
+    const pending = new Promise(() => {});
+    Object.defineProperty(pending, 'constructor', { get() { reads++; return Promise; } });
+    const opaque = { get then() { reads++; throw Error('not a rendered result'); } };
+    assert.equal(renderArray([pending, opaque], () => '<li>fixed</li>'), '<li>fixed</li><li>fixed</li>');
+    assert.equal(reads, 0);
+});
+
 test('a sync root error leaves no rejected siblings and does not invoke later components', async () => {
     const failure = new Error('render failed');
     let called = false;

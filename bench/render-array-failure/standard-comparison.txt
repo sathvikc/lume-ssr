@@ -1,0 +1,9 @@
+
+Node v24.24.0 | 100-row table page (~17KB HTML)
+
+renderer                  ops/sec     ms/op     output bytes
+@kitajs/html              7082        0.141     17254
+lume-ssr                  4627        0.216     17757
+hono/jsx                  3507        0.285     17757
+react-dom/server          3418        0.293     17757
+preact-render-to-string   3057        0.327     17454

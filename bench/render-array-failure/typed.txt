@@ -1,0 +1,16 @@
+Version 5.4.5
+baseline typescript NodeNext: passed
+Version 5.4.5
+baseline typescript Bundler: passed
+Version 5.9.3
+baseline typescript59 NodeNext: passed
+Version 5.9.3
+baseline typescript59 Bundler: passed
+Version 5.4.5
+candidate typescript NodeNext: passed
+Version 5.4.5
+candidate typescript Bundler: passed
+Version 5.9.3
+candidate typescript59 NodeNext: passed
+Version 5.9.3
+candidate typescript59 Bundler: passed

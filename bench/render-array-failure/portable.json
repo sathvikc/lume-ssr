@@ -1,0 +1,80 @@
+[
+  {
+    "host": "bun",
+    "version": "1.5.0",
+    "phase": "baseline",
+    "exit": 1,
+    "stdout": [
+      {
+        "primary": true,
+        "calls": 2,
+        "getterReads": 0,
+        "lazyReads": 0
+      },
+      {
+        "settled": true,
+        "calls": 2,
+        "getterReads": 0,
+        "lazyReads": 0
+      }
+    ],
+    "secondaryRejection": true
+  },
+  {
+    "host": "bun",
+    "version": "1.5.0",
+    "phase": "candidate",
+    "exit": 0,
+    "stdout": [
+      {
+        "primary": true,
+        "calls": 2,
+        "getterReads": 0,
+        "lazyReads": 0
+      },
+      {
+        "settled": true,
+        "calls": 2,
+        "getterReads": 0,
+        "lazyReads": 0
+      }
+    ],
+    "secondaryRejection": false
+  },
+  {
+    "host": "deno",
+    "version": "2.9.10",
+    "phase": "baseline",
+    "exit": 1,
+    "stdout": [
+      {
+        "primary": true,
+        "calls": 2,
+        "getterReads": 0,
+        "lazyReads": 0
+      }
+    ],
+    "secondaryRejection": true
+  },
+  {
+    "host": "deno",
+    "version": "2.9.10",
+    "phase": "candidate",
+    "exit": 0,
+    "stdout": [
+      {
+        "primary": true,
+        "calls": 2,
+        "getterReads": 0,
+        "lazyReads": 0
+      },
+      {
+        "settled": true,
+        "calls": 2,
+        "getterReads": 0,
+        "lazyReads": 0
+      }
+    ],
+    "secondaryRejection": false
+  }
+]
