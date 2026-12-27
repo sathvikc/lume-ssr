@@ -1,0 +1,225 @@
+{
+  "controllerNode": "v24.24.0",
+  "serverNode": "v18.20.8",
+  "browser": "156.0.8078.4",
+  "outputs": {
+    "/native": {
+      "bytes": 2109,
+      "gzip": 639,
+      "brotli": 502,
+      "sha256": "1a6fbd3d4867b0520c59932173b7d277d14be856b1608f9ca2a0aa24da26cbf2"
+    },
+    "/preact": {
+      "bytes": 2203,
+      "gzip": 641,
+      "brotli": 522,
+      "sha256": "ca1943d375ca088f8adc333cb0ae18452b3c7e49fcb6c0c832e1832eff15c87d"
+    },
+    "/sync": {
+      "bytes": 2463,
+      "gzip": 667,
+      "brotli": 535,
+      "sha256": "57385820bf20842aa151ca1fd65b8f10fa8cef3f7e455acae34573456e9e5a5c"
+    },
+    "/resolved": {
+      "bytes": 2463,
+      "gzip": 667,
+      "brotli": 535,
+      "sha256": "57385820bf20842aa151ca1fd65b8f10fa8cef3f7e455acae34573456e9e5a5c"
+    },
+    "/ordered": {
+      "bytes": 2463,
+      "gzip": 667,
+      "brotli": 535,
+      "sha256": "57385820bf20842aa151ca1fd65b8f10fa8cef3f7e455acae34573456e9e5a5c"
+    }
+  },
+  "cases": {
+    "/native": {
+      "snapshot": {
+        "label": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "title": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "chartTitle": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>: 8 items",
+        "chartLabel": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "table": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "count": "8",
+        "svgNamespace": "http://www.w3.org/2000/svg",
+        "htmlNamespace": "http://www.w3.org/1999/xhtml",
+        "barWidth": 80,
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "outer": {
+        "title": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "sandbox": "",
+        "isolated": true,
+        "unexpected": 0
+      },
+      "inner": {
+        "bytes": 1251,
+        "gzip": 506,
+        "brotli": 391,
+        "sha256": "0d9ff3f6eb9dcd719ec02d4ed0f4d1d3eed4e94c424f05ba93e01df4089f5603"
+      },
+      "js": false
+    },
+    "/preact": {
+      "snapshot": {
+        "label": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "title": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "chartTitle": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>: 8 items",
+        "chartLabel": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "table": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "count": "8",
+        "svgNamespace": "http://www.w3.org/2000/svg",
+        "htmlNamespace": "http://www.w3.org/1999/xhtml",
+        "barWidth": 80,
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "outer": {
+        "title": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "sandbox": "",
+        "isolated": true,
+        "unexpected": 0
+      },
+      "inner": {
+        "bytes": 1295,
+        "gzip": 475,
+        "brotli": 371,
+        "sha256": "197abdf11d4e9f7d2d96cbfbab8b8e6bf39129140aa6607aa4be9f8901aa1adb"
+      },
+      "js": false
+    },
+    "/sync": {
+      "snapshot": {
+        "label": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "title": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "chartTitle": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>: 8 items",
+        "chartLabel": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "table": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "count": "8",
+        "svgNamespace": "http://www.w3.org/2000/svg",
+        "htmlNamespace": "http://www.w3.org/1999/xhtml",
+        "barWidth": 80,
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "outer": {
+        "title": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "sandbox": "",
+        "isolated": true,
+        "unexpected": 0
+      },
+      "inner": {
+        "bytes": 1355,
+        "gzip": 480,
+        "brotli": 370,
+        "sha256": "b2598efdb9ef631c76fdf2d7b45bfbf812daf18824ed5ce9f5f3579e30560e9a"
+      },
+      "js": false
+    },
+    "/resolved": {
+      "snapshot": {
+        "label": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "title": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "chartTitle": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>: 8 items",
+        "chartLabel": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "table": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "count": "8",
+        "svgNamespace": "http://www.w3.org/2000/svg",
+        "htmlNamespace": "http://www.w3.org/1999/xhtml",
+        "barWidth": 80,
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "outer": {
+        "title": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "sandbox": "",
+        "isolated": true,
+        "unexpected": 0
+      },
+      "inner": {
+        "bytes": 1355,
+        "gzip": 480,
+        "brotli": 370,
+        "sha256": "b2598efdb9ef631c76fdf2d7b45bfbf812daf18824ed5ce9f5f3579e30560e9a"
+      },
+      "js": false
+    },
+    "/ordered": {
+      "snapshot": {
+        "label": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "title": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "chartTitle": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>: 8 items",
+        "chartLabel": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "table": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "count": "8",
+        "svgNamespace": "http://www.w3.org/2000/svg",
+        "htmlNamespace": "http://www.w3.org/1999/xhtml",
+        "barWidth": 80,
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "outer": {
+        "title": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "sandbox": "",
+        "isolated": true,
+        "unexpected": 0
+      },
+      "inner": {
+        "bytes": 1355,
+        "gzip": 480,
+        "brotli": 370,
+        "sha256": "b2598efdb9ef631c76fdf2d7b45bfbf812daf18824ed5ce9f5f3579e30560e9a"
+      },
+      "js": false
+    },
+    "/progressive": {
+      "snapshot": {
+        "label": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "title": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "chartTitle": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>: 8 items",
+        "chartLabel": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "table": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "count": "8",
+        "svgNamespace": "http://www.w3.org/2000/svg",
+        "htmlNamespace": "http://www.w3.org/1999/xhtml",
+        "barWidth": 80,
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "outer": {
+        "title": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>",
+        "sandbox": "",
+        "isolated": true,
+        "unexpected": 0
+      },
+      "inner": {
+        "bytes": 1355,
+        "gzip": 480,
+        "brotli": 370,
+        "sha256": "b2598efdb9ef631c76fdf2d7b45bfbf812daf18824ed5ce9f5f3579e30560e9a"
+      },
+      "js": true
+    },
+    "fallback": {
+      "keyboardDirectReport": true,
+      "label": "Tea & \"café\" 🍵 <mark id=\"unexpected\">draft</mark> &lt;literal&gt; </template> </iframe>"
+    }
+  },
+  "negatives": {
+    "outerOnly": {
+      "nestedElement": true,
+      "outerElement": false
+    },
+    "noSandbox": {
+      "parentCanAccessDocument": true
+    }
+  },
+  "progressive": {
+    "shellBeforePreview": true,
+    "bytes": 2999,
+    "scriptsWithMatchingNonce": 2
+  }
+}

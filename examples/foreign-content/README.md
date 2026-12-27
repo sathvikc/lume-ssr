@@ -108,3 +108,5 @@ node verify-scoped.mjs /absolute/path/chrome-headless-shell
 The [verified official Chrome setup](https://github.com/sathvikc/lume-docs/tree/4f3298e9fe507486d8da382b5fa39c81ab1e68fb/examples/external-docs/rtl-versions) uses a sandboxed Chrome for Testing 156.0.8078.4. [Evidence](scoped-evidence.json) records actual DOM reference targets, namespaces, use geometry and four RGB samples per chart. The images are 624 × 417, device scale 1, captured within main at 640 × 720 viewport. No claim about every browser or assistive technology.
 
 References: [SVG document structure and use](https://www.w3.org/TR/SVG2/struct.html), [SVG URL references](https://www.w3.org/TR/SVG2/linking.html), [HTML ID uniqueness](https://html.spec.whatwg.org/multipage/dom.html#the-id-attribute).
+
+For a read-only report inside a sandboxed iframe, see the [nested report example](../srcdoc-report/README.md). It demonstrates two HTML parsing contexts without adding a renderer API or treating SVG as sanitized markup.
