@@ -1,6 +1,6 @@
 import { activeBoundaries, evaluate } from './registration.js';
 import { SafeString, escapeHtml, formatAttributes } from './utils.js';
-import { isThenable, joinAsync, observeDiscardedPromises } from './async.js';
+import { isThenable, joinAsync, observeDiscardedPromises, resolvedArrayPath } from './async.js';
 
 /**
  * Render a component or already serialized HTML. Use h or Fragment for text.
@@ -9,22 +9,31 @@ import { isThenable, joinAsync, observeDiscardedPromises } from './async.js';
  * @returns {string|Promise<string>}
  */
 export function renderToString(component, props = {}) {
+    if (component instanceof SafeString) return component.toString();
+    return renderRoot(component, props);
+}
+
+function renderResolvedRoot(component, path) {
+    return renderRoot(component, undefined, Array.isArray(component) ? resolvedArrayPath(component, path) : path);
+}
+
+function renderRoot(component, props = {}, path) {
     if (component instanceof SafeString) {
         return component.toString();
     }
     // A buffered render called inside a streaming component owns no markers.
     if (activeBoundaries !== null) {
-        return evaluate(null, renderToString, component, props);
+        return evaluate(null, renderRoot, component, props, path);
     }
     if (typeof component === 'function') {
-        return renderToString(component(props));
+        return renderRoot(component(props), undefined, path);
     }
     if (isThenable(component)) {
-        return Promise.resolve(component).then(renderToString);
+        return Promise.resolve(component).then(path ? value => renderResolvedRoot(value, path) : renderResolvedRoot);
     }
     if (Array.isArray(component)) {
         try {
-            return renderArray(component, renderToString);
+            return renderArray(component, path ? item => renderRoot(item, undefined, path) : renderToString);
         } catch (error) {
             observeDiscardedPromises(component);
             throw error;

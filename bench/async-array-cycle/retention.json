@@ -1,0 +1,21 @@
+{
+  "host": "v24.24.0",
+  "baselineArchiveSha256": "8e3777b2408476c0ad8be5b8d7e534c26816260284fb1b4e07539fbaef8bf466",
+  "initialArchiveSha256": "0bcf14491eb7c417064d967e0bf528aad1a60810b1bd99bbc2e2ca5858ffd24c",
+  "externallyRootedNeverSettlingPromise": true,
+  "weakReferenceAliveAfterCancelAndTenGCTurns": {
+    "baseline": {
+      "root": false,
+      "child": false
+    },
+    "initial": {
+      "root": true,
+      "child": true
+    },
+    "final": {
+      "root": false,
+      "child": false
+    }
+  },
+  "finalArchiveSha256": "b3e374d57a6d5ab6f003e8c80cbc46f2395265bf38976cdd8e8f6f7fa7db7cf4"
+}

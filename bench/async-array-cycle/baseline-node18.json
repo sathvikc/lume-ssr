@@ -1,0 +1,71 @@
+{
+  "version": "0.9.2",
+  "host": "v18.20.8",
+  "mode": "baseline",
+  "cases": {
+    "root": {
+      "validBody": {
+        "bytes": 279,
+        "sha256": "24d83586165044a90e998f6ec59ecacad0260dbe716efde11a7e8392a4278141"
+      },
+      "deadlineMs": 200,
+      "stopped": "deadline",
+      "workerExit": {
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "independentComplete": false,
+      "brokenComplete": false,
+      "failedCallback": false,
+      "shellObserved": false
+    },
+    "child": {
+      "validBody": {
+        "bytes": 292,
+        "sha256": "8f46097f87a75276737fab131efdc5c5fee6b0bdb58fdcd8af6d10bf7908702d"
+      },
+      "deadlineMs": 200,
+      "stopped": "deadline",
+      "workerExit": {
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "independentComplete": false,
+      "brokenComplete": false,
+      "failedCallback": false,
+      "shellObserved": false
+    },
+    "ordered": {
+      "validBody": {
+        "bytes": 292,
+        "sha256": "8f46097f87a75276737fab131efdc5c5fee6b0bdb58fdcd8af6d10bf7908702d"
+      },
+      "deadlineMs": 200,
+      "stopped": "deadline",
+      "workerExit": {
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "independentComplete": false,
+      "brokenComplete": false,
+      "failedCallback": false,
+      "shellObserved": false
+    },
+    "progressive": {
+      "validBody": {
+        "bytes": 753,
+        "sha256": "84d6d1351c616077b2e32b2a5c4fa7c559f994ee76d7554e9ca7e6398d14af19"
+      },
+      "deadlineMs": 200,
+      "stopped": "deadline",
+      "workerExit": {
+        "code": null,
+        "signal": "SIGKILL"
+      },
+      "independentComplete": false,
+      "brokenComplete": false,
+      "failedCallback": false,
+      "shellObserved": true
+    }
+  }
+}

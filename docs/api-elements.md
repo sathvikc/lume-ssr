@@ -127,4 +127,4 @@ Render children without a wrapper. Pass data here for escaped text at the root.
 
 ## `renderChildren(children)`
 
-Join an array using child semantics. Strings escape, rendered elements pass through, and booleans, null and undefined disappear. Nested arrays and promises retain input order. Returns a string for synchronous children. If any child is asynchronous, it returns a promise. A rejected child rejects the result.
+Join an array using child semantics. Strings escape, rendered elements pass through, and booleans, null and undefined disappear. Nested arrays and promises retain input order. Returns a string for synchronous children. If any child is asynchronous, it returns a promise. A rejected child rejects the result. An array repeatedly revealed by asynchronous resolution along the same render branch rejects with a TypeError. Reusing the same array or promise in independent sibling branches is allowed. Supply a finite, acyclic tree that stays stable while rendering; there is no general recursion or resource limit.

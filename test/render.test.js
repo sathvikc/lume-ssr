@@ -286,3 +286,15 @@ test('document viewport overrides or omits only the generated tag', async () => 
     assert.ok(escaped.includes('content="&quot;&gt;&lt;script&gt;bad&lt;/script&gt;&amp;&#039;\n\u0000"'));
     assert.equal(renderDocument({ viewport: raw(hostile) }), escaped);
 });
+
+test('root and document slot async cycles reject while independent shared arrays retain order', async () => {
+    const shared = Object.freeze([raw('<b>fixed</b>'), [Promise.resolve(raw('<i>ok</i>'))]]);
+    const pending = Promise.resolve(shared);
+    assert.equal(await renderToString([shared, pending, () => pending, pending]),
+        '<b>fixed</b><i>ok</i>'.repeat(4));
+    const cycle = [];
+    const promise = Promise.resolve(cycle);
+    cycle.push(() => promise);
+    await assert.rejects(renderToString(cycle), /Cyclic asynchronous render array/);
+    await assert.rejects(renderDocument({ body: promise }), /Cyclic asynchronous render array/);
+});

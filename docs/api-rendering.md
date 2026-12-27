@@ -8,7 +8,7 @@ Convert a component or element to an HTML string. Plain strings are **trusted HT
 
 - `component`: Component function, JSX element, or array of elements.
 - `props`: Props object, required for a typed component with required props. Omit it only if the component accepts an empty object.
-- **Returns**: `string` (if sync) or `Promise<string>` (if async) — just `await` it.
+- **Returns**: `string` (if sync) or `Promise<string>` (if async) — just `await` it. The same asynchronous array cycle check as [renderChildren](api-elements.md#renderchildrenchildren) applies to root arrays; independent sibling reuse is allowed.
 
 ### Render untrusted text without a wrapper
 

@@ -303,3 +303,39 @@ test('renders lowercase hyphenated custom names with ASCII underscore and dot', 
         finally { stop(); }
     }
 });
+
+test('async child arrays reject repeated active resolution but render shared sibling DAGs', async () => {
+    const shared = Object.freeze(['<data>', Object.freeze([Promise.resolve('&')])]);
+    const promise = Promise.resolve(shared);
+    const reused = { then(resolve) { resolve(shared); } };
+    assert.equal(await renderToString(h('p', null, shared, promise, [promise, reused, reused])),
+        '<p>' + '&lt;data&gt;&amp;'.repeat(5) + '</p>');
+    let deep = 'leaf';
+    for (let i = 0; i < 256; ++i) deep = [deep];
+    assert.equal(String(h('p', null, deep)), '<p>leaf</p>');
+    let asynchronous = 'leaf';
+    for (let i = 0; i < 128; ++i) asynchronous = Promise.resolve([asynchronous]);
+    assert.equal(await renderChildren([asynchronous]), 'leaf');
+    for (const render of [value => renderChildren(value), value => h('p', null, value),
+        value => Fragment({ children: value })]) {
+        const a = [], b = [];
+        let rejectLate;
+        const late = new Promise((_, reject) => { rejectLate = reject; });
+        a.push(Promise.resolve(b)); b.push(Promise.resolve(a), late);
+        await assert.rejects(render(a), { name: 'TypeError', message: 'Cyclic asynchronous render array' });
+        rejectLate(Error('discarded eager sibling'));
+        await new Promise(resolve => setImmediate(resolve));
+    }
+});
+
+test('a native promise can legally resolve to an array containing that promise', async () => {
+    const array = [];
+    const promise = Promise.resolve(array);
+    array.push(promise);
+    assert.equal(await promise, array);
+    let resolve;
+    const self = new Promise(done => { resolve = done; });
+    resolve(self);
+    await assert.rejects(self, TypeError); // direct native self-resolution differs
+    await assert.rejects(renderChildren([promise]), /Cyclic asynchronous render array/);
+});

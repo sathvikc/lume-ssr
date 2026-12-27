@@ -5,6 +5,20 @@ export function isThenable(value) {
     return value != null && typeof value.then === 'function';
 }
 
+// Only arrays revealed by asynchronous resolution need this ancestry.
+// Reusing a resolved array in another sibling is valid; a repeated identity
+// along the same resolution chain is not a finite, stable render tree.
+export function resolvedArrayPath(array, parent) {
+    for (let entry = parent; entry; entry = entry.parent) {
+        if (!entry.seen.has(array)) continue;
+        observeDiscardedPromises(array);
+        throw new TypeError('Cyclic asynchronous render array');
+    }
+    // Keep identity without holding an entire resolved child array alive
+    // through an application promise that may never settle.
+    return { seen: new WeakSet().add(array), parent };
+}
+
 // Once the first async result appears, observe all siblings together.
 // The async mapper turns subsequent synchronous throws into rejections too.
 export function joinAsync(items, index, first, render) {

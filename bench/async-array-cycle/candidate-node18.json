@@ -1,0 +1,90 @@
+{
+  "version": "0.9.3",
+  "host": "v18.20.8",
+  "mode": "candidate",
+  "cases": {
+    "root": {
+      "validBody": {
+        "bytes": 279,
+        "sha256": "24d83586165044a90e998f6ec59ecacad0260dbe716efde11a7e8392a4278141"
+      },
+      "primary": {
+        "status": 500,
+        "complete": true,
+        "body": "Unable to render"
+      },
+      "independentComplete": true,
+      "failure": {
+        "name": "TypeError",
+        "message": "Cyclic asynchronous render array",
+        "returns": 0,
+        "completion": 0,
+        "recoveries": 0
+      },
+      "lateRejectionObserved": true,
+      "shellObserved": false
+    },
+    "child": {
+      "validBody": {
+        "bytes": 292,
+        "sha256": "8f46097f87a75276737fab131efdc5c5fee6b0bdb58fdcd8af6d10bf7908702d"
+      },
+      "primary": {
+        "status": 500,
+        "complete": true,
+        "body": "Unable to render"
+      },
+      "independentComplete": true,
+      "failure": {
+        "name": "TypeError",
+        "message": "Cyclic asynchronous render array",
+        "returns": 0,
+        "completion": 0,
+        "recoveries": 0
+      },
+      "lateRejectionObserved": true,
+      "shellObserved": false
+    },
+    "ordered": {
+      "validBody": {
+        "bytes": 292,
+        "sha256": "8f46097f87a75276737fab131efdc5c5fee6b0bdb58fdcd8af6d10bf7908702d"
+      },
+      "primary": {
+        "status": 500,
+        "complete": true,
+        "body": "Unable to render"
+      },
+      "independentComplete": true,
+      "failure": {
+        "name": "TypeError",
+        "message": "Cyclic asynchronous render array",
+        "returns": 1,
+        "completion": 0,
+        "recoveries": 0
+      },
+      "lateRejectionObserved": true,
+      "shellObserved": false
+    },
+    "progressive": {
+      "validBody": {
+        "bytes": 753,
+        "sha256": "84d6d1351c616077b2e32b2a5c4fa7c559f994ee76d7554e9ca7e6398d14af19"
+      },
+      "primary": {
+        "status": 200,
+        "complete": false
+      },
+      "independentComplete": true,
+      "failure": {
+        "name": "TypeError",
+        "message": "Cyclic asynchronous render array",
+        "returns": 0,
+        "completion": 0,
+        "recoveries": 1
+      },
+      "lateRejectionObserved": true,
+      "shellObserved": true
+    }
+  }
+}

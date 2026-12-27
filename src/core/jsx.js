@@ -1,4 +1,4 @@
-import { isThenable, joinAsync, observeDiscardedPromises } from './async.js';
+import { isThenable, joinAsync, observeDiscardedPromises, resolvedArrayPath } from './async.js';
 import { formatAttributes, isSelfClosing, escapeHtml, SafeString } from './utils.js';
 import { registeredPlugins, applyElementPlugins } from './plugins.js';
 import { activeBoundaries } from './registration.js';
@@ -14,7 +14,7 @@ const CUSTOM_TAG_CHARS = /^[a-z][a-z0-9._-]*$/;
  * Render a single child to its string form.
  * Strings are escaped; SafeStrings pass through; arrays render recursively.
  */
-function formatChild(child) {
+function formatChild(child, path) {
     if (child instanceof SafeString) {
         return child.str;
     }
@@ -28,12 +28,20 @@ function formatChild(child) {
         return '';
     }
     if (Array.isArray(child)) {
-        return renderChildren(child);
+        return path ? renderList(child, value => formatChild(value, path)) : renderChildren(child);
     }
     if (isThenable(child)) {
-        return Promise.resolve(child).then(formatChild);
+        return Promise.resolve(child).then(path ? value => formatResolvedChild(value, path) : formatResolvedChild);
     }
     return escapeHtml(String(child));
+}
+
+function formatResolvedChild(child, path) {
+    if (Array.isArray(child)) {
+        const next = resolvedArrayPath(child, path);
+        return renderList(child, value => formatChild(value, next));
+    }
+    return formatChild(child, path);
 }
 
 /**
@@ -43,17 +51,21 @@ function formatChild(child) {
  * @returns {string|Promise<string>}
  */
 export function renderChildren(children) {
+    return renderList(children, formatChild);
+}
+
+function renderList(children, render) {
     let out = '';
     for (let i = 0; i < children.length; i++) {
         let part;
         try {
-            part = formatChild(children[i]);
+            part = render(children[i]);
         } catch (error) {
             observeDiscardedPromises(children, i + 1);
             throw error;
         }
         if (typeof part !== 'string') {
-            return joinAsync(children, i, part, formatChild).then(rest => out + rest);
+            return joinAsync(children, i, part, render).then(rest => out + rest);
         }
         out += part;
     }

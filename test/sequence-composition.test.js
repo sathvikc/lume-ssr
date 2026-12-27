@@ -212,3 +212,34 @@ test('synchronous cancellation inside each callback discards started promise wit
         assert.deepEqual(events, expected);
     }
 });
+
+test('an asynchronously cyclic row fails once and releases the ordered cursor', async () => {
+    const events = [];
+    const array = [];
+    const pending = Promise.resolve(array);
+    array.push(pending);
+    const reader = sequenceResponse(source(events, [array]), {
+        before: () => raw('<main>'),
+        after() { assert.fail('completion after cycle'); }
+    }).body.getReader();
+    assert.equal(decode(await reader.read()), '<main>');
+    await assert.rejects(reader.read(), /Cyclic asynchronous render array/);
+    await tick();
+    assert.deepEqual(events, ['open','next:0','return']);
+});
+
+test('cancelled row observes a later cyclic resolution and its eager rejection', async () => {
+    const events = [], gate = deferred(), late = deferred();
+    const reader = sequenceResponse(source(events, ['row']), {
+        render: () => gate.promise
+    }).body.getReader();
+    const pending = reader.read();
+    await tick();
+    await reader.cancel('disconnect');
+    assert.deepEqual(await pending, { done: true, value: undefined });
+    const arr = [];arr.push(Promise.resolve(arr), late.promise);
+    gate.resolve(arr);
+    await tick();late.reject(Error('late sibling'));
+    await tick();
+    assert.deepEqual(events, ['open','next:0','return']);
+});

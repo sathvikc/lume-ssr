@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.3 · 2026-12-27 · unpublished
+
+- **Async array cycles:** Reject a repeated array along the same asynchronous render chain instead of continuing to resolve it indefinitely; shared sibling arrays still render normally.
+
 ## 0.9.2 · 2026-12-27 · unpublished
 
 - **Suspense failure cleanup:** Observe unused fallback promises when child rendering fails synchronously, preserving the original error without starting lazy fallback work.
