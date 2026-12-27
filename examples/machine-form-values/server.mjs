@@ -20,12 +20,21 @@ function native({action,values,error='',success=false}){
         '</main>'+close;
 }
 const slots=new Set(['2027-01-11T09:00','2027-01-11T09:30','2027-01-11T10:00','2027-01-11T10:30','2027-01-11T11:00']);
+// Compare decimal digits, not binary floating-point approximations.
+// The raw body limit bounds the string length; leading/trailing zeros are fine.
+function validQuantity(value){
+    const match=/^0*([0-5])(?:\.(\d+))?$/.exec(value);
+    if(!match||match[0]!==value)return false;
+    const [,integer,fraction='']=match;
+    const whole=fraction===''||/^0+$/.test(fraction);
+    const quarter=/^(?:25|5|75)0*$/.test(fraction);
+    return (whole&&integer!=='0')||(quarter&&integer!=='5');
+}
 function validate(values){
     // This finite fixture accepts only advertised local slots and decimal
     // quarters. The actual timezone/availability policy belongs to the app.
     if(!slots.has(values.slot))return 'Choose an advertised local slot.';
-    const quantity=Number(values.quantity);
-    if(!/^\d+(?:\.\d+)?$/.test(values.quantity)||!Number.isFinite(quantity)||quantity<0.25||quantity>5||!Number.isInteger(quantity*4))
+    if(!validQuantity(values.quantity))
         return 'Choose a quantity in quarter units, between 0.25 and 5.';
     if(values.slot==='2027-01-11T09:30')return 'This slot is no longer available. Choose another.';
     return '';
