@@ -1,0 +1,1412 @@
+{
+  "serverNode": "v18.20.8",
+  "browser": "156.0.8078.4",
+  "cases": {
+    "native-en-US": {
+      "before": {
+        "slot": {
+          "attribute": "2027-01-11 09:30:00",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "slotStepMismatch": true,
+      "stepMismatch": true,
+      "blockedPost": true,
+      "retry": {
+        "slot": {
+          "attribute": "2027-01-11T09:30",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "wire": [
+        [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\r\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        [
+          [
+            "slot",
+            "2027-01-11T10:00"
+          ],
+          [
+            "quantity",
+            "2.25"
+          ],
+          [
+            "note",
+            "\r\nExtra & <img id=\"unexpected\" src=x> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ]
+      ],
+      "text": "Requested 2027-01-11T10:00 — 2.25 — \nExtra & <img id=\"unexpected\" src=x> 🍵"
+    },
+    "native-en-US-invalid": {
+      "slot": {
+        "attribute": "2027-01-11T10:00Z",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "quantity": {
+        "attribute": "1,50",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+      "entries": [
+        [
+          "slot",
+          ""
+        ],
+        [
+          "quantity",
+          ""
+        ],
+        [
+          "note",
+          "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+        ],
+        [
+          "intent",
+          "request"
+        ]
+      ],
+      "display": "1,50",
+      "injected": 0,
+      "valid": false
+    },
+    "native-en-US-hostile": {
+      "literalAttribute": "1.50\" autofocus onfocus=\"bad",
+      "emptyValue": true,
+      "injected": 0
+    },
+    "native-de-DE": {
+      "before": {
+        "slot": {
+          "attribute": "2027-01-11 09:30:00",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "slotStepMismatch": true,
+      "stepMismatch": true,
+      "blockedPost": true,
+      "retry": {
+        "slot": {
+          "attribute": "2027-01-11T09:30",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "wire": [
+        [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\r\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        [
+          [
+            "slot",
+            "2027-01-11T10:00"
+          ],
+          [
+            "quantity",
+            "2.25"
+          ],
+          [
+            "note",
+            "\r\nExtra & <img id=\"unexpected\" src=x> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ]
+      ],
+      "text": "Requested 2027-01-11T10:00 — 2.25 — \nExtra & <img id=\"unexpected\" src=x> 🍵"
+    },
+    "native-de-DE-invalid": {
+      "slot": {
+        "attribute": "2027-01-11T10:00Z",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "quantity": {
+        "attribute": "1,50",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+      "entries": [
+        [
+          "slot",
+          ""
+        ],
+        [
+          "quantity",
+          ""
+        ],
+        [
+          "note",
+          "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+        ],
+        [
+          "intent",
+          "request"
+        ]
+      ],
+      "display": "1,50",
+      "injected": 0,
+      "valid": false
+    },
+    "native-de-DE-hostile": {
+      "literalAttribute": "1.50\" autofocus onfocus=\"bad",
+      "emptyValue": true,
+      "injected": 0
+    },
+    "sync-en-US": {
+      "before": {
+        "slot": {
+          "attribute": "2027-01-11 09:30:00",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "slotStepMismatch": true,
+      "stepMismatch": true,
+      "blockedPost": true,
+      "retry": {
+        "slot": {
+          "attribute": "2027-01-11T09:30",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "wire": [
+        [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\r\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        [
+          [
+            "slot",
+            "2027-01-11T10:00"
+          ],
+          [
+            "quantity",
+            "2.25"
+          ],
+          [
+            "note",
+            "\r\nExtra & <img id=\"unexpected\" src=x> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ]
+      ],
+      "text": "Requested 2027-01-11T10:00 — 2.25 — \nExtra & <img id=\"unexpected\" src=x> 🍵"
+    },
+    "sync-en-US-invalid": {
+      "slot": {
+        "attribute": "2027-01-11T10:00Z",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "quantity": {
+        "attribute": "1,50",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+      "entries": [
+        [
+          "slot",
+          ""
+        ],
+        [
+          "quantity",
+          ""
+        ],
+        [
+          "note",
+          "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+        ],
+        [
+          "intent",
+          "request"
+        ]
+      ],
+      "display": "1,50",
+      "injected": 0,
+      "valid": false
+    },
+    "sync-en-US-hostile": {
+      "literalAttribute": "1.50\" autofocus onfocus=\"bad",
+      "emptyValue": true,
+      "injected": 0
+    },
+    "sync-de-DE": {
+      "before": {
+        "slot": {
+          "attribute": "2027-01-11 09:30:00",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "slotStepMismatch": true,
+      "stepMismatch": true,
+      "blockedPost": true,
+      "retry": {
+        "slot": {
+          "attribute": "2027-01-11T09:30",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "wire": [
+        [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\r\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        [
+          [
+            "slot",
+            "2027-01-11T10:00"
+          ],
+          [
+            "quantity",
+            "2.25"
+          ],
+          [
+            "note",
+            "\r\nExtra & <img id=\"unexpected\" src=x> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ]
+      ],
+      "text": "Requested 2027-01-11T10:00 — 2.25 — \nExtra & <img id=\"unexpected\" src=x> 🍵"
+    },
+    "sync-de-DE-invalid": {
+      "slot": {
+        "attribute": "2027-01-11T10:00Z",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "quantity": {
+        "attribute": "1,50",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+      "entries": [
+        [
+          "slot",
+          ""
+        ],
+        [
+          "quantity",
+          ""
+        ],
+        [
+          "note",
+          "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+        ],
+        [
+          "intent",
+          "request"
+        ]
+      ],
+      "display": "1,50",
+      "injected": 0,
+      "valid": false
+    },
+    "sync-de-DE-hostile": {
+      "literalAttribute": "1.50\" autofocus onfocus=\"bad",
+      "emptyValue": true,
+      "injected": 0
+    },
+    "resolved-en-US": {
+      "before": {
+        "slot": {
+          "attribute": "2027-01-11 09:30:00",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "slotStepMismatch": true,
+      "stepMismatch": true,
+      "blockedPost": true,
+      "retry": {
+        "slot": {
+          "attribute": "2027-01-11T09:30",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "wire": [
+        [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\r\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        [
+          [
+            "slot",
+            "2027-01-11T10:00"
+          ],
+          [
+            "quantity",
+            "2.25"
+          ],
+          [
+            "note",
+            "\r\nExtra & <img id=\"unexpected\" src=x> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ]
+      ],
+      "text": "Requested 2027-01-11T10:00 — 2.25 — \nExtra & <img id=\"unexpected\" src=x> 🍵"
+    },
+    "resolved-en-US-invalid": {
+      "slot": {
+        "attribute": "2027-01-11T10:00Z",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "quantity": {
+        "attribute": "1,50",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+      "entries": [
+        [
+          "slot",
+          ""
+        ],
+        [
+          "quantity",
+          ""
+        ],
+        [
+          "note",
+          "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+        ],
+        [
+          "intent",
+          "request"
+        ]
+      ],
+      "display": "1,50",
+      "injected": 0,
+      "valid": false
+    },
+    "resolved-en-US-hostile": {
+      "literalAttribute": "1.50\" autofocus onfocus=\"bad",
+      "emptyValue": true,
+      "injected": 0
+    },
+    "resolved-de-DE": {
+      "before": {
+        "slot": {
+          "attribute": "2027-01-11 09:30:00",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "slotStepMismatch": true,
+      "stepMismatch": true,
+      "blockedPost": true,
+      "retry": {
+        "slot": {
+          "attribute": "2027-01-11T09:30",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "wire": [
+        [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\r\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        [
+          [
+            "slot",
+            "2027-01-11T10:00"
+          ],
+          [
+            "quantity",
+            "2.25"
+          ],
+          [
+            "note",
+            "\r\nExtra & <img id=\"unexpected\" src=x> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ]
+      ],
+      "text": "Requested 2027-01-11T10:00 — 2.25 — \nExtra & <img id=\"unexpected\" src=x> 🍵"
+    },
+    "resolved-de-DE-invalid": {
+      "slot": {
+        "attribute": "2027-01-11T10:00Z",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "quantity": {
+        "attribute": "1,50",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+      "entries": [
+        [
+          "slot",
+          ""
+        ],
+        [
+          "quantity",
+          ""
+        ],
+        [
+          "note",
+          "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+        ],
+        [
+          "intent",
+          "request"
+        ]
+      ],
+      "display": "1,50",
+      "injected": 0,
+      "valid": false
+    },
+    "resolved-de-DE-hostile": {
+      "literalAttribute": "1.50\" autofocus onfocus=\"bad",
+      "emptyValue": true,
+      "injected": 0
+    },
+    "ordered-en-US": {
+      "before": {
+        "slot": {
+          "attribute": "2027-01-11 09:30:00",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "slotStepMismatch": true,
+      "stepMismatch": true,
+      "blockedPost": true,
+      "retry": {
+        "slot": {
+          "attribute": "2027-01-11T09:30",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "wire": [
+        [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\r\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        [
+          [
+            "slot",
+            "2027-01-11T10:00"
+          ],
+          [
+            "quantity",
+            "2.25"
+          ],
+          [
+            "note",
+            "\r\nExtra & <img id=\"unexpected\" src=x> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ]
+      ],
+      "text": "Requested 2027-01-11T10:00 — 2.25 — \nExtra & <img id=\"unexpected\" src=x> 🍵"
+    },
+    "ordered-en-US-invalid": {
+      "slot": {
+        "attribute": "2027-01-11T10:00Z",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "quantity": {
+        "attribute": "1,50",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+      "entries": [
+        [
+          "slot",
+          ""
+        ],
+        [
+          "quantity",
+          ""
+        ],
+        [
+          "note",
+          "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+        ],
+        [
+          "intent",
+          "request"
+        ]
+      ],
+      "display": "1,50",
+      "injected": 0,
+      "valid": false
+    },
+    "ordered-en-US-hostile": {
+      "literalAttribute": "1.50\" autofocus onfocus=\"bad",
+      "emptyValue": true,
+      "injected": 0
+    },
+    "ordered-de-DE": {
+      "before": {
+        "slot": {
+          "attribute": "2027-01-11 09:30:00",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "slotStepMismatch": true,
+      "stepMismatch": true,
+      "blockedPost": true,
+      "retry": {
+        "slot": {
+          "attribute": "2027-01-11T09:30",
+          "value": "2027-01-11T09:30",
+          "numeric": 1799659800000,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "quantity": {
+          "attribute": "1.50",
+          "value": "1.50",
+          "numeric": 1.5,
+          "valid": true,
+          "stepMismatch": false
+        },
+        "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+        "entries": [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        "display": "1,50",
+        "injected": 0,
+        "valid": true
+      },
+      "wire": [
+        [
+          [
+            "slot",
+            "2027-01-11T09:30"
+          ],
+          [
+            "quantity",
+            "1.50"
+          ],
+          [
+            "note",
+            "\r\nTea & <script id=\"unexpected\">bad</script> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ],
+        [
+          [
+            "slot",
+            "2027-01-11T10:00"
+          ],
+          [
+            "quantity",
+            "2.25"
+          ],
+          [
+            "note",
+            "\r\nExtra & <img id=\"unexpected\" src=x> 🍵"
+          ],
+          [
+            "intent",
+            "request"
+          ]
+        ]
+      ],
+      "text": "Requested 2027-01-11T10:00 — 2.25 — \nExtra & <img id=\"unexpected\" src=x> 🍵"
+    },
+    "ordered-de-DE-invalid": {
+      "slot": {
+        "attribute": "2027-01-11T10:00Z",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "quantity": {
+        "attribute": "1,50",
+        "value": "",
+        "numeric": null,
+        "valid": false,
+        "stepMismatch": false
+      },
+      "note": "\nTea & <script id=\"unexpected\">bad</script> 🍵",
+      "entries": [
+        [
+          "slot",
+          ""
+        ],
+        [
+          "quantity",
+          ""
+        ],
+        [
+          "note",
+          "\nTea & <script id=\"unexpected\">bad</script> 🍵"
+        ],
+        [
+          "intent",
+          "request"
+        ]
+      ],
+      "display": "1,50",
+      "injected": 0,
+      "valid": false
+    },
+    "ordered-de-DE-hostile": {
+      "literalAttribute": "1.50\" autofocus onfocus=\"bad",
+      "emptyValue": true,
+      "injected": 0
+    }
+  },
+  "http": {
+    "native": {
+      "head": 200,
+      "step": 422,
+      "date": 422,
+      "malicious": 422,
+      "duplicate": 400,
+      "unknown": 400,
+      "media": 415,
+      "declaredOversize": 413,
+      "method": 405,
+      "invalidMethod": 405,
+      "success": 200,
+      "initial": {
+        "bytes": 977,
+        "gzip": 556,
+        "brotli": 368,
+        "sha256": "f6f305af30dbcb522b17dd6bd287dfa945636d3f63105baf1a5b96844db9f300"
+      },
+      "receipt": {
+        "bytes": 456,
+        "gzip": 331,
+        "brotli": 210,
+        "sha256": "1e4ab927ce43704a8c2d460f80db4b4cbbdcd37de9614c2b4f6c5eb4123f0130"
+      }
+    },
+    "sync": {
+      "head": 200,
+      "step": 422,
+      "date": 422,
+      "malicious": 422,
+      "duplicate": 400,
+      "unknown": 400,
+      "media": 415,
+      "declaredOversize": 413,
+      "method": 405,
+      "invalidMethod": 405,
+      "success": 200,
+      "initial": {
+        "bytes": 979,
+        "gzip": 556,
+        "brotli": 379,
+        "sha256": "2868c386ed98900d57f2ef9603fc565029c5a678bd88c6a4b3ab7b3a0067b748"
+      },
+      "receipt": {
+        "bytes": 456,
+        "gzip": 331,
+        "brotli": 210,
+        "sha256": "1e4ab927ce43704a8c2d460f80db4b4cbbdcd37de9614c2b4f6c5eb4123f0130"
+      }
+    },
+    "resolved": {
+      "head": 200,
+      "step": 422,
+      "date": 422,
+      "malicious": 422,
+      "duplicate": 400,
+      "unknown": 400,
+      "media": 415,
+      "declaredOversize": 413,
+      "method": 405,
+      "invalidMethod": 405,
+      "success": 200,
+      "initial": {
+        "bytes": 983,
+        "gzip": 558,
+        "brotli": 371,
+        "sha256": "79fd08e033c005b8874d2ffb17a2423896b22a8d1c8b0a957552e61d42f0b99d"
+      },
+      "receipt": {
+        "bytes": 456,
+        "gzip": 331,
+        "brotli": 210,
+        "sha256": "1e4ab927ce43704a8c2d460f80db4b4cbbdcd37de9614c2b4f6c5eb4123f0130"
+      }
+    },
+    "ordered": {
+      "head": 200,
+      "step": 422,
+      "date": 422,
+      "malicious": 422,
+      "duplicate": 400,
+      "unknown": 400,
+      "media": 415,
+      "declaredOversize": 413,
+      "method": 405,
+      "invalidMethod": 405,
+      "success": 200,
+      "initial": {
+        "bytes": 982,
+        "gzip": 558,
+        "brotli": 369,
+        "sha256": "a9fc529ec2055ece6fde6bb67adf81902710c4d07a713a11d00e163dfd2d5e4c"
+      },
+      "receipt": {
+        "bytes": 456,
+        "gzip": 331,
+        "brotli": 210,
+        "sha256": "1e4ab927ce43704a8c2d460f80db4b4cbbdcd37de9614c2b4f6c5eb4123f0130"
+      }
+    }
+  }
+}
