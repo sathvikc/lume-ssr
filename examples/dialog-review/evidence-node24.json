@@ -1,0 +1,872 @@
+{
+  "controllerNode": "v24.24.0",
+  "serverNode": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "outputs": {
+    "/native": {
+      "bytes": 1484,
+      "sha256": "0ee99180904ad08aabb07d6e53cd5d6ff9cea8ef744ec95a4f3349c7671fb22c",
+      "gzip": 681,
+      "brotli": 473,
+      "scriptFree": true
+    },
+    "/preact": {
+      "bytes": 1481,
+      "sha256": "2a22c69bfd46e16da678d173db8bc6b4983bbe5b639b07a9e303328e74bee476",
+      "gzip": 676,
+      "brotli": 473,
+      "scriptFree": true
+    },
+    "/sync": {
+      "bytes": 1490,
+      "sha256": "1e67b0af9599ba8adc08e2e8125a8c087a65d864af8491d469fec6e028bf37da",
+      "gzip": 686,
+      "brotli": 475,
+      "scriptFree": true
+    },
+    "/resolved": {
+      "bytes": 1490,
+      "sha256": "1e67b0af9599ba8adc08e2e8125a8c087a65d864af8491d469fec6e028bf37da",
+      "gzip": 686,
+      "brotli": 475,
+      "scriptFree": true
+    },
+    "/ordered": {
+      "bytes": 1490,
+      "sha256": "1e67b0af9599ba8adc08e2e8125a8c087a65d864af8491d469fec6e028bf37da",
+      "gzip": 686,
+      "brotli": 475,
+      "scriptFree": true
+    }
+  },
+  "cases": {
+    "native": {
+      "entry": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "quantity"
+      },
+      "initial": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "accessibility": {
+        "role": "dialog",
+        "name": "Review supply request",
+        "modal": true
+      },
+      "invalidConfirm": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "note"
+      },
+      "invalidCancel": {
+        "open": false,
+        "modal": false,
+        "returnValue": "cancel",
+        "focus": "open"
+      },
+      "reopened": {
+        "quantity": "5",
+        "delivery": "ship",
+        "notify": false,
+        "note": "Draft note"
+      },
+      "reset": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "escape": {
+        "open": false,
+        "modal": false,
+        "returnValue": "",
+        "focus": "open"
+      },
+      "submit": {
+        "entries": [
+          [
+            "item",
+            "Tea & <coffee>"
+          ],
+          [
+            "quantity",
+            "3"
+          ],
+          [
+            "delivery",
+            "ship"
+          ],
+          [
+            "note",
+            "<img src=x onerror=alert(1)> & \"sample\"\nsecond line"
+          ],
+          [
+            "intent",
+            "confirm"
+          ]
+        ],
+        "wire": {
+          "method": "POST",
+          "body": "item=Tea+%26+%3Ccoffee%3E&quantity=3&delivery=ship&note=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E+%26+%22sample%22%0D%0Asecond+line&intent=confirm",
+          "entries": [
+            [
+              "item",
+              "Tea & <coffee>"
+            ],
+            [
+              "quantity",
+              "3"
+            ],
+            [
+              "delivery",
+              "ship"
+            ],
+            [
+              "note",
+              "<img src=x onerror=alert(1)> & \"sample\"\r\nsecond line"
+            ],
+            [
+              "intent",
+              "confirm"
+            ]
+          ],
+          "valid": true
+        }
+      },
+      "receiptRequests": [
+        "POST"
+      ]
+    },
+    "preact": {
+      "entry": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "quantity"
+      },
+      "initial": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "accessibility": {
+        "role": "dialog",
+        "name": "Review supply request",
+        "modal": true
+      },
+      "invalidConfirm": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "note"
+      },
+      "invalidCancel": {
+        "open": false,
+        "modal": false,
+        "returnValue": "cancel",
+        "focus": "open"
+      },
+      "reopened": {
+        "quantity": "5",
+        "delivery": "ship",
+        "notify": false,
+        "note": "Draft note"
+      },
+      "reset": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "escape": {
+        "open": false,
+        "modal": false,
+        "returnValue": "",
+        "focus": "open"
+      },
+      "submit": {
+        "entries": [
+          [
+            "item",
+            "Tea & <coffee>"
+          ],
+          [
+            "quantity",
+            "3"
+          ],
+          [
+            "delivery",
+            "ship"
+          ],
+          [
+            "note",
+            "<img src=x onerror=alert(1)> & \"sample\"\nsecond line"
+          ],
+          [
+            "intent",
+            "confirm"
+          ]
+        ],
+        "wire": {
+          "method": "POST",
+          "body": "item=Tea+%26+%3Ccoffee%3E&quantity=3&delivery=ship&note=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E+%26+%22sample%22%0D%0Asecond+line&intent=confirm",
+          "entries": [
+            [
+              "item",
+              "Tea & <coffee>"
+            ],
+            [
+              "quantity",
+              "3"
+            ],
+            [
+              "delivery",
+              "ship"
+            ],
+            [
+              "note",
+              "<img src=x onerror=alert(1)> & \"sample\"\r\nsecond line"
+            ],
+            [
+              "intent",
+              "confirm"
+            ]
+          ],
+          "valid": true
+        }
+      },
+      "receiptRequests": [
+        "POST"
+      ]
+    },
+    "sync": {
+      "entry": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "quantity"
+      },
+      "initial": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "accessibility": {
+        "role": "dialog",
+        "name": "Review supply request",
+        "modal": true
+      },
+      "invalidConfirm": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "note"
+      },
+      "invalidCancel": {
+        "open": false,
+        "modal": false,
+        "returnValue": "cancel",
+        "focus": "open"
+      },
+      "reopened": {
+        "quantity": "5",
+        "delivery": "ship",
+        "notify": false,
+        "note": "Draft note"
+      },
+      "reset": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "escape": {
+        "open": false,
+        "modal": false,
+        "returnValue": "",
+        "focus": "open"
+      },
+      "submit": {
+        "entries": [
+          [
+            "item",
+            "Tea & <coffee>"
+          ],
+          [
+            "quantity",
+            "3"
+          ],
+          [
+            "delivery",
+            "ship"
+          ],
+          [
+            "note",
+            "<img src=x onerror=alert(1)> & \"sample\"\nsecond line"
+          ],
+          [
+            "intent",
+            "confirm"
+          ]
+        ],
+        "wire": {
+          "method": "POST",
+          "body": "item=Tea+%26+%3Ccoffee%3E&quantity=3&delivery=ship&note=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E+%26+%22sample%22%0D%0Asecond+line&intent=confirm",
+          "entries": [
+            [
+              "item",
+              "Tea & <coffee>"
+            ],
+            [
+              "quantity",
+              "3"
+            ],
+            [
+              "delivery",
+              "ship"
+            ],
+            [
+              "note",
+              "<img src=x onerror=alert(1)> & \"sample\"\r\nsecond line"
+            ],
+            [
+              "intent",
+              "confirm"
+            ]
+          ],
+          "valid": true
+        }
+      },
+      "receiptRequests": [
+        "POST"
+      ]
+    },
+    "resolved": {
+      "entry": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "quantity"
+      },
+      "initial": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "accessibility": {
+        "role": "dialog",
+        "name": "Review supply request",
+        "modal": true
+      },
+      "invalidConfirm": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "note"
+      },
+      "invalidCancel": {
+        "open": false,
+        "modal": false,
+        "returnValue": "cancel",
+        "focus": "open"
+      },
+      "reopened": {
+        "quantity": "5",
+        "delivery": "ship",
+        "notify": false,
+        "note": "Draft note"
+      },
+      "reset": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "escape": {
+        "open": false,
+        "modal": false,
+        "returnValue": "",
+        "focus": "open"
+      },
+      "submit": {
+        "entries": [
+          [
+            "item",
+            "Tea & <coffee>"
+          ],
+          [
+            "quantity",
+            "3"
+          ],
+          [
+            "delivery",
+            "ship"
+          ],
+          [
+            "note",
+            "<img src=x onerror=alert(1)> & \"sample\"\nsecond line"
+          ],
+          [
+            "intent",
+            "confirm"
+          ]
+        ],
+        "wire": {
+          "method": "POST",
+          "body": "item=Tea+%26+%3Ccoffee%3E&quantity=3&delivery=ship&note=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E+%26+%22sample%22%0D%0Asecond+line&intent=confirm",
+          "entries": [
+            [
+              "item",
+              "Tea & <coffee>"
+            ],
+            [
+              "quantity",
+              "3"
+            ],
+            [
+              "delivery",
+              "ship"
+            ],
+            [
+              "note",
+              "<img src=x onerror=alert(1)> & \"sample\"\r\nsecond line"
+            ],
+            [
+              "intent",
+              "confirm"
+            ]
+          ],
+          "valid": true
+        }
+      },
+      "receiptRequests": [
+        "POST"
+      ]
+    },
+    "ordered": {
+      "entry": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "quantity"
+      },
+      "initial": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "accessibility": {
+        "role": "dialog",
+        "name": "Review supply request",
+        "modal": true
+      },
+      "invalidConfirm": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "note"
+      },
+      "invalidCancel": {
+        "open": false,
+        "modal": false,
+        "returnValue": "cancel",
+        "focus": "open"
+      },
+      "reopened": {
+        "quantity": "5",
+        "delivery": "ship",
+        "notify": false,
+        "note": "Draft note"
+      },
+      "reset": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "escape": {
+        "open": false,
+        "modal": false,
+        "returnValue": "",
+        "focus": "open"
+      },
+      "submit": {
+        "entries": [
+          [
+            "item",
+            "Tea & <coffee>"
+          ],
+          [
+            "quantity",
+            "3"
+          ],
+          [
+            "delivery",
+            "ship"
+          ],
+          [
+            "note",
+            "<img src=x onerror=alert(1)> & \"sample\"\nsecond line"
+          ],
+          [
+            "intent",
+            "confirm"
+          ]
+        ],
+        "wire": {
+          "method": "POST",
+          "body": "item=Tea+%26+%3Ccoffee%3E&quantity=3&delivery=ship&note=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E+%26+%22sample%22%0D%0Asecond+line&intent=confirm",
+          "entries": [
+            [
+              "item",
+              "Tea & <coffee>"
+            ],
+            [
+              "quantity",
+              "3"
+            ],
+            [
+              "delivery",
+              "ship"
+            ],
+            [
+              "note",
+              "<img src=x onerror=alert(1)> & \"sample\"\r\nsecond line"
+            ],
+            [
+              "intent",
+              "confirm"
+            ]
+          ],
+          "valid": true
+        }
+      },
+      "receiptRequests": [
+        "POST"
+      ]
+    },
+    "progressive-nojs": {
+      "entry": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "quantity"
+      },
+      "initial": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "accessibility": {
+        "role": "dialog",
+        "name": "Review supply request",
+        "modal": true
+      },
+      "progressive": {
+        "scripts": false,
+        "fallback": 1,
+        "completed": 0,
+        "preserved": true,
+        "values": {
+          "quantity": "5",
+          "delivery": "ship",
+          "notify": false,
+          "note": "Draft note"
+        },
+        "nonceMatch": true,
+        "freshNonce": true,
+        "wireBytes": 2008,
+        "scriptsCount": 2
+      },
+      "invalidConfirm": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "note"
+      },
+      "invalidCancel": {
+        "open": false,
+        "modal": false,
+        "returnValue": "cancel",
+        "focus": "open"
+      },
+      "reopened": {
+        "quantity": "5",
+        "delivery": "ship",
+        "notify": false,
+        "note": "Draft note"
+      },
+      "reset": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "escape": {
+        "open": false,
+        "modal": false,
+        "returnValue": "",
+        "focus": "open"
+      },
+      "submit": {
+        "entries": [
+          [
+            "item",
+            "Tea & <coffee>"
+          ],
+          [
+            "quantity",
+            "3"
+          ],
+          [
+            "delivery",
+            "ship"
+          ],
+          [
+            "note",
+            "<img src=x onerror=alert(1)> & \"sample\"\nsecond line"
+          ],
+          [
+            "intent",
+            "confirm"
+          ]
+        ],
+        "wire": {
+          "method": "POST",
+          "body": "item=Tea+%26+%3Ccoffee%3E&quantity=3&delivery=ship&note=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E+%26+%22sample%22%0D%0Asecond+line&intent=confirm",
+          "entries": [
+            [
+              "item",
+              "Tea & <coffee>"
+            ],
+            [
+              "quantity",
+              "3"
+            ],
+            [
+              "delivery",
+              "ship"
+            ],
+            [
+              "note",
+              "<img src=x onerror=alert(1)> & \"sample\"\r\nsecond line"
+            ],
+            [
+              "intent",
+              "confirm"
+            ]
+          ],
+          "valid": true
+        }
+      },
+      "receiptRequests": [
+        "POST"
+      ]
+    },
+    "progressive": {
+      "entry": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "quantity"
+      },
+      "initial": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "accessibility": {
+        "role": "dialog",
+        "name": "Review supply request",
+        "modal": true
+      },
+      "progressive": {
+        "scripts": true,
+        "fallback": 0,
+        "completed": 1,
+        "preserved": true,
+        "values": {
+          "quantity": "5",
+          "delivery": "ship",
+          "notify": false,
+          "note": "Draft note"
+        },
+        "nonceMatch": true,
+        "freshNonce": true,
+        "wireBytes": 2008,
+        "scriptsCount": 2
+      },
+      "invalidConfirm": {
+        "open": true,
+        "modal": true,
+        "returnValue": "",
+        "focus": "note"
+      },
+      "invalidCancel": {
+        "open": false,
+        "modal": false,
+        "returnValue": "cancel",
+        "focus": "open"
+      },
+      "reopened": {
+        "quantity": "5",
+        "delivery": "ship",
+        "notify": false,
+        "note": "Draft note"
+      },
+      "reset": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": ""
+      },
+      "escape": {
+        "open": false,
+        "modal": false,
+        "returnValue": "",
+        "focus": "open"
+      },
+      "submit": {
+        "entries": [
+          [
+            "item",
+            "Tea & <coffee>"
+          ],
+          [
+            "quantity",
+            "3"
+          ],
+          [
+            "delivery",
+            "ship"
+          ],
+          [
+            "note",
+            "<img src=x onerror=alert(1)> & \"sample\"\nsecond line"
+          ],
+          [
+            "intent",
+            "confirm"
+          ]
+        ],
+        "wire": {
+          "method": "POST",
+          "body": "item=Tea+%26+%3Ccoffee%3E&quantity=3&delivery=ship&note=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E+%26+%22sample%22%0D%0Asecond+line&intent=confirm",
+          "entries": [
+            [
+              "item",
+              "Tea & <coffee>"
+            ],
+            [
+              "quantity",
+              "3"
+            ],
+            [
+              "delivery",
+              "ship"
+            ],
+            [
+              "note",
+              "<img src=x onerror=alert(1)> & \"sample\"\r\nsecond line"
+            ],
+            [
+              "intent",
+              "confirm"
+            ]
+          ],
+          "valid": true
+        }
+      },
+      "receiptRequests": [
+        "POST"
+      ]
+    },
+    "fallback": {
+      "submit": {
+        "entries": [
+          [
+            "item",
+            "Tea & <coffee>"
+          ],
+          [
+            "quantity",
+            "3"
+          ],
+          [
+            "delivery",
+            "ship"
+          ],
+          [
+            "note",
+            "<img src=x onerror=alert(1)> & \"sample\"\nsecond line"
+          ],
+          [
+            "intent",
+            "confirm"
+          ]
+        ],
+        "wire": {
+          "method": "POST",
+          "body": "item=Tea+%26+%3Ccoffee%3E&quantity=3&delivery=ship&note=%3Cimg+src%3Dx+onerror%3Dalert%281%29%3E+%26+%22sample%22%0D%0Asecond+line&intent=confirm",
+          "entries": [
+            [
+              "item",
+              "Tea & <coffee>"
+            ],
+            [
+              "quantity",
+              "3"
+            ],
+            [
+              "delivery",
+              "ship"
+            ],
+            [
+              "note",
+              "<img src=x onerror=alert(1)> & \"sample\"\r\nsecond line"
+            ],
+            [
+              "intent",
+              "confirm"
+            ]
+          ],
+          "valid": true
+        }
+      },
+      "receiptRequests": [
+        "POST"
+      ]
+    }
+  },
+  "negatives": {
+    "cancelWithValidation": {
+      "open": true,
+      "modal": true,
+      "returnValue": "",
+      "focus": "note"
+    },
+    "dialogMethodOutsideDialog": {
+      "navigation": false,
+      "requests": 0,
+      "values": {
+        "quantity": "2",
+        "delivery": "pickup",
+        "notify": true,
+        "note": "Valid now"
+      }
+    },
+    "duplicateQuantity": 422
+  }
+}
