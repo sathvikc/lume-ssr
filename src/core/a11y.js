@@ -23,9 +23,9 @@ function hasAttribute(props, name) {
 // Reflect the first emitted tabindex, as the HTML parser keeps the first
 // case-insensitive attribute. Avoid reading accessors or coercing unknown
 // objects; the actual serializer owns those reads.
-function positiveTabindex(props) {
-    if (!props || typeof props !== 'object') return 0;
-    for (const key of Object.keys(props)) {
+function positiveTabindex(props, keys) {
+    if (!keys) return 0;
+    for (const key of keys) {
         if (key.length !== 8 || key.toLowerCase() !== 'tabindex') continue;
         const descriptor = Object.getOwnPropertyDescriptor(props, key);
         if (!descriptor?.enumerable) continue;
@@ -41,6 +41,20 @@ function positiveTabindex(props) {
         return index > 0 && index <= 2147483647 ? index : 0;
     }
     return 0;
+}
+
+// Only string data properties become inline event attributes. The first
+// emitted case-insensitive attribute wins; an accessor is unknown.
+function hasClickHandler(props, keys) {
+    if (!keys) return false;
+    for (const key of keys) {
+        if (key.length !== 7 || !/^onclick$/i.test(key)) continue;
+        const descriptor = Object.getOwnPropertyDescriptor(props, key);
+        if (!descriptor?.enumerable) continue;
+        if (!('value' in descriptor)) return false;
+        if (typeof descriptor.value === 'string') return true;
+    }
+    return false;
 }
 
 /**
@@ -69,14 +83,14 @@ export function checkA11y(tag, props, warn) {
         warn('<a> without href is not keyboard-accessible. Use <button> for actions.');
     }
 
-    const tabindex = positiveTabindex(props);
+    const keys = props && typeof props === 'object' ? Object.keys(props) : null;
+    const tabindex = positiveTabindex(props, keys);
     if (tabindex > 0) {
         warn(`Positive tabindex (${tabindex}) breaks natural tab order. Use 0 or -1.`);
     }
 
-    if ((tag === 'div' || tag === 'span') &&
-        (typeof p.onclick === 'string' || typeof p.onClick === 'string')) {
-        warn(`Click handler on non-interactive <${tag}>. Use <button> so keyboard and screen reader users can activate it.`);
+    if ((htmlTag === 'div' || htmlTag === 'span') && hasClickHandler(props, keys)) {
+        warn(`Click handler on non-interactive <${htmlTag}>. Use <button> so keyboard and screen reader users can activate it.`);
     }
 }
 

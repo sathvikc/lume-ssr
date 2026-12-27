@@ -1,0 +1,206 @@
+{
+  "node": "v18.20.8",
+  "expected": {
+    "bytes": 6661,
+    "digest": "c9b13ed1971d47da181708792d06299c293638387ce37e79c7a1abc8ecc0207d"
+  },
+  "count": 500,
+  "variants": {
+    "disabled": [
+      {
+        "a": {
+          "wallMs": 764.5828010002151,
+          "cpuMs": 1321.271,
+          "warns": 0,
+          "heapBytes": 22842024,
+          "maxRSSKiB": 80508
+        },
+        "b": {
+          "wallMs": 844.7991869999096,
+          "cpuMs": 1614.133,
+          "warns": 0,
+          "heapBytes": 25243664,
+          "maxRSSKiB": 100064
+        }
+      },
+      {
+        "a": {
+          "wallMs": 404.52232200000435,
+          "cpuMs": 596.889,
+          "warns": 0,
+          "heapBytes": 24053776,
+          "maxRSSKiB": 100836
+        },
+        "b": {
+          "wallMs": 517.4694179999642,
+          "cpuMs": 783.626,
+          "warns": 0,
+          "heapBytes": 24809736,
+          "maxRSSKiB": 100476
+        }
+      },
+      {
+        "a": {
+          "wallMs": 467.58819300006144,
+          "cpuMs": 785.971,
+          "warns": 0,
+          "heapBytes": 24686736,
+          "maxRSSKiB": 100992
+        },
+        "b": {
+          "wallMs": 850.9706980001647,
+          "cpuMs": 1229.834,
+          "warns": 0,
+          "heapBytes": 24216392,
+          "maxRSSKiB": 100992
+        }
+      },
+      {
+        "a": {
+          "wallMs": 607.0858810001519,
+          "cpuMs": 933.2,
+          "warns": 0,
+          "heapBytes": 24026120,
+          "maxRSSKiB": 101388
+        },
+        "b": {
+          "wallMs": 609.8418929998297,
+          "cpuMs": 1017.289,
+          "warns": 0,
+          "heapBytes": 24553992,
+          "maxRSSKiB": 100992
+        }
+      },
+      {
+        "a": {
+          "wallMs": 473.4365509999916,
+          "cpuMs": 752.248,
+          "warns": 0,
+          "heapBytes": 24656224,
+          "maxRSSKiB": 101548
+        },
+        "b": {
+          "wallMs": 720.5235210000537,
+          "cpuMs": 1073.727,
+          "warns": 0,
+          "heapBytes": 24290320,
+          "maxRSSKiB": 101548
+        }
+      },
+      {
+        "a": {
+          "wallMs": 663.450074999826,
+          "cpuMs": 958.893,
+          "warns": 0,
+          "heapBytes": 24545520,
+          "maxRSSKiB": 101724
+        },
+        "b": {
+          "wallMs": 891.262214000104,
+          "cpuMs": 1324.157,
+          "warns": 0,
+          "heapBytes": 24386160,
+          "maxRSSKiB": 101548
+        }
+      }
+    ],
+    "enabled": [
+      {
+        "a": {
+          "wallMs": 524.6733869998716,
+          "cpuMs": 793.036,
+          "warns": 0,
+          "heapBytes": 22269456,
+          "maxRSSKiB": 102320
+        },
+        "b": {
+          "wallMs": 650.1563860001042,
+          "cpuMs": 1092.817,
+          "warns": 0,
+          "heapBytes": 21845408,
+          "maxRSSKiB": 102716
+        }
+      },
+      {
+        "a": {
+          "wallMs": 445.40451700007543,
+          "cpuMs": 638.615,
+          "warns": 0,
+          "heapBytes": 18238384,
+          "maxRSSKiB": 103052
+        },
+        "b": {
+          "wallMs": 409.14926599990577,
+          "cpuMs": 674.741,
+          "warns": 0,
+          "heapBytes": 21905040,
+          "maxRSSKiB": 102716
+        }
+      },
+      {
+        "a": {
+          "wallMs": 522.7178690000437,
+          "cpuMs": 848.555,
+          "warns": 0,
+          "heapBytes": 19007424,
+          "maxRSSKiB": 103052
+        },
+        "b": {
+          "wallMs": 764.6645359999966,
+          "cpuMs": 1118.263,
+          "warns": 0,
+          "heapBytes": 18061144,
+          "maxRSSKiB": 103132
+        }
+      },
+      {
+        "a": {
+          "wallMs": 614.3893849998713,
+          "cpuMs": 937.192,
+          "warns": 0,
+          "heapBytes": 18024280,
+          "maxRSSKiB": 103132
+        },
+        "b": {
+          "wallMs": 724.0602369999979,
+          "cpuMs": 1123.136,
+          "warns": 0,
+          "heapBytes": 18648528,
+          "maxRSSKiB": 103132
+        }
+      },
+      {
+        "a": {
+          "wallMs": 513.2897459999658,
+          "cpuMs": 805.776,
+          "warns": 0,
+          "heapBytes": 19141064,
+          "maxRSSKiB": 103132
+        },
+        "b": {
+          "wallMs": 644.4125930001028,
+          "cpuMs": 928.398,
+          "warns": 0,
+          "heapBytes": 18173808,
+          "maxRSSKiB": 103132
+        }
+      },
+      {
+        "a": {
+          "wallMs": 539.0768130000215,
+          "cpuMs": 837.409,
+          "warns": 0,
+          "heapBytes": 18312296,
+          "maxRSSKiB": 103132
+        },
+        "b": {
+          "wallMs": 596.407300000079,
+          "cpuMs": 931.323,
+          "warns": 0,
+          "heapBytes": 18607208,
+          "maxRSSKiB": 103132
+        }
+      }
+    ]
+  }
+}

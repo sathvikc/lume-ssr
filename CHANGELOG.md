@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.1 · 2026-12-27 · unpublished
+
+- **Accessibility warnings:** Detect string click handlers on div and span regardless of HTML name casing, without reading accessors or warning on omitted inherited or non-enumerable properties.
+
 ## 0.10.0 · 2026-12-27 · unpublished
 
 - **Types:** Accept readonly child arrays and safe JSX input tuples, including asynchronous children, without copying or casting. Narrow component props do not newly accept readonly shapes whose positions would change during normalization. JSX component children still receive a mutable normalized array. The public Child union now includes readonly arrays, so callers reading a child into an explicitly mutable array union may need to widen that type. Runtime unchanged.

@@ -156,3 +156,83 @@ test('tabindex diagnostics observe earlier plugin transforms', () => {
         assert.equal(rendered, '<button TABINDEX="3more"></button>');
     } finally { remove(); }
 });
+
+test('click diagnostics follow case-insensitive emitted string handlers on div and span', () => {
+    for (const tag of ['div', 'DIV', 'span', 'SpAn']) {
+        for (const name of ['onclick', 'onClick', 'ONCLICK', 'OnClIcK']) {
+            for (const value of ['return false', '', ' \t']) {
+                assert.equal(captureWarnings(() => h(tag, { [name]: value })).length, 1);
+            }
+            for (const value of [false, true, null, undefined, 5, Symbol('click'), () => {}, {}]) {
+                assert.deepEqual(captureWarnings(() => h(tag, { [name]: value })), []);
+            }
+        }
+    }
+    for (const props of [
+        Object.create({ onclick: 'return false' }),
+        Object.defineProperty({}, 'onClick', { value: 'return false' }),
+        { 'onclicK': 'return false' }, { 'data-onclick': 'return false' }
+    ]) assert.deepEqual(captureWarnings(() => h('div', props)), []);
+    for (const props of [
+        { onclick: null, ONCLICK: 'return false' },
+        { onclick: '', ONCLICK: 'return false' },
+        { ONCLICK: 'return false', onclick: '' }
+    ]) assert.equal(captureWarnings(() => h('div', props)).length, 1);
+    for (const tag of ['button', 'input', 'action-card']) {
+        assert.deepEqual(captureWarnings(() => h(tag, { ONCLICK: 'return false' })), []);
+    }
+});
+
+test('click warnings do not read accessors or coerce omitted objects', () => {
+    for (const name of ['onclick', 'onClick', 'ONCLICK']) {
+        let reads = 0, rendered;
+        const props = { get [name]() { return ++reads === 1 ? 'return false' : undefined; } };
+        assert.deepEqual(captureWarnings(() => { rendered = String(h('div', props)); }), []);
+        assert.equal(reads, 1);
+        assert.equal(rendered, '<div onclick="return false"></div>');
+    }
+    let reads = 0, rendered;
+    const unknownFirst = { get onclick() { reads++; return undefined; }, ONCLICK: 'return false' };
+    assert.deepEqual(captureWarnings(() => { rendered = String(h('div', unknownFirst)); }), []);
+    assert.equal(reads, 1);
+    assert.equal(rendered, '<div onclick="return false"></div>');
+    const omitted = [
+        Object.create({ get onclick() { throw new Error('must not read inherited'); } }),
+        Object.defineProperty({}, 'onClick', { get() { throw new Error('must not read hidden'); } })
+    ];
+    for (const props of omitted) {
+        assert.deepEqual(captureWarnings(() => { rendered = String(h('div', props)); }), []);
+        assert.equal(rendered, '<div></div>');
+    }
+    const error = new Error('serializer getter error');
+    reads = 0;
+    const throwing = { get onclick() { reads++; throw error; } };
+    captureWarnings(() => assert.throws(() => h('div', throwing), caught => caught === error));
+    assert.equal(reads, 1);
+    const object = { onclick: { toString() { throw new Error('must not coerce'); } } };
+    assert.deepEqual(captureWarnings(() => { rendered = String(h('span', object)); }), []);
+    assert.equal(rendered, '<span></span>');
+});
+
+test('click diagnostics see earlier element transforms', () => {
+    const remove = use({ name: 'a11y-test-click', element(tag) {
+        if (tag === 'div') return { tag: 'SPAN', props: { ONCLICK: 'return false' } };
+    } });
+    try {
+        let rendered;
+        assert.equal(captureWarnings(() => { rendered = String(h('div', null)); }).length, 1);
+        assert.equal(rendered, '<SPAN onclick="return false"></SPAN>');
+    } finally { remove(); }
+});
+
+test('click diagnostics reuse the existing plugin key enumeration', () => {
+    let keyReads = 0;
+    const props = new Proxy({ onclick: 'return false' }, {
+        ownKeys(target) { keyReads++; return Reflect.ownKeys(target); }
+    });
+    assert.equal(String(h('div', props)), '<div onclick="return false"></div>');
+    assert.equal(keyReads, 1); // serializer only
+    keyReads = 0;
+    assert.equal(captureWarnings(() => h('div', props)).length, 1);
+    assert.equal(keyReads, 2); // existing diagnostic enumeration plus serializer
+});

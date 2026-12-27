@@ -1,0 +1,2069 @@
+{
+  "node": "v18.20.8",
+  "chrome": "156.0.8078.4",
+  "phase": "candidate",
+  "expected": [
+    "div-lower",
+    "span-camel",
+    "upper-tag",
+    "mixed-tag",
+    "upper-name",
+    "mixed-name",
+    "both-upper",
+    "empty",
+    "whitespace",
+    "omitted-first",
+    "empty-first",
+    "case-first",
+    "hostile",
+    "role"
+  ],
+  "actual": [
+    "div-lower",
+    "span-camel",
+    "upper-tag",
+    "mixed-tag",
+    "upper-name",
+    "mixed-name",
+    "both-upper",
+    "empty",
+    "whitespace",
+    "omitted-first",
+    "empty-first",
+    "case-first",
+    "hostile",
+    "role"
+  ],
+  "mismatch": {
+    "missed": [],
+    "false": []
+  },
+  "changes": [],
+  "renders": {
+    "sync/false": {
+      "bytes": 1634,
+      "sha256": "321cd2853e4bfda2cadb53ebc2cbb667b6d17f505c21db3e5d50dd1b450a7c18",
+      "counts": {
+        "div-lower": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "span-camel": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "upper-tag": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "mixed-tag": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "upper-name": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "mixed-name": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "both-upper": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "empty": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "whitespace": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "false": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "true": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "null": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "undefined": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "number": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "symbol": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "fn": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "object": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "inherited": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "non-enumerable": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "omitted-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "empty-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "case-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "unknown-first": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "unknown": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "unknown-next-string": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "hostile": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "invalid-unicode": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "data": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "custom": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "role": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "native-button": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "native-input": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "none": {
+          "reads": 0,
+          "coerce": 0
+        }
+      },
+      "warnings": []
+    },
+    "sync/true": {
+      "bytes": 1634,
+      "sha256": "321cd2853e4bfda2cadb53ebc2cbb667b6d17f505c21db3e5d50dd1b450a7c18",
+      "counts": {
+        "div-lower": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "span-camel": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "upper-tag": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "mixed-tag": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "upper-name": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "mixed-name": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "both-upper": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "empty": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "whitespace": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "false": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "true": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "null": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "undefined": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "number": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "symbol": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "fn": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "object": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "inherited": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "non-enumerable": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "omitted-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "empty-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "case-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "unknown-first": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "unknown": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "unknown-next-string": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "hostile": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "invalid-unicode": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "data": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "custom": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "role": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "native-button": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "native-input": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "none": {
+          "reads": 0,
+          "coerce": 0
+        }
+      },
+      "warnings": [
+        {
+          "id": "div-lower",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "span-camel",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "upper-tag",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "mixed-tag",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "upper-name",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "mixed-name",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "both-upper",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "empty",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "whitespace",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "omitted-first",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "empty-first",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "case-first",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "hostile",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "role",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        }
+      ]
+    },
+    "resolved/false": {
+      "bytes": 1634,
+      "sha256": "321cd2853e4bfda2cadb53ebc2cbb667b6d17f505c21db3e5d50dd1b450a7c18",
+      "counts": {
+        "div-lower": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "span-camel": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "upper-tag": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "mixed-tag": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "upper-name": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "mixed-name": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "both-upper": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "empty": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "whitespace": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "false": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "true": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "null": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "undefined": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "number": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "symbol": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "fn": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "object": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "inherited": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "non-enumerable": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "omitted-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "empty-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "case-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "unknown-first": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "unknown": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "unknown-next-string": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "hostile": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "invalid-unicode": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "data": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "custom": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "role": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "native-button": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "native-input": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "none": {
+          "reads": 0,
+          "coerce": 0
+        }
+      },
+      "warnings": []
+    },
+    "resolved/true": {
+      "bytes": 1634,
+      "sha256": "321cd2853e4bfda2cadb53ebc2cbb667b6d17f505c21db3e5d50dd1b450a7c18",
+      "counts": {
+        "div-lower": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "span-camel": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "upper-tag": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "mixed-tag": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "upper-name": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "mixed-name": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "both-upper": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "empty": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "whitespace": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "false": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "true": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "null": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "undefined": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "number": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "symbol": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "fn": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "object": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "inherited": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "non-enumerable": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "omitted-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "empty-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "case-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "unknown-first": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "unknown": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "unknown-next-string": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "hostile": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "invalid-unicode": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "data": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "custom": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "role": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "native-button": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "native-input": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "none": {
+          "reads": 0,
+          "coerce": 0
+        }
+      },
+      "warnings": [
+        {
+          "id": "div-lower",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "span-camel",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "upper-tag",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "mixed-tag",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "upper-name",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "mixed-name",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "both-upper",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "empty",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "whitespace",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "omitted-first",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "empty-first",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "case-first",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "hostile",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "role",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        }
+      ]
+    },
+    "ordered/false": {
+      "bytes": 1634,
+      "sha256": "321cd2853e4bfda2cadb53ebc2cbb667b6d17f505c21db3e5d50dd1b450a7c18",
+      "counts": {
+        "div-lower": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "span-camel": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "upper-tag": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "mixed-tag": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "upper-name": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "mixed-name": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "both-upper": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "empty": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "whitespace": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "false": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "true": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "null": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "undefined": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "number": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "symbol": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "fn": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "object": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "inherited": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "non-enumerable": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "omitted-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "empty-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "case-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "unknown-first": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "unknown": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "unknown-next-string": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "hostile": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "invalid-unicode": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "data": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "custom": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "role": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "native-button": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "native-input": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "none": {
+          "reads": 0,
+          "coerce": 0
+        }
+      },
+      "warnings": []
+    },
+    "ordered/true": {
+      "bytes": 1634,
+      "sha256": "321cd2853e4bfda2cadb53ebc2cbb667b6d17f505c21db3e5d50dd1b450a7c18",
+      "counts": {
+        "div-lower": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "span-camel": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "upper-tag": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "mixed-tag": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "upper-name": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "mixed-name": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "both-upper": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "empty": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "whitespace": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "false": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "true": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "null": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "undefined": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "number": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "symbol": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "fn": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "object": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "inherited": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "non-enumerable": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "omitted-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "empty-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "case-first": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "unknown-first": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "unknown": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "unknown-next-string": {
+          "reads": 1,
+          "coerce": 0
+        },
+        "hostile": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "invalid-unicode": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "data": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "custom": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "role": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "native-button": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "native-input": {
+          "reads": 0,
+          "coerce": 0
+        },
+        "none": {
+          "reads": 0,
+          "coerce": 0
+        }
+      },
+      "warnings": [
+        {
+          "id": "div-lower",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "span-camel",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "upper-tag",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "mixed-tag",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "upper-name",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "mixed-name",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "both-upper",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "empty",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "whitespace",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "omitted-first",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "empty-first",
+          "message": "Click handler on non-interactive <span>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "case-first",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "hostile",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        },
+        {
+          "id": "role",
+          "message": "Click handler on non-interactive <div>. Use <button> so keyboard and screen reader users can activate it."
+        }
+      ]
+    }
+  },
+  "dom": {
+    "sync/false": [
+      {
+        "id": "div-lower",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "span-camel",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "upper-tag",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "mixed-tag",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "upper-name",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "mixed-name",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "both-upper",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "empty",
+        "tag": "div",
+        "onclick": ""
+      },
+      {
+        "id": "whitespace",
+        "tag": "span",
+        "onclick": " \t"
+      },
+      {
+        "id": "false",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "true",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "null",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "undefined",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "number",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "symbol",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "fn",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "object",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "inherited",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "non-enumerable",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "omitted-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "empty-first",
+        "tag": "span",
+        "onclick": ""
+      },
+      {
+        "id": "case-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown-next-string",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "hostile",
+        "tag": "div",
+        "onclick": "return false; /* \"><i data-inert> & */"
+      },
+      {
+        "id": "invalid-unicode",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "data",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "custom",
+        "tag": "action-card",
+        "onclick": "return false"
+      },
+      {
+        "id": "role",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "native-button",
+        "tag": "button",
+        "onclick": "return false"
+      },
+      {
+        "id": "native-input",
+        "tag": "input",
+        "onclick": "return false"
+      },
+      {
+        "id": "none",
+        "tag": "div",
+        "onclick": null
+      }
+    ],
+    "sync/true": [
+      {
+        "id": "div-lower",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "span-camel",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "upper-tag",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "mixed-tag",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "upper-name",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "mixed-name",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "both-upper",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "empty",
+        "tag": "div",
+        "onclick": ""
+      },
+      {
+        "id": "whitespace",
+        "tag": "span",
+        "onclick": " \t"
+      },
+      {
+        "id": "false",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "true",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "null",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "undefined",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "number",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "symbol",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "fn",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "object",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "inherited",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "non-enumerable",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "omitted-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "empty-first",
+        "tag": "span",
+        "onclick": ""
+      },
+      {
+        "id": "case-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown-next-string",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "hostile",
+        "tag": "div",
+        "onclick": "return false; /* \"><i data-inert> & */"
+      },
+      {
+        "id": "invalid-unicode",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "data",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "custom",
+        "tag": "action-card",
+        "onclick": "return false"
+      },
+      {
+        "id": "role",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "native-button",
+        "tag": "button",
+        "onclick": "return false"
+      },
+      {
+        "id": "native-input",
+        "tag": "input",
+        "onclick": "return false"
+      },
+      {
+        "id": "none",
+        "tag": "div",
+        "onclick": null
+      }
+    ],
+    "resolved/false": [
+      {
+        "id": "div-lower",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "span-camel",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "upper-tag",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "mixed-tag",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "upper-name",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "mixed-name",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "both-upper",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "empty",
+        "tag": "div",
+        "onclick": ""
+      },
+      {
+        "id": "whitespace",
+        "tag": "span",
+        "onclick": " \t"
+      },
+      {
+        "id": "false",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "true",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "null",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "undefined",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "number",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "symbol",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "fn",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "object",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "inherited",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "non-enumerable",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "omitted-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "empty-first",
+        "tag": "span",
+        "onclick": ""
+      },
+      {
+        "id": "case-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown-next-string",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "hostile",
+        "tag": "div",
+        "onclick": "return false; /* \"><i data-inert> & */"
+      },
+      {
+        "id": "invalid-unicode",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "data",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "custom",
+        "tag": "action-card",
+        "onclick": "return false"
+      },
+      {
+        "id": "role",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "native-button",
+        "tag": "button",
+        "onclick": "return false"
+      },
+      {
+        "id": "native-input",
+        "tag": "input",
+        "onclick": "return false"
+      },
+      {
+        "id": "none",
+        "tag": "div",
+        "onclick": null
+      }
+    ],
+    "resolved/true": [
+      {
+        "id": "div-lower",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "span-camel",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "upper-tag",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "mixed-tag",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "upper-name",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "mixed-name",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "both-upper",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "empty",
+        "tag": "div",
+        "onclick": ""
+      },
+      {
+        "id": "whitespace",
+        "tag": "span",
+        "onclick": " \t"
+      },
+      {
+        "id": "false",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "true",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "null",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "undefined",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "number",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "symbol",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "fn",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "object",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "inherited",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "non-enumerable",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "omitted-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "empty-first",
+        "tag": "span",
+        "onclick": ""
+      },
+      {
+        "id": "case-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown-next-string",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "hostile",
+        "tag": "div",
+        "onclick": "return false; /* \"><i data-inert> & */"
+      },
+      {
+        "id": "invalid-unicode",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "data",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "custom",
+        "tag": "action-card",
+        "onclick": "return false"
+      },
+      {
+        "id": "role",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "native-button",
+        "tag": "button",
+        "onclick": "return false"
+      },
+      {
+        "id": "native-input",
+        "tag": "input",
+        "onclick": "return false"
+      },
+      {
+        "id": "none",
+        "tag": "div",
+        "onclick": null
+      }
+    ],
+    "ordered/false": [
+      {
+        "id": "div-lower",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "span-camel",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "upper-tag",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "mixed-tag",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "upper-name",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "mixed-name",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "both-upper",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "empty",
+        "tag": "div",
+        "onclick": ""
+      },
+      {
+        "id": "whitespace",
+        "tag": "span",
+        "onclick": " \t"
+      },
+      {
+        "id": "false",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "true",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "null",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "undefined",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "number",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "symbol",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "fn",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "object",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "inherited",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "non-enumerable",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "omitted-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "empty-first",
+        "tag": "span",
+        "onclick": ""
+      },
+      {
+        "id": "case-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown-next-string",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "hostile",
+        "tag": "div",
+        "onclick": "return false; /* \"><i data-inert> & */"
+      },
+      {
+        "id": "invalid-unicode",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "data",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "custom",
+        "tag": "action-card",
+        "onclick": "return false"
+      },
+      {
+        "id": "role",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "native-button",
+        "tag": "button",
+        "onclick": "return false"
+      },
+      {
+        "id": "native-input",
+        "tag": "input",
+        "onclick": "return false"
+      },
+      {
+        "id": "none",
+        "tag": "div",
+        "onclick": null
+      }
+    ],
+    "ordered/true": [
+      {
+        "id": "div-lower",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "span-camel",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "upper-tag",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "mixed-tag",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "upper-name",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "mixed-name",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "both-upper",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "empty",
+        "tag": "div",
+        "onclick": ""
+      },
+      {
+        "id": "whitespace",
+        "tag": "span",
+        "onclick": " \t"
+      },
+      {
+        "id": "false",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "true",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "null",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "undefined",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "number",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "symbol",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "fn",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "object",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "inherited",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "non-enumerable",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "omitted-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "empty-first",
+        "tag": "span",
+        "onclick": ""
+      },
+      {
+        "id": "case-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown-first",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown",
+        "tag": "span",
+        "onclick": "return false"
+      },
+      {
+        "id": "unknown-next-string",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "hostile",
+        "tag": "div",
+        "onclick": "return false; /* \"><i data-inert> & */"
+      },
+      {
+        "id": "invalid-unicode",
+        "tag": "span",
+        "onclick": null
+      },
+      {
+        "id": "data",
+        "tag": "div",
+        "onclick": null
+      },
+      {
+        "id": "custom",
+        "tag": "action-card",
+        "onclick": "return false"
+      },
+      {
+        "id": "role",
+        "tag": "div",
+        "onclick": "return false"
+      },
+      {
+        "id": "native-button",
+        "tag": "button",
+        "onclick": "return false"
+      },
+      {
+        "id": "native-input",
+        "tag": "input",
+        "onclick": "return false"
+      },
+      {
+        "id": "none",
+        "tag": "div",
+        "onclick": null
+      }
+    ]
+  },
+  "controls": {
+    "native": {
+      "focus": "native-button",
+      "buttonName": "Action",
+      "buttonRole": "button",
+      "divPointer": true,
+      "buttonKeyboard": true
+    },
+    "safe-ssr": {
+      "focus": "native-button",
+      "buttonName": "Action",
+      "buttonRole": "button",
+      "divPointer": true,
+      "buttonKeyboard": true
+    }
+  }
+}
