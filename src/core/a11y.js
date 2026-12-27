@@ -57,6 +57,25 @@ function hasClickHandler(props, keys) {
     return false;
 }
 
+// The HTML parser keeps the first emitted spelling of lang. Leave getters
+// and coercible values to the serializer, since their output is unknown here.
+function missingLang(props, keys) {
+    if (!keys) return true;
+    for (const key of keys) {
+        if (key.toLowerCase() !== 'lang') continue;
+        const descriptor = Object.getOwnPropertyDescriptor(props, key);
+        if (!descriptor?.enumerable) continue;
+        if (!('value' in descriptor)) {
+            if (descriptor.get) return false;
+            continue;
+        }
+        const value = descriptor.value;
+        if (value === null || value === undefined || value === false) continue;
+        return value === '' || value === true;
+    }
+    return true;
+}
+
 /**
  * Run accessibility checks for one element, reporting through `warn`.
  * @param {string} tag
@@ -75,15 +94,14 @@ export function checkA11y(tag, props, warn) {
         warn('<iframe> is missing a title attribute describing its content.');
     }
 
-    if (tag === 'html' && !p.lang) {
-        warn('<html> is missing a lang attribute (e.g. lang="en").');
-    }
-
     if (htmlTag === 'a' && !hasAttribute(p, 'href')) {
         warn('<a> without href is not keyboard-accessible. Use <button> for actions.');
     }
 
     const keys = props && typeof props === 'object' ? Object.keys(props) : null;
+    if (htmlTag === 'html' && missingLang(props, keys)) {
+        warn('<html> is missing a lang attribute (e.g. lang="en").');
+    }
     const tabindex = positiveTabindex(props, keys);
     if (tabindex > 0) {
         warn(`Positive tabindex (${tabindex}) breaks natural tab order. Use 0 or -1.`);

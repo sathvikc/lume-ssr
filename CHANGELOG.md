@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.1 · 2026-12-27 · unpublished
+
+- **Accessibility warnings** now recognize missing or empty language on HTML elements using the first emitted `lang` attribute regardless of casing, while leaving getter evaluation to the renderer.
+
 ## 0.11.0 · 2026-12-27 · unpublished
 
 - **Types:** Accept readonly data arrays and tuples in renderArray without copying. Existing callback types and synchronous or asynchronous results are unchanged. Stand-in implementations typed as typeof renderArray should accept readonly T[] as well.

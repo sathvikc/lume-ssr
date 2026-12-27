@@ -37,6 +37,71 @@ test('warns on html without lang', () => {
     assert.match(warnings[0], /lang/);
 });
 
+test('lang diagnostics follow the first known emitted attribute on HTML', () => {
+    const cases = [
+        ['HTML', { LaNg: 'en' }, '<HTML LaNg="en"></HTML>', false],
+        ['HtMl', {}, '<HtMl></HtMl>', true],
+        ['html', Object.create({ lang: 'en' }), '<html></html>', true],
+        ['html', Object.defineProperty({}, 'lang', { value: 'en' }), '<html></html>', true],
+        ['html', { lang: true }, '<html lang></html>', true],
+        ['html', { lang: '' }, '<html lang=""></html>', true],
+        ['html', { LANG: '', lang: 'en' }, '<html LANG="" lang="en"></html>', true],
+        ['html', { LANG: 'fr', lang: '' }, '<html LANG="fr" lang=""></html>', false],
+        ['html', { lang: 0 }, '<html lang="0"></html>', false],
+        ['html', { lang: ' ' }, '<html lang=" "></html>', false],
+        ['section', { lang: '' }, '<section lang=""></section>', false]
+    ];
+    for (const value of [false, null, undefined]) {
+        cases.push(['html', { lang: value }, '<html></html>', true]);
+        cases.push(['html', { lang: value, LANG: 'en' }, '<html LANG="en"></html>', false]);
+    }
+    for (const [tag, props, expected, warns] of cases) {
+        const warnings = captureWarnings(() => assert.equal(String(h(tag, props)), expected));
+        assert.deepEqual(warnings, warns ? ['<html> is missing a lang attribute (e.g. lang="en").'] : [], expected);
+        assert.equal(String(h(tag, props)), expected);
+    }
+});
+
+test('lang diagnostics leave unknown reads and conversions to the serializer', () => {
+    let reads = 0;
+    const read = () => ++reads === 1 ? 'en' : undefined;
+    const assertRendered = (props, html, expectedReads = 1) => {
+        const render = () => assert.equal(String(h('html', props)), html);
+        for (const capture of [captureWarnings, fn => { fn(); return []; }]) {
+            reads = 0;
+            assert.deepEqual(capture(render), []);
+            assert.equal(reads, expectedReads);
+        }
+    };
+    assertRendered({ get lang() { return read(); } }, '<html lang="en"></html>');
+    assertRendered({ get LANG() { reads++; return undefined; }, lang: '' }, '<html lang=""></html>');
+    assertRendered({ lang: { toString() { reads++; return ''; } }, LANG: 'en' },
+        '<html lang="" LANG="en"></html>');
+    assert.deepEqual(captureWarnings(() => {
+        assert.equal(String(h('html', { set lang(value) {}, LANG: 'en' })), '<html LANG="en"></html>');
+    }), []);
+    for (const props of [
+        Object.create({ get lang() { assert.fail('inherited getter was read'); } }),
+        Object.defineProperty({}, 'lang', { get() { assert.fail('hidden getter was read'); } })
+    ]) {
+        assert.equal(captureWarnings(() => assert.equal(String(h('html', props)), '<html></html>')).length, 1);
+    }
+});
+
+test('lang diagnostics see tags and props transformed by earlier element plugins', () => {
+    const remove = use({ name: 'a11y-test-lang', element(tag, props) {
+        if (tag === 'section') return { tag: 'HTML', props: { LANG: props.language } };
+    } });
+    try {
+        assert.deepEqual(captureWarnings(() => {
+            assert.equal(String(h('section', { language: 'fr' })), '<HTML LANG="fr"></HTML>');
+        }), []);
+        assert.equal(captureWarnings(() => {
+            assert.equal(String(h('section', { language: '' })), '<HTML LANG=""></HTML>');
+        }).length, 1);
+    } finally { remove(); }
+});
+
 test('warns on anchor without href', () => {
     const warnings = captureWarnings(() => h('a', { onClick: 'go()' }, 'click'));
     assert.ok(warnings.some(w => /href/.test(w)));
