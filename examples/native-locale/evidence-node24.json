@@ -1,0 +1,1182 @@
+{
+  "controllerNode": "v24.24.0",
+  "serverNode": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "outputs": {
+    "en/native": {
+      "bytes": 1171,
+      "gzip": 651,
+      "brotli": 447,
+      "sha256": "2f595fb09c2d0d1927c6b72dbc8fbaf2a10d25e5311c19d5647ecdc329bfd335"
+    },
+    "en/preact": {
+      "bytes": 1166,
+      "gzip": 649,
+      "brotli": 442,
+      "sha256": "e821311e2a82f309aa80c1a4481b3a85924f381b4c4f3580c7ee64a424847444"
+    },
+    "en/sync": {
+      "bytes": 1212,
+      "gzip": 671,
+      "brotli": 458,
+      "sha256": "42d4db8f4bf7a6704dcecbfc5c8f6d3488fe2ec9cd5a83b8cac33828d482ed28"
+    },
+    "en/resolved": {
+      "bytes": 1212,
+      "gzip": 671,
+      "brotli": 458,
+      "sha256": "42d4db8f4bf7a6704dcecbfc5c8f6d3488fe2ec9cd5a83b8cac33828d482ed28"
+    },
+    "en/ordered": {
+      "bytes": 1173,
+      "gzip": 652,
+      "brotli": 443,
+      "sha256": "d6146a87be1413a22b22f1af7f7a8da09f592e25f4e8904d909e1adf82fce33e"
+    },
+    "en/progressive": {
+      "bytes": 1730,
+      "shellBeforeStatus": true,
+      "matchingNonceScripts": 2
+    },
+    "ar/native": {
+      "bytes": 1268,
+      "gzip": 727,
+      "brotli": 484,
+      "sha256": "c678b8bbe3d87de3e32c1cf90cd1871a1962ec33ea0c47cfee6c0ec6cef939a5"
+    },
+    "ar/preact": {
+      "bytes": 1263,
+      "gzip": 726,
+      "brotli": 483,
+      "sha256": "5c77b7622100d46176f5958bc0177534bc6f0ce8e82d5bf3f456d7e13f52974a"
+    },
+    "ar/sync": {
+      "bytes": 1309,
+      "gzip": 751,
+      "brotli": 508,
+      "sha256": "c070a0fa8b50549b7b8ba66c98fbdea080315d06a9b958ba3730b4d322f24e3f"
+    },
+    "ar/resolved": {
+      "bytes": 1309,
+      "gzip": 751,
+      "brotli": 508,
+      "sha256": "c070a0fa8b50549b7b8ba66c98fbdea080315d06a9b958ba3730b4d322f24e3f"
+    },
+    "ar/ordered": {
+      "bytes": 1270,
+      "gzip": 729,
+      "brotli": 485,
+      "sha256": "cc7b65b8ee02424ddf79a48dc34cb9ad0c40a8fbfe5303fbe9d88e8351c3d1ef"
+    },
+    "ar/progressive": {
+      "bytes": 1854,
+      "shellBeforeStatus": true,
+      "matchingNonceScripts": 2
+    }
+  },
+  "cases": {
+    "en/native": {
+      "before": {
+        "lang": "en",
+        "rootDir": "ltr",
+        "title": "Stock request",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "1,234.5",
+        "date": "January 2, 2027",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": false
+    },
+    "en/preact": {
+      "before": {
+        "lang": "en",
+        "rootDir": "ltr",
+        "title": "Stock request",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "1,234.5",
+        "date": "January 2, 2027",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": false
+    },
+    "en/sync": {
+      "before": {
+        "lang": "en",
+        "rootDir": "ltr",
+        "title": "Stock request",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "1,234.5",
+        "date": "January 2, 2027",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": false
+    },
+    "en/resolved": {
+      "before": {
+        "lang": "en",
+        "rootDir": "ltr",
+        "title": "Stock request",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "1,234.5",
+        "date": "January 2, 2027",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": false
+    },
+    "en/ordered": {
+      "before": {
+        "lang": "en",
+        "rootDir": "ltr",
+        "title": "Stock request",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "1,234.5",
+        "date": "January 2, 2027",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": false
+    },
+    "en/progressive-no-js": {
+      "before": {
+        "lang": "en",
+        "rootDir": "ltr",
+        "title": "Stock request",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "1,234.5",
+        "date": "January 2, 2027",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": false
+    },
+    "en/progressive-js": {
+      "before": {
+        "lang": "en",
+        "rootDir": "ltr",
+        "title": "Stock request",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "1,234.5",
+        "date": "January 2, 2027",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "en",
+        "dir": "ltr",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": true
+    },
+    "ar/native": {
+      "before": {
+        "lang": "ar",
+        "rootDir": "rtl",
+        "title": "طلب المخزون",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "١٬٢٣٤٫٥",
+        "date": "٢ يناير ٢٠٢٧",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "ar",
+        "dir": "rtl",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": false
+    },
+    "ar/preact": {
+      "before": {
+        "lang": "ar",
+        "rootDir": "rtl",
+        "title": "طلب المخزون",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "١٬٢٣٤٫٥",
+        "date": "٢ يناير ٢٠٢٧",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "ar",
+        "dir": "rtl",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": false
+    },
+    "ar/sync": {
+      "before": {
+        "lang": "ar",
+        "rootDir": "rtl",
+        "title": "طلب المخزون",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "١٬٢٣٤٫٥",
+        "date": "٢ يناير ٢٠٢٧",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "ar",
+        "dir": "rtl",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": false
+    },
+    "ar/resolved": {
+      "before": {
+        "lang": "ar",
+        "rootDir": "rtl",
+        "title": "طلب المخزون",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "١٬٢٣٤٫٥",
+        "date": "٢ يناير ٢٠٢٧",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "ar",
+        "dir": "rtl",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": false
+    },
+    "ar/ordered": {
+      "before": {
+        "lang": "ar",
+        "rootDir": "rtl",
+        "title": "طلب المخزون",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "١٬٢٣٤٫٥",
+        "date": "٢ يناير ٢٠٢٧",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "ar",
+        "dir": "rtl",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": false
+    },
+    "ar/progressive-no-js": {
+      "before": {
+        "lang": "ar",
+        "rootDir": "rtl",
+        "title": "طلب المخزون",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "١٬٢٣٤٫٥",
+        "date": "٢ يناير ٢٠٢٧",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "ar",
+        "dir": "rtl",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": false
+    },
+    "ar/progressive-js": {
+      "before": {
+        "lang": "ar",
+        "rootDir": "rtl",
+        "title": "طلب المخزون",
+        "languages": [
+          [
+            "en",
+            "ltr"
+          ],
+          [
+            "ar",
+            "rtl"
+          ]
+        ],
+        "mixed": {
+          "text": "Tea & <قهوة> 🍵",
+          "direction": "ltr",
+          "isolation": "isolate"
+        },
+        "sku": "ltr",
+        "stock": "١٬٢٣٤٫٥",
+        "date": "٢ يناير ٢٠٢٧",
+        "datetime": "2027-01-02T15:30:00Z",
+        "values": [
+          "Tea & <قهوة> 🍵",
+          "مرحبا & Tea"
+        ],
+        "directions": [
+          "ltr",
+          "rtl"
+        ]
+      },
+      "neutralDirection": "ltr",
+      "fields": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "ltr"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "wire": "title=%D9%82%D9%87%D9%88%D8%A9+%26+%3CTea%3E+%F0%9F%8D%B5&title.dir=rtl&note=Tea+%26+%22%D9%82%D9%87%D9%88%D8%A9%22%0D%0A%3Cmark+id%3D%22unexpected%22%3Ex%3C%2Fmark%3E%0D%0A%D9%85%D8%B1%D8%AD%D8%A8%D8%A7+e%CC%81+%F0%9F%8D%B5&note.dir=ltr&intent=preview",
+      "returned": {
+        "lang": "ar",
+        "dir": "rtl",
+        "title": "قهوة & <Tea> 🍵",
+        "note": "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵",
+        "titleDir": "rtl",
+        "noteDir": "ltr",
+        "directions": [
+          "rtl",
+          "ltr"
+        ],
+        "unexpected": 0,
+        "scripts": 0
+      },
+      "js": true
+    }
+  },
+  "negatives": {
+    "required": {
+      "noSubmission": true,
+      "focus": "title"
+    },
+    "no-dirname": {
+      "entries": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "metadata": [
+        [
+          "auto",
+          "rtl"
+        ],
+        [
+          "auto",
+          "ltr"
+        ]
+      ]
+    },
+    "fixed": {
+      "entries": [
+        [
+          "title",
+          "قهوة & <Tea> 🍵"
+        ],
+        [
+          "title.dir",
+          "rtl"
+        ],
+        [
+          "note",
+          "Tea & \"قهوة\"\n<mark id=\"unexpected\">x</mark>\nمرحبا é 🍵"
+        ],
+        [
+          "note.dir",
+          "rtl"
+        ],
+        [
+          "intent",
+          "preview"
+        ]
+      ],
+      "metadata": [
+        [
+          "rtl",
+          "rtl"
+        ],
+        [
+          "rtl",
+          "rtl"
+        ]
+      ]
+    },
+    "no-isolation": {
+      "text": "Tea & <قهوة> 🍵",
+      "direction": "rtl",
+      "isolation": "normal"
+    },
+    "invalid-direction": 422,
+    "duplicate-direction": 422,
+    "markup-direction": 422
+  },
+  "screenshot": {
+    "file": "arabic-form.png",
+    "width": 390,
+    "height": 640,
+    "bytes": 22545,
+    "sha256": "775364a32fcd3df45abec9f759bec5d8801624ef657505429d1bc2883d0abd1c"
+  }
+}

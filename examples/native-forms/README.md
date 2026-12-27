@@ -70,3 +70,5 @@ Use the [verified official Chrome setup](https://github.com/sathvikc/lume-docs/t
 HTML references: [form entry construction](https://html.spec.whatwg.org/multipage/form-control-infrastructure.html#constructing-the-entry-list), [form elements](https://html.spec.whatwg.org/multipage/form-elements.html), [FormData](https://developer.mozilla.org/en-US/docs/Web/API/FormData/FormData).
 
 For a native confirmation modal with validation, dismissal without POST and an ordinary-page fallback, see the [dialog review recipe](../dialog-review/README.md).
+
+For a form with English and Arabic content, see the [native locale example](../native-locale/README.md). It shows independent field direction, native direction submission and localized number/date display without a translation framework or client script.
