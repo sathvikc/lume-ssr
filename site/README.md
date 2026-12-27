@@ -54,4 +54,7 @@ Open http://127.0.0.1:4173/lume-ssr/. The contents of `dist-docs/` are the stati
 
 See the [generator adoption proof](ADOPTION.md) for the exact browser, link, transfer and build receipts and how to rerun them.
 
+The example gallery's [actual capture manifest](../examples/screenshots/native-manifest.json) and [site evidence](gallery-evidence.json) record the three native preview images and JS-off root/subpath browser checks. After building either base, run `node verify-gallery.mjs "$generator" / /absolute/path/playwright-core/index.mjs /absolute/path/chrome-headless-shell` (use `/lume-ssr/` for that build) for the optional keyboard/image audit. It reads the actual CLI preview.
+
+
 The site describes the current unpublished development branch. When documenting a new version, update the quick start, announcement, landing and FAQ together. Existing runtime test evidence remains version-specific.

@@ -12,7 +12,8 @@ const shared = ['CHANGELOG.md', 'docs/api-reference.md', 'docs/api-elements.md',
     'docs/extending.md', 'docs/portability.md'];
 const own = ['index.md', 'quickstart.md', 'rendering.md', 'safety.md', 'examples.md', 'faq.md'];
 const screenshots = ['form-pending.png', 'form-complete.png', 'inventory-search.png', 'inventory-validation.png',
-    'ordered-report-pending.png', 'ordered-report-complete.png', 'selective-cart.png', 'svg-mathml.png'];
+    'ordered-report-pending.png', 'ordered-report-complete.png', 'selective-cart.png', 'svg-mathml.png',
+    'dialog-review-open.png', 'dialog-review-receipt.png', 'srcdoc-report.png'];
 const expected = new Set([...shared, ...own, ...screenshots.map(file => 'screenshots/' + file)]);
 
 async function directory(path) {

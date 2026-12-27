@@ -4,9 +4,13 @@ Run these examples from the repository checkout. They use fictional data and are
 
 ## See real output
 
-![Native request form after its separate availability status finishes](screenshots/form-complete.png)
+Actual local Chrome capture, 390 × 600, with JavaScript disabled. Open the modal, edit the form and confirm a normal POST. [Run the dialog example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/dialog-review/README.md) · [See the submitted receipt](screenshots/dialog-review-receipt.png).
 
-Actual local Chrome capture, 390 × 844. The form stays editable while the status loads. [While waiting](screenshots/form-pending.png) · [Inventory search](screenshots/inventory-search.png) · [Validation](screenshots/inventory-validation.png) · [Rows arriving](screenshots/ordered-report-pending.png) · [Completed report](screenshots/ordered-report-complete.png) · [Lazy cart](screenshots/selective-cart.png) · [SVG and MathML](screenshots/svg-mathml.png).
+![Native confirmation dialog with edited quantity, delivery and request note](screenshots/dialog-review-open.png)
+
+[Sandboxed HTML and SVG report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/srcdoc-report/README.md) · [See the report preview](screenshots/srcdoc-report.png).
+
+Earlier captures: [Form waiting](screenshots/form-pending.png) · [Form ready](screenshots/form-complete.png) · [Inventory search](screenshots/inventory-search.png) · [Validation](screenshots/inventory-validation.png) · [Rows arriving](screenshots/ordered-report-pending.png) · [Completed report](screenshots/ordered-report-complete.png) · [Lazy cart](screenshots/selective-cart.png) · [SVG and MathML](screenshots/svg-mathml.png).
 
 [All screenshots and reproduction steps](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/screenshots/README.md).
 

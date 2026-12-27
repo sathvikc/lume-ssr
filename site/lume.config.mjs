@@ -2,7 +2,7 @@
 const repo = 'https://github.com/sathvikc/lume-ssr';
 const branch = 'evolution/standalone-ssr';
 // Pin the external examples and design links, not editable local doc content.
-const reference = '76137e05f03a442d5ae109c05f99b4aa2dd9b5cc';
+const reference = '3ad76df9f9feb72b648f0487247a55f9a21f3b59';
 const base = process.env.LUME_DOCS_BASE ?? '/';
 const siteUrl = process.env.LUME_DOCS_SITE_URL;
 const shared = new Set(['CHANGELOG.md', 'docs/api-reference.md', 'docs/api-elements.md', 'docs/api-rendering.md',
@@ -25,6 +25,7 @@ export default {
             'examples/standalone.mjs', 'examples/static-docs/README.md',
             'examples/inventory/README.md', 'examples/public-cache/README.md', 'examples/node-cookie-bridge/README.md', 'examples/native-forms/README.md', 'examples/multipart-preview/README.md', 'examples/sqlite-list/README.md',
             'examples/shadow-dom/README.md', 'examples/edge-worker/README.md', 'examples/foreign-content/README.md',
+            'examples/dialog-review/README.md', 'examples/srcdoc-report/README.md',
             'examples/ordered-report/README.md', 'examples/ordered-window/README.md', 'examples/ordered-compression/README.md', 'examples/native-sequence/README.md', 'examples/http2/README.md', 'examples/selective-enhancement/README.md',
             'examples/fetch-hono/README.md', 'examples/express-http/README.md',
             'examples/express-http/proxy.md', 'examples/screenshots/README.md', 'examples/fastify-http/README.md', 'examples/tenant-composition/README.md', 'examples/external-csp/README.md', 'examples/trusted-types/README.md'

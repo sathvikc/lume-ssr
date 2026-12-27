@@ -1,0 +1,196 @@
+{
+  "generatorCommit": "ae55d6d8423d23f1f807442c7e0b82aef8016616",
+  "rendererArchiveSha256": "8e3777b2408476c0ad8be5b8d7e534c26816260284fb1b4e07539fbaef8bf466",
+  "sourceCommit": "3ad76df9f9feb72b648f0487247a55f9a21f3b59",
+  "newScreenshotBytes": 54689,
+  "rootExamplesPage": {
+    "baseline": {
+      "html": {
+        "raw": 11569,
+        "gzip": 3288,
+        "br": 2593
+      },
+      "inlineImage": 35948,
+      "firstViewHtmlAndImage": 47517
+    },
+    "candidate": {
+      "html": {
+        "raw": 12174,
+        "gzip": 3406,
+        "br": 2696
+      },
+      "inlineImage": 26232,
+      "firstViewHtmlAndImage": 38406
+    }
+  },
+  "buildAudits": [
+    {
+      "base": "/",
+      "htmlFiles": 17,
+      "localLinksAndAssets": 772,
+      "fragments": 354,
+      "getAndHeadByteChecks": 34,
+      "verified404": true
+    },
+    {
+      "base": "/lume-ssr/",
+      "htmlFiles": 17,
+      "localLinksAndAssets": 772,
+      "fragments": 354,
+      "getAndHeadByteChecks": 34,
+      "verified404": true
+    }
+  ],
+  "browser": [
+    {
+      "base": "/",
+      "browser": "156.0.8078.4",
+      "sourceCommit": "3ad76df9f9feb72b648f0487247a55f9a21f3b59",
+      "contexts": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "javaScriptEnabled": false,
+          "hero": {
+            "src": "/screenshots/dialog-review-open.png",
+            "alt": "Native confirmation dialog with edited quantity, delivery and request note",
+            "width": 390,
+            "height": 600
+          },
+          "initialImageRequests": [
+            "/screenshots/dialog-review-open.png"
+          ],
+          "scripts": 0,
+          "fitsViewport": true,
+          "guides": [
+            "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/dialog-review/README.md",
+            "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/srcdoc-report/README.md"
+          ],
+          "opened": [
+            {
+              "path": "/screenshots/dialog-review-receipt.png",
+              "width": 390,
+              "height": 380
+            },
+            {
+              "path": "/screenshots/srcdoc-report.png",
+              "width": 680,
+              "height": 350
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "javaScriptEnabled": false,
+          "hero": {
+            "src": "/screenshots/dialog-review-open.png",
+            "alt": "Native confirmation dialog with edited quantity, delivery and request note",
+            "width": 390,
+            "height": 600
+          },
+          "initialImageRequests": [
+            "/screenshots/dialog-review-open.png"
+          ],
+          "scripts": 0,
+          "fitsViewport": true,
+          "guides": [
+            "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/dialog-review/README.md",
+            "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/srcdoc-report/README.md"
+          ],
+          "opened": [
+            {
+              "path": "/screenshots/dialog-review-receipt.png",
+              "width": 390,
+              "height": 380
+            },
+            {
+              "path": "/screenshots/srcdoc-report.png",
+              "width": 680,
+              "height": 350
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "base": "/lume-ssr/",
+      "browser": "156.0.8078.4",
+      "sourceCommit": "3ad76df9f9feb72b648f0487247a55f9a21f3b59",
+      "contexts": [
+        {
+          "viewport": {
+            "width": 390,
+            "height": 844
+          },
+          "javaScriptEnabled": false,
+          "hero": {
+            "src": "/lume-ssr/screenshots/dialog-review-open.png",
+            "alt": "Native confirmation dialog with edited quantity, delivery and request note",
+            "width": 390,
+            "height": 600
+          },
+          "initialImageRequests": [
+            "/lume-ssr/screenshots/dialog-review-open.png"
+          ],
+          "scripts": 0,
+          "fitsViewport": true,
+          "guides": [
+            "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/dialog-review/README.md",
+            "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/srcdoc-report/README.md"
+          ],
+          "opened": [
+            {
+              "path": "/lume-ssr/screenshots/dialog-review-receipt.png",
+              "width": 390,
+              "height": 380
+            },
+            {
+              "path": "/lume-ssr/screenshots/srcdoc-report.png",
+              "width": 680,
+              "height": 350
+            }
+          ]
+        },
+        {
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "javaScriptEnabled": false,
+          "hero": {
+            "src": "/lume-ssr/screenshots/dialog-review-open.png",
+            "alt": "Native confirmation dialog with edited quantity, delivery and request note",
+            "width": 390,
+            "height": 600
+          },
+          "initialImageRequests": [
+            "/lume-ssr/screenshots/dialog-review-open.png"
+          ],
+          "scripts": 0,
+          "fitsViewport": true,
+          "guides": [
+            "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/dialog-review/README.md",
+            "https://github.com/sathvikc/lume-ssr/blob/3ad76df9f9feb72b648f0487247a55f9a21f3b59/examples/srcdoc-report/README.md"
+          ],
+          "opened": [
+            {
+              "path": "/lume-ssr/screenshots/dialog-review-receipt.png",
+              "width": 390,
+              "height": 380
+            },
+            {
+              "path": "/lume-ssr/screenshots/srcdoc-report.png",
+              "width": 680,
+              "height": 350
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
