@@ -93,7 +93,7 @@ HTML tags return a `SafeString`, or a `Promise<SafeString>` when async. Function
 Security behavior:
 - String children and attribute values are HTML-escaped.
 - Attribute names containing characters that could break out of the tag (whitespace, quotes, `=`, `>`, `/`) are dropped. Alpine/Vue-style names (`@click`, `:class`, `x-on:click.prevent`) are allowed.
-- Invalid tag names throw.
+- Invalid tag names throw. Lowercase hyphenated custom element names can also contain ASCII underscores and dots, such as `inventory-card_v2` or `h('inventory-card.v2', null)`. Use the factory for dotted names rather than JSX member syntax. This is a conservative accepted-name subset, not a full native registry-name validator. Tag selection remains application-controlled.
 - Choose attributes yourself and validate interpreted values such as URLs, CSS and event code. An iframe's [`srcdoc`](https://html.spec.whatwg.org/multipage/iframe-embed-object.html#attr-iframe-srcdoc) is a separate HTML document. The browser decodes the outer attribute before parsing that document, so only supply trusted HTML there.
 
 Attribute handling:

@@ -6,6 +6,9 @@ import { activeBoundaries } from './registration.js';
 // Tag names must look like real HTML/SVG/custom-element tags. Case is
 // preserved so SVG tags like <feGaussianBlur> render correctly.
 const VALID_TAG_NAME = /^[a-zA-Z][a-zA-Z0-9-]*$/;
+// Permit the common ASCII punctuation in autonomous custom element names.
+// Keep the ordinary tag fast path and reject all markup delimiters.
+const CUSTOM_TAG_CHARS = /^[a-z][a-z0-9._-]*$/;
 
 /**
  * Render a single child to its string form.
@@ -127,7 +130,7 @@ export function h(type, props, ...children) {
                 children = result.children;
             }
 
-            if (typeof type !== 'string' || !VALID_TAG_NAME.test(type)) {
+            if (typeof type !== 'string' || (!VALID_TAG_NAME.test(type) && !(CUSTOM_TAG_CHARS.test(type) && type.includes('-')))) {
                 throw new Error(`Invalid tag name: ${JSON.stringify(type)}`);
             }
 

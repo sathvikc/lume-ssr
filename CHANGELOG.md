@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.0 · 2026-12-26 · unpublished
+
+- **Custom elements:** Accept lowercase hyphenated names containing ASCII underscores and dots while retaining the existing tag-name validation and escaping.
+
 ## 0.8.0 · 2026-12-26 · unpublished
 
 - **Document viewport:** Override or omit the generated viewport meta tag without replacing the document shell; the default markup is unchanged.

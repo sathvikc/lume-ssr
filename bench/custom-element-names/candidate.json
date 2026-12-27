@@ -1,0 +1,272 @@
+{
+  "mode": "candidate",
+  "browser": "156.0.8078.4",
+  "node": "v24.24.0",
+  "baseline": [
+    {
+      "name": "inventory-card_v2",
+      "html": "<inventory-card_v2 data-note=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; &quot;note&quot;\"><template shadowrootmode=\"open\"><form action=\"/receipt\" method=\"get\"><label for=\"quantity\">Quantity</label><input id=\"quantity\" name=\"quantity\" value=\"2\" required /><button type=\"submit\">Submit</button><slot></slot></form></template><p>&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; &quot;note&quot;</p></inventory-card_v2>"
+    },
+    {
+      "name": "inventory-card.v2",
+      "html": "<inventory-card.v2 data-note=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; &quot;note&quot;\"><template shadowrootmode=\"open\"><form action=\"/receipt\" method=\"get\"><label for=\"quantity\">Quantity</label><input id=\"quantity\" name=\"quantity\" value=\"2\" required /><button type=\"submit\">Submit</button><slot></slot></form></template><p>&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; &quot;note&quot;</p></inventory-card.v2>"
+    },
+    {
+      "name": "inventory-card",
+      "html": "<inventory-card data-note=\"&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; &quot;note&quot;\"><template shadowrootmode=\"open\"><form action=\"/receipt\" method=\"get\"><label for=\"quantity\">Quantity</label><input id=\"quantity\" name=\"quantity\" value=\"2\" required /><button type=\"submit\">Submit</button><slot></slot></form></template><p>&quot;&gt;&lt;img src=x onerror=alert(1)&gt; &amp; &quot;note&quot;</p></inventory-card>"
+    }
+  ],
+  "invalid": 19,
+  "observations": {
+    "preact": {
+      "snapshot": [
+        {
+          "name": "inventory-card_v2",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        },
+        {
+          "name": "inventory-card.v2",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        },
+        {
+          "name": "inventory-card",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        }
+      ],
+      "form": "quantity=7",
+      "bytes": 1349
+    },
+    "sync": {
+      "snapshot": [
+        {
+          "name": "inventory-card_v2",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        },
+        {
+          "name": "inventory-card.v2",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        },
+        {
+          "name": "inventory-card",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        }
+      ],
+      "form": "quantity=7",
+      "bytes": 1401
+    },
+    "resolved": {
+      "snapshot": [
+        {
+          "name": "inventory-card_v2",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        },
+        {
+          "name": "inventory-card.v2",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        },
+        {
+          "name": "inventory-card",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        }
+      ],
+      "form": "quantity=7",
+      "bytes": 1401
+    },
+    "ordered": {
+      "snapshot": [
+        {
+          "name": "inventory-card_v2",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        },
+        {
+          "name": "inventory-card.v2",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        },
+        {
+          "name": "inventory-card",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        }
+      ],
+      "form": "quantity=7",
+      "bytes": 1401
+    },
+    "progressive": {
+      "snapshot": [
+        {
+          "name": "inventory-card_v2",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        },
+        {
+          "name": "inventory-card.v2",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        },
+        {
+          "name": "inventory-card",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        }
+      ],
+      "form": "quantity=7",
+      "bytes": 1881,
+      "chunks": [
+        408,
+        1357
+      ]
+    },
+    "native": {
+      "snapshot": [
+        {
+          "name": "inventory-card_v2",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        },
+        {
+          "name": "inventory-card.v2",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        },
+        {
+          "name": "inventory-card",
+          "ns": "http://www.w3.org/1999/xhtml",
+          "note": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "text": "\"><img src=x onerror=alert(1)> & \"note\"",
+          "value": "2",
+          "slot": 1,
+          "children": 1,
+          "images": 0
+        }
+      ],
+      "form": "quantity=7",
+      "bytes": 1382
+    },
+    "progressiveNoJS": {
+      "fallback": true,
+      "customElements": 0
+    }
+  },
+  "upgraded": [
+    {
+      "name": "inventory-card_v2",
+      "defined": true,
+      "rootRetained": true,
+      "inputRetained": true,
+      "value": "9",
+      "upgraded": "yes"
+    },
+    {
+      "name": "inventory-card.v2",
+      "defined": true,
+      "rootRetained": true,
+      "inputRetained": true,
+      "value": "9",
+      "upgraded": "yes"
+    },
+    {
+      "name": "inventory-card",
+      "defined": true,
+      "rootRetained": true,
+      "inputRetained": true,
+      "value": "9",
+      "upgraded": "yes"
+    }
+  ]
+}

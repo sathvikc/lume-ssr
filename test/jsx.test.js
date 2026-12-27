@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { runInNewContext } from 'node:vm';
-import { h, Fragment, SafeString, renderToString, renderChildren } from '../src/index.js';
+import { h, Fragment, SafeString, renderToString, renderChildren, use } from '../src/index.js';
 
 const html = (el) => String(el);
 
@@ -268,4 +268,38 @@ test('script/style children are still escaped by default, not interpreted as tru
     const text = '"<marker>&';
     assert.equal(html(h('script', null, text)), '<script>&quot;&lt;marker&gt;&amp;</script>');
     assert.equal(html(h('style', null, text)), '<style>&quot;&lt;marker&gt;&amp;</style>');
+});
+
+test('renders lowercase hyphenated custom names with ASCII underscore and dot', async () => {
+    for (const name of ['inventory-card_v2', 'inventory-card.v2', 'stock.v2-card', 'stock_v2-card']) {
+        const props = { 'data-note': '"><img>' };
+        const expected = `<${name} data-note="&quot;&gt;&lt;img&gt;">&lt;data&gt;</${name}>`;
+        assert.equal(html(h(name, props, '<data>')), expected);
+        assert.equal(await renderToString(h(name, props, Promise.resolve('<data>'))), expected);
+        const stop = use({ name: 'custom-name-test', element: () => ({ tag: name }) });
+        try { assert.equal(html(h('div', props, '<data>')), expected); }
+        finally { stop(); }
+    }
+    // Verify every ASCII code point in the new branch, not just a few delimiters.
+    for (let i = 0; i < 128; i++) {
+        const name = 'x-card_' + String.fromCharCode(i);
+        if (/^[a-z0-9._-]$/.test(String.fromCharCode(i))) {
+            assert.equal(html(h(name, null)), `<${name}></${name}>`);
+        } else {
+            assert.throws(() => h(name, null), /Invalid tag name/);
+        }
+    }
+    assert.throws(() => h('x-card-' + 'a-'.repeat(50000) + '<', null), /Invalid tag name/);
+    const unsupported = [
+        'input.foo', 'input_foo', 'X-card.v2', 'x-card.V2', 'x-card>',
+        'x-card<', 'x-card/', 'x-card\n', 'x-card\r', 'x-card\t', 'x-card\0',
+        'x-card"', "x-card'", 'x-card=', 'x-card:foo', 'x-card!',
+        'x-card\u00a0part', 'x-card\u2028part', 'x-card\ud800'
+    ];
+    for (const name of unsupported) {
+        assert.throws(() => h(name, null), /Invalid tag name/);
+        const stop = use({ name: 'custom-name-test', element: () => ({ tag: name }) });
+        try { assert.throws(() => h('div', null), /Invalid tag name/); }
+        finally { stop(); }
+    }
 });

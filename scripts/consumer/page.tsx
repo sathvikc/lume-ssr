@@ -119,3 +119,9 @@ const wrongSpellcheck = <div spellcheck="wrong" />;
 // @ts-expect-error Inherit is an IDL value, not a content attribute keyword.
 const wrongEditing = <div contenteditable="inherit" />;
 void [wrongHidden, wrongDraggable, wrongSpellcheck, wrongEditing];
+
+const versionedCard = <inventory-card_v2 data-note={'<&"'}>{Promise.resolve('<stock>')}</inventory-card_v2>;
+if (await renderToString(versionedCard) !== '<inventory-card_v2 data-note="&lt;&amp;&quot;">&lt;stock&gt;</inventory-card_v2>' ||
+    await renderToString(h('inventory-card.v2', null, '<stock>')) !== '<inventory-card.v2>&lt;stock&gt;</inventory-card.v2>') {
+    throw Error('ASCII custom element name punctuation');
+}

@@ -41,3 +41,9 @@ function invalidIndexedClassic() {
     h(IndexedClassic, { id: 42, key: 'key' });
 }
 void invalidIndexedClassic;
+
+const versionedCard = <inventory-card_v2 data-note={'<&"'}>{Promise.resolve('<stock>')}</inventory-card_v2>;
+if (await renderToString(versionedCard) !== '<inventory-card_v2 data-note="&lt;&amp;&quot;">&lt;stock&gt;</inventory-card_v2>' ||
+    await renderToString(h('inventory-card.v2', null, '<stock>')) !== '<inventory-card.v2>&lt;stock&gt;</inventory-card.v2>') {
+    throw Error('ASCII custom element name punctuation');
+}
