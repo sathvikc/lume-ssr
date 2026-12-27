@@ -1,0 +1,609 @@
+{
+  "serverNode": "v24.24.0",
+  "browser": "156.0.8078.4",
+  "demand": {
+    "opened": 1,
+    "requested": 2,
+    "yielded": 1,
+    "returned": 1,
+    "released": 1,
+    "rowPending": 0,
+    "rowPeak": 1,
+    "summaryStarted": 0,
+    "summaryFinished": 0,
+    "summaryAborted": 0,
+    "mainClosed": 0
+  },
+  "browserCases": {
+    "native-off-note": {
+      "initial": {
+        "opened": 1,
+        "requested": 1,
+        "yielded": 0,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "partial": {
+        "opened": 1,
+        "requested": 2,
+        "yielded": 1,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "final": {
+        "opened": 1,
+        "requested": 240,
+        "yielded": 240,
+        "returned": 0,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      },
+      "rows": 240,
+      "first": "1Tea & <coffee> 🍵3",
+      "last": "240Supply 240242",
+      "note": "Order <extra> parts & tea.",
+      "requests": 2,
+      "keyboardLink": true
+    },
+    "native-off-rows": {
+      "initial": {
+        "opened": 1,
+        "requested": 1,
+        "yielded": 0,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "partial": {
+        "opened": 1,
+        "requested": 2,
+        "yielded": 1,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "final": {
+        "opened": 1,
+        "requested": 240,
+        "yielded": 240,
+        "returned": 0,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      },
+      "rows": 240,
+      "first": "1Tea & <coffee> 🍵3",
+      "last": "240Supply 240242",
+      "note": "Order <extra> parts & tea.",
+      "requests": 2,
+      "keyboardLink": true
+    },
+    "native-on-note": {
+      "initial": {
+        "opened": 1,
+        "requested": 1,
+        "yielded": 0,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "partial": {
+        "opened": 1,
+        "requested": 2,
+        "yielded": 1,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "final": {
+        "opened": 1,
+        "requested": 240,
+        "yielded": 240,
+        "returned": 0,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      },
+      "rows": 240,
+      "first": "1Tea & <coffee> 🍵3",
+      "last": "240Supply 240242",
+      "note": "Order <extra> parts & tea.",
+      "requests": 2,
+      "keyboardLink": true
+    },
+    "native-on-rows": {
+      "initial": {
+        "opened": 1,
+        "requested": 1,
+        "yielded": 0,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "partial": {
+        "opened": 1,
+        "requested": 2,
+        "yielded": 1,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "final": {
+        "opened": 1,
+        "requested": 240,
+        "yielded": 240,
+        "returned": 0,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      },
+      "rows": 240,
+      "first": "1Tea & <coffee> 🍵3",
+      "last": "240Supply 240242",
+      "note": "Order <extra> parts & tea.",
+      "requests": 2,
+      "keyboardLink": true
+    },
+    "lume-off-note": {
+      "initial": {
+        "opened": 1,
+        "requested": 1,
+        "yielded": 0,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "partial": {
+        "opened": 1,
+        "requested": 2,
+        "yielded": 1,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "final": {
+        "opened": 1,
+        "requested": 240,
+        "yielded": 240,
+        "returned": 0,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      },
+      "rows": 240,
+      "first": "1Tea & <coffee> 🍵3",
+      "last": "240Supply 240242",
+      "note": "Order <extra> parts & tea.",
+      "requests": 2,
+      "keyboardLink": true
+    },
+    "lume-off-rows": {
+      "initial": {
+        "opened": 1,
+        "requested": 1,
+        "yielded": 0,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "partial": {
+        "opened": 1,
+        "requested": 2,
+        "yielded": 1,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "final": {
+        "opened": 1,
+        "requested": 240,
+        "yielded": 240,
+        "returned": 0,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      },
+      "rows": 240,
+      "first": "1Tea & <coffee> 🍵3",
+      "last": "240Supply 240242",
+      "note": "Order <extra> parts & tea.",
+      "requests": 2,
+      "keyboardLink": true
+    },
+    "lume-on-note": {
+      "initial": {
+        "opened": 1,
+        "requested": 1,
+        "yielded": 0,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "partial": {
+        "opened": 1,
+        "requested": 2,
+        "yielded": 1,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "final": {
+        "opened": 1,
+        "requested": 240,
+        "yielded": 240,
+        "returned": 0,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      },
+      "rows": 240,
+      "first": "1Tea & <coffee> 🍵3",
+      "last": "240Supply 240242",
+      "note": "Order <extra> parts & tea.",
+      "requests": 2,
+      "keyboardLink": true
+    },
+    "lume-on-rows": {
+      "initial": {
+        "opened": 1,
+        "requested": 1,
+        "yielded": 0,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "partial": {
+        "opened": 1,
+        "requested": 2,
+        "yielded": 1,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 1,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      },
+      "final": {
+        "opened": 1,
+        "requested": 240,
+        "yielded": 240,
+        "returned": 0,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      },
+      "rows": 240,
+      "first": "1Tea & <coffee> 🍵3",
+      "last": "240Supply 240242",
+      "note": "Order <extra> parts & tea.",
+      "requests": 2,
+      "keyboardLink": true
+    },
+    "native-summary-failure": {
+      "final": {
+        "opened": 1,
+        "requested": 240,
+        "yielded": 240,
+        "returned": 0,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      },
+      "main": 200,
+      "summary": 503
+    },
+    "native-blocked": {
+      "final": {
+        "opened": 1,
+        "requested": 240,
+        "yielded": 240,
+        "returned": 0,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 0,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      },
+      "cspBlocked": true,
+      "directLink": true
+    },
+    "native-cancel": {
+      "final": {
+        "opened": 1,
+        "requested": 1,
+        "yielded": 0,
+        "returned": 1,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 1,
+        "mainClosed": 1
+      }
+    },
+    "lume-summary-failure": {
+      "final": {
+        "opened": 1,
+        "requested": 240,
+        "yielded": 240,
+        "returned": 0,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      },
+      "main": 200,
+      "summary": 503
+    },
+    "lume-blocked": {
+      "final": {
+        "opened": 1,
+        "requested": 240,
+        "yielded": 240,
+        "returned": 0,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 0,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      },
+      "cspBlocked": true,
+      "directLink": true
+    },
+    "lume-cancel": {
+      "final": {
+        "opened": 1,
+        "requested": 1,
+        "yielded": 0,
+        "returned": 1,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 0,
+        "summaryAborted": 1,
+        "mainClosed": 1
+      }
+    }
+  },
+  "httpCases": {
+    "native-head-failure": {
+      "status": 503,
+      "noBody": true,
+      "method": 405,
+      "stats": {
+        "opened": 0,
+        "requested": 0,
+        "yielded": 0,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 0,
+        "rowPeak": 0,
+        "summaryStarted": 0,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      }
+    },
+    "native-late": {
+      "headNoWork": true,
+      "primary": 200,
+      "incomplete": true,
+      "summary": 200,
+      "final": {
+        "opened": 1,
+        "requested": 2,
+        "yielded": 1,
+        "returned": 1,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      }
+    },
+    "native-bytes": {
+      "main": {
+        "bytes": 19324,
+        "gzip": 3089,
+        "brotli": 1408,
+        "sha256": "d8300898b5d7ce946a3c97b83c1083b32e017e5d79e18aad6adca786045755dd"
+      },
+      "normalizedMain": {
+        "bytes": 19300,
+        "gzip": 3081,
+        "brotli": 1396,
+        "sha256": "11767e8eb3096b78af03a352f16107bb962e8b8c9efe0cb8614ed25a296b7e24"
+      },
+      "summary": {
+        "bytes": 269,
+        "gzip": 204,
+        "brotli": 128,
+        "sha256": "6056f337b8104a0b750a6d628c0e2dd9717772e5016842fe890e8ed307d25677"
+      }
+    },
+    "lume-head-failure": {
+      "status": 503,
+      "noBody": true,
+      "method": 405,
+      "stats": {
+        "opened": 0,
+        "requested": 0,
+        "yielded": 0,
+        "returned": 0,
+        "released": 0,
+        "rowPending": 0,
+        "rowPeak": 0,
+        "summaryStarted": 0,
+        "summaryFinished": 0,
+        "summaryAborted": 0,
+        "mainClosed": 0
+      }
+    },
+    "lume-late": {
+      "headNoWork": true,
+      "primary": 200,
+      "incomplete": true,
+      "summary": 200,
+      "final": {
+        "opened": 1,
+        "requested": 2,
+        "yielded": 1,
+        "returned": 1,
+        "released": 1,
+        "rowPending": 0,
+        "rowPeak": 1,
+        "summaryStarted": 1,
+        "summaryFinished": 1,
+        "summaryAborted": 0,
+        "mainClosed": 1
+      }
+    },
+    "lume-bytes": {
+      "main": {
+        "bytes": 19316,
+        "gzip": 3086,
+        "brotli": 1413,
+        "sha256": "90b954324ae97e8833303314c669dc7d9be5ece7ecf1d1a14454995522d22643"
+      },
+      "normalizedMain": {
+        "bytes": 19300,
+        "gzip": 3081,
+        "brotli": 1396,
+        "sha256": "11767e8eb3096b78af03a352f16107bb962e8b8c9efe0cb8614ed25a296b7e24"
+      },
+      "summary": {
+        "bytes": 311,
+        "gzip": 226,
+        "brotli": 140,
+        "sha256": "9eec1aff08e9f956176a16e90f296215aa517b1860d1956c117541fe2898ab74"
+      }
+    }
+  }
+}
