@@ -1,0 +1,42 @@
+{
+  "baseline": {
+    "version": "0.12.0",
+    "archiveBytes": 81675,
+    "unpackedBytes": 259750,
+    "sha256": "7c265e6003fbb64127dd258f8e5cb0554fbf0c0b832b00e2e61877216c6f2333",
+    "warningModule": {
+      "raw": 5235,
+      "gzip": 1739,
+      "brotli": 1460
+    }
+  },
+  "candidate": {
+    "version": "0.12.1",
+    "archiveBytes": 82097,
+    "unpackedBytes": 261442,
+    "sha256": "3552aae60382bc2196f57856e07f189cd81d627d16484f1ddb38eb13f2f562b7",
+    "warningModule": {
+      "raw": 6004,
+      "gzip": 1852,
+      "brotli": 1559
+    }
+  },
+  "both": {
+    "files": 55,
+    "sortedPathListSha256": "68b9c1888a572b60160f16dfde768aa5c349c8db48692111bff557db7f83145e",
+    "html": {
+      "raw": 5163,
+      "gzip": 691,
+      "brotli": 533,
+      "sha256": "17412756715b1a363792a6066a81571ddf4fba3245a7d6bf01c50f98b2330c65"
+    },
+    "runtimeDependencies": 0
+  },
+  "changedPaths": [
+    "package/src/core/a11y.js",
+    "package/package.json",
+    "package/docs/api-utilities.md",
+    "package/CHANGELOG.md"
+  ],
+  "removedPaths": []
+}

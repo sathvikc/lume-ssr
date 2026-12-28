@@ -1,0 +1,172 @@
+{
+  "browser": "156.0.8078.4",
+  "results": [
+    {
+      "id": "missing",
+      "title": null,
+      "name": "",
+      "role": "Iframe",
+      "warned": true
+    },
+    {
+      "id": "empty",
+      "title": "",
+      "name": "",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "ascii-space",
+      "title": " \t\n\n\f",
+      "name": "",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "bare",
+      "title": "",
+      "name": "",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "false",
+      "title": null,
+      "name": "",
+      "role": "Iframe",
+      "warned": true
+    },
+    {
+      "id": "null",
+      "title": null,
+      "name": "",
+      "role": "Iframe",
+      "warned": true
+    },
+    {
+      "id": "named",
+      "title": "Stock report",
+      "name": "Stock report",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "duplicate-first-empty",
+      "title": "",
+      "name": "",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "duplicate-first-omitted",
+      "title": "Stock report",
+      "name": "Stock report",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "duplicate-first-named",
+      "title": "Stock report",
+      "name": "Stock report",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "inherited",
+      "title": null,
+      "name": "",
+      "role": "Iframe",
+      "warned": true
+    },
+    {
+      "id": "setter-only",
+      "title": null,
+      "name": "",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "getter-unknown",
+      "title": "",
+      "name": "",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "non-enumerable",
+      "title": null,
+      "name": "",
+      "role": "Iframe",
+      "warned": true
+    },
+    {
+      "id": "coercion-unknown",
+      "title": "",
+      "name": "",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "aria-label-only",
+      "title": null,
+      "name": "Stock report",
+      "role": "Iframe",
+      "warned": true
+    },
+    {
+      "id": "aria-labelledby-only",
+      "title": null,
+      "name": "Stock report",
+      "role": "Iframe",
+      "warned": true
+    },
+    {
+      "id": "labelledby-missing",
+      "title": "",
+      "name": "",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "aria-empty-with-title",
+      "title": "Stock report",
+      "name": "Stock report",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "nbsp",
+      "title": " ",
+      "name": " ",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "zero-width",
+      "title": "​",
+      "name": "​",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "numeric",
+      "title": "0",
+      "name": "0",
+      "role": "Iframe",
+      "warned": false
+    },
+    {
+      "id": "line-separator",
+      "title": " ",
+      "name": "",
+      "role": "Iframe",
+      "warned": false
+    }
+  ],
+  "reads": {
+    "getterReads": 2,
+    "conversions": 2,
+    "unusedGetterReads": 0
+  },
+  "markupIdentical": true
+}

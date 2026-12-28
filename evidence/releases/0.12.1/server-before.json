@@ -1,0 +1,123 @@
+{
+  "frames": [
+    {
+      "id": "missing",
+      "warned": true,
+      "html": "<iframe id=\"missing\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\"></iframe>"
+    },
+    {
+      "id": "empty",
+      "warned": false,
+      "html": "<iframe id=\"empty\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title=\"\"></iframe>"
+    },
+    {
+      "id": "ascii-space",
+      "warned": false,
+      "html": "<iframe id=\"ascii-space\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title=\" \t\n\r\f\"></iframe>"
+    },
+    {
+      "id": "bare",
+      "warned": false,
+      "html": "<iframe id=\"bare\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title></iframe>"
+    },
+    {
+      "id": "false",
+      "warned": true,
+      "html": "<iframe id=\"false\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\"></iframe>"
+    },
+    {
+      "id": "null",
+      "warned": true,
+      "html": "<iframe id=\"null\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\"></iframe>"
+    },
+    {
+      "id": "named",
+      "warned": false,
+      "html": "<iframe id=\"named\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title=\"Stock report\"></iframe>"
+    },
+    {
+      "id": "duplicate-first-empty",
+      "warned": false,
+      "html": "<iframe id=\"duplicate-first-empty\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" TITLE=\"\" title=\"Stock report\"></iframe>"
+    },
+    {
+      "id": "duplicate-first-omitted",
+      "warned": false,
+      "html": "<iframe id=\"duplicate-first-omitted\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title=\"Stock report\"></iframe>"
+    },
+    {
+      "id": "duplicate-first-named",
+      "warned": false,
+      "html": "<iframe id=\"duplicate-first-named\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" TITLE=\"Stock report\" title=\"\"></iframe>"
+    },
+    {
+      "id": "inherited",
+      "warned": true,
+      "html": "<iframe id=\"inherited\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\"></iframe>"
+    },
+    {
+      "id": "setter-only",
+      "warned": false,
+      "html": "<iframe id=\"setter-only\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\"></iframe>"
+    },
+    {
+      "id": "getter-unknown",
+      "warned": false,
+      "html": "<iframe id=\"getter-unknown\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title=\"\"></iframe>"
+    },
+    {
+      "id": "non-enumerable",
+      "warned": true,
+      "html": "<iframe id=\"non-enumerable\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\"></iframe>"
+    },
+    {
+      "id": "coercion-unknown",
+      "warned": false,
+      "html": "<iframe id=\"coercion-unknown\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title=\"\"></iframe>"
+    },
+    {
+      "id": "aria-label-only",
+      "warned": true,
+      "html": "<iframe id=\"aria-label-only\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" aria-label=\"Stock report\"></iframe>"
+    },
+    {
+      "id": "aria-labelledby-only",
+      "warned": true,
+      "html": "<iframe id=\"aria-labelledby-only\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" aria-labelledby=\"report-name\"></iframe>"
+    },
+    {
+      "id": "labelledby-missing",
+      "warned": false,
+      "html": "<iframe id=\"labelledby-missing\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title=\"\" aria-labelledby=\"not-present\"></iframe>"
+    },
+    {
+      "id": "aria-empty-with-title",
+      "warned": false,
+      "html": "<iframe id=\"aria-empty-with-title\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title=\"Stock report\" aria-label=\"\"></iframe>"
+    },
+    {
+      "id": "nbsp",
+      "warned": false,
+      "html": "<iframe id=\"nbsp\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title=\" \"></iframe>"
+    },
+    {
+      "id": "zero-width",
+      "warned": false,
+      "html": "<iframe id=\"zero-width\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title=\"​\"></iframe>"
+    },
+    {
+      "id": "numeric",
+      "warned": false,
+      "html": "<iframe id=\"numeric\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title=\"0\"></iframe>"
+    },
+    {
+      "id": "line-separator",
+      "warned": false,
+      "html": "<iframe id=\"line-separator\" srcdoc=\"&lt;!doctype html&gt;&lt;title&gt;Nested document&lt;/title&gt;&lt;p&gt;Fixture&lt;/p&gt;\" width=\"300\" height=\"40\" title=\" \"></iframe>"
+    }
+  ],
+  "getterReads": 2,
+  "conversions": 2,
+  "unusedGetterReads": 0,
+  "markupIdentical": true
+}

@@ -1,0 +1,9 @@
+Node 18.20.8: 246 tests, 246 pass, 0 fail, 0 cancelled, 0 skipped
+Node 20.20.2: 246 tests, 246 pass, 0 fail, 0 cancelled, 0 skipped
+Node 22.24.0: 246 tests, 246 pass, 0 fail, 0 cancelled, 0 skipped
+Node 24.24.0: 246 tests, 246 pass, 0 fail, 0 cancelled, 0 skipped
+13 shipped JS modules covered; no ignored or missing modules.
+TypeScript 5.4.5 and 5.9.3 each:
+lume-ssr-0.12.1.tgz passed packed resources, ESM and all six typed exports; production, development and classic TSX (NodeNext and Bundler)
+/: 17 HTML files; 799 local links/assets; 381 fragments; 34 GET and HEAD byte checks; 404 verified
+/lume-ssr/: 17 HTML files; 799 local links/assets; 381 fragments; 34 GET and HEAD byte checks; 404 verified
