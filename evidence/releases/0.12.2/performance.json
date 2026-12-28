@@ -1,0 +1,636 @@
+{
+  "baselineThenCandidate": {
+    "node": "v24.24.0",
+    "workload": "50000-row ordinary mapped synchronous iterator; incremental SHA-256 sink; no waits or network",
+    "payload": {
+      "bytes": 3077887,
+      "chunks": 50002,
+      "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+      "opens": 1,
+      "nexts": 50001,
+      "rows": 50000,
+      "returns": 0,
+      "gzip": 261008,
+      "brotli": 110348
+    },
+    "pairs": [
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 173.88817000000003,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "candidate": {
+          "ms": 188.404922,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 8.348326398512306
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "ms": 164.30776300000002,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "baseline": {
+          "ms": 231.293031,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": -28.961213275812014
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 169.976275,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "candidate": {
+          "ms": 173.163838,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 1.8752987733141158
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "ms": 186.603853,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "baseline": {
+          "ms": 152.412525,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 22.433410902417638
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 188.86212399999997,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "candidate": {
+          "ms": 176.843567,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": -6.363667179767585
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "ms": 221.14556200000004,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "baseline": {
+          "ms": 187.93971100000002,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 17.66835269848852
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 165.61965999999998,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "candidate": {
+          "ms": 194.24257500000002,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 17.282317207993316
+      }
+    ],
+    "medianMs": {
+      "baseline": 173.88817000000003,
+      "candidate": 186.603853
+    },
+    "medianPairedChange": 8.348326398512306
+  },
+  "candidateThenBaseline": {
+    "node": "v24.24.0",
+    "workload": "50000-row ordinary mapped synchronous iterator; incremental SHA-256 sink; no waits or network",
+    "payload": {
+      "bytes": 3077887,
+      "chunks": 50002,
+      "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+      "opens": 1,
+      "nexts": 50001,
+      "rows": 50000,
+      "returns": 0,
+      "gzip": 261008,
+      "brotli": 110348
+    },
+    "pairs": [
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 191.684401,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "candidate": {
+          "ms": 125.60950399999999,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": -34.470669838178445
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "ms": 141.93043600000001,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "baseline": {
+          "ms": 128.70993999999996,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 10.271542353294594
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 457.41401600000006,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "candidate": {
+          "ms": 121.15532000000002,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": -73.51298478794318
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "ms": 167.927202,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "baseline": {
+          "ms": 156.73999000000003,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 7.137433146448435
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 237.512167,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "candidate": {
+          "ms": 192.51977899999997,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": -18.943192918617946
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "ms": 325.678478,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "baseline": {
+          "ms": 183.06605000000002,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 77.90217137475788
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 186.54412000000002,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "candidate": {
+          "ms": 198.11072899999996,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 6.2004682860011595
+      }
+    ],
+    "medianMs": {
+      "baseline": 186.54412000000002,
+      "candidate": 167.927202
+    },
+    "medianPairedChange": 6.2004682860011595
+  },
+  "baselineThenBaseline": {
+    "node": "v24.24.0",
+    "workload": "50000-row ordinary mapped synchronous iterator; incremental SHA-256 sink; no waits or network",
+    "payload": {
+      "bytes": 3077887,
+      "chunks": 50002,
+      "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+      "opens": 1,
+      "nexts": 50001,
+      "rows": 50000,
+      "returns": 0,
+      "gzip": 261008,
+      "brotli": 110348
+    },
+    "pairs": [
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 378.68681599999996,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "candidate": {
+          "ms": 245.711004,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": -35.11498324779281
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "ms": 282.266437,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "baseline": {
+          "ms": 254.458287,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 10.928372712027246
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 473.82639699999993,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "candidate": {
+          "ms": 387.170997,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": -18.288428113894195
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "ms": 200.32033099999998,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "baseline": {
+          "ms": 142.234802,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 40.83777541308067
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 186.844839,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "candidate": {
+          "ms": 595.006272,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 218.44940175200662
+      },
+      {
+        "order": [
+          "candidate",
+          "baseline"
+        ],
+        "candidate": {
+          "ms": 381.7302820000001,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "baseline": {
+          "ms": 652.467619,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": -41.49437138580817
+      },
+      {
+        "order": [
+          "baseline",
+          "candidate"
+        ],
+        "baseline": {
+          "ms": 228.1431,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "candidate": {
+          "ms": 274.7413,
+          "bytes": 3077887,
+          "chunks": 50002,
+          "sha256": "e4778b3686557fa99b6365a0b8a0ca0f630cc168136fa19ee1360cd901536529",
+          "opens": 1,
+          "nexts": 50001,
+          "rows": 50000,
+          "returns": 0
+        },
+        "percentChange": 20.424987650294923
+      }
+    ],
+    "medianMs": {
+      "baseline": 254.458287,
+      "candidate": 282.266437
+    },
+    "medianPairedChange": 10.928372712027246
+  },
+  "host": "Linux x64 AMD EPYC 9V74 80-Core Processor (shared host)"
+}

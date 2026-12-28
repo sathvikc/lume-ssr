@@ -1,0 +1,722 @@
+{
+  "18.20.8": {
+    "before": {
+      "node": "v18.20.8",
+      "results": [
+        {
+          "case": "done-error",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-call",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-abort",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "factory-next",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-input",
+          "status": 1,
+          "passed": false,
+          "error": "Error: abandoned original"
+        },
+        {
+          "case": "mapper-cancel-input",
+          "status": 1,
+          "passed": false,
+          "error": "Error: abandoned nested input"
+        },
+        {
+          "case": "mapper-abort-shared-promise",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-throw",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-success-owns-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "discarded-accessor",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        }
+      ]
+    },
+    "after": {
+      "node": "v18.20.8",
+      "results": [
+        {
+          "case": "done-error",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-call",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-abort",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "factory-next",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-cancel-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-shared-promise",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-throw",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-success-owns-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "discarded-accessor",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        }
+      ]
+    }
+  },
+  "20.20.2": {
+    "before": {
+      "node": "v20.20.2",
+      "results": [
+        {
+          "case": "done-error",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-call",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-abort",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "factory-next",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-input",
+          "status": 1,
+          "passed": false,
+          "error": "Error: abandoned original"
+        },
+        {
+          "case": "mapper-cancel-input",
+          "status": 1,
+          "passed": false,
+          "error": "Error: abandoned nested input"
+        },
+        {
+          "case": "mapper-abort-shared-promise",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-throw",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-success-owns-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "discarded-accessor",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        }
+      ]
+    },
+    "after": {
+      "node": "v20.20.2",
+      "results": [
+        {
+          "case": "done-error",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-call",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-abort",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "factory-next",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-cancel-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-shared-promise",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-throw",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-success-owns-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "discarded-accessor",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        }
+      ]
+    }
+  },
+  "22.24.0": {
+    "before": {
+      "node": "v22.24.0",
+      "results": [
+        {
+          "case": "done-error",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-call",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-abort",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "factory-next",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-input",
+          "status": 1,
+          "passed": false,
+          "error": "Error: abandoned original"
+        },
+        {
+          "case": "mapper-cancel-input",
+          "status": 1,
+          "passed": false,
+          "error": "Error: abandoned nested input"
+        },
+        {
+          "case": "mapper-abort-shared-promise",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-throw",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-success-owns-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "discarded-accessor",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        }
+      ]
+    },
+    "after": {
+      "node": "v22.24.0",
+      "results": [
+        {
+          "case": "done-error",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-call",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-abort",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "factory-next",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-cancel-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-shared-promise",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-throw",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-success-owns-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "discarded-accessor",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        }
+      ]
+    }
+  },
+  "24.24.0": {
+    "before": {
+      "node": "v24.24.0",
+      "results": [
+        {
+          "case": "done-error",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-call",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-abort",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "factory-next",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-input",
+          "status": 1,
+          "passed": false,
+          "error": "Error: abandoned original"
+        },
+        {
+          "case": "mapper-cancel-input",
+          "status": 1,
+          "passed": false,
+          "error": "Error: abandoned nested input"
+        },
+        {
+          "case": "mapper-abort-shared-promise",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-throw",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-success-owns-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "discarded-accessor",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        }
+      ]
+    },
+    "after": {
+      "node": "v24.24.0",
+      "results": [
+        {
+          "case": "done-error",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-call",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "done-abort",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "next-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-then",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "return-proxy",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "factory-next",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-cancel-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-shared-promise",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-abort-throw",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "mapper-success-owns-input",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        },
+        {
+          "case": "discarded-accessor",
+          "status": 0,
+          "passed": true,
+          "error": ""
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "before": {
+    "node": "v24.24.0",
+    "receipts": [
+      {
+        "id": "native-array-ignored",
+        "status": 1,
+        "stdout": "[ 'ok' ]",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "native-iterator-ignored",
+        "status": 1,
+        "stdout": "{ value: 'ok', done: false }",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "native-for-await",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "sequence-ignored",
+        "status": 1,
+        "stdout": "ok",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "sequence-delayed",
+        "status": 1,
+        "stdout": "",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "sequence-observed-delayed",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "sequence-return-same",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "sequence-await",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "sequence-no-mapper",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "sequence-sync-throw",
+        "status": 0,
+        "stdout": "caught mapper",
+        "error": ""
+      },
+      {
+        "id": "sequence-async-reject-ignored-input",
+        "status": 1,
+        "stdout": "caught mapper",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "sequence-lazy-unused",
+        "status": 0,
+        "stdout": "ok\nreads 0",
+        "error": ""
+      },
+      {
+        "id": "array-ignored",
+        "status": 1,
+        "stdout": "ok",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "array-delayed",
+        "status": 1,
+        "stdout": "",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "array-observed-delayed",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "array-return-same",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "array-sync-throw",
+        "status": 0,
+        "stdout": "caught mapper",
+        "error": ""
+      },
+      {
+        "id": "array-async-reject-ignored-input",
+        "status": 1,
+        "stdout": "caught mapper",
+        "error": "Error: input rejected"
+      }
+    ]
+  },
+  "after": {
+    "node": "v24.24.0",
+    "receipts": [
+      {
+        "id": "native-array-ignored",
+        "status": 1,
+        "stdout": "[ 'ok' ]",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "native-iterator-ignored",
+        "status": 1,
+        "stdout": "{ value: 'ok', done: false }",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "native-for-await",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "sequence-ignored",
+        "status": 1,
+        "stdout": "ok",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "sequence-delayed",
+        "status": 1,
+        "stdout": "",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "sequence-observed-delayed",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "sequence-return-same",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "sequence-await",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "sequence-no-mapper",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "sequence-sync-throw",
+        "status": 0,
+        "stdout": "caught mapper",
+        "error": ""
+      },
+      {
+        "id": "sequence-async-reject-ignored-input",
+        "status": 1,
+        "stdout": "caught mapper",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "sequence-lazy-unused",
+        "status": 0,
+        "stdout": "ok\nreads 0",
+        "error": ""
+      },
+      {
+        "id": "array-ignored",
+        "status": 1,
+        "stdout": "ok",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "array-delayed",
+        "status": 1,
+        "stdout": "",
+        "error": "Error: input rejected"
+      },
+      {
+        "id": "array-observed-delayed",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "array-return-same",
+        "status": 0,
+        "stdout": "caught input rejected",
+        "error": ""
+      },
+      {
+        "id": "array-sync-throw",
+        "status": 0,
+        "stdout": "caught mapper",
+        "error": ""
+      },
+      {
+        "id": "array-async-reject-ignored-input",
+        "status": 1,
+        "stdout": "caught mapper",
+        "error": "Error: input rejected"
+      }
+    ]
+  }
+}

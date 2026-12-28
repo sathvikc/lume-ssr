@@ -1,0 +1,37 @@
+{
+  "baseline": {
+    "version": "0.12.1",
+    "archiveBytes": 82097,
+    "unpackedBytes": 261442,
+    "sha256": "3552aae60382bc2196f57856e07f189cd81d627d16484f1ddb38eb13f2f562b7",
+    "sequence": {
+      "raw": 7729,
+      "gzip": 2176,
+      "brotli": 1831
+    }
+  },
+  "candidate": {
+    "version": "0.12.2",
+    "archiveBytes": 82370,
+    "unpackedBytes": 262666,
+    "sha256": "a41174a04e352e83b77fba33d602e0cd6cb4f055cec8103e99cc5dbcac28a25f",
+    "sequence": {
+      "raw": 8156,
+      "gzip": 2268,
+      "brotli": 1905
+    }
+  },
+  "both": {
+    "files": 55,
+    "sortedPathListSha256": "68b9c1888a572b60160f16dfde768aa5c349c8db48692111bff557db7f83145e",
+    "runtimeDependencies": 0
+  },
+  "changedPaths": [
+    "package/src/core/sequence.js",
+    "package/package.json",
+    "package/docs/api-rendering.md",
+    "package/docs/api-streams.md",
+    "package/CHANGELOG.md"
+  ],
+  "removedPaths": []
+}
