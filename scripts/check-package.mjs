@@ -125,9 +125,11 @@ try {
     assert.doesNotMatch(html, /<script|\[object Promise\]/);
     copyFileSync('scripts/consumer/stream.mjs', join(cwd, 'stream.mjs'));
     copyFileSync('scripts/consumer/sequence-edge.mjs', join(cwd, 'sequence-edge.mjs'));
+    copyFileSync('scripts/consumer/plugin-failure.mjs', join(cwd, 'plugin-failure.mjs'));
     for (const node of [process.execPath, ...process.argv.slice(3)]) {
         run(node, ['--unhandled-rejections=strict', 'stream.mjs']);
         run(node, ['--unhandled-rejections=strict', 'sequence-edge.mjs']);
+        run(node, ['--unhandled-rejections=strict', 'plugin-failure.mjs']);
     }
     copyFileSync('scripts/consumer/page.tsx', join(cwd, 'page.tsx'));
     copyFileSync('scripts/consumer/subpaths.ts', join(cwd, 'subpaths.ts'));

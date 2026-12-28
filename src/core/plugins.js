@@ -55,7 +55,7 @@ export function unuse(name) {
  * Run all element hooks for one element. Called from h() for string tags.
  * Returns the (possibly replaced) tag/props/children.
  */
-export function applyElementPlugins(tag, props, children) {
+export function applyElementPlugins(tag, props, children, childHistory) {
     for (let i = 0; i < plugins.length; i++) {
         const hook = plugins[i].element;
         if (!hook) continue;
@@ -63,7 +63,10 @@ export function applyElementPlugins(tag, props, children) {
         if (result) {
             if (result.tag !== undefined) tag = result.tag;
             if (result.props !== undefined) props = result.props;
-            if (result.children !== undefined) children = result.children;
+            if (result.children !== undefined) {
+                children = result.children;
+                childHistory.push(children);
+            }
         }
     }
     return { tag, props, children };

@@ -113,6 +113,7 @@ function checkedElement(type, attrs, content, preformatted) {
  * @returns {SafeString|Promise<SafeString>} HTML string wrapped in SafeString
  */
 export function h(type, props, ...children) {
+    let pluginChildren;
     try {
         // Classic JSX can supply children through a spread. Nested JSX
         // takes precedence, even when the positional child is undefined.
@@ -136,7 +137,11 @@ export function h(type, props, ...children) {
         if (typeof type === 'string') {
             // Element plugins may replace tag, props or children
             if (registeredPlugins.length) {
-                const result = applyElementPlugins(type, props, flattenChildren(children));
+                const flattened = flattenChildren(children);
+                // Preserve child collections only on the plugin path so a
+                // later synchronous failure can observe discarded promises.
+                pluginChildren = [children, flattened];
+                const result = applyElementPlugins(type, props, flattened, pluginChildren);
                 type = result.tag;
                 props = result.props;
                 children = result.children;
@@ -193,7 +198,7 @@ export function h(type, props, ...children) {
     } catch (error) {
         // Preserve a synchronous renderer error, but observe eager input
         // children the renderer cannot use after that error.
-        observeDiscardedPromises(children);
+        observeDiscardedPromises(pluginChildren ? [children, pluginChildren] : children);
         throw error;
     }
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.3 · 2026-12-28 · unpublished
+
+- **Plugins:** Preserve original and returned child collections for best-effort promise cleanup if a later hook or synchronous render step throws. Successful replacement behavior is unchanged.
+
 ## 0.12.2 · 2026-12-28 · unpublished
 
 - **Ordered streams:** Observe an abandoned mapper input as well as its replacement when the mapper synchronously cancels or aborts the stream. Ordinary mapper-owned values are unchanged.
