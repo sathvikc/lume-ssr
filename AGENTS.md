@@ -49,7 +49,7 @@ CI runs core tests on Node 18/20/22/24. Node 24 runs the four coverage gates and
 src/core/jsx.js       h(), Fragment, children and components
 src/core/render.js    renderToString, renderDocument, serializeState
 src/core/stream.js    renderToStream, Suspense, htmlResponse
-src/core/sequence.js  ordered async iterator fragments and cleanup
+src/core/sequence.js  ordered iterator fragments and cleanup
 src/core/utils.js     escaping, attributes, raw, SafeString
 src/core/plugins.js   use/unuse; a11y.js is an opt-in plugin
 src/jsx*-runtime.js   automatic JSX exports

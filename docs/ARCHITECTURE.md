@@ -37,7 +37,7 @@ Render JavaScript or JSX to HTML on the server or at build time with no runtime 
         a11y (src/core/a11y.js): opt-in warnings, implemented as a plugin
 ```
 
-The separate src/core/sequence.js helper renders an ordered async iterator using the same child renderer and a demand-controlled Web Stream. Its optional opening, row and closing callbacks run on demand, without using Suspense registration. sequenceResponse adds a native Response with shared metadata validation in src/core/response.js; the existing renderToStream path is unchanged.
+The separate src/core/sequence.js helper renders a synchronous or asynchronous iterator in order using the same child renderer and a demand-controlled Web Stream. Its optional opening, row and closing callbacks run on demand, without using Suspense registration. sequenceResponse adds a native Response with shared metadata validation in src/core/response.js; the existing renderToStream path is unchanged.
 
 ## Module walkthrough
 

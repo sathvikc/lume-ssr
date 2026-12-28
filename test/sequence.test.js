@@ -181,7 +181,7 @@ test('factory/next/render failure keeps primary error and observes return failur
                     return() { returns++; return Promise.reject(secondary); }
                 };
             }).getReader();
-            await assert.rejects(reader.read(),error=>at==='invalid result'?error instanceof TypeError:error===primary);
+            await assert.rejects(reader.read(),error=>at==='invalid result'?error instanceof TypeError && error.message === 'Iterator next() must return an iterator result':error===primary);
             await later(); assert.equal(returns,at==='factory'?0:1);
         }
         assert.equal(logs.length,4);

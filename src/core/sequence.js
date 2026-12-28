@@ -111,7 +111,7 @@ export function renderSequence(open, { signal, before, render, after } = {}) {
                     catch (error) { discardValue(step); throw error; }
                     if (stopped) { discardValue(result); return; }
                     if (result == null || (typeof result !== 'object' && typeof result !== 'function')) {
-                        throw new TypeError('Async iterator next() must return an iterator result');
+                        throw new TypeError('Iterator next() must return an iterator result');
                     }
                     let done;
                     try { done = result.done; }

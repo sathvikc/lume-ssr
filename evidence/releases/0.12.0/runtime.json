@@ -1,0 +1,315 @@
+{
+  "runs": [
+    {
+      "host": 22,
+      "baseline": {
+        "node": "v22.24.0",
+        "cases": {
+          "unread": {
+            "opens": 0,
+            "seen": [],
+            "footer": 0,
+            "lockObserved": false,
+            "dropAfter": true,
+            "bytes": 0,
+            "gzip": 20,
+            "brotli": 1,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "html": ""
+          },
+          "shell-only": {
+            "opens": 0,
+            "seen": [],
+            "footer": 0,
+            "lockObserved": false,
+            "dropAfter": true,
+            "bytes": 170,
+            "gzip": 141,
+            "brotli": 99,
+            "sha256": "33fbac5dad9069d09808bfe9b631a0810f8d5420774b028f58a0026a49528208",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol>"
+          },
+          "cancel": {
+            "opens": 1,
+            "seen": [
+              1
+            ],
+            "footer": 0,
+            "lockObserved": true,
+            "dropAfter": true,
+            "bytes": 207,
+            "gzip": 167,
+            "brotli": 108,
+            "sha256": "14092b02d9344e5e958326eb9a33aa2a86f422112079e0da8a6b6b2be241c280",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol><li data-id=\"1\">Tea &amp; coffee</li>"
+          },
+          "failure": {
+            "opens": 1,
+            "seen": [
+              1,
+              2
+            ],
+            "footer": 0,
+            "lockObserved": true,
+            "dropAfter": true,
+            "bytes": 207,
+            "gzip": 167,
+            "brotli": 108,
+            "sha256": "14092b02d9344e5e958326eb9a33aa2a86f422112079e0da8a6b6b2be241c280",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol><li data-id=\"1\">Tea &amp; coffee</li>"
+          },
+          "complete": {
+            "opens": 1,
+            "seen": [
+              1,
+              2,
+              3
+            ],
+            "footer": 1,
+            "lockObserved": true,
+            "dropAfter": true,
+            "bytes": 354,
+            "gzip": 238,
+            "brotli": 175,
+            "sha256": "b7c72f4b34141c1b033257e6cbe07294be338e2f90c756fd986b4714c087acf2",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol><li data-id=\"1\">Tea &amp; coffee</li><li data-id=\"2\">Filter &lt;fine&gt;</li><li data-id=\"3\">&lt;script&gt;not code&lt;/script&gt;</li></ol><p>Report complete.</p></main></body></html>"
+          }
+        }
+      },
+      "candidate": {
+        "node": "v22.24.0",
+        "cases": {
+          "unread": {
+            "opens": 0,
+            "seen": [],
+            "footer": 0,
+            "lockObserved": false,
+            "dropAfter": true,
+            "bytes": 0,
+            "gzip": 20,
+            "brotli": 1,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "html": ""
+          },
+          "shell-only": {
+            "opens": 0,
+            "seen": [],
+            "footer": 0,
+            "lockObserved": false,
+            "dropAfter": true,
+            "bytes": 170,
+            "gzip": 141,
+            "brotli": 99,
+            "sha256": "33fbac5dad9069d09808bfe9b631a0810f8d5420774b028f58a0026a49528208",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol>"
+          },
+          "cancel": {
+            "opens": 1,
+            "seen": [
+              1
+            ],
+            "footer": 0,
+            "lockObserved": true,
+            "dropAfter": true,
+            "bytes": 207,
+            "gzip": 167,
+            "brotli": 108,
+            "sha256": "14092b02d9344e5e958326eb9a33aa2a86f422112079e0da8a6b6b2be241c280",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol><li data-id=\"1\">Tea &amp; coffee</li>"
+          },
+          "failure": {
+            "opens": 1,
+            "seen": [
+              1,
+              2
+            ],
+            "footer": 0,
+            "lockObserved": true,
+            "dropAfter": true,
+            "bytes": 207,
+            "gzip": 167,
+            "brotli": 108,
+            "sha256": "14092b02d9344e5e958326eb9a33aa2a86f422112079e0da8a6b6b2be241c280",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol><li data-id=\"1\">Tea &amp; coffee</li>"
+          },
+          "complete": {
+            "opens": 1,
+            "seen": [
+              1,
+              2,
+              3
+            ],
+            "footer": 1,
+            "lockObserved": true,
+            "dropAfter": true,
+            "bytes": 354,
+            "gzip": 238,
+            "brotli": 175,
+            "sha256": "b7c72f4b34141c1b033257e6cbe07294be338e2f90c756fd986b4714c087acf2",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol><li data-id=\"1\">Tea &amp; coffee</li><li data-id=\"2\">Filter &lt;fine&gt;</li><li data-id=\"3\">&lt;script&gt;not code&lt;/script&gt;</li></ol><p>Report complete.</p></main></body></html>"
+          }
+        }
+      },
+      "byteIdenticalReceipt": true
+    },
+    {
+      "host": 24,
+      "baseline": {
+        "node": "v24.24.0",
+        "cases": {
+          "unread": {
+            "opens": 0,
+            "seen": [],
+            "footer": 0,
+            "lockObserved": false,
+            "dropAfter": true,
+            "bytes": 0,
+            "gzip": 20,
+            "brotli": 1,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "html": ""
+          },
+          "shell-only": {
+            "opens": 0,
+            "seen": [],
+            "footer": 0,
+            "lockObserved": false,
+            "dropAfter": true,
+            "bytes": 170,
+            "gzip": 141,
+            "brotli": 99,
+            "sha256": "33fbac5dad9069d09808bfe9b631a0810f8d5420774b028f58a0026a49528208",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol>"
+          },
+          "cancel": {
+            "opens": 1,
+            "seen": [
+              1
+            ],
+            "footer": 0,
+            "lockObserved": true,
+            "dropAfter": true,
+            "bytes": 207,
+            "gzip": 167,
+            "brotli": 108,
+            "sha256": "14092b02d9344e5e958326eb9a33aa2a86f422112079e0da8a6b6b2be241c280",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol><li data-id=\"1\">Tea &amp; coffee</li>"
+          },
+          "failure": {
+            "opens": 1,
+            "seen": [
+              1,
+              2
+            ],
+            "footer": 0,
+            "lockObserved": true,
+            "dropAfter": true,
+            "bytes": 207,
+            "gzip": 167,
+            "brotli": 108,
+            "sha256": "14092b02d9344e5e958326eb9a33aa2a86f422112079e0da8a6b6b2be241c280",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol><li data-id=\"1\">Tea &amp; coffee</li>"
+          },
+          "complete": {
+            "opens": 1,
+            "seen": [
+              1,
+              2,
+              3
+            ],
+            "footer": 1,
+            "lockObserved": true,
+            "dropAfter": true,
+            "bytes": 354,
+            "gzip": 238,
+            "brotli": 175,
+            "sha256": "b7c72f4b34141c1b033257e6cbe07294be338e2f90c756fd986b4714c087acf2",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol><li data-id=\"1\">Tea &amp; coffee</li><li data-id=\"2\">Filter &lt;fine&gt;</li><li data-id=\"3\">&lt;script&gt;not code&lt;/script&gt;</li></ol><p>Report complete.</p></main></body></html>"
+          }
+        }
+      },
+      "candidate": {
+        "node": "v24.24.0",
+        "cases": {
+          "unread": {
+            "opens": 0,
+            "seen": [],
+            "footer": 0,
+            "lockObserved": false,
+            "dropAfter": true,
+            "bytes": 0,
+            "gzip": 20,
+            "brotli": 1,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "html": ""
+          },
+          "shell-only": {
+            "opens": 0,
+            "seen": [],
+            "footer": 0,
+            "lockObserved": false,
+            "dropAfter": true,
+            "bytes": 170,
+            "gzip": 141,
+            "brotli": 99,
+            "sha256": "33fbac5dad9069d09808bfe9b631a0810f8d5420774b028f58a0026a49528208",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol>"
+          },
+          "cancel": {
+            "opens": 1,
+            "seen": [
+              1
+            ],
+            "footer": 0,
+            "lockObserved": true,
+            "dropAfter": true,
+            "bytes": 207,
+            "gzip": 167,
+            "brotli": 108,
+            "sha256": "14092b02d9344e5e958326eb9a33aa2a86f422112079e0da8a6b6b2be241c280",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol><li data-id=\"1\">Tea &amp; coffee</li>"
+          },
+          "failure": {
+            "opens": 1,
+            "seen": [
+              1,
+              2
+            ],
+            "footer": 0,
+            "lockObserved": true,
+            "dropAfter": true,
+            "bytes": 207,
+            "gzip": 167,
+            "brotli": 108,
+            "sha256": "14092b02d9344e5e958326eb9a33aa2a86f422112079e0da8a6b6b2be241c280",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol><li data-id=\"1\">Tea &amp; coffee</li>"
+          },
+          "complete": {
+            "opens": 1,
+            "seen": [
+              1,
+              2,
+              3
+            ],
+            "footer": 1,
+            "lockObserved": true,
+            "dropAfter": true,
+            "bytes": 354,
+            "gzip": 238,
+            "brotli": 175,
+            "sha256": "b7c72f4b34141c1b033257e6cbe07294be338e2f90c756fd986b4714c087acf2",
+            "html": "<!doctype html><html lang=\"en\"><head><title>Inventory</title><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"></head><body><main><h1>Inventory</h1><ol><li data-id=\"1\">Tea &amp; coffee</li><li data-id=\"2\">Filter &lt;fine&gt;</li><li data-id=\"3\">&lt;script&gt;not code&lt;/script&gt;</li></ol><p>Report complete.</p></main></body></html>"
+          }
+        }
+      },
+      "byteIdenticalReceipt": true
+    }
+  ],
+  "http": {
+    "byteIdenticalHtml": true,
+    "baselineHeaders": "HTTP/1.1 200 OK\ncache-control: no-store\ncontent-security-policy: default-src 'none'\ncontent-type: text/html; charset=utf-8\nDate: Mon, 28 Dec 2026 20:27:05 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n",
+    "candidateHeaders": "HTTP/1.1 200 OK\ncache-control: no-store\ncontent-security-policy: default-src 'none'\ncontent-type: text/html; charset=utf-8\nDate: Mon, 28 Dec 2026 20:27:05 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\nTransfer-Encoding: chunked\n\n",
+    "baselineHead": "HTTP/1.1 200 OK\ncontent-type: text/html; charset=utf-8\nDate: Mon, 28 Dec 2026 20:27:05 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\n\n",
+    "candidateHead": "HTTP/1.1 200 OK\ncontent-type: text/html; charset=utf-8\nDate: Mon, 28 Dec 2026 20:27:05 GMT\nConnection: keep-alive\nKeep-Alive: timeout=5\n\n"
+  }
+}
