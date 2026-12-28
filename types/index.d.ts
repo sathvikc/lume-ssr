@@ -181,13 +181,13 @@ export type SequenceOptions<T = Child> = SequenceCallbacks<T> &
 /** Native Response metadata and ordered sequence callbacks. */
 export type SequenceResponseOptions<T = Child> = ResponseInit & SequenceOptions<T>;
 
-/** Render ordered, fully resolved fragments on demand. A mapper is required for non-child values. */
-export function renderSequence<T>(open: (signal: AbortSignal) => AsyncIterator<T>, options: SequenceCallbacks<T> & { render: (value: T, signal: AbortSignal) => Child }): ReadableStream<Uint8Array>;
-export function renderSequence<T extends Child>(open: (signal: AbortSignal) => AsyncIterator<T>, options?: SequenceCallbacks<T>): ReadableStream<Uint8Array>;
+/** Render ordered, fully resolved fragments from a synchronous or asynchronous iterator on demand. A mapper is required for non-child values. */
+export function renderSequence<T>(open: (signal: AbortSignal) => Iterator<T> | AsyncIterator<T>, options: SequenceCallbacks<T> & { render: (value: T, signal: AbortSignal) => Child }): ReadableStream<Uint8Array>;
+export function renderSequence<T extends Child>(open: (signal: AbortSignal) => Iterator<T> | AsyncIterator<T>, options?: SequenceCallbacks<T>): ReadableStream<Uint8Array>;
 
 /** Like renderSequence, with native Fetch response metadata and a default HTML content type. */
-export function sequenceResponse<T>(open: (signal: AbortSignal) => AsyncIterator<T>, init: ResponseInit & SequenceCallbacks<T> & { render: (value: T, signal: AbortSignal) => Child }): Response;
-export function sequenceResponse<T extends Child>(open: (signal: AbortSignal) => AsyncIterator<T>, init?: ResponseInit & SequenceCallbacks<T>): Response;
+export function sequenceResponse<T>(open: (signal: AbortSignal) => Iterator<T> | AsyncIterator<T>, init: ResponseInit & SequenceCallbacks<T> & { render: (value: T, signal: AbortSignal) => Child }): Response;
+export function sequenceResponse<T extends Child>(open: (signal: AbortSignal) => Iterator<T> | AsyncIterator<T>, init?: ResponseInit & SequenceCallbacks<T>): Response;
 
 /**
  * Streams a fallback immediately and swaps in async content when it resolves.

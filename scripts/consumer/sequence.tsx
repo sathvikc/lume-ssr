@@ -72,3 +72,37 @@ function compositionTypes() {
     void missing;
 }
 void compositionTypes;
+
+function* syncRows(signal: AbortSignal): Generator<Row> {
+    signal.throwIfAborted();
+    yield { name: '<sync row>' };
+}
+const syncResponse = sequenceResponse(syncRows, { render: row => <li>{row.name}</li> });
+if (await syncResponse.text() !== '<li>&lt;sync row&gt;</li>') throw new Error('Invalid sync row inference');
+const plain = renderSequence(() => ['<one>', 'two'].values());
+if (await new Response(plain).text() !== '&lt;one&gt;two') throw new Error('Invalid sync child iterator');
+const syncMapped = renderSequence(syncRows, { render: row => <p>{row.name}</p> });
+if (await new Response(syncMapped).text() !== '<p>&lt;sync row&gt;</p>') throw new Error('Invalid sync mapper');
+const syncOptions: SequenceResponseOptions<Row> = { render: row => <p>{row.name}</p> };
+if (await sequenceResponse(syncRows, syncOptions).text() !== '<p>&lt;sync row&gt;</p>') throw new Error('Invalid named sync options');
+const source: (signal: AbortSignal) => Iterator<Row> | AsyncIterator<Row> = signal =>
+    signal.aborted ? syncRows(signal) : openRows(signal);
+if (await sequenceResponse(source, { render: row => <p>{row.name}</p> }).text() !== '<p>&lt;unsafe&gt;</p>') throw new Error('Invalid mixed iterator source');
+if (await sequenceResponse(function* () { yield Promise.resolve('<promise>'); }).text() !== '&lt;promise&gt;') throw new Error('Invalid async child from sync iterator');
+function syncTypes() {
+    // @ts-expect-error A mapper remains required for synchronous object rows.
+    renderSequence(syncRows);
+    // @ts-expect-error A mapper remains required in the response form.
+    sequenceResponse(syncRows);
+    // @ts-expect-error A wrong row type is not accepted.
+    sequenceResponse(syncRows, { render: (row: { id: number }) => row.id });
+    // @ts-expect-error The mapper must still return a renderable child.
+    renderSequence(syncRows, { render: row => ({ name: row.name }) });
+    // @ts-expect-error A bare array is not an iterator.
+    sequenceResponse(() => ['one', 'two']);
+    // @ts-expect-error The source must be a factory, not an opened iterator.
+    sequenceResponse(['one', 'two'].values());
+    // @ts-expect-error A promised iterator does not satisfy the synchronous factory contract.
+    renderSequence(async () => ['one', 'two'].values());
+}
+void syncTypes;

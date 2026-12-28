@@ -18,7 +18,7 @@ function reportCleanup(error) {
 }
 
 /**
- * Render ordered fragments from an async iterator, one per Web Stream pull.
+ * Render ordered fragments from an iterator, one per Web Stream pull.
  * The factory opens on demand and receives a cooperative AbortSignal.
  * Strings are escaped as children; use raw() for trusted markup.
  * @returns {ReadableStream<Uint8Array>}
@@ -101,7 +101,7 @@ export function renderSequence(open, { signal, before, render, after } = {}) {
                         catch (error) { observeDiscardedPromises(iterator); throw error; }
                         if (typeof next !== 'function') {
                             observeDiscardedPromises(iterator);
-                            throw new TypeError('renderSequence factory must return an async iterator');
+                            throw new TypeError('renderSequence factory must return an iterator');
                         }
                     }
                     if (stopped) return;

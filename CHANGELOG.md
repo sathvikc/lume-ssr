@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.0 · 2026-12-28 · unpublished
+
+- **Ordered streams:** Type synchronous iterator factories directly in renderSequence and sequenceResponse, without an async generator wrapper. Existing runtime demand, rendering and cleanup are unchanged; stand-ins typed as typeof either helper must now accept both Iterator and AsyncIterator. Invalid factories report that an iterator is required.
+
 ## 0.11.3 · 2026-12-27 · unpublished
 
 - **Documentation:** Find examples by task and tell current renderer guidance from old proposals. There are no runtime, API or type changes.

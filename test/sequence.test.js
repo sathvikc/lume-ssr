@@ -187,7 +187,7 @@ test('factory/next/render failure keeps primary error and observes return failur
         assert.equal(logs.length,4);
         assert(logs.every(([message,error])=>message.includes('cleanup failed') && error.message==='cleanup'));
         const malformed = renderSequence(() => Promise.reject(Error('invalid factory'))).getReader();
-        await assert.rejects(malformed.read(),/must return an async iterator/);
+        await assert.rejects(malformed.read(),/must return an iterator/);
         await later();
     } finally { console.error = original; }
 });
@@ -240,4 +240,50 @@ test('ordered UTF-8 discards a held surrogate on cancellation, abort or producer
         assert.equal(work.reason, reason);
         assert.equal(nexts, mode === 'error' ? 2 : 1);
     }
+});
+
+test('synchronous generators stream one item at a time and release on cancellation or EOF', async () => {
+    for (const mode of ['cancel', 'complete', 'error']) {
+        const seen = [];
+        const primary = Error('row failed');
+        const reader = renderSequence(function* (work) {
+            try {
+                seen.push('first');
+                yield '<tea>';
+                work.throwIfAborted();
+                seen.push('second');
+                if (mode === 'error') throw primary;
+                yield [h('p', null, 'done'), Promise.resolve('&copy;')];
+            } finally { seen.push('closed'); }
+        }).getReader();
+        await later();
+        assert.deepEqual(seen, []);
+        assert.equal(decode((await reader.read()).value), '&lt;tea&gt;');
+        await later();
+        assert.deepEqual(seen, ['first']);
+        if (mode === 'cancel') await reader.cancel();
+        else if (mode === 'error') await assert.rejects(reader.read(), error => error === primary);
+        else {
+            assert.equal(decode((await reader.read()).value), '<p>done</p>&amp;copy;');
+            assert.equal((await reader.read()).done, true);
+        }
+        assert.deepEqual(seen, mode === 'cancel' ? ['first', 'closed'] : ['first', 'second', 'closed']);
+    }
+});
+
+test('ordinary iterator factory works directly while bare arrays still reject', async () => {
+    assert.equal(await new Response(renderSequence(() => ['<one>', 'two'].values())).text(), '&lt;one&gt;two');
+    await assert.rejects(renderSequence(() => ['not an iterator']).getReader().read(), /must return an iterator/);
+});
+
+test('explicit cancel observes a synchronous return failure exactly once', async () => {
+    const reason = Error('cursor close failed');
+    let returns = 0;
+    const reader = renderSequence(() => ({
+        next() { return { done: false, value: 'row' }; },
+        return() { returns++; throw reason; }
+    })).getReader();
+    assert.equal(decode((await reader.read()).value), 'row');
+    await assert.rejects(reader.cancel(), error => error === reason);
+    assert.equal(returns, 1);
 });
