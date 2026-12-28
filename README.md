@@ -1,6 +1,6 @@
 # Lume SSR
 
-Render HTML from JavaScript or typed JSX. No runtime dependencies, no client framework, and no Lume.js required.
+Render HTML from JavaScript or typed JSX. Use it in an existing server or static site generator. No runtime dependencies, no required browser JavaScript, and no Lume.js required.
 
 ## Example
 
@@ -35,7 +35,7 @@ To use the renderer in another project, see [local package installation](https:/
 | [Cart](examples/selective-enhancement/README.md) | Optional client enhancement over a native form. |
 | [Static docs](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/static-docs/README.md) | Markdown pages with shared navigation. |
 
-[All examples](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/examples.md) include Express, Hono, local Workers and inline SVG/MathML. These are runnable local examples, not hosted demos.
+[All examples](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/site/content/examples.md) include Express, Hono, local Workers and inline SVG/MathML. These are runnable local examples, not hosted demos. [See the browser screenshots and how to reproduce them](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/screenshots/README.md).
 
 ## Documentation
 
@@ -57,7 +57,7 @@ This branch follows 0.x development versions. The current version is not release
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/CONTRIBUTING.md), [design decisions](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/EVOLUTION.md) and [benchmark methods](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/README.md).
+See [CONTRIBUTING.md](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/CONTRIBUTING.md), [design notes](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/design/README.md) and [benchmark methods](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/README.md).
 
 ## License
 

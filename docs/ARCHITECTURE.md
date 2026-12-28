@@ -1,12 +1,10 @@
 # Lume-SSR architecture
 
-See [the standalone plan](design/EVOLUTION.md) for the current scope and verification record.
+See the [design notes](design/README.md) for scope, decisions and version evidence.
 
 ## Problem it solves
 
-Render JavaScript or JSX to HTML on the server or at build time with
-no runtime or peer dependencies. Ordinary and buffered output require no
-browser JavaScript. Optional out-of-order Suspense swaps use inline scripts.
+Render JavaScript or JSX to HTML on the server or at build time with no runtime or peer dependencies. Ordinary and buffered output require no browser JavaScript. Optional out-of-order Suspense swaps use inline scripts.
 
 ## System diagram
 
@@ -45,81 +43,39 @@ The separate src/core/sequence.js helper renders an ordered async iterator using
 
 ### `src/core/utils.js`
 - **`SafeString`** — the trust boundary; **`raw(str)`** is the explicit opt-in.
-- **`escapeHtml`** — regex fast-path (`/[&<>"']/` test) then a single-pass charCode
-  switch; SafeStrings pass through; non-strings return unchanged (all render call sites
-  now `String()` first).
-- **`formatAttributes`** — attribute-**name** validation
-  (`/^[a-zA-Z:@][a-zA-Z0-9:._@-]*$/`, bounded 1000-entry cache; rejects invalid names while allowing Alpine/Vue shorthands); string
-  fast-path; `className/htmlFor` mapping; ARIA + enumerated attrs (`draggable`,
-  `spellcheck`, `contenteditable`) render literal `"true"/"false"`; other booleans use
-  presence shorthand (never for `on*`); style objects via `formatStyle` (keys and values escaped);
-  `on*` string values render escaped, functions are dropped.
+- **`escapeHtml`** — regex fast path for text needing no escaping, with separate paths for dense and long, sparse escapes; SafeStrings pass through; non-strings return unchanged (all render call sites now `String()` first).
+- **`formatAttributes`** — attribute-**name** validation (`/^[a-zA-Z:@][a-zA-Z0-9:._@-]*$/`, bounded 1000-entry cache; rejects invalid names while allowing Alpine/Vue shorthands); string fast-path; `className/htmlFor` mapping; ARIA + enumerated attrs (`draggable`, `spellcheck`, `contenteditable`) render literal `"true"/"false"`; other booleans use presence shorthand (never for `on*`); style objects via `formatStyle` (keys and values escaped); `on*` string values render escaped, functions are dropped.
 
 ### `src/core/jsx.js`
-- `h()` uses an own children prop when positional children are absent.
-  It flattens array children for components and plugins. Ordinary elements
-  traverse arrays directly. It invokes function components with filtered
-  children, runs element plugins for string tags, validates the
-  tag name (throws on invalid), handles `dangerouslySetInnerHTML`, void tags, and builds
-  `SafeString` (or `Promise<SafeString>` when children are async).
-- `renderChildren()` renders synchronously until it meets a Promise, then switches to
-  `Promise.all` for the remainder — synchronous trees do not need promises.
-- `formatChild()` escapes strings and `String(object)`s, passes SafeStrings, renders
-  numbers, drops null/undefined/booleans (enables `{cond && <X/>}`).
+- `h()` uses an own children prop when positional children are absent. It flattens array children for components and plugins. Ordinary elements traverse arrays directly. It invokes function components with filtered children, runs element plugins for string tags, validates the tag name (throws on invalid), handles `dangerouslySetInnerHTML`, void tags, and builds `SafeString` (or `Promise<SafeString>` when children are async).
+- `renderChildren()` renders synchronously until it meets a Promise, then switches to `Promise.all` for the remainder — synchronous trees do not need promises.
+- `formatChild()` escapes strings and `String(object)`s, passes SafeStrings, renders numbers, drops null/undefined/booleans (enables `{cond && <X/>}`).
 
 ### `src/jsx-runtime.js` / `src/jsx-dev-runtime.js`
-Automatic transforms (`jsx`/`jsxs`/`jsxDEV`/`Fragment`) delegate to `h`.
-For an explicit key after a spread, compilers can instead import
-`createElement` from the root module. It drops the key and calls `h`.
+Automatic transforms (`jsx`/`jsxs`/`jsxDEV`/`Fragment`) delegate to `h`. For an explicit key after a spread, compilers can instead import `createElement` from the root module. It drops the key and calls `h`.
 
 ### `src/core/render.js`
-- `renderToString` — recursive over functions/elements/arrays/promises/SafeStrings;
-  strings are trusted markup. Return type is `string | Promise<string>`.
-- `renderDocument` — HTML5 shell; `lang` escaped; `head/body/scripts` are trusted-HTML
-  parameters by design.
-- `serializeState(state, {id})` — embeds JSON for a browser client:
-  `<script type="application/json">` with `<`, U+2028, U+2029 escaped in the payload and
-  the id attribute escaped; read it with JSON.parse and textContent, with or without Lume.js.
-- `renderArray` joins trusted callback markup in order. It and `renderDocument`
-  return strings when fully synchronous and promises otherwise.
-- `async.js` joins remaining siblings concurrently. A resolved child is
-  formatted again so a newly exposed array can contain more async children.
+- `renderToString` — recursive over functions/elements/arrays/promises/SafeStrings; strings are trusted markup. Return type is `string | Promise<string>`.
+- `renderDocument` — HTML5 shell; `lang` escaped; `head/body/scripts` are trusted-HTML parameters by design.
+- `serializeState(state, {id})` — embeds JSON for a browser client: `<script type="application/json">` with `<`, U+2028, U+2029 escaped in the payload and the id attribute escaped; read it with JSON.parse and textContent, with or without Lume.js.
+- `renderArray` joins trusted callback markup in order. It and `renderDocument` return strings when fully synchronous and promises otherwise.
+- `async.js` joins remaining siblings concurrently. A resolved child is formatted again so a newly exposed array can contain more async children.
 
 ### `src/core/stream.js`
-- **`Suspense`** — during a `renderToStream` pass, async children register a boundary and
-  a synchronous fallback renders in place (`<div data-lume-boundary=N style="display:contents">`).
-  The explicit buffered policy disables registration; the subtree resolves as ordinary HTML.
-  Outside progressive rendering it's a transparent async pass-through. `onError(err)`
-  may recover with markup; otherwise progressive rendering leaves the fallback
-  and logs, while buffered rendering rejects. Only registered progressive
-  recovery waits for output demand; buffered recovery is application work.
-- **`renderToStream`** — evaluates the component function while a module-level boundary
-  registry is active (JSX evaluation is fully synchronous, so concurrent renders can't
-  interleave), flushes the shell + an inline swap script, then streams each boundary as
-  `<template data-lume-chunk=N>` + `$lume(N)` swap call as its promise resolves —
-  out-of-order streaming with no client runtime beyond that script.
-- **`htmlResponse`** — `new Response(renderToStream(...))` with `text/html` for
-  Fetch-compatible handlers. Verified on Node, Deno and Bun; managed edge
-  runtimes are untested. See [runtime portability](portability.md).
+- **`Suspense`** — during a `renderToStream` pass, async children register a boundary and a synchronous fallback renders in place (`<div data-lume-boundary=N style="display:contents">`). The explicit buffered policy disables registration; the subtree resolves as ordinary HTML. Outside progressive rendering it's a transparent async pass-through. `onError(err)` may recover with markup; otherwise progressive rendering leaves the fallback and logs, while buffered rendering rejects. Only registered progressive recovery waits for output demand; buffered recovery is application work.
+- **`renderToStream`** — evaluates the component function while a module-level boundary registry is active (JSX evaluation is fully synchronous, so concurrent renders can't interleave), flushes the shell + an inline swap script, then streams each boundary as `<template data-lume-chunk=N>` + `$lume(N)` swap call as its promise resolves — out-of-order streaming with no client runtime beyond that script.
+- **`htmlResponse`** — `new Response(renderToStream(...))` with `text/html` for Fetch-compatible handlers. Verified on Node, Deno and Bun; managed edge runtimes are untested. See [runtime portability](portability.md).
 
 ### `src/core/plugins.js` + `src/core/a11y.js`
-`use({name, element(tag, props, children)})` hooks run per HTML element before
-validation/formatting and may replace tag/props/children (image defaults, URL
-rewriting, etc. — see docs/extending.md). Process-global by design. The opt-in a11y
-checker (`enableA11yWarnings()`) is itself a plugin: img-alt, iframe-title, html-lang,
-href-less anchors, positive tabindex, click-handlers-on-div warnings at render time.
+`use({name, element(tag, props, children)})` hooks run per HTML element before validation/formatting and may replace tag/props/children (image defaults, URL rewriting, etc. — see docs/extending.md). Process-global by design. The opt-in a11y checker (`enableA11yWarnings()`) is itself a plugin: img-alt, iframe-title, html-lang, href-less anchors, positive tabindex, click-handlers-on-div warnings at render time.
 
 ## Testing & CI
 
-`test/` uses **`node:test`** — zero test-framework dependencies; tests across jsx,
-attributes (the XSS regression suite), render, stream (incl. out-of-order timing),
-plugins, a11y, jsx-runtime. CI (`.github/workflows/ci.yml`) runs the suite on Node
-18/20/22 on main pushes and PRs.
+Core tests in `test/` use Node's built-in test runner. They cover JSX, attributes, string and document rendering, streaming, plugins, accessibility warnings and the JSX runtimes. See [AGENTS.md](../AGENTS.md) for the current CI matrix, coverage gate and release checks.
 
 ## Dependency rationale
 
-**Runtime: no dependencies** (the Suspense swap script is inline, not a dependency). Dev-only:
-`tsx`, `esbuild`, `express`, `vite`, `@types/node` — used exclusively by examples/scripts.
+The runtime has no dependencies. Build, example, test and verification tools are development dependencies only.
 
 ## Extension points
 

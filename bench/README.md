@@ -1,12 +1,18 @@
 # String rendering benchmark
 
-[Actual inventory and report profiling](render-profile/README.md): rejected scalar fast-path experiment on installed 0.8.0, with Node18/24 A/A and paired whole-render measurements.
+Choose a benchmark that matches what you want to build. The reports contain the exact package versions, test setup, raw observations and conclusions. They do not establish one renderer as the fastest for every workload.
 
-[App-level feature comparison with Kita and Preact](app-adoption/README.md): native forms, ordered streaming, real browser and HTTP lifecycle, and practical tradeoffs.
+| Question | Report |
+| --- | --- |
+| How quickly can it render ordinary HTML? | [Mixed pages and text](mixed/README.md) |
+| What changes when I use it in a real app? | [Kita and Preact feature comparison](app-adoption/README.md) |
+| How do ordered streams behave with large reports? | [50,000-row report](sequence/README.md) |
+| What happens when requests overlap or a client stops reading? | [Concurrent and disconnected readers](concurrent/README.md) |
+| Did a proposed optimization actually help? | [Inventory and report profile](render-profile/README.md) |
 
-[Ordered fragment stream comparison](sequence/README.md): actual 50,000-row output and cooperative iterator lifecycle for renderSequence.
+## Original fixed-table benchmark
 
-See the [new mixed static HTML comparison](mixed/README.md) for current stable competitor versions, independent parsed-tree checks, randomized process rounds, adapter sensitivity and an honest rejected Lume tuning attempt. The original fixed-table fixture below remains useful for historical comparisons.
+The fixed 100-row fixture below remains useful for historical comparisons.
 
 Run from the project root with the locked adapters.
 

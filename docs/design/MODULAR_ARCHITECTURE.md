@@ -1,5 +1,7 @@
 # Modular Architecture Strategy
 
+> Historical design note. The [current standalone direction](README.md) takes precedence. The original proposals and comparisons below are kept for context; they are not current APIs, release guarantees or security claims.
+
 To align with the developer's vision of Lume-JS 2.0 and avoid "Kitchen Sink" bloat, `lume-ssr` will adopt a strict **Core vs. Addons** split.
 
 ## 1. The Core (Strict)

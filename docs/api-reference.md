@@ -17,116 +17,116 @@ The links below preserve the section names and bookmarks from the former single 
 
 ## JSX setup
 
-[Read this section](api-elements.md#jsx-setup).
+[Configure the compiler](api-elements.md#jsx-setup).
 
 ### Automatic runtime (recommended)
 
-[Read this section](api-elements.md#automatic-runtime-recommended).
+[Use the automatic JSX transform](api-elements.md#automatic-runtime-recommended).
 
 ### Classic pragma
 
-[Read this section](api-elements.md#classic-pragma).
+[Use the classic JSX factory](api-elements.md#classic-pragma).
 
 ### Components with children
 
-[Read this section](api-elements.md#components-with-children).
+[Pass typed children](api-elements.md#components-with-children).
 
 ### Using more than one JSX provider
 
-[Read this section](api-elements.md#using-more-than-one-jsx-provider).
+[Keep different JSX runtimes in separate modules](api-elements.md#using-more-than-one-jsx-provider).
 
 ## `h(type, props, ...children)`
 
-[Read this section](api-elements.md#htype-props-children).
+[Create elements and call components](api-elements.md#htype-props-children).
 
 ### Inline SVG and MathML
 
-[Read this section](api-elements.md#inline-svg-and-mathml).
+[Render SVG and MathML](api-elements.md#inline-svg-and-mathml).
 
 ### Text in special HTML elements
 
-[Read this section](api-elements.md#text-in-special-html-elements).
+[Render text in special elements](api-elements.md#text-in-special-html-elements).
 
 ## `Fragment`
 
-[Read this section](api-elements.md#fragment).
+[Render text or elements without a wrapper](api-elements.md#fragment).
 
 ## `renderChildren(children)`
 
-[Read this section](api-elements.md#renderchildrenchildren).
+[Join child elements, text and promises](api-elements.md#renderchildrenchildren).
 
 ## `renderToString(component, props)`
 
-[Read this section](api-rendering.md#rendertostringcomponent-props).
+[Render an HTML string](api-rendering.md#rendertostringcomponent-props).
 
 ### Direct calls in TypeScript
 
-[Read this section](api-rendering.md#direct-calls-in-typescript).
+[Call typed render functions directly](api-rendering.md#direct-calls-in-typescript).
 
 ## `renderToStream(component, props?, options?)`
 
-[Read this section](api-streams.md#rendertostreamcomponent-props-options).
+[Stream HTML bytes](api-streams.md#rendertostreamcomponent-props-options).
 
 ### Node HTTP streaming
 
-[Read this section](api-streams.md#node-http-streaming).
+[Send a stream over Node HTTP](api-streams.md#node-http-streaming).
 
 ## `renderSequence(open, options?)`
 
-[Read this section](api-streams.md#rendersequenceopen-options).
+[Stream ordered records without browser scripts](api-streams.md#rendersequenceopen-options).
 
 ## `sequenceResponse(open, init?)`
 
-[Read this section](api-streams.md#sequenceresponseopen-init).
+[Return an ordered Fetch response](api-streams.md#sequenceresponseopen-init).
 
 ## `Suspense`
 
-[Read this section](api-streams.md#suspense).
+[Display a fallback while data loads](api-streams.md#suspense).
 
 ### Stream policy
 
-[Read this section](api-streams.md#stream-policy).
+[Choose progressive or resolved rendering](api-streams.md#stream-policy).
 
 ### Stream lifecycle
 
-[Read this section](api-streams.md#stream-lifecycle).
+[Handle completion, failures and cancellation](api-streams.md#stream-lifecycle).
 
 ## `htmlResponse(component, init?)`
 
-[Read this section](api-streams.md#htmlresponsecomponent-init).
+[Return an HTML Fetch response](api-streams.md#htmlresponsecomponent-init).
 
 ## `use(plugin)` / `unuse(name)`
 
-[Read this section](api-utilities.md#useplugin--unusename).
+[Register or remove an element plugin](api-utilities.md#useplugin--unusename).
 
 ## `enableA11yWarnings(handler?)` / `disableA11yWarnings()`
 
-[Read this section](api-utilities.md#enablea11ywarningshandler--disablea11ywarnings).
+[Enable optional accessibility warnings](api-utilities.md#enablea11ywarningshandler--disablea11ywarnings).
 
 ## `renderArray(items, renderFn)`
 
-[Read this section](api-rendering.md#renderarrayitems-renderfn).
+[Render a list in input order](api-rendering.md#renderarrayitems-renderfn).
 
 ## `serializeState(state, options)`
 
-[Read this section](api-utilities.md#serializestatestate-options).
+[Embed JSON for browser code](api-utilities.md#serializestatestate-options).
 
 ## `renderDocument(options)`
 
-[Read this section](api-rendering.md#renderdocumentoptions).
+[Render a complete HTML document](api-rendering.md#renderdocumentoptions).
 
 ## `formatAttributes(props)` and `formatStyle(style)`
 
-[Read this section](api-utilities.md#formatattributesprops-and-formatstylestyle).
+[Format attributes or CSS](api-utilities.md#formatattributesprops-and-formatstylestyle).
 
 ## `raw(str)`
 
-[Read this section](api-utilities.md#rawstr).
+[Mark markup as trusted](api-utilities.md#rawstr).
 
 ## `escapeHtml(str)`
 
-[Read this section](api-utilities.md#escapehtmlstr).
+[Escape ordinary HTML text](api-utilities.md#escapehtmlstr).
 
 ## `SafeString`
 
-[Read this section](api-utilities.md#safestring).
+[Understand the rendered markup wrapper](api-utilities.md#safestring).

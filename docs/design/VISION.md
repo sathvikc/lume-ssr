@@ -1,5 +1,7 @@
 # Vision
 
+> Historical design note. The [current standalone direction](README.md) takes precedence. The original proposals and comparisons below are kept for context; they are not current APIs, release guarantees or security claims.
+
 > **The standards-first web stack. Lume-SSR turns JSX into plain HTML on the server. Lume-JS makes that HTML reactive in the browser with ~2KB and data-attributes. No VDOM, no hydration mismatch, no proprietary syntax — view source and understand your page.**
 
 ## Why this exists

@@ -5,45 +5,26 @@ author: Jane Smith
 tags: hydration, lume-js, alpine-js
 ---
 
-# Client-Side Hydration Strategies
+# Add browser behavior
 
-Server-side rendering gives you fast initial page loads, but what about interactivity? Let's explore different hydration strategies.
+Lume SSR renders HTML. It does not maintain browser state or attach events to the elements it creates. Start with native links and forms; add JavaScript only for interactions that need it.
 
-## Why Hydrate?
+## Pass initial data
 
-SSR gives you:
-- Fast first contentful paint
-- SEO benefits
-- Works without JavaScript
-
-But you still want interactivity! That's where hydration comes in.
-
-## Strategy 1: Lume.js
+Use serializeState to embed data as JSON in a page. In your browser module, read its text content:
 
 ```javascript
-import { state, bindDom } from 'lume-js';
-const store = state(window.__STATE__);
-bindDom(document.body, store);
+const initial = JSON.parse(
+  document.getElementById('__lume_state__').textContent
+);
 ```
 
-Lume.js provides reactive state management with minimal overhead.
+Only send values the visitor is allowed to see.
 
-## Strategy 2: Alpine.js
+## Choose a client approach
 
-```html
-<div x-data="{ count: 0 }">
-  <button @click="count++">Count: <span x-text="count"></span></button>
-</div>
-```
+- Lume.js: bind reactive state to attributes on existing HTML.
+- Alpine.js: use its directives on server-rendered elements.
+- Plain JavaScript: attach listeners directly when you only need a few interactions.
 
-Alpine.js offers declarative syntax directly in your HTML.
-
-## Strategy 3: Vanilla JS
-
-Sometimes you don't need a framework at all! Plain JavaScript works great for simple interactions.
-
-## Choosing the Right Strategy
-
-- **Lume.js**: Complex state management
-- **Alpine.js**: Declarative interactions
-- **Vanilla JS**: Simple, one-off interactions
+None of these is required by Lume SSR. This blog does not load a client library.

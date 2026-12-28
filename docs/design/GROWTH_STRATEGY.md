@@ -1,5 +1,7 @@
 # Growth & Virality Strategy
 
+> Historical design note. The [current standalone direction](README.md) takes precedence. The original proposals and comparisons below are kept for context; they are not current APIs, release guarantees or security claims.
+
 To make this project "viral" and popular, we must position it against the current fatigue with heavy meta-frameworks, while being **brutally honest** about its scope.
 
 ---

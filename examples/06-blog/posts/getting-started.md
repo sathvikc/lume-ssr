@@ -5,28 +5,22 @@ author: John Doe
 tags: tutorial, ssr, javascript
 ---
 
-# Getting Started with Lume-SSR
+# Getting started
 
-Welcome to Lume-SSR! This is your first blog post demonstrating how easy it is to create a blog with server-side rendering.
+Lume SSR turns JavaScript components into HTML. It has no runtime dependencies. JSX is optional, and you can use the renderer without Lume.js or any browser framework.
 
-## What is Lume-SSR?
+## Render a greeting
 
-Lume-SSR is a minimal JSX-to-HTML rendering library that follows the Lume.js philosophy. It compiles JSX to pure HTML strings with zero runtime overhead.
-
-## Key Features
-
-- **Minimal & Focused**: Single responsibility - JSX to HTML
-- **Zero Runtime**: Pure HTML output, no framework overhead
-- **Framework-Agnostic**: Works with any client-side library
-- **Static Site Generation**: Build to static files
-
-## Getting Started
+With the local package installed, save this as hello.mjs:
 
 ```javascript
-import { renderToString } from 'lume-ssr';
-
-const App = ({ name }) => <h1>Hello {name}</h1>;
-const html = renderToString(<App name="World" />);
+import { h, renderToString } from 'lume-ssr';
+const Greeting = ({ name }) => h('h1', null, 'Hello ', name);
+console.log(await renderToString(Greeting, { name: 'World' }));
 ```
 
-That's it! You now have pure HTML ready to serve.
+Run node hello.mjs. The result is an HTML heading that says Hello World. Text passed as children is escaped automatically.
+
+## Next step
+
+Use the same component in an existing server or write the result to a static file. Your application chooses how to handle requests and browser interactions.

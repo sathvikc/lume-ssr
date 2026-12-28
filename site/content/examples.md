@@ -36,32 +36,48 @@ Actual handler results:
 
 ## More examples
 
+### Start with ordinary HTML
+
 | Want to build… | Start here |
 | --- | --- |
 | HTML without compiling JSX | [Standalone JavaScript](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/standalone.mjs) |
-| Small multipart form preview, native and optionally enhanced | [Multipart preview](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/multipart-preview/README.md) |
 | Native typed GET/POST forms, repeated controls and validation | [Native forms](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/native-forms/README.md) |
+| A list backed by real SQLite | [SQLite list](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/sqlite-list/README.md) |
+| A cart with optional browser behavior | [Selective enhancement](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/selective-enhancement/README.md) |
+| A chart, table and equation | [SVG and MathML report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md) |
+| Native Web Components and shadow DOM without JavaScript | [Native shadow DOM](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/shadow-dom/README.md) |
+| A static site made from Markdown | [Static docs](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/static-docs/README.md) |
+| Reuse SVG symbols from a separate file | [External SVG sprite](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/external-svg-sprite/README.md) |
+
+### Responses, forms and request data
+
+| Want to build… | Start here |
+| --- | --- |
+| Small multipart form preview, native and optionally enhanced | [Multipart preview](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/multipart-preview/README.md) |
 | Preserve separate cookie fields in a plain Node HTTP adapter | [Node cookie bridge](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/node-cookie-bridge/README.md) |
 | Public HTML validators and private no-store responses | [Public representation caching](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/public-cache/README.md) |
-| A list backed by real SQLite | [SQLite list](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/sqlite-list/README.md) |
+| A Node HTTP app with buffered, compressed and streamed routes; native form outside swaps | [Express integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md) |
+| Tenant-specific asset paths without global plugin mutation | [Per-request composition](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/tenant-composition/README.md) |
+| A Node server that accepts the standard Response directly | [Fastify integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fastify-http/README.md) |
+| Nonce-authorized progressive regions with Trusted Types enforcement | [Trusted Types](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/trusted-types/README.md) |
+| A Fetch router and real Node middleware/streaming | [Hono integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fetch-hono/README.md#use-hono-middleware-and-a-real-node-server) |
+| A local edge Worker | [Local Worker](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/edge-worker/README.md) |
+| Keep local dates and decimal form values intact | [Machine form values](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/machine-form-values/README.md) |
+| Localized text and direction in native forms | [Native locale](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/native-locale/README.md) |
+
+### Streaming large or slow results
+
+| Want to build… | Start here |
+| --- | --- |
 | Multiple independent streams on one HTTP/2 session | [Native Node HTTP/2](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/http2/README.md) |
 | An ordered report on native Bun or Deno | [Native ordered streaming](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/native-sequence/README.md) |
 | Concurrent ordered reports with slow and disconnected readers | [Loopback benchmark](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/bench/concurrent/README.md) |
 | Overlap a few detail loads while keeping rows in order | [Bounded preparation window](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-window/README.md) |
 | A large report streamed row by row | [Ordered report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-report/README.md) |
 | Keep an ordered report incremental through gzip | [Native ordered compression](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/ordered-compression/README.md) |
-| A cart with optional browser behavior | [Selective enhancement](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/selective-enhancement/README.md) |
-| A Node HTTP app with buffered, compressed and streamed routes; native form outside swaps | [Express integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md) |
-| Tenant-specific asset paths without global plugin mutation | [Per-request composition](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/tenant-composition/README.md) |
-| A Node server that accepts the standard Response directly | [Fastify integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fastify-http/README.md) |
 | Actual proxy buffering, gzip delivery and incremental forwarding | [Caddy reverse proxy](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/proxy.md) |
-| Nonce-authorized progressive regions with Trusted Types enforcement | [Trusted Types](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/trusted-types/README.md) |
-| A Fetch router and real Node middleware/streaming | [Hono integration](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fetch-hono/README.md#use-hono-middleware-and-a-real-node-server) |
-| A local edge Worker | [Local Worker](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/edge-worker/README.md) |
-| A chart, table and equation | [SVG and MathML report](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md) |
-| Native Web Components and shadow DOM without JavaScript | [Native shadow DOM](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/shadow-dom/README.md) |
-| A static site made from Markdown | [Static docs](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/static-docs/README.md) |
-
+| A streamed report with an independent optional note | [Independent summary](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/independent-summary/README.md) |
+| Explore streaming under a policy which prohibits inline scripts (research only) | [External CSP experiment](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/external-csp/README.md) |
 The actual SVG report also renders a table, with “Open & ready” at 8 and “Closed <review>” at 5. See the example for its full page output and verification. Reusing inline SVG charts? [Avoid ID collisions](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md#reuse-svg-components-without-id-collisions).
 
 ## Add optional interactivity

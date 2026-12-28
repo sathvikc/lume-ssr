@@ -1,5 +1,7 @@
 # Design Decisions
 
+> Historical design note. The [current standalone direction](README.md) takes precedence. The original proposals and comparisons below are kept for context; they are not current APIs, release guarantees or security claims.
+
 This document tracks the critical architectural decisions made for Lume-SSR and the reasoning behind them.
 
 ## 1. Positioning as Infrastructure

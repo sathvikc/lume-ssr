@@ -1,4 +1,7 @@
 # REFRAMED VERDICT: Lume-SSR as a Philosophy, Not a Product
+
+> Historical design note. The [current standalone direction](README.md) takes precedence. The original proposals and comparisons below are kept for context; they are not current APIs, release guarantees or security claims.
+
 ## The Real Story You Should Tell
 
 **Date:** December 13, 2025  

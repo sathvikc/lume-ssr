@@ -25,7 +25,13 @@ export default {
 };
 ```
 
-Some transforms use a named `createElement` import from `lume-ssr` for a `key` after spread props, as in `<Row {...fields} key={id} />`. That compiler fallback delegates to `h` after removing the key. Intrinsic rendering omits key from HTML. A direct `h` call may forward key in component props, but the automatic runtime ignores its separate key argument. Rendering does not need keys; use an ordinary named prop for data the component needs. Automatic JSX (including development mode) rejects components that require a key prop because the compiler can remove key from the props object. Even if a spread-only expression forwards key in one transform, adding an explicit key can change that behavior. Classic h and direct calls retain their existing prop contract. Optional JSX key syntax remains available.
+The automatic runtime treats JSX `key` as compiler metadata, not component data. Lume SSR does not need keys for HTML rendering.
+
+- Some tools call `createElement` instead of `jsx` for an explicit key after a spread, such as `<Row {...fields} key={id} />`. This fallback removes the key before calling `h`.
+- A direct `h` call or classic JSX may pass key through to a component. HTML elements never emit a key attribute.
+- If a component needs an identifier, use a named prop (for example, `id`). Automatic JSX and its development runtime reject components that require a key prop. Optional JSX key syntax still works.
+
+Do not rely on a spread-only expression forwarding key; adding an explicit key can change which transform the compiler uses.
 
 ### Classic pragma
 
@@ -62,9 +68,25 @@ const one = <Labels>Tea &amp; coffee</Labels>;
 const many = <Labels>Tea{'Coffee'}</Labels>;
 ```
 
-A scalar-only declaration such as `children: string` or `children?: string` is rejected in JSX, because the factory passes an array even for one or zero children. Change it to `children: string[]`, or use a named scalar prop such as `label`. Direct calls with explicitly supplied props still work as declared. Fixed and required variadic tuples retain their declared shape in JSX. New readonly tuple inputs must have stable non-array, non-filtered positions; finite optional tuples may supply all stable positions or omit one optional trailing position when the declared shape proves those slots stable. Arrays of arrays are not treated as a single child because the factory flattens them; flattening and filtering happen at runtime, so check narrower tuple lengths and element types when the input comes from dynamic data. This is a component-prop type check, not an HTML validator or sanitizer.
+**Declare arrays, not scalar children.** A component with `children: string` or `children?: string` is rejected in JSX because the factory passes an array, even when there is only one child or none. Use `children: string[]` or a named prop such as `label`. Direct calls still follow the function's declared props.
 
-Readonly arrays and tuples (including `as const` and frozen lists) can be supplied directly as children, including inside promises and ordered sequence callbacks. For example, `const labels = ['Tea', 'Coffee'] as const; <Panel title="Menu">{labels}</Panel>`. No copy or cast is needed. The factory still gives components a fresh mutable normalized children array; it does not mutate the source array. Broad Child[] component inputs can contain recursive readonly arrays; for narrower declared lists the new readonly input accepts flat compatible leaves, not nested array members or null/boolean/undefined holes. Explicitly filtered or nested readonly tuple positions, unknown/any tuple members and ambiguous optional/rest shapes are conservatively refused. Omitting the optional suffix of some Component-annotated tuple intersections may also remain refused, even when supplying the full stable tuple works; a plain function can declare readonly tuple props directly, or the caller can supply a mutable tuple as before. Existing mutable and already-declared readonly props retain their previous checking; normalization is not a guarantee that every declared shape is preserved. Keep render trees finite and stable. Since Child now includes readonly array members, downstream code that explicitly assigned a resolved Child to a union containing only mutable arrays should accept readonly Child[] instead (or copy intentionally before mutation).
+**Readonly inputs work.** Ordinary child trees can include readonly arrays and tuples (including `as const` and frozen lists), even inside promises and ordered-stream callbacks. For example:
+
+```tsx
+const labels = ['Tea', 'Coffee'] as const;
+<Panel title="Menu">{labels}</Panel>
+```
+
+Components receive a fresh, mutable, normalized children array. The source array is not mutated.
+
+**When children have a narrow type:**
+
+- Fixed and required variadic tuple types keep their declared shape in JSX. A readonly tuple must have stable, non-array positions that will not be filtered out. A finite optional tuple can include every stable position or omit one optional trailing position when the type proves those positions stable.
+- For narrower array types, readonly inputs accept compatible flat leaves, not nested arrays or null/boolean/undefined holes. Broad `Child[]` inputs can contain recursive readonly arrays.
+- The types conservatively reject filtered or nested readonly tuple positions, unknown/any tuple members, and ambiguous optional/rest shapes. Omitting an optional suffix in some `Component`-annotated tuple intersections may still be rejected; use a plain function with declared readonly tuple props, or a mutable tuple as before.
+- Existing mutable and already-declared readonly props retain their previous checking. Type checks do not prove the runtime length or content of every normalized shape. Check dynamic input yourself.
+
+Keep render trees finite and stable. If existing code assigns a resolved `Child` to a union that only allows mutable arrays, accept `readonly Child[]` as well or copy before intentionally mutating it. These are component-prop type checks, not HTML validation or sanitization.
 
 ### Using more than one JSX provider
 

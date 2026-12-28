@@ -1,0 +1,60 @@
+{
+  "before": {
+    "version": "0.11.2",
+    "files": 55,
+    "archiveBytes": 81016,
+    "unpackedBytes": 257733,
+    "sha256": "58fb08248603b0a6a7d0d0057711ad7f5648f0481a5e9f7ce330be90f59120c0",
+    "runtimeFiles": [
+      "src/core/a11y.js",
+      "src/core/async.js",
+      "src/core/jsx.js",
+      "src/core/plugins.js",
+      "src/core/registration.js",
+      "src/core/render.js",
+      "src/core/response.js",
+      "src/core/sequence.js",
+      "src/core/stream.js",
+      "src/core/utils.js",
+      "src/index.js",
+      "src/jsx-dev-runtime.js",
+      "src/jsx-runtime.js",
+      "types/call-args.d.ts",
+      "types/index.d.ts",
+      "types/jsx-dev-runtime.d.ts",
+      "types/jsx-runtime.d.ts",
+      "types/jsx.d.ts",
+      "types/render.d.ts",
+      "types/utils.d.ts"
+    ]
+  },
+  "after": {
+    "version": "0.11.3",
+    "files": 55,
+    "archiveBytes": 81155,
+    "unpackedBytes": 258067,
+    "sha256": "cd89bc16684e1df8f274deb0c0ac5ba8cddebb9c640cd1949e05c71285fbd44d",
+    "runtimeFiles": [
+      "src/core/a11y.js",
+      "src/core/async.js",
+      "src/core/jsx.js",
+      "src/core/plugins.js",
+      "src/core/registration.js",
+      "src/core/render.js",
+      "src/core/response.js",
+      "src/core/sequence.js",
+      "src/core/stream.js",
+      "src/core/utils.js",
+      "src/index.js",
+      "src/jsx-dev-runtime.js",
+      "src/jsx-runtime.js",
+      "types/call-args.d.ts",
+      "types/index.d.ts",
+      "types/jsx-dev-runtime.d.ts",
+      "types/jsx-runtime.d.ts",
+      "types/jsx.d.ts",
+      "types/render.d.ts",
+      "types/utils.d.ts"
+    ]
+  }
+}

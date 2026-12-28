@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.11.3 · 2026-12-27 · unpublished
+
+- **Documentation:** Find examples by task and tell current renderer guidance from old proposals. There are no runtime, API or type changes.
+
 ## 0.11.2 · 2026-12-27 · unpublished
 
 - **Array rendering:** Observe already-started native promises in a failed renderArray list when traversal throws synchronously, preserving the original error and leaving unused lazy inputs untouched.

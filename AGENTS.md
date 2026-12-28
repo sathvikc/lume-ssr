@@ -19,14 +19,14 @@ Historical decisions are in `docs/design/DESIGN_DECISIONS.md`. Current verified 
 
 ```sh
 npm test                  # core tests, no dependencies needed
-npm ci                    # development tools
-npm run build:examples    # build the JSX examples
+npm ci                    # development tools; use Node 24 here
+npm run validate          # full coverage, JSX examples, installed package and types
 npm run dev:examples      # example server
 node examples/standalone.mjs
 node scripts/check-package.mjs /path/to/tsc
 ```
 
-CI tests Node 18/20/22. See [site/README.md](site/README.md) for root and subpath site checks; see [portability](docs/portability.md) for native runtime checks. Run `node bench/index.js` from the checkout after installing the benchmark workspace dependencies if you touch the hot path.
+CI runs core tests on Node 18/20/22/24. Node 24 runs the four coverage gates and verifies the packed package. See [site/README.md](site/README.md) for root and subpath site checks; see [portability](docs/portability.md) for native runtime checks. Run `node bench/index.js` from the checkout after installing the benchmark workspace dependencies if you touch the hot path.
 
 ## Hard constraints
 
@@ -35,12 +35,12 @@ CI tests Node 18/20/22. See [site/README.md](site/README.md) for root and subpat
 - Components are plain functions that return HTML values or promises; no classes, lifecycle hooks, proprietary syntax or required client runtime.
 - New capabilities should be separate helpers or plugins when possible. Plugins are trusted, process-global code. Register once, not per request.
 - Keep the no-plugin fast path cheap; compare actual benchmark results when changing `jsx.js` or `utils.js`.
-- Every behavior change needs tests; update handwritten type declarations with signature changes. Test a packed consumer when changing public behavior.
+- For each bug, add a test that fails before the fix, then cover the nearest valid, invalid and boundary cases. If a case cannot be automated, record what you tried. Every behavior change needs tests; update handwritten type declarations with signature changes. Test a packed consumer when changing public behavior.
 
 ## Don't touch without being asked
 
-- Main, other branches, PRs, tags, publication or deployment. Work on `evolution/standalone-ssr`.
-- Version numbers except for a reviewed 0.x milestone agreed with the maintainer; no 1.0.0. Documentation-only edits need not change the renderer version.
+- Main, other branches, PRs, publication or deployment. Version tags are separate reviewed milestones, never release triggers; follow [.github/RELEASE_CHECKLIST.md](.github/RELEASE_CHECKLIST.md). Work on `evolution/standalone-ssr`.
+- Version numbers except for a reviewed 0.x milestone agreed with the maintainer; no 1.0.0. Repository-only research and tooling do not require a new version. Updated guides shipped inside the package can justify a patch.
 - Generated examples or site output, lockfiles without a dependency change, or historical decision entries. Append the reason for a new decision; do not rewrite history.
 
 ## Directory map

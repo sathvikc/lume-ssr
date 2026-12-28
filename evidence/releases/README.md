@@ -6,6 +6,7 @@ Internal, removable records of unpublished development versions on the standalon
 
 | Version | Change | Record |
 | --- | --- | --- |
+| 0.11.3 | Clearer guides and full runtime coverage on Node 24 | [0.11.3.md](0.11.3.md) |
 | 0.11.2 | Direct array rendering failure cleanup | [0.11.2.md](0.11.2.md) |
 | 0.11.1 | HTML language diagnostics | [0.11.1.md](0.11.1.md) |
 | 0.11.0 | Readonly renderArray data inputs | [0.11.0.md](0.11.0.md) |

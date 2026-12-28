@@ -1,5 +1,7 @@
 # Core Philosophy
 
+> Historical design note. The [current standalone direction](README.md) takes precedence. The original proposals and comparisons below are kept for context; they are not current APIs, release guarantees or security claims.
+
 This document outlines the fundamental principles driving this project. It is the "Constitutional Law" of the codebase—all technical decisions must verify against these pillars.
 
 ---

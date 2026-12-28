@@ -5,54 +5,22 @@ author: John Doe
 tags: blog, static-site, markdown
 ---
 
-# Building a Static Blog
+# Building a static blog
 
-In this post, we'll build a complete static blog using Lume-SSR and Markdown.
+This example reads local Markdown posts and creates a separate HTML file for each. The layout and navigation are shared across pages.
 
-## The Architecture
+## Write a post
 
-Our blog consists of:
-1. Markdown files for content
-2. JSX components for layout
-3. A generator script to build HTML
+Add a Markdown file to the posts folder. Include a title, date, author and tags in its frontmatter.
 
-## Step 1: Write Content
+## Render the page
 
-Create Markdown files with frontmatter:
+The generator reads each file, converts the Markdown to HTML, then passes the result to a layout component. The title is ordinary text; the converted article is already HTML. The example uses raw() only for trusted local content.
 
-```markdown
----
-title: My Post
-date: 2025-01-25
----
+The small parser in this demo is not a sanitizer. Do not use it for posts supplied by visitors. A real Markdown site should use a full Markdown parser and sanitize any untrusted HTML before trusting it.
 
-# My Post Content
-```
+## Build
 
-## Step 2: Create Components
+Run npm run build:examples from the repository root. The generated blog is in dist/06-blog/. Serve the directory with a static file server.
 
-Build reusable JSX components:
-
-```jsx
-const BlogPost = ({ title, content }) => (
-  <article>
-    <h1>{title}</h1>
-    <div>{content}</div>
-  </article>
-);
-```
-
-## Step 3: Generate Static Files
-
-Run your generator to create HTML files from Markdown.
-
-## Benefits
-
-- **Fast**: Pre-rendered HTML
-- **Simple**: No database needed
-- **Portable**: Deploy anywhere
-- **SEO**: Perfect for search engines
-
-## Conclusion
-
-Static blogs are perfect for content that doesn't change frequently. They're fast, secure, and easy to deploy!
+Pages can be read without JavaScript. The tradeoff is that you must rebuild when a post changes.

@@ -2,7 +2,7 @@
 const repo = 'https://github.com/sathvikc/lume-ssr';
 const branch = 'evolution/standalone-ssr';
 // Pin the external examples and design links, not editable local doc content.
-const reference = '3ad76df9f9feb72b648f0487247a55f9a21f3b59';
+const reference = '02c0cdad13310d28bd1839f35b629c7554a4e038';
 const base = process.env.LUME_DOCS_BASE ?? '/';
 const siteUrl = process.env.LUME_DOCS_SITE_URL;
 const shared = new Set(['CHANGELOG.md', 'docs/api-reference.md', 'docs/api-elements.md', 'docs/api-rendering.md',
@@ -23,6 +23,7 @@ export default {
         externalFiles: [
             'SECURITY.md', 'bench/README.md', 'bench/mixed/README.md', 'bench/app-adoption/README.md', 'bench/sequence/README.md', 'bench/sequence-unicode/README.md', 'bench/concurrent/README.md', 'docs/design/EVOLUTION.md',
             'examples/standalone.mjs', 'examples/static-docs/README.md',
+            'examples/external-svg-sprite/README.md', 'examples/machine-form-values/README.md', 'examples/native-locale/README.md', 'examples/independent-summary/README.md',
             'examples/inventory/README.md', 'examples/public-cache/README.md', 'examples/node-cookie-bridge/README.md', 'examples/native-forms/README.md', 'examples/multipart-preview/README.md', 'examples/sqlite-list/README.md',
             'examples/shadow-dom/README.md', 'examples/edge-worker/README.md', 'examples/foreign-content/README.md',
             'examples/dialog-review/README.md', 'examples/srcdoc-report/README.md',
@@ -36,7 +37,7 @@ export default {
         brand: 'Lume SSR',
         css: 'theme.css',
         sourceLink: false,
-        announcement: 'Development branch · 0.11.2 · Not published to npm',
+        announcement: 'Development branch · 0.11.3 · Not published to npm',
         links: [
             { text: 'Quick start', href: '/quickstart/' },
             { text: 'API', href: '/docs/api-reference/' },

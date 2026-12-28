@@ -40,9 +40,14 @@ const response = htmlResponse(Ticket, { props: { id: 42 } });
 // renderToString(Ticket) and h(Ticket, { id: '42' }) are type errors.
 ```
 
-The direct render helpers pass props unchanged (or `{}` when omitted). They do not create a children array. A component that requires children needs them in those props. In contrast, `h`, `createElement` and the JSX runtimes always supply a normalized children array. Factory calls and JSX require a component children type compatible with an array, not a scalar-only declaration. JSX additionally accepts a single compatible member of an ordinary typed array; see [components with children](api-elements.md#components-with-children). Check narrower element types or tuple lengths when input is dynamic. Types cannot prove the number or content of children after flattening/filtering. The compiler fallback `createElement` removes the key before calling the component. Use a normal named prop for required identifiers; a required `key` prop is not accepted by automatic JSX or its createElement fallback. Classic h and direct component calls can still receive a key in their props. An entire-parameter default containing required fields is not a substitute for passing those fields: the renderer passes an empty object rather than undefined.
+Direct render helpers pass props unchanged (or `{}` when omitted). They do not create a children array; supply required children yourself. In contrast, `h`, `createElement` and JSX always supply a normalized children array.
 
-A union of possible component functions needs props valid for each function, or narrow to the selected component first. Explicit props type arguments to the render helpers remain supported. For generic or overloaded components, specialize the component when prop types depend on each other (see below). Pre-rendered strings, SafeString, arrays, promises and unknown non-component data remain supported. Unknown or any values lose static guarantees; this does not validate trusted HTML at runtime. TypeScript 5.4 or newer is required by these declarations; the runtime does not require TypeScript.
+- Declare an array, not scalar children, for factory calls. JSX also accepts a single compatible member of an ordinary typed array. Check dynamic input yourself: types cannot prove the length or content after normalization. See [components with children](api-elements.md#components-with-children).
+- Use a named prop for required identifiers. The compiler fallback `createElement` removes key, and automatic JSX rejects components requiring it. Classic `h` and direct calls may pass key through.
+- If the component parameter has a default object with required fields, you still need to pass those fields. The renderer passes an empty object rather than undefined.
+- A union of components needs props valid for every possible function, unless you narrow to the selected function first. For generic or overloaded functions, specialize when prop types depend on each other (see below). Explicit props type arguments to render helpers are supported.
+
+Pre-rendered strings, SafeString, arrays, promises and unknown non-component data remain supported. Unknown and any values lose static guarantees. This does not validate trusted HTML at runtime. TypeScript 5.4+ is needed by the declarations, not by the runtime.
 
 ### Generic components
 

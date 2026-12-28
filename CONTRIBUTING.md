@@ -1,24 +1,20 @@
 # Contributing to Lume SSR
 
-Read [AGENTS.md](AGENTS.md) before changing the renderer. It contains the project constraints, commands, quality gates and writing rules.
+You can run the renderer tests with Node 18 or later. No install is needed:
 
-## Start here
+```sh
+node --test
+```
+
+For the full development checks, use Node 24 and npm:
 
 ```sh
 npm ci
-npm test
-npm run build:examples
+npm run validate
 ```
 
-Use Node 18+ for the core. Some examples need newer runtimes; their own instructions say so.
+This runs the core tests with coverage, builds the JSX examples and installs the actual tarball into a temporary consumer. The consumer checks the packaged files, TypeScript exports and runnable examples. To see only coverage, use `npm run coverage`.
 
-## Make a change
+For a bug, start with a small test that fails before your change. Test a nearby input too: for example, a cursor may fail while producing its first row or after sending a row. Check the error the caller sees and whether the cursor is closed.
 
-- Keep the renderer focused on HTML. Put routing, data fetching and browser behavior in application code or separate packages.
-- Add a regression test with a bug or security fix. Update types and user docs if behavior or signatures change.
-- Run the relevant packed-consumer, benchmark or site checks described in AGENTS.md.
-- Work on the designated branch; use a focused Conventional Commit and explain why.
-
-## Conduct
-
-Be kind, be honest, assume good faith. Criticism of code is welcome; criticism of people is not.
+Read [AGENTS.md](AGENTS.md) for code and writing conventions, the [commit checklist](.github/COMMIT_CHECKLIST.md) before pushing, and the [release checklist](.github/RELEASE_CHECKLIST.md) before marking a new 0.x milestone. Build the [docs site](site/README.md) when changing public guides. Keep routing, storage and browser behavior in examples or separate packages, not the renderer.
