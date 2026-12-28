@@ -1,0 +1,44 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> bench
+> node index.js
+
+Warning: Each child in a list should have a unique "key" prop.
+
+Check the top-level render call using <nav>. See https://reactjs.org/link/warning-keys for more information.
+    at a
+Warning: Each child in a list should have a unique "key" prop.
+
+Check the top-level render call using <tr>. See https://reactjs.org/link/warning-keys for more information.
+    at th
+Warning: Each child in a list should have a unique "key" prop.
+
+Check the top-level render call using <tbody>. See https://reactjs.org/link/warning-keys for more information.
+    at tr
+Warning: Invalid DOM property `class`. Did you mean `className`?
+    at header
+    at body
+    at html
+
+Node v24.24.0 | 100-row table page (~17KB HTML)
+
+renderer                  ops/sec     ms/op     output bytes
+@kitajs/html              6783        0.147     17254
+lume-ssr                  6689        0.149     17757
+preact-render-to-string   2027        0.493     17454
+hono/jsx                  1361        0.735     17757
+react-dom/server          758         1.319     17757
+
+Before/after repository compare:
+before after (pages/s)
+6335 5092
+5941 4459
+3839 6009
+5307 3510
+3538 5743
+4205 4978
+3959 3952
+3578 5141
+4260 2678
+3606 3177
+medians 4082 4718.5

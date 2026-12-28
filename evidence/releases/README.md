@@ -6,6 +6,7 @@ Internal, removable records of unpublished development versions on the standalon
 
 | Version | Change | Record |
 | --- | --- | --- |
+| 0.12.3 | Original and intermediate children on plugin failure | [0.12.3.md](0.12.3.md) |
 | 0.12.2 | Cancellation cleanup for replaced mapper input | [0.12.2.md](0.12.2.md) |
 | 0.12.1 | Descriptive iframe title diagnostics | [0.12.1.md](0.12.1.md) |
 | 0.12.0 | Synchronous iterator factories | [0.12.0.md](0.12.0.md) |

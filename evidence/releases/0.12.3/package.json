@@ -1,0 +1,47 @@
+{
+  "baseline": {
+    "version": "0.12.2",
+    "archiveBytes": 82370,
+    "unpackedBytes": 262666,
+    "sha256": "a41174a04e352e83b77fba33d602e0cd6cb4f055cec8103e99cc5dbcac28a25f",
+    "jsx": {
+      "raw": 8801,
+      "gzip": 2910,
+      "brotli": 2458
+    },
+    "plugins": {
+      "raw": 2498,
+      "gzip": 1058,
+      "brotli": 886
+    }
+  },
+  "candidate": {
+    "version": "0.12.3",
+    "archiveBytes": 82610,
+    "unpackedBytes": 263616,
+    "sha256": "524b62bdd6970a9297392ad172e3d3269c069e6eb223a1ef195d856e5781418b",
+    "jsx": {
+      "raw": 9140,
+      "gzip": 3007,
+      "brotli": 2539
+    },
+    "plugins": {
+      "raw": 2589,
+      "gzip": 1081,
+      "brotli": 901
+    }
+  },
+  "both": {
+    "files": 55,
+    "sortedPathListSha256": "68b9c1888a572b60160f16dfde768aa5c349c8db48692111bff557db7f83145e",
+    "runtimeDependencies": 0
+  },
+  "changedPaths": [
+    "package/src/core/jsx.js",
+    "package/src/core/plugins.js",
+    "package/package.json",
+    "package/CHANGELOG.md",
+    "package/docs/extending.md"
+  ],
+  "removedPaths": []
+}

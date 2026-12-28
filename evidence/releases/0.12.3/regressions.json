@@ -1,0 +1,262 @@
+{
+  "18.20.8": {
+    "node": "v18.20.8",
+    "receipts": [
+      {
+        "id": "initial-invalid-final-tag",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "intermediate-hook-throw",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "intermediate-removed-then-throw",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "intermediate-result-getter",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "previous-attribute-getter",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "final-attribute-getter",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "original-hook-throw",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "success-retained-promise",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "failure-all-collections",
+        "status": 0,
+        "stdout": "species 3; reads 0; hooks a,b,c\npassed",
+        "error": ""
+      },
+      {
+        "id": "failure-shared-promise",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      }
+    ]
+  },
+  "20.20.2": {
+    "node": "v20.20.2",
+    "receipts": [
+      {
+        "id": "initial-invalid-final-tag",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "intermediate-hook-throw",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "intermediate-removed-then-throw",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "intermediate-result-getter",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "previous-attribute-getter",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "final-attribute-getter",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "original-hook-throw",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "success-retained-promise",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "failure-all-collections",
+        "status": 0,
+        "stdout": "species 3; reads 0; hooks a,b,c\npassed",
+        "error": ""
+      },
+      {
+        "id": "failure-shared-promise",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      }
+    ]
+  },
+  "22.24.0": {
+    "node": "v22.24.0",
+    "receipts": [
+      {
+        "id": "initial-invalid-final-tag",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "intermediate-hook-throw",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "intermediate-removed-then-throw",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "intermediate-result-getter",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "previous-attribute-getter",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "final-attribute-getter",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "original-hook-throw",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "success-retained-promise",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "failure-all-collections",
+        "status": 0,
+        "stdout": "species 3; reads 0; hooks a,b,c\npassed",
+        "error": ""
+      },
+      {
+        "id": "failure-shared-promise",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      }
+    ]
+  },
+  "24.24.0": {
+    "node": "v24.24.0",
+    "receipts": [
+      {
+        "id": "initial-invalid-final-tag",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "intermediate-hook-throw",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "intermediate-removed-then-throw",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "intermediate-result-getter",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "previous-attribute-getter",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "final-attribute-getter",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "original-hook-throw",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "success-retained-promise",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      },
+      {
+        "id": "failure-all-collections",
+        "status": 0,
+        "stdout": "species 3; reads 0; hooks a,b,c\npassed",
+        "error": ""
+      },
+      {
+        "id": "failure-shared-promise",
+        "status": 0,
+        "stdout": "passed",
+        "error": ""
+      }
+    ]
+  }
+}

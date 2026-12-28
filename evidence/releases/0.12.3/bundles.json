@@ -1,0 +1,59 @@
+{
+  "esbuild": "0.19.12",
+  "node": "v24.24.0",
+  "target": "ES2022 standalone minified ESM executed on Node (web-standard Response); server/worker bundle not browser transfer",
+  "results": {
+    "before": {
+      "plain": {
+        "raw": 6173,
+        "gzip": 2733,
+        "brotli": 2463,
+        "sha256": "376451b0ffda02bbbc39d2072d71c3aaefc5de3a8d856a420144687532cdcb16",
+        "html": "<p>&lt;report&gt;</p>",
+        "externalImports": 0
+      },
+      "inspect": {
+        "raw": 6601,
+        "gzip": 2897,
+        "brotli": 2604,
+        "sha256": "ab921244d27016258bfb0a7a4a211bb079d2bf490981af4a5bfdbfe87a6c5917",
+        "html": "<p>&lt;report&gt;</p>",
+        "externalImports": 0
+      },
+      "replace": {
+        "raw": 6591,
+        "gzip": 2900,
+        "brotli": 2608,
+        "sha256": "68ef742add8b3cdaab3ac274d310a00daf918e90d20a6d6c1009dcb2d0565ace",
+        "html": "<p>&lt;report&gt;</p>",
+        "externalImports": 0
+      }
+    },
+    "after": {
+      "plain": {
+        "raw": 6219,
+        "gzip": 2765,
+        "brotli": 2484,
+        "sha256": "fbc59b0eeef486e0a32958c3fffa5be18c172941145a919581443c7b1c0514fb",
+        "html": "<p>&lt;report&gt;</p>",
+        "externalImports": 0
+      },
+      "inspect": {
+        "raw": 6649,
+        "gzip": 2929,
+        "brotli": 2623,
+        "sha256": "45c531e0b4d2c42bd148140a4a9d5b60ad5a1c10fb2e744bfaae64a413d869dd",
+        "html": "<p>&lt;report&gt;</p>",
+        "externalImports": 0
+      },
+      "replace": {
+        "raw": 6639,
+        "gzip": 2934,
+        "brotli": 2640,
+        "sha256": "f9671c2f211ab948dec4fddac2cc1bd77a5ef703667fb6b9a893bf216e8aff94",
+        "html": "<p>&lt;report&gt;</p>",
+        "externalImports": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,2015 @@
+{
+  "none": {
+    "baselineThenCandidate": {
+      "host": "AMD EPYC 9V74 80-Core Processor",
+      "node": "v24.24.0",
+      "variant": "none",
+      "pairs": [
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 415.18962200000004,
+            "cpuMs": 406.538,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 299.56242499999996,
+            "cpuMs": 302.302,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -27.849250287860052,
+          "cpuChange": -25.639915579847393
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 275.92558099999997,
+            "cpuMs": 271.287,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 425.61979499999995,
+            "cpuMs": 427.737,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -35.17087686205949,
+          "cpuChange": -36.5762138884408
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 445.908973,
+            "cpuMs": 447.647,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 235.572047,
+            "cpuMs": 236.913,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -47.170373043827496,
+          "cpuChange": -47.075932598677085
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 299.43778,
+            "cpuMs": 300.628,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 342.668146,
+            "cpuMs": 338.92,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -12.615811100224061,
+          "cpuChange": -11.298241472913972
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 383.477534,
+            "cpuMs": 385.835,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 227.078587,
+            "cpuMs": 226.048,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -40.784383212394395,
+          "cpuChange": -41.41329843067633
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 258.21282199999996,
+            "cpuMs": 258.961,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 258.18396400000006,
+            "cpuMs": 259.136,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 0.01117730146862339,
+          "cpuChange": -0.06753210669301346
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 262.219512,
+            "cpuMs": 262.389,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 293.77362300000004,
+            "cpuMs": 301.949,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 12.03347178832368,
+          "cpuChange": 15.076851544843727
+        }
+      ],
+      "medianWallChange": -27.849250287860052,
+      "medianCpuChange": -25.639915579847393,
+      "medianMs": {
+        "first": 383.477534,
+        "second": 275.92558099999997
+      }
+    },
+    "candidateThenBaseline": {
+      "host": "AMD EPYC 9V74 80-Core Processor",
+      "node": "v24.24.0",
+      "variant": "none",
+      "pairs": [
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 274.039804,
+            "cpuMs": 274.778,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 257.747161,
+            "cpuMs": 258.684,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -5.94535639063587,
+          "cpuChange": -5.8570919069212195
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 295.792831,
+            "cpuMs": 287.009,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 259.56699899999995,
+            "cpuMs": 258.643,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 13.95625489355834,
+          "cpuChange": 10.967240559381096
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 250.027757,
+            "cpuMs": 250.878,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 309.77933400000006,
+            "cpuMs": 310.681,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 23.89797745535911,
+          "cpuChange": 23.837482760544958
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 282.189507,
+            "cpuMs": 282.189,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 437.37375799999995,
+            "cpuMs": 390.791,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -35.480924075010456,
+          "cpuChange": -27.79030223316299
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 248.38979400000002,
+            "cpuMs": 249.336,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 302.993879,
+            "cpuMs": 300.056,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 21.98322407723401,
+          "cpuChange": 20.342028427503433
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 294.829961,
+            "cpuMs": 291.35,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 405.1635590000001,
+            "cpuMs": 371.181,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -27.231866131376346,
+          "cpuChange": -21.50729697910183
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 253.85562000000002,
+            "cpuMs": 252.987,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 259.915189,
+            "cpuMs": 258.954,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 2.387013925474646,
+          "cpuChange": 2.3586192175882648
+        }
+      ],
+      "medianWallChange": 2.387013925474646,
+      "medianCpuChange": 2.3586192175882648,
+      "medianMs": {
+        "first": 259.56699899999995,
+        "second": 294.829961
+      }
+    },
+    "baselineThenBaseline": {
+      "host": "AMD EPYC 9V74 80-Core Processor",
+      "node": "v24.24.0",
+      "variant": "none",
+      "pairs": [
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 249.98799199999996,
+            "cpuMs": 250.861,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 420.93264700000003,
+            "cpuMs": 416.174,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 68.38114648322792,
+          "cpuChange": 65.89824643926319
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 374.311295,
+            "cpuMs": 365.425,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 495.725915,
+            "cpuMs": 496.7,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -24.49228824359526,
+          "cpuChange": -26.429434266156626
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 293.424711,
+            "cpuMs": 288.298,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 304.773043,
+            "cpuMs": 296.138,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 3.867544748131313,
+          "cpuChange": 2.719408389929856
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 294.453711,
+            "cpuMs": 293.915,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 285.25570100000004,
+            "cpuMs": 286.335,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 3.224478938634756,
+          "cpuChange": 2.6472488518693327
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 288.722097,
+            "cpuMs": 289.602,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 394.998202,
+            "cpuMs": 388.026,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 36.809134494475494,
+          "cpuChange": 33.98595313568278
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 423.568723,
+            "cpuMs": 424.543,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 308.322035,
+            "cpuMs": 309.343,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 37.37867389205574,
+          "cpuChange": 37.24021555360877
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 306.182499,
+            "cpuMs": 301.02,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 326.5966619999999,
+            "cpuMs": 328.039,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 6.66731869609567,
+          "cpuChange": 8.975815560427879
+        }
+      ],
+      "medianWallChange": 6.66731869609567,
+      "medianCpuChange": 8.975815560427879,
+      "medianMs": {
+        "first": 293.424711,
+        "second": 374.311295
+      }
+    }
+  },
+  "inspect": {
+    "baselineThenCandidate": {
+      "host": "AMD EPYC 9V74 80-Core Processor",
+      "node": "v24.24.0",
+      "variant": "inspect",
+      "pairs": [
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 268.890249,
+            "cpuMs": 269.696,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 265.805077,
+            "cpuMs": 267.783,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -1.1473722128168329,
+          "cpuChange": -0.7093171570954016
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 483.671645,
+            "cpuMs": 477.58,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 333.37748100000005,
+            "cpuMs": 334.245,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 45.08227836780612,
+          "cpuChange": 42.88321440859249
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 236.796424,
+            "cpuMs": 237.76,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 284.39427,
+            "cpuMs": 286.057,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 20.10074527138974,
+          "cpuChange": 20.313341184387635
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 390.160998,
+            "cpuMs": 366.179,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 264.353487,
+            "cpuMs": 265.574,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 47.59063798541838,
+          "cpuChange": 37.88209689201501
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 224.55105000000003,
+            "cpuMs": 225.526,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 245.324052,
+            "cpuMs": 246.072,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 9.2509039703889,
+          "cpuChange": 9.110257797327126
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 228.385531,
+            "cpuMs": 230.902,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 254.66710700000004,
+            "cpuMs": 255.043,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -10.319972732089056,
+          "cpuChange": -9.465462686684212
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 244.65095499999998,
+            "cpuMs": 245.684,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 249.839251,
+            "cpuMs": 250.805,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 2.1206931319765365,
+          "cpuChange": 2.0843848195242654
+        }
+      ],
+      "medianWallChange": 9.2509039703889,
+      "medianCpuChange": 9.110257797327126,
+      "medianMs": {
+        "first": 254.66710700000004,
+        "second": 265.805077
+      }
+    },
+    "candidateThenBaseline": {
+      "host": "AMD EPYC 9V74 80-Core Processor",
+      "node": "v24.24.0",
+      "variant": "inspect",
+      "pairs": [
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 257.468476,
+            "cpuMs": 259.648,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 280.015988,
+            "cpuMs": 260.76,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 8.757387448085098,
+          "cpuChange": 0.4282721222578223
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 248.79383900000002,
+            "cpuMs": 250.105,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 233.44610500000002,
+            "cpuMs": 234.246,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 6.574422820205128,
+          "cpuChange": 6.770233002911463
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 233.41680100000002,
+            "cpuMs": 234.033,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 232.287993,
+            "cpuMs": 233.415,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -0.48360186377501835,
+          "cpuChange": -0.2640653241209545
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 300.410754,
+            "cpuMs": 290.639,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 205.08340500000003,
+            "cpuMs": 205.841,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 46.4822343865414,
+          "cpuChange": 41.19587448564668
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 204.77067600000004,
+            "cpuMs": 205.575,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 214.596131,
+            "cpuMs": 215.537,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 4.798272483116661,
+          "cpuChange": 4.845919980542379
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 244.920953,
+            "cpuMs": 245.708,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 393.218995,
+            "cpuMs": 388.814,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -37.71385510000604,
+          "cpuChange": -36.805773454659565
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 237.93052400000002,
+            "cpuMs": 238.854,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 216.597112,
+            "cpuMs": 217.46,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -8.966235874805207,
+          "cpuChange": -8.956936036239716
+        }
+      ],
+      "medianWallChange": 4.798272483116661,
+      "medianCpuChange": 0.4282721222578223,
+      "medianMs": {
+        "first": 233.44610500000002,
+        "second": 244.920953
+      }
+    },
+    "baselineThenBaseline": {
+      "host": "AMD EPYC 9V74 80-Core Processor",
+      "node": "v24.24.0",
+      "variant": "inspect",
+      "pairs": [
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 224.24710000000002,
+            "cpuMs": 224.946,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 218.93780099999998,
+            "cpuMs": 219.713,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -2.3676109969761217,
+          "cpuChange": -2.326336098441406
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 257.79356799999994,
+            "cpuMs": 243.731,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 228.72363599999997,
+            "cpuMs": 229.573,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 12.709631810854894,
+          "cpuChange": 6.167101531974573
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 237.683799,
+            "cpuMs": 238.597,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 202.916335,
+            "cpuMs": 203.938,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -14.62761204014582,
+          "cpuChange": -14.526167554495661
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 273.66432799999995,
+            "cpuMs": 275.225,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 362.867171,
+            "cpuMs": 342.46,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -24.582781284449684,
+          "cpuChange": -19.63294983355719
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 207.795851,
+            "cpuMs": 208.716,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 227.41485699999998,
+            "cpuMs": 227.29,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 9.441481100601944,
+          "cpuChange": 8.899173997201926
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 239.00587800000002,
+            "cpuMs": 239.702,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 229.476189,
+            "cpuMs": 230.174,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 4.152800794508593,
+          "cpuChange": 4.139477091244004
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 274.159106,
+            "cpuMs": 269.414,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 206.68472300000002,
+            "cpuMs": 207.678,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -24.611395909643797,
+          "cpuChange": -22.914919046523195
+        }
+      ],
+      "medianWallChange": -2.3676109969761217,
+      "medianCpuChange": -2.326336098441406,
+      "medianMs": {
+        "first": 229.476189,
+        "second": 227.41485699999998
+      }
+    }
+  },
+  "replace": {
+    "baselineThenCandidate": {
+      "host": "AMD EPYC 9V74 80-Core Processor",
+      "node": "v24.24.0",
+      "variant": "replace",
+      "pairs": [
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 442.42983100000004,
+            "cpuMs": 441.389,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 518.438574,
+            "cpuMs": 450.444,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 17.17984133850141,
+          "cpuChange": 2.051478401138218
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 451.85834900000003,
+            "cpuMs": 442.917,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 491.09121400000004,
+            "cpuMs": 490.011,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -7.988916087592646,
+          "cpuChange": -9.610804655405703
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 325.58127899999994,
+            "cpuMs": 324.055,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 485.278242,
+            "cpuMs": 475.004,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 49.049799021153206,
+          "cpuChange": 46.581290213081104
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 404.698345,
+            "cpuMs": 395.87,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 315.343239,
+            "cpuMs": 310.478,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 28.335824254028186,
+          "cpuChange": 27.503397986330747
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 368.77297,
+            "cpuMs": 360.143,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 433.921743,
+            "cpuMs": 425.734,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 17.666363399681927,
+          "cpuChange": 18.212487817339216
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 525.740924,
+            "cpuMs": 529.966,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 387.45958900000005,
+            "cpuMs": 387.388,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 35.6892277093702,
+          "cpuChange": 36.804960401457976
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 405.067236,
+            "cpuMs": 405.707,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 531.820814,
+            "cpuMs": 532.002,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 31.291984820021355,
+          "cpuChange": 31.12960831338871
+        }
+      ],
+      "medianWallChange": 28.335824254028186,
+      "medianCpuChange": 27.503397986330747,
+      "medianMs": {
+        "first": 387.45958900000005,
+        "second": 485.278242
+      }
+    },
+    "candidateThenBaseline": {
+      "host": "AMD EPYC 9V74 80-Core Processor",
+      "node": "v24.24.0",
+      "variant": "replace",
+      "pairs": [
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 305.913176,
+            "cpuMs": 306.84,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 249.072592,
+            "cpuMs": 249.818,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -18.580626288551894,
+          "cpuChange": -18.58362664580888
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 268.789302,
+            "cpuMs": 269.91,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 300.52783199999993,
+            "cpuMs": 301.916,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -10.560928679643855,
+          "cpuChange": -10.600961856940327
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 269.00129000000004,
+            "cpuMs": 269.612,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 276.793938,
+            "cpuMs": 277.583,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 2.8968812751790196,
+          "cpuChange": 2.9564707802323342
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 246.224766,
+            "cpuMs": 247.023,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 507.091726,
+            "cpuMs": 491.1,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -51.443742152479935,
+          "cpuChange": -49.70006108735492
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 288.585548,
+            "cpuMs": 290.064,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 271.217145,
+            "cpuMs": 275.544,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -6.018459039397217,
+          "cpuChange": -5.00579182525237
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 262.301684,
+            "cpuMs": 263.142,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 257.077976,
+            "cpuMs": 258.194,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 2.031954693777438,
+          "cpuChange": 1.9163884520941643
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 332.675424,
+            "cpuMs": 333.511,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 330.34810100000004,
+            "cpuMs": 324.555,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -0.6995776760473804,
+          "cpuChange": -2.6853686984837144
+        }
+      ],
+      "medianWallChange": -6.018459039397217,
+      "medianCpuChange": -5.00579182525237,
+      "medianMs": {
+        "first": 300.52783199999993,
+        "second": 268.789302
+      }
+    },
+    "baselineThenBaseline": {
+      "host": "AMD EPYC 9V74 80-Core Processor",
+      "node": "v24.24.0",
+      "variant": "replace",
+      "pairs": [
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 235.07451600000002,
+            "cpuMs": 236.33,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 252.99003499999998,
+            "cpuMs": 254.99,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 7.621208502243593,
+          "cpuChange": 7.895739009012814
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 291.275356,
+            "cpuMs": 288.018,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 286.720357,
+            "cpuMs": 287.256,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 1.588655597272437,
+          "cpuChange": 0.2652686105773183
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 283.743261,
+            "cpuMs": 284.509,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 676.7995999999999,
+            "cpuMs": 659.402,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 138.5253477438535,
+          "cpuChange": 131.76841505892608
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 380.332233,
+            "cpuMs": 381.087,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 305.4746329999999,
+            "cpuMs": 306.264,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 24.505340841182075,
+          "cpuChange": 24.43088315962698
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 496.04858499999995,
+            "cpuMs": 433.458,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 247.57844899999998,
+            "cpuMs": 248.719,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -50.08987899844528,
+          "cpuChange": -42.61981552999369
+        },
+        {
+          "order": [
+            "second",
+            "first"
+          ],
+          "second": {
+            "ms": 271.112858,
+            "cpuMs": 271.995,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "first": {
+            "ms": 254.65306500000003,
+            "cpuMs": 255.609,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": 6.463614722249655,
+          "cpuChange": 6.410572397685521
+        },
+        {
+          "order": [
+            "first",
+            "second"
+          ],
+          "first": {
+            "ms": 666.368565,
+            "cpuMs": 667.734,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "second": {
+            "ms": 292.392125,
+            "cpuMs": 293.33,
+            "pages": 4000,
+            "payload": {
+              "bytes": 5666,
+              "sha256": "dab4d7b0148ef5c2be2c07bebe31a38626d3f54c0c121dbc4a1a8a0cf415be8c",
+              "gzip": 628,
+              "brotli": 312
+            }
+          },
+          "wallChange": -56.12156089625866,
+          "cpuChange": -56.07083060020908
+        }
+      ],
+      "medianWallChange": 6.463614722249655,
+      "medianCpuChange": 6.410572397685521,
+      "medianMs": {
+        "first": 286.720357,
+        "second": 291.275356
+      }
+    }
+  }
+}

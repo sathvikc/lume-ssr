@@ -1,0 +1,578 @@
+{
+  "18.20.8": {
+    "before": {
+      "node": "v18.20.8",
+      "receipts": [
+        {
+          "id": "initial-invalid-final-tag",
+          "status": 1,
+          "stdout": "caught Invalid tag name: \"not a tag\"",
+          "error": "Error: initial rejected"
+        },
+        {
+          "id": "intermediate-hook-throw",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: intermediate rejected"
+        },
+        {
+          "id": "intermediate-removed-then-throw",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: first replacement rejected"
+        },
+        {
+          "id": "intermediate-result-getter",
+          "status": 1,
+          "stdout": "caught plugin result getter failed",
+          "error": "Error: intermediate rejected"
+        },
+        {
+          "id": "previous-attribute-getter",
+          "status": 1,
+          "stdout": "caught attribute failed",
+          "error": "Error: previous rejected"
+        },
+        {
+          "id": "final-attribute-getter",
+          "status": 0,
+          "stdout": "caught attribute failed",
+          "error": ""
+        },
+        {
+          "id": "original-hook-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "success-retained-promise",
+          "status": 0,
+          "stdout": "<span>&lt;ok&gt;</span> 1 3",
+          "error": ""
+        },
+        {
+          "id": "success-discarded-promise",
+          "status": 1,
+          "stdout": "<span>redacted</span>",
+          "error": "Error: discarded on success"
+        },
+        {
+          "id": "mutates-in-place",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: deleted in place"
+        },
+        {
+          "id": "failure-shared-promise",
+          "status": 0,
+          "stdout": "caught plugin failed\nspecies 1",
+          "error": ""
+        }
+      ]
+    },
+    "after": {
+      "node": "v18.20.8",
+      "receipts": [
+        {
+          "id": "initial-invalid-final-tag",
+          "status": 0,
+          "stdout": "caught Invalid tag name: \"not a tag\"",
+          "error": ""
+        },
+        {
+          "id": "intermediate-hook-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "intermediate-removed-then-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "intermediate-result-getter",
+          "status": 0,
+          "stdout": "caught plugin result getter failed",
+          "error": ""
+        },
+        {
+          "id": "previous-attribute-getter",
+          "status": 0,
+          "stdout": "caught attribute failed",
+          "error": ""
+        },
+        {
+          "id": "final-attribute-getter",
+          "status": 0,
+          "stdout": "caught attribute failed",
+          "error": ""
+        },
+        {
+          "id": "original-hook-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "success-retained-promise",
+          "status": 0,
+          "stdout": "<span>&lt;ok&gt;</span> 1 3",
+          "error": ""
+        },
+        {
+          "id": "success-discarded-promise",
+          "status": 1,
+          "stdout": "<span>redacted</span>",
+          "error": "Error: discarded on success"
+        },
+        {
+          "id": "mutates-in-place",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: deleted in place"
+        },
+        {
+          "id": "failure-shared-promise",
+          "status": 0,
+          "stdout": "caught plugin failed\nspecies 1",
+          "error": ""
+        }
+      ]
+    }
+  },
+  "20.20.2": {
+    "before": {
+      "node": "v20.20.2",
+      "receipts": [
+        {
+          "id": "initial-invalid-final-tag",
+          "status": 1,
+          "stdout": "caught Invalid tag name: \"not a tag\"",
+          "error": "Error: initial rejected"
+        },
+        {
+          "id": "intermediate-hook-throw",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: intermediate rejected"
+        },
+        {
+          "id": "intermediate-removed-then-throw",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: first replacement rejected"
+        },
+        {
+          "id": "intermediate-result-getter",
+          "status": 1,
+          "stdout": "caught plugin result getter failed",
+          "error": "Error: intermediate rejected"
+        },
+        {
+          "id": "previous-attribute-getter",
+          "status": 1,
+          "stdout": "caught attribute failed",
+          "error": "Error: previous rejected"
+        },
+        {
+          "id": "final-attribute-getter",
+          "status": 0,
+          "stdout": "caught attribute failed",
+          "error": ""
+        },
+        {
+          "id": "original-hook-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "success-retained-promise",
+          "status": 0,
+          "stdout": "<span>&lt;ok&gt;</span> 1 3",
+          "error": ""
+        },
+        {
+          "id": "success-discarded-promise",
+          "status": 1,
+          "stdout": "<span>redacted</span>",
+          "error": "Error: discarded on success"
+        },
+        {
+          "id": "mutates-in-place",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: deleted in place"
+        },
+        {
+          "id": "failure-shared-promise",
+          "status": 0,
+          "stdout": "caught plugin failed\nspecies 1",
+          "error": ""
+        }
+      ]
+    },
+    "after": {
+      "node": "v20.20.2",
+      "receipts": [
+        {
+          "id": "initial-invalid-final-tag",
+          "status": 0,
+          "stdout": "caught Invalid tag name: \"not a tag\"",
+          "error": ""
+        },
+        {
+          "id": "intermediate-hook-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "intermediate-removed-then-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "intermediate-result-getter",
+          "status": 0,
+          "stdout": "caught plugin result getter failed",
+          "error": ""
+        },
+        {
+          "id": "previous-attribute-getter",
+          "status": 0,
+          "stdout": "caught attribute failed",
+          "error": ""
+        },
+        {
+          "id": "final-attribute-getter",
+          "status": 0,
+          "stdout": "caught attribute failed",
+          "error": ""
+        },
+        {
+          "id": "original-hook-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "success-retained-promise",
+          "status": 0,
+          "stdout": "<span>&lt;ok&gt;</span> 1 3",
+          "error": ""
+        },
+        {
+          "id": "success-discarded-promise",
+          "status": 1,
+          "stdout": "<span>redacted</span>",
+          "error": "Error: discarded on success"
+        },
+        {
+          "id": "mutates-in-place",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: deleted in place"
+        },
+        {
+          "id": "failure-shared-promise",
+          "status": 0,
+          "stdout": "caught plugin failed\nspecies 1",
+          "error": ""
+        }
+      ]
+    }
+  },
+  "22.24.0": {
+    "before": {
+      "node": "v22.24.0",
+      "receipts": [
+        {
+          "id": "initial-invalid-final-tag",
+          "status": 1,
+          "stdout": "caught Invalid tag name: \"not a tag\"",
+          "error": "Error: initial rejected"
+        },
+        {
+          "id": "intermediate-hook-throw",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: intermediate rejected"
+        },
+        {
+          "id": "intermediate-removed-then-throw",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: first replacement rejected"
+        },
+        {
+          "id": "intermediate-result-getter",
+          "status": 1,
+          "stdout": "caught plugin result getter failed",
+          "error": "Error: intermediate rejected"
+        },
+        {
+          "id": "previous-attribute-getter",
+          "status": 1,
+          "stdout": "caught attribute failed",
+          "error": "Error: previous rejected"
+        },
+        {
+          "id": "final-attribute-getter",
+          "status": 0,
+          "stdout": "caught attribute failed",
+          "error": ""
+        },
+        {
+          "id": "original-hook-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "success-retained-promise",
+          "status": 0,
+          "stdout": "<span>&lt;ok&gt;</span> 1 3",
+          "error": ""
+        },
+        {
+          "id": "success-discarded-promise",
+          "status": 1,
+          "stdout": "<span>redacted</span>",
+          "error": "Error: discarded on success"
+        },
+        {
+          "id": "mutates-in-place",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: deleted in place"
+        },
+        {
+          "id": "failure-shared-promise",
+          "status": 0,
+          "stdout": "caught plugin failed\nspecies 1",
+          "error": ""
+        }
+      ]
+    },
+    "after": {
+      "node": "v22.24.0",
+      "receipts": [
+        {
+          "id": "initial-invalid-final-tag",
+          "status": 0,
+          "stdout": "caught Invalid tag name: \"not a tag\"",
+          "error": ""
+        },
+        {
+          "id": "intermediate-hook-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "intermediate-removed-then-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "intermediate-result-getter",
+          "status": 0,
+          "stdout": "caught plugin result getter failed",
+          "error": ""
+        },
+        {
+          "id": "previous-attribute-getter",
+          "status": 0,
+          "stdout": "caught attribute failed",
+          "error": ""
+        },
+        {
+          "id": "final-attribute-getter",
+          "status": 0,
+          "stdout": "caught attribute failed",
+          "error": ""
+        },
+        {
+          "id": "original-hook-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "success-retained-promise",
+          "status": 0,
+          "stdout": "<span>&lt;ok&gt;</span> 1 3",
+          "error": ""
+        },
+        {
+          "id": "success-discarded-promise",
+          "status": 1,
+          "stdout": "<span>redacted</span>",
+          "error": "Error: discarded on success"
+        },
+        {
+          "id": "mutates-in-place",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: deleted in place"
+        },
+        {
+          "id": "failure-shared-promise",
+          "status": 0,
+          "stdout": "caught plugin failed\nspecies 1",
+          "error": ""
+        }
+      ]
+    }
+  },
+  "24.24.0": {
+    "before": {
+      "node": "v24.24.0",
+      "receipts": [
+        {
+          "id": "initial-invalid-final-tag",
+          "status": 1,
+          "stdout": "caught Invalid tag name: \"not a tag\"",
+          "error": "Error: initial rejected"
+        },
+        {
+          "id": "intermediate-hook-throw",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: intermediate rejected"
+        },
+        {
+          "id": "intermediate-removed-then-throw",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: first replacement rejected"
+        },
+        {
+          "id": "intermediate-result-getter",
+          "status": 1,
+          "stdout": "caught plugin result getter failed",
+          "error": "Error: intermediate rejected"
+        },
+        {
+          "id": "previous-attribute-getter",
+          "status": 1,
+          "stdout": "caught attribute failed",
+          "error": "Error: previous rejected"
+        },
+        {
+          "id": "final-attribute-getter",
+          "status": 0,
+          "stdout": "caught attribute failed",
+          "error": ""
+        },
+        {
+          "id": "original-hook-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "success-retained-promise",
+          "status": 0,
+          "stdout": "<span>&lt;ok&gt;</span> 1 3",
+          "error": ""
+        },
+        {
+          "id": "success-discarded-promise",
+          "status": 1,
+          "stdout": "<span>redacted</span>",
+          "error": "Error: discarded on success"
+        },
+        {
+          "id": "mutates-in-place",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: deleted in place"
+        },
+        {
+          "id": "failure-shared-promise",
+          "status": 0,
+          "stdout": "caught plugin failed\nspecies 1",
+          "error": ""
+        }
+      ]
+    },
+    "after": {
+      "node": "v24.24.0",
+      "receipts": [
+        {
+          "id": "initial-invalid-final-tag",
+          "status": 0,
+          "stdout": "caught Invalid tag name: \"not a tag\"",
+          "error": ""
+        },
+        {
+          "id": "intermediate-hook-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "intermediate-removed-then-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "intermediate-result-getter",
+          "status": 0,
+          "stdout": "caught plugin result getter failed",
+          "error": ""
+        },
+        {
+          "id": "previous-attribute-getter",
+          "status": 0,
+          "stdout": "caught attribute failed",
+          "error": ""
+        },
+        {
+          "id": "final-attribute-getter",
+          "status": 0,
+          "stdout": "caught attribute failed",
+          "error": ""
+        },
+        {
+          "id": "original-hook-throw",
+          "status": 0,
+          "stdout": "caught plugin failed",
+          "error": ""
+        },
+        {
+          "id": "success-retained-promise",
+          "status": 0,
+          "stdout": "<span>&lt;ok&gt;</span> 1 3",
+          "error": ""
+        },
+        {
+          "id": "success-discarded-promise",
+          "status": 1,
+          "stdout": "<span>redacted</span>",
+          "error": "Error: discarded on success"
+        },
+        {
+          "id": "mutates-in-place",
+          "status": 1,
+          "stdout": "caught plugin failed",
+          "error": "Error: deleted in place"
+        },
+        {
+          "id": "failure-shared-promise",
+          "status": 0,
+          "stdout": "caught plugin failed\nspecies 1",
+          "error": ""
+        }
+      ]
+    }
+  }
+}
