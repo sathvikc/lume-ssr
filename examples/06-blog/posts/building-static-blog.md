@@ -15,7 +15,7 @@ Add a Markdown file to the posts folder. Include a title, date, author and tags 
 
 ## Render the page
 
-The generator reads each file, converts the Markdown to HTML, then passes the result to a layout component. The title is ordinary text; the converted article is already HTML. The example uses raw() only for trusted local content.
+The generator reads each file, converts the Markdown to HTML, then passes the result to a layout component. The title is ordinary text; the converted article is already HTML. Both blog generators pass the trusted local article HTML through `dangerouslySetInnerHTML`. The layout’s `raw()` call is for its own literal CSS, not the article.
 
 The small parser in this demo is not a sanitizer. Do not use it for posts supplied by visitors. A real Markdown site should use a full Markdown parser and sanitize any untrusted HTML before trusting it.
 

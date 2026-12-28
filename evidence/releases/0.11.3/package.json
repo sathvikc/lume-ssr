@@ -31,9 +31,9 @@
   "after": {
     "version": "0.11.3",
     "files": 55,
-    "archiveBytes": 81155,
-    "unpackedBytes": 258067,
-    "sha256": "cd89bc16684e1df8f274deb0c0ac5ba8cddebb9c640cd1949e05c71285fbd44d",
+    "archiveBytes": 81179,
+    "unpackedBytes": 258113,
+    "sha256": "2953d039b6d6b6e735b119038692fb1369323a06bd34e603ae4c270e8cd25c14",
     "runtimeFiles": [
       "src/core/a11y.js",
       "src/core/async.js",

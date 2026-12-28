@@ -31,6 +31,8 @@ These rules apply to all contributions.
 - Documentation or examples that pass user input to `raw()`, `dangerouslySetInnerHTML`, or unsanitized `<script>` interpolation. Docs must model the safe pattern (`serializeState`, escaping by default).
 - `eval`/`new Function`, or fetching remote code at render time.
 
+<a name="known-limitations-honest-list"></a>
+
 ## Known limitations
 
 - `raw()` and `dangerouslySetInnerHTML` are trust declarations — Lume-SSR cannot protect you from HTML you explicitly mark as trusted. Sanitize untrusted HTML (e.g. rendered Markdown from users) with a dedicated sanitizer before wrapping it.
