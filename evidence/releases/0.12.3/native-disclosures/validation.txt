@@ -1,0 +1,7 @@
+Review checkpoint 3ec78e738a7de513db16d60a06932a851726df2d:
+Exact npm pack SHA-256 524b62bdd6970a9297392ad172e3d3269c069e6eb223a1ef195d856e5781418b, byte-for-byte identical to approved 0.12.3 archive.
+Node 24.24.0: 247 core tests, 247 pass, 0 fail, 0 skipped.
+All four committed screenshot SHA-256 values match the browser receipt.
+Pin site example link to the immutable review commit (evolution link cannot resolve before approval).
+/: 17 HTML files; 803 local links/assets; 385 fragments; 34 GET and HEAD byte checks; 404 verified
+/lume-ssr/: 17 HTML files; 803 local links/assets; 385 fragments; 34 GET and HEAD byte checks; 404 verified

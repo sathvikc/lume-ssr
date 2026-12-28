@@ -41,7 +41,7 @@ Actual handler results:
 | Want to build… | Start here |
 | --- | --- |
 | HTML without compiling JSX | [Standalone JavaScript](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/standalone.mjs) |
-| Script-free independent and exclusive disclosure panels | [Native disclosures](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/native-disclosures/README.md) |
+| Script-free independent and exclusive disclosure panels | [Native disclosures](https://github.com/sathvikc/lume-ssr/blob/3ec78e738a7de513db16d60a06932a851726df2d/examples/native-disclosures/README.md) |
 | Native typed GET/POST forms, repeated controls and validation | [Native forms](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/native-forms/README.md) |
 | A list backed by real SQLite | [SQLite list](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/sqlite-list/README.md) |
 | A cart with optional browser behavior | [Selective enhancement](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/selective-enhancement/README.md) |

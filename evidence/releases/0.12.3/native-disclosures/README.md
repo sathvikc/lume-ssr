@@ -24,6 +24,7 @@ The first streamed read contained 2,249 bytes without the delayed status. Both o
 
 - [Browser accessibility and interaction receipt](browser-receipt.json)
 - [HTTP receipt](http-receipt.json)
+- [Exact package, core test, screenshot and site validation](validation.txt)
 - [Desktop initial](desktop-initial.png), [mobile initial](mobile-initial.png), [mobile after keyboard interaction](mobile-interaction.png), [mobile after streamed status](mobile-stream.png)
 
 These are actual Chromium screenshots, not mockups. Other browsers, physical devices and assistive technologies were not independently tested. The [HTML specification](https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element) defines same-tree, same-name grouping and recommends avoiding exclusivity when it impedes comparison. The [W3C disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/) and [Chrome guidance](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-components/accordion) describe keyboard interaction and native controls.
