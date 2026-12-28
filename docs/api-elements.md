@@ -112,7 +112,11 @@ Create an HTML element or call a component.
 
 When called without positional children, `h` reads an own `props.children` value. This also applies to classic JSX spreads. Positional children take precedence even when the sole child is `undefined`.
 
-HTML tags return a `SafeString`, or a `Promise<SafeString>` when async. Function components return their own result. Prefer returning elements so they compose the same way as roots and children. Void elements and elements using nonempty `dangerouslySetInnerHTML.__html` ignore their children. The renderer observes discarded native promises without waiting for them or calling lazy thenables' methods. This does not cancel application work. Avoid starting work for ignored children. Components and trusted plugins remain responsible for application work they discard themselves; exotic promises with custom species hooks are also application-owned.
+HTML tags and Fragment return a `SafeString`, or a native `Promise<SafeString>` when async. Function components return their own result, which can be trusted markup or a promise-like value resolving to it. Prefer returning elements so they compose the same way as roots and children.
+
+`ComponentResult` and JSX `Element` are broad types: a promise-like result need not implement `catch` or `finally`. Use `await result` or `Promise.resolve(result).catch(...)` when handling a broad result. Native async functions retain their inferred native Promise through direct factories such as `h`. Use `satisfies Component<Props>` rather than a broad annotation when you want that inference. Existing code that assumes all asynchronous broad component results have native Promise methods must make this adjustment.
+
+Void elements and elements using nonempty `dangerouslySetInnerHTML.__html` ignore their children. The renderer observes discarded native promises without waiting for them or calling lazy thenables' methods. This does not cancel application work. Avoid starting work for ignored children. Components and trusted plugins remain responsible for application work they discard themselves; exotic promises with custom species hooks are also application-owned.
 
 Security behavior:
 - String children and attribute values are HTML-escaped.

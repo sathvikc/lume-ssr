@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.0 · 2026-12-28 · unpublished
+
+- **Component types:** Accept promise-like markup results in JSX and direct factories, matching the existing runtime. Broad ComponentResult, Element and Component returns can now contain a true PromiseLike; use await or Promise.resolve to handle catch/finally. Native element helpers and inferred native async function results are unchanged.
+
 ## 0.12.3 · 2026-12-28 · unpublished
 
 - **Plugins:** Preserve original and returned child collections for best-effort promise cleanup if a later hook or synchronous render step throws. Successful replacement behavior is unchanged.

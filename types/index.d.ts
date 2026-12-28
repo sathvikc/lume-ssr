@@ -23,8 +23,8 @@ type ResolvedChild =
 export type Element = ComponentResult;
 type RenderedElement = SafeString | Promise<SafeString>;
 
-/** A trusted HTML string or SafeString, or a Promise of either. Put dynamic text inside elements or Fragment. */
-export type ComponentResult = Markup | Promise<Markup>;
+/** A trusted HTML string or SafeString, or a promise-like value resolving to either. Put dynamic text inside elements or Fragment. */
+export type ComponentResult = Markup | PromiseLike<Markup>;
 
 /** A component is a plain function from props to markup. */
 export type Component<P = {}> = (props: P & { children?: Child[] }) => ComponentResult;

@@ -20,7 +20,8 @@ Render JavaScript or JSX to HTML on the server or at build time with no runtime 
         │   • renderChildren: sync fast path, switches to         │
         │     Promise.all mid-list when it meets an async child   │
         └────────────┬────────────────────────────────────────────┘
-                     ▼ SafeString | Promise<SafeString>
+                     ▼ tags: SafeString | Promise<SafeString>
+                       components: their own markup or promise-like result
    ┌──────────────────────────────┐   ┌────────────────────────────────────┐
    │ src/core/render.js           │   │ src/core/stream.js                 │
    │  renderToString (fn/element/ │   │  Suspense: registers boundary,     │
@@ -47,7 +48,7 @@ The separate src/core/sequence.js helper renders a synchronous or asynchronous i
 - **`formatAttributes`** — attribute-**name** validation (`/^[a-zA-Z:@][a-zA-Z0-9:._@-]*$/`, bounded 1000-entry cache; rejects invalid names while allowing Alpine/Vue shorthands); string fast-path; `className/htmlFor` mapping; ARIA + enumerated attrs (`draggable`, `spellcheck`, `contenteditable`) render literal `"true"/"false"`; other booleans use presence shorthand (never for `on*`); style objects via `formatStyle` (keys and values escaped); `on*` string values render escaped, functions are dropped.
 
 ### `src/core/jsx.js`
-- `h()` uses an own children prop when positional children are absent. It flattens array children for components and plugins. Ordinary elements traverse arrays directly. It invokes function components with filtered children, runs element plugins for string tags, validates the tag name (throws on invalid), handles `dangerouslySetInnerHTML`, void tags, and builds `SafeString` (or `Promise<SafeString>` when children are async).
+- `h()` uses an own children prop when positional children are absent. It flattens array children for components and plugins. Ordinary elements traverse arrays directly. It invokes function components with filtered children and returns their own result. For string tags, it runs element plugins, validates the tag name (throws on invalid), handles `dangerouslySetInnerHTML`, void tags, and builds `SafeString` (or `Promise<SafeString>` when children are async).
 - `renderChildren()` renders synchronously until it meets a Promise, then switches to `Promise.all` for the remainder — synchronous trees do not need promises.
 - `formatChild()` escapes strings and `String(object)`s, passes SafeStrings, renders numbers, drops null/undefined/booleans (enables `{cond && <X/>}`).
 
