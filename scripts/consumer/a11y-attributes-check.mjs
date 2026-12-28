@@ -17,3 +17,9 @@ assert.equal(focus.disabled, focus.enabled);
 assert.equal(focus.warnings.length, 2);
 assert.match(focus.warnings[0], /Positive tabindex \(3\)/);
 assert.match(focus.warnings[1], /Positive tabindex \(4\)/);
+
+const { iframeTitleProbe } = await import('./a11y-attributes.js');
+const frameTitles = await iframeTitleProbe();
+assert.equal(frameTitles.disabled, frameTitles.enabled);
+assert.equal(frameTitles.warnings.length, 5);
+assert.ok(frameTitles.warnings.every(message => message.includes('non-empty title')));

@@ -69,3 +69,19 @@ export async function tabindexProbe() {
     try { return { disabled, enabled: await renderToString(render()), warnings }; }
     finally { disableA11yWarnings(); }
 }
+
+export async function iframeTitleProbe() {
+    const render = () => <main>
+        <iframe src={frame} title="" />
+        <iframe src={frame} title={'  '} />
+        <iframe src={frame} TITLE="Stock chart" />
+        {h('iframe', { src: frame, title: true })}
+        {h('iframe', { src: frame, TITLE: '', title: 'Late title' })}
+        <iframe src={frame} aria-label="Stock chart" />
+    </main>;
+    const disabled = await renderToString(render());
+    const warnings: string[] = [];
+    enableA11yWarnings(message => warnings.push(message));
+    try { return { disabled, enabled: await renderToString(render()), warnings }; }
+    finally { disableA11yWarnings(); }
+}

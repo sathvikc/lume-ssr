@@ -76,6 +76,25 @@ function missingLang(props, keys) {
     return true;
 }
 
+// This is a descriptive-title heuristic (WCAG H64), not the accessible
+// name computation. The HTML parser uses the first emitted title.
+function missingFrameTitle(props, keys) {
+    if (!keys) return true;
+    for (const key of keys) {
+        if (key.toLowerCase() !== 'title') continue;
+        const descriptor = Object.getOwnPropertyDescriptor(props, key);
+        if (!descriptor?.enumerable) continue;
+        if (!('value' in descriptor)) {
+            if (descriptor.get) return false;
+            continue;
+        }
+        const value = descriptor.value;
+        if (value === null || value === undefined || value === false) continue;
+        return value === true || (typeof value === 'string' && value.trim() === '');
+    }
+    return true;
+}
+
 /**
  * Run accessibility checks for one element, reporting through `warn`.
  * @param {string} tag
@@ -90,15 +109,14 @@ export function checkA11y(tag, props, warn) {
         warn('<img> is missing an alt attribute. Use alt="" for decorative images.');
     }
 
-    if (htmlTag === 'iframe' && !hasAttribute(p, 'title')) {
-        warn('<iframe> is missing a title attribute describing its content.');
-    }
-
     if (htmlTag === 'a' && !hasAttribute(p, 'href')) {
         warn('<a> without href is not keyboard-accessible. Use <button> for actions.');
     }
 
     const keys = props && typeof props === 'object' ? Object.keys(props) : null;
+    if (htmlTag === 'iframe' && missingFrameTitle(props, keys)) {
+        warn('<iframe> needs a non-empty title attribute describing its content.');
+    }
     if (htmlTag === 'html' && missingLang(props, keys)) {
         warn('<html> is missing a lang attribute (e.g. lang="en").');
     }

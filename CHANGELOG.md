@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.1 · 2026-12-28 · unpublished
+
+- **Accessibility warnings:** Recommend a non-empty iframe title when the first emitted title is missing, bare or whitespace-only, without pre-reading getters or coercing unknown objects. This title recommendation is not an accessible-name audit.
+
 ## 0.12.0 · 2026-12-28 · unpublished
 
 - **Ordered streams:** Type synchronous iterator factories directly in renderSequence and sequenceResponse, without an async generator wrapper. Existing runtime demand, rendering and cleanup are unchanged; stand-ins typed as typeof either helper must now accept both Iterator and AsyncIterator. Invalid factories report that an iterator is required.

@@ -133,8 +133,8 @@ test('no warnings and no cost when disabled', () => {
     assert.deepEqual(warnings, []);
 });
 
-test('missing alt, title and href diagnostics follow emitted attribute presence', () => {
-    for (const [tag, attr] of [['img', 'alt'], ['iframe', 'title'], ['a', 'href']]) {
+test('missing alt and href diagnostics follow emitted attribute presence', () => {
+    for (const [tag, attr] of [['img', 'alt'], ['a', 'href']]) {
         for (const props of [{}, { [attr]: undefined }, { [attr]: null }, { [attr]: false },
             Object.create({ [attr]: 'inherited' }), Object.defineProperty({}, attr, { value: 'hidden' })]) {
             const warnings = captureWarnings(() => h(tag, props));
@@ -300,4 +300,70 @@ test('click diagnostics reuse the existing plugin key enumeration', () => {
     keyReads = 0;
     assert.equal(captureWarnings(() => h('div', props)).length, 1);
     assert.equal(keyReads, 2); // existing diagnostic enumeration plus serializer
+});
+
+test('iframe title warning follows the first known emitted nonempty title', () => {
+    const cases = [
+        [null, true],
+        [{}, true],
+        [{ title: '' }, true],
+        [{ title: ' \t\n\r\f' }, true],
+        [{ title: ' ' }, true],
+        [{ title: ' ' }, true],
+        [{ title: true }, true],
+        [{ TITLE: '', title: 'late' }, true],
+        [{ TITLE: 'first', title: '' }, false],
+        [{ title: 0 }, false],
+        [{ title: '  Report  ' }, false],
+        [{ title: { toString() { return 'Report'; } } }, false],
+        [{ 'aria-label': 'Report' }, true],
+        [{ 'aria-labelledby': 'heading' }, true],
+        [Object.create({ title: 'Inherited' }), true],
+        [Object.defineProperty({}, 'title', { value: 'Hidden' }), true],
+        [{ set title(value) {} }, true],
+        [{ set title(value) {}, TITLE: 'Report' }, false]
+    ];
+    for (const value of [false, null, undefined]) {
+        cases.push([{ title: value }, true], [{ title: value, TITLE: 'Report' }, false]);
+    }
+    for (const [props, warns] of cases) {
+        for (const tag of ['iframe', 'IFRAME']) {
+            const disabled = String(h(tag, props));
+            const warnings = captureWarnings(() => assert.equal(String(h(tag, props)), disabled));
+            assert.deepEqual(warnings, warns ? ['<iframe> needs a non-empty title attribute describing its content.'] : []);
+        }
+    }
+    assert.deepEqual(captureWarnings(() => h('div', { title: '' })), []);
+});
+
+test('iframe title warnings never pre-read getters or coerce unknown attributes', () => {
+    let reads = 0, conversions = 0;
+    const props = { get title() { reads++; return reads === 1 ? '' : 'Later'; } };
+    const object = { title: { toString() { conversions++; return conversions === 1 ? '' : 'Later'; } } };
+    for (const capture of [captureWarnings, fn => { fn(); return []; }]) {
+        reads = conversions = 0;
+        assert.deepEqual(capture(() => {
+            assert.equal(String(h('iframe', props)), '<iframe title=""></iframe>');
+            assert.equal(String(h('iframe', object)), '<iframe title=""></iframe>');
+        }), []);
+        assert.equal(reads, 1);
+        assert.equal(conversions, 1);
+    }
+    reads = 0;
+    const unknownFirst = { get TITLE() { reads++; return undefined; }, title: '' };
+    assert.deepEqual(captureWarnings(() => assert.equal(String(h('iframe', unknownFirst)), '<iframe title=""></iframe>')), []);
+    assert.equal(reads, 1);
+    const error = new Error('title getter failed');
+    reads = 0;
+    captureWarnings(() => assert.throws(() => h('iframe', { get title() { reads++; throw error; } }), caught => caught === error));
+    assert.equal(reads, 1);
+});
+
+test('iframe titles see the attributes emitted by earlier plugins', () => {
+    const remove = use({ name: 'a11y-test-frame-title', element(tag) {
+        if (tag === 'frame-demo') return { tag: 'IFRAME', props: { TITLE: '' } };
+    } });
+    try {
+        assert.equal(captureWarnings(() => assert.equal(String(h('frame-demo', { title: 'before' })), '<IFRAME TITLE=""></IFRAME>')).length, 1);
+    } finally { remove(); }
 });

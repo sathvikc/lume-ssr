@@ -42,12 +42,12 @@ test('accessibility warnings handle missing props and descriptors that disappear
     assert.equal(log.mock.callCount(), 1);
     assert.match(warnings[0], /missing an alt/);
     for (const [tag, props, expected] of [['img', 'not an object', 1], ['div', null, 0],
-        ['html', null, 1], ['html', { dir: 'rtl' }, 1], [null, null, 0], ['span', {}, 0]]) {
+        ['html', null, 1], ['html', { dir: 'rtl' }, 1], ['iframe', null, 1], [null, null, 0], ['span', {}, 0]]) {
         const messages = [];
         checkA11y(tag, props, msg => messages.push(msg));
         assert.equal(messages.length, expected);
     }
-    for (const [tag, key, expected] of [['div', 'onClick', 0], ['html', 'lang', 1], ['button', 'tabindex', 0]]) {
+    for (const [tag, key, expected] of [['div', 'onClick', 0], ['html', 'lang', 1], ['iframe', 'title', 1], ['button', 'tabindex', 0]]) {
         let descriptors = 0;
         const props = new Proxy({ [key]: '1' }, {
             getOwnPropertyDescriptor(target, prop) {
