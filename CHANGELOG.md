@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.12.2 · 2026-12-28 · unpublished
+
+- **Ordered streams:** Observe an abandoned mapper input as well as its replacement when the mapper synchronously cancels or aborts the stream. Ordinary mapper-owned values are unchanged.
+
 ## 0.12.1 · 2026-12-28 · unpublished
 
 - **Accessibility warnings:** Recommend a non-empty iframe title when the first emitted title is missing, bare or whitespace-only, without pre-reading getters or coercing unknown objects. This title recommendation is not an accessible-name audit.

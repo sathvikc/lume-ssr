@@ -134,8 +134,15 @@ export function renderSequence(open, { signal, before, render, after } = {}) {
                         value = result.value;
                         if (stopped) { observeDiscardedPromises(value); return; }
                         if (render) {
-                            try { value = evaluate(null, render, value, work.signal); }
-                            catch (error) { observeDiscardedPromises(value); throw error; }
+                            const input = value;
+                            try { value = evaluate(null, render, input, work.signal); }
+                            catch (error) { observeDiscardedPromises(input); throw error; }
+                            if (stopped) {
+                                // The mapper replaced its input while cancelling this pull.
+                                // Observe both discarded values once, including shared promises.
+                                observeDiscardedPromises([input, value]);
+                                return;
+                            }
                         }
                     }
                 }

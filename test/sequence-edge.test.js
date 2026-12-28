@@ -8,5 +8,5 @@ test('iterator access, callable and cleanup edge cases in isolated strict subpro
     const source = new URL('../src/index.js', import.meta.url).href;
     const run = spawnSync(process.execPath, ['--unhandled-rejections=strict', script, source], { encoding: 'utf8' });
     assert.equal(run.status, 0, run.stderr + run.stdout);
-    assert.equal(JSON.parse(run.stdout).results.length, 9);
+    assert.equal(JSON.parse(run.stdout).results.length, 14);
 });

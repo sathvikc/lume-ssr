@@ -95,6 +95,113 @@ const cases = {
         await assert.rejects(reader.read(),error=>error===primary);
         await later();
     },
+    async 'mapper-abort-input'(renderSequence) {
+        const abort = new AbortController(), reason = Error('abort from mapper');
+        let returns = 0, nexts = 0, reads = 0, work;
+        const reader = renderSequence(() => ({
+            next() {
+                nexts++;
+                const value = Promise.reject(Error('abandoned original'));
+                Object.defineProperty(value, 'then', { get() { reads++; throw Error('do not inspect then'); } });
+                return { done: false, value };
+            },
+            return() { returns++; return { done: true }; }
+        }), {
+            signal: abort.signal,
+            render(input, signal) {
+                assert(input instanceof Promise);
+                work = signal;
+                abort.abort(reason);
+                return Promise.reject(Error('abandoned replacement'));
+            }
+        }).getReader();
+        await assert.rejects(reader.read(), error => error === reason);
+        await later();
+        assert.equal(work.reason, reason);
+        assert.equal(nexts, 1);
+        assert.equal(returns, 1);
+        assert.equal(reads, 0);
+    },
+    async 'mapper-cancel-input'(renderSequence) {
+        const reason = Error('cancel from mapper');
+        let returns = 0, reads = 0, cancelled, work, nexts = 0;
+        const lazy = { get then() { reads++; throw Error('do not start lazy thenable'); } };
+        const reader = renderSequence(() => ({
+            next() {
+                nexts++;
+                const value = [Promise.reject(Error('abandoned nested input')), lazy];
+                Object.defineProperty(value, '2', { get() { reads++; throw Error('do not read array accessor'); } });
+                return { done: false, value };
+            },
+            return() { returns++; return { done: true }; }
+        }), {
+            render(input, signal) {
+                assert(Array.isArray(input));
+                work = signal;
+                cancelled = reader.cancel(reason);
+                return Promise.reject(Error('abandoned replacement'));
+            }
+        }).getReader();
+        assert.equal((await reader.read()).done, true);
+        await cancelled; await later();
+        assert.equal(work.reason, reason);
+        assert.equal(returns, 1);
+        assert.equal(nexts, 1);
+        assert.equal(reads, 0);
+    },
+    async 'mapper-abort-shared-promise'(renderSequence) {
+        const abort = new AbortController(), reason = Error('abort from shared mapper');
+        let species = 0;
+        class Tracked extends Promise {
+            static get [Symbol.species]() { species++; return Promise; }
+        }
+        const reader = renderSequence(() => ({
+            next() { return { done: false, value: new Tracked((_, reject) => reject(Error('abandoned shared'))) }; }
+        }), {
+            signal: abort.signal,
+            render(input) {
+                abort.abort(reason);
+                return [input, input];
+            }
+        }).getReader();
+        await assert.rejects(reader.read(), error => error === reason);
+        await later();
+        assert.equal(species, 1);
+    },
+    async 'mapper-abort-throw'(renderSequence) {
+        const abort = new AbortController(), reason = Error('abort before mapper throws');
+        let returns = 0;
+        const reader = renderSequence(() => ({
+            next() { return { done: false, value: Promise.reject(Error('abandoned during throw')) }; },
+            return() { returns++; return { done: true }; }
+        }), {
+            signal: abort.signal,
+            render() { abort.abort(reason); throw Error('secondary mapper failure'); }
+        }).getReader();
+        await assert.rejects(reader.read(), error => error === reason);
+        await later(); assert.equal(returns, 1);
+    },
+    async 'mapper-success-owns-input'(renderSequence) {
+        let species = 0, reads = 0, nexts = 0;
+        class Tracked extends Promise {
+            static get [Symbol.species]() { species++; return Promise; }
+        }
+        const lazy = { get then() { reads++; throw Error('do not start lazy thenable'); } };
+        const data = new Tracked((_, reject) => reject(Error('caller handles input')));
+        // The caller observes its source when the mapper does not return it.
+        let handled;
+        data.catch(error => { handled = error.message; });
+        const reader = renderSequence(() => ({
+            next() { return ++nexts === 1 ? { done: false, value: data } : nexts === 2 ? { done: false, value: lazy } : { done: true }; }
+        }), {
+            render(input) { assert(input === data || input === lazy); return 'ok'; }
+        });
+        assert.equal(await new Response(reader).text(), 'okok');
+        await later();
+        assert.equal(handled, 'caller handles input');
+        assert.equal(species, 1);
+        assert.equal(reads, 0);
+    },
     async 'discarded-accessor'(renderSequence) {
         let reads = 0, returns = 0;
         const result = {done:true,get value(){reads++;throw Error('do not access discarded value');}};
