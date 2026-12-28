@@ -1,0 +1,508 @@
+{
+  "browser": "156.0.8078.4",
+  "javascript": false,
+  "htmlSha256": "7d12d8f742b5668c861b60684dade4d8868717d436b9b87c07da1c65d0538a01",
+  "focusOrderFirstNine": [
+    "tab-positive",
+    "tab-first-positive",
+    "tab-setter-positive",
+    "tab-setter-omit-positive",
+    "tab-getter-unknown",
+    "start",
+    "href-setter-valid",
+    "href-empty",
+    "href-first-valid"
+  ],
+  "observations": [
+    {
+      "id": "alt-missing",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "image",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "alt-setter",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "image",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "alt-setter-null",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "image",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "alt-setter-decorative",
+      "attributes": {
+        "alt": "",
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "none",
+      "name": null,
+      "ignored": true
+    },
+    {
+      "id": "alt-setter-named",
+      "attributes": {
+        "alt": "Stock photo",
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "image",
+      "name": "Stock photo",
+      "ignored": false
+    },
+    {
+      "id": "alt-getter-unknown",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "image",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "alt-getter-returned",
+      "attributes": {
+        "alt": "Stock photo",
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "image",
+      "name": "Stock photo",
+      "ignored": false
+    },
+    {
+      "id": "alt-first-decorative",
+      "attributes": {
+        "alt": "",
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "none",
+      "name": null,
+      "ignored": true
+    },
+    {
+      "id": "alt-nonenumerable",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "image",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "href-missing",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 0,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "href-setter",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 0,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "href-setter-null",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 0,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "href-setter-valid",
+      "attributes": {
+        "alt": null,
+        "href": "#start",
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 0,
+      "role": "link",
+      "name": "href-setter-valid",
+      "ignored": false
+    },
+    {
+      "id": "href-empty",
+      "attributes": {
+        "alt": null,
+        "href": "",
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 0,
+      "role": "link",
+      "name": "href-empty",
+      "ignored": false
+    },
+    {
+      "id": "href-getter-unknown",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 0,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "href-first-valid",
+      "attributes": {
+        "alt": null,
+        "href": "#start",
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 0,
+      "role": "link",
+      "name": "href-first-valid",
+      "ignored": false
+    },
+    {
+      "id": "tab-positive",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": "2",
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 2,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "tab-setter-positive",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": "4",
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 4,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "tab-setter-omit-positive",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": "5",
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 5,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "tab-setter-negative",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": "-1",
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "tab-setter-only",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "tab-getter-unknown",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": "6",
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 6,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "tab-first-positive",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": "3",
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 3,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "tab-first-negative",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": "-1",
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "click-direct",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": "return true",
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "click-setter-string",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": "return true",
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "click-setter-omit-string",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": "return true",
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "click-setter-function",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "click-setter-only",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "click-getter-unknown",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": "return true",
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "click-first-string",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": "return true",
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "generic",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "iframe-setter",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 0,
+      "role": "Iframe",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "iframe-setter-later",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": "Report"
+      },
+      "tabIndex": 0,
+      "role": "Iframe",
+      "name": "Report",
+      "ignored": false
+    },
+    {
+      "id": "iframe-getter-unknown",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": 0,
+      "role": "Iframe",
+      "name": "",
+      "ignored": false
+    },
+    {
+      "id": "plugin-alt",
+      "attributes": {
+        "alt": null,
+        "href": null,
+        "tabindex": null,
+        "onclick": null,
+        "title": null
+      },
+      "tabIndex": -1,
+      "role": "image",
+      "name": "",
+      "ignored": false
+    }
+  ]
+}

@@ -6,6 +6,7 @@ Internal, removable records of unpublished development versions on the standalon
 
 | Version | Change | Record |
 | --- | --- | --- |
+| 0.13.1 | Setter-only omission in optional accessibility warnings | [0.13.1.md](0.13.1.md) |
 | 0.13.0 | Promise-like component result declarations | [0.13.0.md](0.13.0.md) |
 | 0.12.3 | Original and intermediate children on plugin failure | [0.12.3.md](0.12.3.md); [native disclosures follow-up](0.12.3/native-disclosures/README.md) |
 | 0.12.2 | Cancellation cleanup for replaced mapper input | [0.12.2.md](0.12.2.md) |

@@ -1,0 +1,292 @@
+{
+  "rows": [
+    {
+      "id": "alt-missing",
+      "tag": "img",
+      "expected": "alt",
+      "warnings": [
+        "alt"
+      ],
+      "html": "<img id=\"alt-missing\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%2F%3E%3C%2Fsvg%3E\" />"
+    },
+    {
+      "id": "alt-setter",
+      "tag": "img",
+      "expected": "alt",
+      "warnings": [],
+      "html": "<img id=\"alt-setter\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%2F%3E%3C%2Fsvg%3E\" />"
+    },
+    {
+      "id": "alt-setter-null",
+      "tag": "img",
+      "expected": "alt",
+      "warnings": [],
+      "html": "<img id=\"alt-setter-null\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%2F%3E%3C%2Fsvg%3E\" />"
+    },
+    {
+      "id": "alt-setter-decorative",
+      "tag": "img",
+      "expected": null,
+      "warnings": [],
+      "html": "<img id=\"alt-setter-decorative\" alt=\"\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%2F%3E%3C%2Fsvg%3E\" />"
+    },
+    {
+      "id": "alt-setter-named",
+      "tag": "img",
+      "expected": null,
+      "warnings": [],
+      "html": "<img id=\"alt-setter-named\" alt=\"Stock photo\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%2F%3E%3C%2Fsvg%3E\" />"
+    },
+    {
+      "id": "alt-getter-unknown",
+      "tag": "img",
+      "expected": null,
+      "warnings": [],
+      "html": "<img id=\"alt-getter-unknown\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%2F%3E%3C%2Fsvg%3E\" />"
+    },
+    {
+      "id": "alt-getter-returned",
+      "tag": "img",
+      "expected": null,
+      "warnings": [],
+      "html": "<img id=\"alt-getter-returned\" ALT=\"Stock photo\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%2F%3E%3C%2Fsvg%3E\" />"
+    },
+    {
+      "id": "alt-first-decorative",
+      "tag": "img",
+      "expected": null,
+      "warnings": [],
+      "html": "<img id=\"alt-first-decorative\" alt=\"\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%2F%3E%3C%2Fsvg%3E\" />"
+    },
+    {
+      "id": "alt-nonenumerable",
+      "tag": "img",
+      "expected": "alt",
+      "warnings": [
+        "alt"
+      ],
+      "html": "<img id=\"alt-nonenumerable\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%2F%3E%3C%2Fsvg%3E\" />"
+    },
+    {
+      "id": "href-missing",
+      "tag": "a",
+      "expected": "href",
+      "warnings": [
+        "href"
+      ],
+      "html": "<a id=\"href-missing\">href-missing</a>"
+    },
+    {
+      "id": "href-setter",
+      "tag": "a",
+      "expected": "href",
+      "warnings": [],
+      "html": "<a id=\"href-setter\">href-setter</a>"
+    },
+    {
+      "id": "href-setter-null",
+      "tag": "a",
+      "expected": "href",
+      "warnings": [],
+      "html": "<a id=\"href-setter-null\">href-setter-null</a>"
+    },
+    {
+      "id": "href-setter-valid",
+      "tag": "a",
+      "expected": null,
+      "warnings": [],
+      "html": "<a id=\"href-setter-valid\" href=\"#start\">href-setter-valid</a>"
+    },
+    {
+      "id": "href-empty",
+      "tag": "a",
+      "expected": null,
+      "warnings": [],
+      "html": "<a id=\"href-empty\" href=\"\">href-empty</a>"
+    },
+    {
+      "id": "href-getter-unknown",
+      "tag": "a",
+      "expected": null,
+      "warnings": [],
+      "html": "<a id=\"href-getter-unknown\">href-getter-unknown</a>"
+    },
+    {
+      "id": "href-first-valid",
+      "tag": "a",
+      "expected": null,
+      "warnings": [],
+      "html": "<a id=\"href-first-valid\" href=\"#start\">href-first-valid</a>"
+    },
+    {
+      "id": "tab-positive",
+      "tag": "div",
+      "expected": "tabindex",
+      "warnings": [
+        "tabindex"
+      ],
+      "html": "<div id=\"tab-positive\" tabindex=\"2\">tab-positive</div>"
+    },
+    {
+      "id": "tab-setter-positive",
+      "tag": "div",
+      "expected": "tabindex",
+      "warnings": [],
+      "html": "<div id=\"tab-setter-positive\" tabindex=\"4\">tab-setter-positive</div>"
+    },
+    {
+      "id": "tab-setter-omit-positive",
+      "tag": "div",
+      "expected": "tabindex",
+      "warnings": [],
+      "html": "<div id=\"tab-setter-omit-positive\" tabindex=\"5\">tab-setter-omit-positive</div>"
+    },
+    {
+      "id": "tab-setter-negative",
+      "tag": "div",
+      "expected": null,
+      "warnings": [],
+      "html": "<div id=\"tab-setter-negative\" tabindex=\"-1\">tab-setter-negative</div>"
+    },
+    {
+      "id": "tab-setter-only",
+      "tag": "div",
+      "expected": null,
+      "warnings": [],
+      "html": "<div id=\"tab-setter-only\">tab-setter-only</div>"
+    },
+    {
+      "id": "tab-getter-unknown",
+      "tag": "div",
+      "expected": null,
+      "warnings": [],
+      "html": "<div id=\"tab-getter-unknown\" tabindex=\"6\">tab-getter-unknown</div>"
+    },
+    {
+      "id": "tab-first-positive",
+      "tag": "div",
+      "expected": "tabindex",
+      "warnings": [
+        "tabindex"
+      ],
+      "html": "<div id=\"tab-first-positive\" tabindex=\"3\">tab-first-positive</div>"
+    },
+    {
+      "id": "tab-first-negative",
+      "tag": "div",
+      "expected": null,
+      "warnings": [],
+      "html": "<div id=\"tab-first-negative\" tabindex=\"-1\" TABINDEX=\"7\">tab-first-negative</div>"
+    },
+    {
+      "id": "click-direct",
+      "tag": "span",
+      "expected": "click",
+      "warnings": [
+        "click"
+      ],
+      "html": "<span id=\"click-direct\" onclick=\"return true\">click-direct</span>"
+    },
+    {
+      "id": "click-setter-string",
+      "tag": "span",
+      "expected": "click",
+      "warnings": [],
+      "html": "<span id=\"click-setter-string\" onclick=\"return true\">click-setter-string</span>"
+    },
+    {
+      "id": "click-setter-omit-string",
+      "tag": "span",
+      "expected": "click",
+      "warnings": [],
+      "html": "<span id=\"click-setter-omit-string\" onclick=\"return true\">click-setter-omit-string</span>"
+    },
+    {
+      "id": "click-setter-function",
+      "tag": "span",
+      "expected": null,
+      "warnings": [],
+      "html": "<span id=\"click-setter-function\">click-setter-function</span>"
+    },
+    {
+      "id": "click-setter-only",
+      "tag": "span",
+      "expected": null,
+      "warnings": [],
+      "html": "<span id=\"click-setter-only\">click-setter-only</span>"
+    },
+    {
+      "id": "click-getter-unknown",
+      "tag": "span",
+      "expected": null,
+      "warnings": [],
+      "html": "<span id=\"click-getter-unknown\" onclick=\"return true\">click-getter-unknown</span>"
+    },
+    {
+      "id": "click-first-string",
+      "tag": "span",
+      "expected": "click",
+      "warnings": [
+        "click"
+      ],
+      "html": "<span id=\"click-first-string\" onclick=\"return true\">click-first-string</span>"
+    },
+    {
+      "id": "lang-setter",
+      "tag": "html",
+      "expected": "lang",
+      "warnings": [
+        "lang"
+      ],
+      "html": "<html id=\"lang-setter\">lang-setter</html>"
+    },
+    {
+      "id": "lang-setter-later",
+      "tag": "html",
+      "expected": null,
+      "warnings": [],
+      "html": "<html id=\"lang-setter-later\" lang=\"en\">lang-setter-later</html>"
+    },
+    {
+      "id": "lang-getter-unknown",
+      "tag": "html",
+      "expected": null,
+      "warnings": [],
+      "html": "<html id=\"lang-getter-unknown\">lang-getter-unknown</html>"
+    },
+    {
+      "id": "iframe-setter",
+      "tag": "iframe",
+      "expected": "title",
+      "warnings": [
+        "title"
+      ],
+      "html": "<iframe id=\"iframe-setter\" srcdoc=\"&lt;p&gt;Report&lt;/p&gt;\">iframe-setter</iframe>"
+    },
+    {
+      "id": "iframe-setter-later",
+      "tag": "iframe",
+      "expected": null,
+      "warnings": [],
+      "html": "<iframe id=\"iframe-setter-later\" title=\"Report\" srcdoc=\"&lt;p&gt;Report&lt;/p&gt;\">iframe-setter-later</iframe>"
+    },
+    {
+      "id": "iframe-getter-unknown",
+      "tag": "iframe",
+      "expected": null,
+      "warnings": [],
+      "html": "<iframe id=\"iframe-getter-unknown\" srcdoc=\"&lt;p&gt;Report&lt;/p&gt;\">iframe-getter-unknown</iframe>"
+    },
+    {
+      "id": "plugin-alt",
+      "tag": "img",
+      "expected": "alt",
+      "warnings": [],
+      "html": "<img id=\"plugin-alt\" src=\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2220%22%20height%3D%2220%22%3E%3Crect%20width%3D%2220%22%20height%3D%2220%22%2F%3E%3C%2Fsvg%3E\" />"
+    }
+  ],
+  "reads": 14,
+  "writes": 0,
+  "unusedReads": 0,
+  "markupIdentical": true
+}

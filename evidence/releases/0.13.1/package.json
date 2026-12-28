@@ -1,0 +1,43 @@
+{
+  "baseline": {
+    "version": "0.13.0",
+    "archiveBytes": 82951,
+    "unpackedBytes": 264635,
+    "sha256": "7ddaaf3fb79bf883b2b3735f51b668e70aa6324fe3c42643265ba9677bc8ac09",
+    "warningModule": {
+      "raw": 6004,
+      "gzip": 1852,
+      "brotli": 1559
+    }
+  },
+  "candidate": {
+    "version": "0.13.1",
+    "archiveBytes": 83200,
+    "unpackedBytes": 265220,
+    "sha256": "8632607214b8ce4aa0b04f5cd7de7f069af801c9f6926ef25d13840be3935357",
+    "warningModule": {
+      "raw": 6195,
+      "gzip": 1858,
+      "brotli": 1545
+    }
+  },
+  "both": {
+    "files": 55,
+    "sortedPathListSha256": "68b9c1888a572b60160f16dfde768aa5c349c8db48692111bff557db7f83145e",
+    "html": {
+      "raw": 5874,
+      "gzip": 975,
+      "brotli": 748,
+      "sha256": "7d12d8f742b5668c861b60684dade4d8868717d436b9b87c07da1c65d0538a01"
+    },
+    "browserReceiptSha256": "6039dd91d7bfd7e8475c7231b7b54fdd87e6cdeace7c3720abf057aa3d90bbfa",
+    "runtimeDependencies": 0
+  },
+  "changedPaths": [
+    "package/src/core/a11y.js",
+    "package/package.json",
+    "package/docs/api-utilities.md",
+    "package/CHANGELOG.md"
+  ],
+  "removedPaths": []
+}
