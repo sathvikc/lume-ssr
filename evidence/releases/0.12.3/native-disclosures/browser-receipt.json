@@ -1,0 +1,189 @@
+{
+  "browser": "156.0.8078.4",
+  "javascript": false,
+  "results": {
+    "navigation": {
+      "uniqueIds": 19,
+      "links": [
+        {
+          "path": "/plans/basic",
+          "status": 200,
+          "heading": "Basic plan"
+        },
+        {
+          "path": "/plans/team",
+          "status": 200,
+          "heading": "Team plan"
+        },
+        {
+          "path": "/help/pickup",
+          "status": 200,
+          "heading": "Pickup hours"
+        },
+        {
+          "path": "/help/shipping",
+          "status": 200,
+          "heading": "Shipping help"
+        }
+      ],
+      "missing": 404
+    },
+    "initial": {
+      "open": {
+        "compare-a": false,
+        "compare-b": false,
+        "delivery-a": true,
+        "delivery-b": false,
+        "account-a": true,
+        "account-b": false
+      },
+      "ax": {
+        "compare-a": {
+          "name": "Basic plan",
+          "role": "DisclosureTriangle",
+          "expanded": false,
+          "ignored": false
+        },
+        "compare-b": {
+          "name": "Team plan",
+          "role": "DisclosureTriangle",
+          "expanded": false,
+          "ignored": false
+        },
+        "delivery-a": {
+          "name": "Pickup",
+          "role": "DisclosureTriangleGrouped",
+          "expanded": true,
+          "ignored": false
+        },
+        "delivery-b": {
+          "name": "Shipping",
+          "role": "DisclosureTriangleGrouped",
+          "expanded": false,
+          "ignored": false
+        },
+        "account-a": {
+          "name": "Contact",
+          "role": "DisclosureTriangleGrouped",
+          "expanded": true,
+          "ignored": false
+        },
+        "account-b": {
+          "name": "Privacy",
+          "role": "DisclosureTriangleGrouped",
+          "expanded": false,
+          "ignored": false
+        }
+      }
+    },
+    "independent": {
+      "open": {
+        "compare-a": true,
+        "compare-b": true,
+        "delivery-a": true,
+        "delivery-b": false,
+        "account-a": true,
+        "account-b": false
+      },
+      "focus": "compare-b-summary",
+      "ax": {
+        "compare-a": {
+          "name": "Basic plan",
+          "role": "DisclosureTriangle",
+          "expanded": true,
+          "ignored": false
+        },
+        "compare-b": {
+          "name": "Team plan",
+          "role": "DisclosureTriangle",
+          "expanded": true,
+          "ignored": false
+        }
+      }
+    },
+    "exclusive": {
+      "open": {
+        "compare-a": true,
+        "compare-b": true,
+        "delivery-a": false,
+        "delivery-b": true,
+        "account-a": true,
+        "account-b": false
+      },
+      "focus": "delivery-b-summary",
+      "ax": {
+        "delivery-a": {
+          "name": "Pickup",
+          "role": "DisclosureTriangleGrouped",
+          "expanded": false,
+          "ignored": false
+        },
+        "delivery-b": {
+          "name": "Shipping",
+          "role": "DisclosureTriangleGrouped",
+          "expanded": true,
+          "ignored": false
+        },
+        "account-a": {
+          "name": "Contact",
+          "role": "DisclosureTriangleGrouped",
+          "expanded": true,
+          "ignored": false
+        },
+        "account-b": {
+          "name": "Privacy",
+          "role": "DisclosureTriangleGrouped",
+          "expanded": false,
+          "ignored": false
+        }
+      }
+    },
+    "collision": {
+      "initial": {
+        "compare-a": false,
+        "compare-b": false,
+        "delivery-a": true,
+        "delivery-b": false,
+        "account-a": false,
+        "account-b": false
+      },
+      "after": {
+        "compare-a": false,
+        "compare-b": false,
+        "delivery-a": false,
+        "delivery-b": false,
+        "account-a": false,
+        "account-b": true
+      },
+      "focus": "account-b-summary"
+    },
+    "stream": {
+      "before": {
+        "compare-a": false,
+        "compare-b": false,
+        "delivery-a": false,
+        "delivery-b": true,
+        "account-a": true,
+        "account-b": false
+      },
+      "after": {
+        "compare-a": false,
+        "compare-b": false,
+        "delivery-a": false,
+        "delivery-b": true,
+        "account-a": true,
+        "account-b": false
+      },
+      "focusBefore": "delivery-b-summary",
+      "focusAfter": "delivery-b-summary",
+      "lateText": "Inventory check complete.",
+      "scriptCount": 0
+    }
+  },
+  "screenshots": {
+    "desktop-initial.png": "28c2d24829c6a9472889d344d754615b41197cbff2976dd590f087f13bdcb3a6",
+    "mobile-initial.png": "a018bd0f2f090eb339f1566ef3d730d0d64820cca6c29176bf47c61e16af90d9",
+    "mobile-interaction.png": "a53843741629e4929003c696e00041dbe352c6ee127cde385ceb24a460c8222c",
+    "mobile-stream.png": "bb109a615cc82c09c237729c1734a11123b9ab05025f571654c1735fc3b2b3e9"
+  }
+}

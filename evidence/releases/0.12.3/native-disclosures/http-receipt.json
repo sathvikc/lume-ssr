@@ -1,0 +1,19 @@
+{
+  "node": "v24.24.0",
+  "static": {
+    "bytes": 2302,
+    "gzip": 927,
+    "brotli": 655,
+    "sha256": "ef81f9e374ae1dbe403db9c2985f560970fabcf8f12431b44d4409a2f963c627",
+    "scripts": 0
+  },
+  "stream": {
+    "bytes": 2312,
+    "gzip": 939,
+    "brotli": 666,
+    "sha256": "5d23f80d93766c43eb2a5dddc6ed48fac402a3e1f00738700230b7370e0170c3",
+    "scripts": 0
+  },
+  "firstReadBytes": 2249,
+  "contentSecurityPolicy": "default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'"
+}
