@@ -12,8 +12,11 @@ function hasAttribute(props, name) {
         if (key.toLowerCase() !== name) continue;
         const descriptor = Object.getOwnPropertyDescriptor(props, key);
         if (!descriptor?.enumerable) continue;
-        // An accessor's eventual value is unknown; do not emit a false alarm.
-        if (!('value' in descriptor)) return true;
+        // A getter's value is unknown. A setter-only property is omitted.
+        if (!('value' in descriptor)) {
+            if (descriptor.get) return true;
+            continue;
+        }
         const value = descriptor.value;
         if (value !== null && value !== undefined && value !== false) return true;
     }
@@ -29,7 +32,10 @@ function positiveTabindex(props, keys) {
         if (key.length !== 8 || key.toLowerCase() !== 'tabindex') continue;
         const descriptor = Object.getOwnPropertyDescriptor(props, key);
         if (!descriptor?.enumerable) continue;
-        if (!('value' in descriptor)) return 0;
+        if (!('value' in descriptor)) {
+            if (descriptor.get) return 0;
+            continue;
+        }
         const value = descriptor.value;
         if (value === null || value === undefined || value === false) continue;
         if (typeof value !== 'string' && typeof value !== 'number' &&
@@ -44,14 +50,17 @@ function positiveTabindex(props, keys) {
 }
 
 // Only string data properties become inline event attributes. The first
-// emitted case-insensitive attribute wins; an accessor is unknown.
+// emitted case-insensitive attribute wins; a getter is unknown.
 function hasClickHandler(props, keys) {
     if (!keys) return false;
     for (const key of keys) {
         if (key.length !== 7 || !/^onclick$/i.test(key)) continue;
         const descriptor = Object.getOwnPropertyDescriptor(props, key);
         if (!descriptor?.enumerable) continue;
-        if (!('value' in descriptor)) return false;
+        if (!('value' in descriptor)) {
+            if (descriptor.get) return false;
+            continue;
+        }
         if (typeof descriptor.value === 'string') return true;
     }
     return false;

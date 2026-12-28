@@ -367,3 +367,80 @@ test('iframe titles see the attributes emitted by earlier plugins', () => {
         assert.equal(captureWarnings(() => assert.equal(String(h('frame-demo', { title: 'before' })), '<IFRAME TITLE=""></IFRAME>')).length, 1);
     } finally { remove(); }
 });
+
+test('setter-only image and link attributes are absent unless another spelling emits', () => {
+    for (const [tag, attr] of [['img', 'alt'], ['a', 'href']]) {
+        const upper = attr.toUpperCase();
+        const props = other => Object.assign(Object.defineProperty({}, upper, {
+            enumerable: true,
+            set() { assert.fail('setter was called'); }
+        }), other);
+        const cases = [
+            [props({}), true],
+            [props({ [attr]: null }), true],
+            [props({ [attr]: '' }), false],
+            [props({ [attr]: 'present' }), false],
+            [Object.defineProperty({ [attr]: '' }, upper, { enumerable: true, set() { assert.fail('setter was called'); } }), false]
+        ];
+        for (const [input, shouldWarn] of cases) {
+            const ordinary = String(h(tag, input));
+            const warnings = captureWarnings(() => assert.equal(String(h(tag, input)), ordinary));
+            assert.equal(warnings.length, shouldWarn ? 1 : 0, ordinary);
+            if (shouldWarn) assert.match(warnings[0], new RegExp(attr));
+        }
+        let reads = 0;
+        const unknown = Object.defineProperty({}, upper, {
+            enumerable: true,
+            get() { reads++; return undefined; }
+        });
+        assert.deepEqual(captureWarnings(() => h(tag, unknown)), []);
+        assert.equal(reads, 1);
+    }
+});
+
+test('setter-only spellings do not hide later positive tabindex or string click attributes', () => {
+    const setter = (key, rest) => Object.assign(Object.defineProperty({}, key, {
+        enumerable: true,
+        set() { assert.fail('setter was called'); }
+    }), rest);
+    const cases = [
+        ['div', setter('TABINDEX', { tabindex: 4 }), '<div tabindex="4"></div>', /Positive tabindex \(4\)/],
+        ['div', setter('TABINDEX', { TabIndex: null, tabindex: 5 }), '<div tabindex="5"></div>', /Positive tabindex \(5\)/],
+        ['div', setter('TABINDEX', { tabindex: -1 }), '<div tabindex="-1"></div>', null],
+        ['div', setter('TABINDEX', {}), '<div></div>', null],
+        ['span', setter('ONCLICK', { onclick: 'return true' }), '<span onclick="return true"></span>', /Click handler/],
+        ['span', setter('ONCLICK', { OnClick: null, onclick: 'return true' }), '<span onclick="return true"></span>', /Click handler/],
+        ['span', setter('ONCLICK', { onclick: () => {} }), '<span></span>', null],
+        ['span', setter('ONCLICK', {}), '<span></span>', null]
+    ];
+    for (const [tag, props, html, warning] of cases) {
+        assert.equal(String(h(tag, props)), html);
+        const warnings = captureWarnings(() => assert.equal(String(h(tag, props)), html));
+        assert.equal(warnings.length, warning ? 1 : 0, html);
+        if (warning) assert.match(warnings[0], warning);
+    }
+    let reads = 0;
+    const unknownTab = { get TABINDEX() { reads++; return undefined; }, tabindex: 4 };
+    const unknownClick = { get ONCLICK() { reads++; return undefined; }, onclick: 'return true' };
+    assert.deepEqual(captureWarnings(() => {
+        assert.equal(String(h('div', unknownTab)), '<div tabindex="4"></div>');
+        assert.equal(String(h('span', unknownClick)), '<span onclick="return true"></span>');
+    }), []);
+    assert.equal(reads, 2);
+});
+
+test('presence diagnostics observe an omitted setter-only attribute from an earlier plugin', () => {
+    const remove = use({
+        name: 'a11y-test-setter',
+        element(tag) {
+            if (tag === 'img') return { props: { set alt(_) { assert.fail('setter was called'); } } };
+        }
+    });
+    try {
+        const ordinary = String(h('img', { alt: 'replaced' }));
+        assert.equal(ordinary, '<img />');
+        const warnings = captureWarnings(() => assert.equal(String(h('img', { alt: 'replaced' })), ordinary));
+        assert.equal(warnings.length, 1);
+        assert.match(warnings[0], /alt/);
+    } finally { remove(); }
+});

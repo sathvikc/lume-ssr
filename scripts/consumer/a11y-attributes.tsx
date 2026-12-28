@@ -85,3 +85,24 @@ export async function iframeTitleProbe() {
     try { return { disabled, enabled: await renderToString(render()), warnings }; }
     finally { disableA11yWarnings(); }
 }
+
+export async function setterOnlyProbe() {
+    let reads = 0;
+    const absent = () => { throw Error('setter was called'); };
+    const render = () => <main>
+        {h('img', { src: image, set ALT(_value: unknown) { absent(); } })}
+        {h('img', { src: image, set ALT(_value: unknown) { absent(); }, alt: '' })}
+        {h('a', { set HREF(_value: unknown) { absent(); } }, 'Placeholder')}
+        {h('a', { set HREF(_value: unknown) { absent(); }, href: '#target' }, 'Link')}
+        {h('div', { set TABINDEX(_value: unknown) { absent(); }, tabindex: 4 })}
+        {h('div', { set TABINDEX(_value: unknown) { absent(); }, tabindex: -1 })}
+        {h('span', { set ONCLICK(_value: unknown) { absent(); }, onclick: 'return true' }, 'Action')}
+        {h('span', { set ONCLICK(_value: unknown) { absent(); }, onclick: () => {} }, 'Text')}
+        {h('div', { get TABINDEX() { reads++; return undefined; }, tabindex: 5 })}
+    </main>;
+    const disabled = await renderToString(render());
+    const warnings: string[] = [];
+    enableA11yWarnings(message => warnings.push(message));
+    try { return { disabled, enabled: await renderToString(render()), warnings, reads }; }
+    finally { disableA11yWarnings(); }
+}

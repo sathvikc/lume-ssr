@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.1 · 2026-12-28 · unpublished
+
+- **Accessibility warnings:** Treat setter-only alt, href, tabindex and onclick attributes as omitted, rather than as unknown getter values. Later emitted spellings are checked normally, with no change to rendered HTML.
+
 ## 0.13.0 · 2026-12-28 · unpublished
 
 - **Component types:** Accept promise-like markup results in JSX and direct factories, matching the existing runtime. Broad ComponentResult, Element and Component returns can now contain a true PromiseLike; use await or Promise.resolve to handle catch/finally. Native element helpers and inferred native async function results are unchanged.
