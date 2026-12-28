@@ -1,0 +1,39 @@
+{
+  "baseline": {
+    "version": "0.12.3",
+    "archiveBytes": 82610,
+    "unpackedBytes": 263616,
+    "sha256": "524b62bdd6970a9297392ad172e3d3269c069e6eb223a1ef195d856e5781418b",
+    "declaration": {
+      "raw": 14167,
+      "gzip": 4265,
+      "brotli": 3679
+    }
+  },
+  "candidate": {
+    "version": "0.13.0",
+    "archiveBytes": 82951,
+    "unpackedBytes": 264635,
+    "sha256": "7ddaaf3fb79bf883b2b3735f51b668e70aa6324fe3c42643265ba9677bc8ac09",
+    "declaration": {
+      "raw": 14192,
+      "gzip": 4259,
+      "brotli": 3675
+    }
+  },
+  "both": {
+    "files": 55,
+    "sortedPathListSha256": "68b9c1888a572b60160f16dfde768aa5c349c8db48692111bff557db7f83145e",
+    "runtimeModules": 13,
+    "runtimeBytes": 59059,
+    "sortedRuntimePathContentSha256": "570b71d6a201cdde5b0daaa98f4b09b12826af556c0951a2b1329d45f7ed1f19",
+    "runtimeDependencies": 0
+  },
+  "changedPaths": [
+    "package/package.json",
+    "package/docs/api-elements.md",
+    "package/CHANGELOG.md",
+    "package/types/index.d.ts"
+  ],
+  "removedPaths": []
+}

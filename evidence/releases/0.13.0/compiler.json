@@ -1,0 +1,887 @@
+{
+  "node": "v24.24.0",
+  "installedBaseline": "0.12.3",
+  "installedCandidate": "0.13.0",
+  "fixtureSha256": "aa072dedadb0f9e647fcdaf3a22a16d50f2c8e6fb45bbf9bcbe941ca9613f0f0",
+  "contractSha256": "65f90e58701c6c32215e535960a58659b86ee4225f262c0a251ecb1c797a67bb",
+  "baselineArchiveSha256": "524b62bdd6970a9297392ad172e3d3269c069e6eb223a1ef195d856e5781418b",
+  "candidateArchiveSha256": "7ddaaf3fb79bf883b2b3735f51b668e70aa6324fe3c42643265ba9677bc8ac09",
+  "results": {
+    "5.4.5-NodeNext-react-jsx": {
+      "baseline": {
+        "version": "Version 5.4.5",
+        "status": 2,
+        "errors": [
+          "thenable-components.tsx(26,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(26,43): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(27,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(27,56): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(28,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(28,48): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(29,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(29,54): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(30,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(30,53): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(31,7): error TS2322: Type '({ text }: Props) => PromiseLike<SafeString>' is not assignable to type 'Component<Props>'.",
+          "thenable-components.tsx(32,24): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(33,23): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(48,38): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(49,56): error TS2786: 'Raw' cannot be used as a JSX component."
+        ],
+        "emittedSha256": "2f16a56c592f17703ce911f5dbb7f9b1e0b3b07a3060a18024c8d3bd6dc1e203",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "candidate": {
+        "version": "Version 5.4.5",
+        "status": 0,
+        "errors": [],
+        "emittedSha256": "2f16a56c592f17703ce911f5dbb7f9b1e0b3b07a3060a18024c8d3bd6dc1e203",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    },
+    "5.4.5-NodeNext-react-jsxdev": {
+      "baseline": {
+        "version": "Version 5.4.5",
+        "status": 2,
+        "errors": [
+          "thenable-components.tsx(26,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(26,43): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(27,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(27,56): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(28,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(28,48): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(29,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(29,54): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(30,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(30,53): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(31,7): error TS2322: Type '({ text }: Props) => PromiseLike<SafeString>' is not assignable to type 'Component<Props>'.",
+          "thenable-components.tsx(32,24): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(33,23): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(48,38): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(49,56): error TS2786: 'Raw' cannot be used as a JSX component."
+        ],
+        "emittedSha256": "eb301cf29c00338808d43c85cbb792c706b598e321ad04272248e8e55c7f79e8",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "candidate": {
+        "version": "Version 5.4.5",
+        "status": 0,
+        "errors": [],
+        "emittedSha256": "eb301cf29c00338808d43c85cbb792c706b598e321ad04272248e8e55c7f79e8",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    },
+    "5.4.5-NodeNext-react": {
+      "baseline": {
+        "version": "Version 5.4.5",
+        "status": 2,
+        "errors": [
+          "thenable-components.tsx(26,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(26,43): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(27,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(27,56): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(28,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(28,48): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(29,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(29,54): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(30,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(30,53): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(31,7): error TS2322: Type '({ text }: Props) => PromiseLike<SafeString>' is not assignable to type 'Component<Props>'.",
+          "thenable-components.tsx(32,24): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(33,23): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(48,38): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(49,56): error TS2786: 'Raw' cannot be used as a JSX component."
+        ],
+        "emittedSha256": "78fd5da0e4de0a2c50131c2dbf268d84134ce4e94d3897751910fe4c8053a42f",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "candidate": {
+        "version": "Version 5.4.5",
+        "status": 0,
+        "errors": [],
+        "emittedSha256": "78fd5da0e4de0a2c50131c2dbf268d84134ce4e94d3897751910fe4c8053a42f",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    },
+    "5.4.5-Bundler-react-jsx": {
+      "baseline": {
+        "version": "Version 5.4.5",
+        "status": 2,
+        "errors": [
+          "thenable-components.tsx(26,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(26,43): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(27,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(27,56): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(28,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(28,48): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(29,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(29,54): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(30,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(30,53): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(31,7): error TS2322: Type '({ text }: Props) => PromiseLike<SafeString>' is not assignable to type 'Component<Props>'.",
+          "thenable-components.tsx(32,24): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(33,23): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(48,38): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(49,56): error TS2786: 'Raw' cannot be used as a JSX component."
+        ],
+        "emittedSha256": "2f16a56c592f17703ce911f5dbb7f9b1e0b3b07a3060a18024c8d3bd6dc1e203",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "candidate": {
+        "version": "Version 5.4.5",
+        "status": 0,
+        "errors": [],
+        "emittedSha256": "2f16a56c592f17703ce911f5dbb7f9b1e0b3b07a3060a18024c8d3bd6dc1e203",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    },
+    "5.4.5-Bundler-react-jsxdev": {
+      "baseline": {
+        "version": "Version 5.4.5",
+        "status": 2,
+        "errors": [
+          "thenable-components.tsx(26,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(26,43): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(27,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(27,56): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(28,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(28,48): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(29,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(29,54): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(30,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(30,53): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(31,7): error TS2322: Type '({ text }: Props) => PromiseLike<SafeString>' is not assignable to type 'Component<Props>'.",
+          "thenable-components.tsx(32,24): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(33,23): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(48,38): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(49,56): error TS2786: 'Raw' cannot be used as a JSX component."
+        ],
+        "emittedSha256": "eb301cf29c00338808d43c85cbb792c706b598e321ad04272248e8e55c7f79e8",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "candidate": {
+        "version": "Version 5.4.5",
+        "status": 0,
+        "errors": [],
+        "emittedSha256": "eb301cf29c00338808d43c85cbb792c706b598e321ad04272248e8e55c7f79e8",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    },
+    "5.4.5-Bundler-react": {
+      "baseline": {
+        "version": "Version 5.4.5",
+        "status": 2,
+        "errors": [
+          "thenable-components.tsx(26,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(26,43): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(27,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(27,56): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(28,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(28,48): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(29,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(29,54): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(30,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(30,53): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(31,7): error TS2322: Type '({ text }: Props) => PromiseLike<SafeString>' is not assignable to type 'Component<Props>'.",
+          "thenable-components.tsx(32,24): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(33,23): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(48,38): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(49,56): error TS2786: 'Raw' cannot be used as a JSX component."
+        ],
+        "emittedSha256": "78fd5da0e4de0a2c50131c2dbf268d84134ce4e94d3897751910fe4c8053a42f",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "candidate": {
+        "version": "Version 5.4.5",
+        "status": 0,
+        "errors": [],
+        "emittedSha256": "78fd5da0e4de0a2c50131c2dbf268d84134ce4e94d3897751910fe4c8053a42f",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    },
+    "5.9.3-NodeNext-react-jsx": {
+      "baseline": {
+        "version": "Version 5.9.3",
+        "status": 2,
+        "errors": [
+          "thenable-components.tsx(26,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(26,43): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(27,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(27,56): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(28,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(28,48): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(29,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(29,54): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(30,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(30,53): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(31,7): error TS2322: Type '({ text }: Props) => PromiseLike<SafeString>' is not assignable to type 'Component<Props>'.",
+          "thenable-components.tsx(32,24): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(33,23): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(48,38): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(49,56): error TS2786: 'Raw' cannot be used as a JSX component."
+        ],
+        "emittedSha256": "2f16a56c592f17703ce911f5dbb7f9b1e0b3b07a3060a18024c8d3bd6dc1e203",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "candidate": {
+        "version": "Version 5.9.3",
+        "status": 0,
+        "errors": [],
+        "emittedSha256": "2f16a56c592f17703ce911f5dbb7f9b1e0b3b07a3060a18024c8d3bd6dc1e203",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    },
+    "5.9.3-NodeNext-react-jsxdev": {
+      "baseline": {
+        "version": "Version 5.9.3",
+        "status": 2,
+        "errors": [
+          "thenable-components.tsx(26,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(26,43): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(27,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(27,56): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(28,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(28,48): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(29,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(29,54): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(30,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(30,53): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(31,7): error TS2322: Type '({ text }: Props) => PromiseLike<SafeString>' is not assignable to type 'Component<Props>'.",
+          "thenable-components.tsx(32,24): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(33,23): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(48,38): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(49,56): error TS2786: 'Raw' cannot be used as a JSX component."
+        ],
+        "emittedSha256": "eb301cf29c00338808d43c85cbb792c706b598e321ad04272248e8e55c7f79e8",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "candidate": {
+        "version": "Version 5.9.3",
+        "status": 0,
+        "errors": [],
+        "emittedSha256": "eb301cf29c00338808d43c85cbb792c706b598e321ad04272248e8e55c7f79e8",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    },
+    "5.9.3-NodeNext-react": {
+      "baseline": {
+        "version": "Version 5.9.3",
+        "status": 2,
+        "errors": [
+          "thenable-components.tsx(26,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(26,43): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(27,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(27,56): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(28,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(28,48): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(29,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(29,54): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(30,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(30,53): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(31,7): error TS2322: Type '({ text }: Props) => PromiseLike<SafeString>' is not assignable to type 'Component<Props>'.",
+          "thenable-components.tsx(32,24): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(33,23): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(48,38): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(49,56): error TS2786: 'Raw' cannot be used as a JSX component."
+        ],
+        "emittedSha256": "78fd5da0e4de0a2c50131c2dbf268d84134ce4e94d3897751910fe4c8053a42f",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "candidate": {
+        "version": "Version 5.9.3",
+        "status": 0,
+        "errors": [],
+        "emittedSha256": "78fd5da0e4de0a2c50131c2dbf268d84134ce4e94d3897751910fe4c8053a42f",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    },
+    "5.9.3-Bundler-react-jsx": {
+      "baseline": {
+        "version": "Version 5.9.3",
+        "status": 2,
+        "errors": [
+          "thenable-components.tsx(26,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(26,43): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(27,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(27,56): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(28,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(28,48): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(29,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(29,54): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(30,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(30,53): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(31,7): error TS2322: Type '({ text }: Props) => PromiseLike<SafeString>' is not assignable to type 'Component<Props>'.",
+          "thenable-components.tsx(32,24): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(33,23): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(48,38): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(49,56): error TS2786: 'Raw' cannot be used as a JSX component."
+        ],
+        "emittedSha256": "2f16a56c592f17703ce911f5dbb7f9b1e0b3b07a3060a18024c8d3bd6dc1e203",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "candidate": {
+        "version": "Version 5.9.3",
+        "status": 0,
+        "errors": [],
+        "emittedSha256": "2f16a56c592f17703ce911f5dbb7f9b1e0b3b07a3060a18024c8d3bd6dc1e203",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    },
+    "5.9.3-Bundler-react-jsxdev": {
+      "baseline": {
+        "version": "Version 5.9.3",
+        "status": 2,
+        "errors": [
+          "thenable-components.tsx(26,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(26,43): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(27,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(27,56): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(28,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(28,48): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(29,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(29,54): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(30,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(30,53): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(31,7): error TS2322: Type '({ text }: Props) => PromiseLike<SafeString>' is not assignable to type 'Component<Props>'.",
+          "thenable-components.tsx(32,24): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(33,23): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(48,38): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(49,56): error TS2786: 'Raw' cannot be used as a JSX component."
+        ],
+        "emittedSha256": "eb301cf29c00338808d43c85cbb792c706b598e321ad04272248e8e55c7f79e8",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "candidate": {
+        "version": "Version 5.9.3",
+        "status": 0,
+        "errors": [],
+        "emittedSha256": "eb301cf29c00338808d43c85cbb792c706b598e321ad04272248e8e55c7f79e8",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    },
+    "5.9.3-Bundler-react": {
+      "baseline": {
+        "version": "Version 5.9.3",
+        "status": 2,
+        "errors": [
+          "thenable-components.tsx(26,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(26,43): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(27,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(27,56): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(28,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(28,48): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(29,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(29,54): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(30,7): error TS2322: Type 'ComponentResult' is not assignable to type 'PromiseLike<SafeString>'.",
+          "thenable-components.tsx(30,53): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(31,7): error TS2322: Type '({ text }: Props) => PromiseLike<SafeString>' is not assignable to type 'Component<Props>'.",
+          "thenable-components.tsx(32,24): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(33,23): error TS2786: 'Label' cannot be used as a JSX component.",
+          "thenable-components.tsx(48,38): error TS2769: No overload matches this call.",
+          "thenable-components.tsx(49,56): error TS2786: 'Raw' cannot be used as a JSX component."
+        ],
+        "emittedSha256": "78fd5da0e4de0a2c50131c2dbf268d84134ce4e94d3897751910fe4c8053a42f",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "candidate": {
+        "version": "Version 5.9.3",
+        "status": 0,
+        "errors": [],
+        "emittedSha256": "78fd5da0e4de0a2c50131c2dbf268d84134ce4e94d3897751910fe4c8053a42f",
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    }
+  }
+}

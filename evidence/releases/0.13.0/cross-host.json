@@ -1,0 +1,2282 @@
+{
+  "18.20.8": {
+    "baseline": {
+      "5.4.5-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      }
+    },
+    "candidate": {
+      "5.4.5-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    }
+  },
+  "20.20.2": {
+    "baseline": {
+      "5.4.5-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      }
+    },
+    "candidate": {
+      "5.4.5-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    }
+  },
+  "22.24.0": {
+    "baseline": {
+      "5.4.5-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      }
+    },
+    "candidate": {
+      "5.4.5-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    }
+  },
+  "24.24.0": {
+    "baseline": {
+      "5.4.5-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.4.5-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      },
+      "5.9.3-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        }
+      }
+    },
+    "candidate": {
+      "5.4.5-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.4.5-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-Bundler-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-Bundler-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-Bundler-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-NodeNext-react": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-NodeNext-react-jsx": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      },
+      "5.9.3-NodeNext-react-jsxdev": {
+        "runtime": {
+          "receipts": [
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<main><b>&lt;Tea&gt;</b></main>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<i>trusted</i>",
+            "<section>&lt;i&gt;trusted&lt;/i&gt;</section>",
+            "&lt;child&gt;",
+            "<b>&lt;Tea&gt;</b>",
+            "<b>&lt;Tea&gt;</b>",
+            "<p><b>&lt;Tea&gt;</b></p>"
+          ],
+          "thenCalls": 15
+        },
+        "contract": "Native factory inference, broad alias migration and invalid result checks passed"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "5.9.3-NodeNext": {
+    "baseline": {
+      "status": 0,
+      "diagnostics": ""
+    },
+    "candidate": {
+      "status": 2,
+      "diagnostics": "native-pass.tsx(31,19): error TS2339: Property 'catch' does not exist on type 'PromiseLike<Markup>'.\nnative-pass.tsx(35,19): error TS2339: Property 'catch' does not exist on type 'PromiseLike<Markup>'.\n"
+    }
+  },
+  "5.9.3-Bundler": {
+    "baseline": {
+      "status": 0,
+      "diagnostics": ""
+    },
+    "candidate": {
+      "status": 2,
+      "diagnostics": "native-pass.tsx(31,19): error TS2339: Property 'catch' does not exist on type 'PromiseLike<Markup>'.\nnative-pass.tsx(35,19): error TS2339: Property 'catch' does not exist on type 'PromiseLike<Markup>'.\n"
+    }
+  },
+  "5.4.5-NodeNext": {
+    "baseline": {
+      "status": 0,
+      "diagnostics": ""
+    },
+    "candidate": {
+      "status": 2,
+      "diagnostics": "native-pass.tsx(31,19): error TS2339: Property 'catch' does not exist on type 'PromiseLike<Markup>'.\nnative-pass.tsx(35,19): error TS2339: Property 'catch' does not exist on type 'PromiseLike<Markup>'.\n"
+    }
+  },
+  "5.4.5-Bundler": {
+    "baseline": {
+      "status": 0,
+      "diagnostics": ""
+    },
+    "candidate": {
+      "status": 2,
+      "diagnostics": "native-pass.tsx(31,19): error TS2339: Property 'catch' does not exist on type 'PromiseLike<Markup>'.\nnative-pass.tsx(35,19): error TS2339: Property 'catch' does not exist on type 'PromiseLike<Markup>'.\n"
+    }
+  }
+}
