@@ -1,0 +1,1647 @@
+{
+  "browser": "156.0.8078.4",
+  "cases": [
+    {
+      "label": "no-preference-390-mug",
+      "samples": [
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        }
+      ],
+      "events": [
+        {
+          "id": "1",
+          "name": "-ua-view-transition-group-anim-stock-card",
+          "pausedState": false,
+          "playState": "running",
+          "playbackRate": 1,
+          "startTime": 28.4,
+          "currentTime": 0,
+          "type": "CSSAnimation",
+          "source": {
+            "delay": 0,
+            "endDelay": 0,
+            "iterationStart": 0,
+            "iterations": 1,
+            "duration": 280,
+            "direction": "normal",
+            "fill": "both",
+            "backendNodeId": 5,
+            "keyframesRule": {
+              "keyframes": [
+                {
+                  "offset": "0%",
+                  "easing": "ease"
+                }
+              ]
+            },
+            "easing": "linear"
+          },
+          "cssId": "UhHjjE7i3PpKvA=="
+        },
+        {
+          "id": "2",
+          "name": "-ua-view-transition-group-anim-stock-card",
+          "pausedState": false,
+          "playState": "running",
+          "playbackRate": 1,
+          "startTime": 10.6,
+          "currentTime": 0,
+          "type": "CSSAnimation",
+          "source": {
+            "delay": 0,
+            "endDelay": 0,
+            "iterationStart": 0,
+            "iterations": 1,
+            "duration": 280,
+            "direction": "normal",
+            "fill": "both",
+            "backendNodeId": 8,
+            "keyframesRule": {
+              "keyframes": [
+                {
+                  "offset": "0%",
+                  "easing": "ease"
+                }
+              ]
+            },
+            "easing": "linear"
+          },
+          "cssId": "V0uQLI1w2kxcxQ=="
+        },
+        {
+          "id": "3",
+          "name": "-ua-view-transition-group-anim-stock-card",
+          "pausedState": false,
+          "playState": "running",
+          "playbackRate": 1,
+          "startTime": 9.9,
+          "currentTime": 0,
+          "type": "CSSAnimation",
+          "source": {
+            "delay": 0,
+            "endDelay": 0,
+            "iterationStart": 0,
+            "iterations": 1,
+            "duration": 280,
+            "direction": "normal",
+            "fill": "both",
+            "backendNodeId": 11,
+            "keyframesRule": {
+              "keyframes": [
+                {
+                  "offset": "0%",
+                  "easing": "ease"
+                }
+              ]
+            },
+            "easing": "linear"
+          },
+          "cssId": "MN/pRux7buaDVQ=="
+        }
+      ],
+      "end": {
+        "active": false,
+        "animations": [],
+        "heading": "Stoneware mug",
+        "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+        "scripts": 0,
+        "name": "stock-card",
+        "root": "none"
+      },
+      "navigation_animation_counts": [
+        1,
+        1,
+        1
+      ],
+      "requests": [
+        [
+          "document",
+          "/"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/mug"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/mug"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ]
+      ]
+    },
+    {
+      "label": "reduce-390-mug",
+      "samples": [
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        }
+      ],
+      "events": [],
+      "end": {
+        "active": false,
+        "animations": [],
+        "heading": "Stoneware mug",
+        "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+        "scripts": 0,
+        "name": "none",
+        "root": "root"
+      },
+      "navigation_animation_counts": [
+        0,
+        0,
+        0
+      ],
+      "requests": [
+        [
+          "document",
+          "/"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/mug"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/mug"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ]
+      ]
+    },
+    {
+      "label": "no-preference-390-plain",
+      "samples": [
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        }
+      ],
+      "events": [],
+      "end": {
+        "active": false,
+        "animations": [],
+        "heading": "Stoneware mug",
+        "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+        "scripts": 0,
+        "name": "none",
+        "root": "root"
+      },
+      "navigation_animation_counts": [
+        0,
+        0,
+        0
+      ],
+      "requests": [
+        [
+          "document",
+          "/"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/plain"
+        ],
+        [
+          "stylesheet",
+          "/plain.css"
+        ],
+        [
+          "document",
+          "/"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/plain"
+        ],
+        [
+          "stylesheet",
+          "/plain.css"
+        ]
+      ]
+    },
+    {
+      "label": "no-preference-1000-mug",
+      "samples": [
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": true,
+          "animations": [
+            {
+              "target": "HTML",
+              "pseudo": "::view-transition-group(stock-card)",
+              "name": "-ua-view-transition-group-anim-stock-card",
+              "state": "running"
+            }
+          ],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "stock-card",
+          "root": "none"
+        }
+      ],
+      "events": [
+        {
+          "id": "1",
+          "name": "-ua-view-transition-group-anim-stock-card",
+          "pausedState": false,
+          "playState": "running",
+          "playbackRate": 1,
+          "startTime": 17.9,
+          "currentTime": 0,
+          "type": "CSSAnimation",
+          "source": {
+            "delay": 0,
+            "endDelay": 0,
+            "iterationStart": 0,
+            "iterations": 1,
+            "duration": 280,
+            "direction": "normal",
+            "fill": "both",
+            "backendNodeId": 5,
+            "keyframesRule": {
+              "keyframes": [
+                {
+                  "offset": "0%",
+                  "easing": "ease"
+                }
+              ]
+            },
+            "easing": "linear"
+          },
+          "cssId": "iZCN0NEgCaTJpw=="
+        },
+        {
+          "id": "2",
+          "name": "-ua-view-transition-group-anim-stock-card",
+          "pausedState": false,
+          "playState": "running",
+          "playbackRate": 1,
+          "startTime": 17,
+          "currentTime": 0,
+          "type": "CSSAnimation",
+          "source": {
+            "delay": 0,
+            "endDelay": 0,
+            "iterationStart": 0,
+            "iterations": 1,
+            "duration": 280,
+            "direction": "normal",
+            "fill": "both",
+            "backendNodeId": 8,
+            "keyframesRule": {
+              "keyframes": [
+                {
+                  "offset": "0%",
+                  "easing": "ease"
+                }
+              ]
+            },
+            "easing": "linear"
+          },
+          "cssId": "W9zh9MFXfCBesg=="
+        },
+        {
+          "id": "3",
+          "name": "-ua-view-transition-group-anim-stock-card",
+          "pausedState": false,
+          "playState": "running",
+          "playbackRate": 1,
+          "startTime": 11.4,
+          "currentTime": 0,
+          "type": "CSSAnimation",
+          "source": {
+            "delay": 0,
+            "endDelay": 0,
+            "iterationStart": 0,
+            "iterations": 1,
+            "duration": 280,
+            "direction": "normal",
+            "fill": "both",
+            "backendNodeId": 11,
+            "keyframesRule": {
+              "keyframes": [
+                {
+                  "offset": "0%",
+                  "easing": "ease"
+                }
+              ]
+            },
+            "easing": "linear"
+          },
+          "cssId": "inSEQ200YcZT0A=="
+        }
+      ],
+      "end": {
+        "active": false,
+        "animations": [],
+        "heading": "Stoneware mug",
+        "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+        "scripts": 0,
+        "name": "stock-card",
+        "root": "none"
+      },
+      "navigation_animation_counts": [
+        1,
+        1,
+        1
+      ],
+      "requests": [
+        [
+          "document",
+          "/"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/mug"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/mug"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ]
+      ]
+    },
+    {
+      "label": "reduce-1000-mug",
+      "samples": [
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        }
+      ],
+      "events": [],
+      "end": {
+        "active": false,
+        "animations": [],
+        "heading": "Stoneware mug",
+        "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+        "scripts": 0,
+        "name": "none",
+        "root": "root"
+      },
+      "navigation_animation_counts": [
+        0,
+        0,
+        0
+      ],
+      "requests": [
+        [
+          "document",
+          "/"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/mug"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/mug"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ]
+      ]
+    },
+    {
+      "label": "no-preference-1000-plain",
+      "samples": [
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        },
+        {
+          "active": false,
+          "animations": [],
+          "heading": "Stoneware mug",
+          "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+          "scripts": 0,
+          "name": "none",
+          "root": "root"
+        }
+      ],
+      "events": [],
+      "end": {
+        "active": false,
+        "animations": [],
+        "heading": "Stoneware mug",
+        "focus": "Stoneware mugBack to inventory\u2615Stoneware, 350 ml. Six in stock.",
+        "scripts": 0,
+        "name": "none",
+        "root": "root"
+      },
+      "navigation_animation_counts": [
+        0,
+        0,
+        0
+      ],
+      "requests": [
+        [
+          "document",
+          "/"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/plain"
+        ],
+        [
+          "stylesheet",
+          "/plain.css"
+        ],
+        [
+          "document",
+          "/"
+        ],
+        [
+          "stylesheet",
+          "/style.css"
+        ],
+        [
+          "document",
+          "/plain"
+        ],
+        [
+          "stylesheet",
+          "/plain.css"
+        ]
+      ]
+    }
+  ],
+  "http": [
+    {
+      "path": "/",
+      "status": 200,
+      "bytes": 499,
+      "csp": "default-src 'none'; style-src 'self'; script-src 'none'; base-uri 'none'; object-src 'none'"
+    },
+    {
+      "path": "/mug",
+      "status": 200,
+      "bytes": 433,
+      "csp": "default-src 'none'; style-src 'self'; script-src 'none'; base-uri 'none'; object-src 'none'"
+    },
+    {
+      "path": "/plain",
+      "status": 200,
+      "bytes": 433,
+      "csp": "default-src 'none'; style-src 'self'; script-src 'none'; base-uri 'none'; object-src 'none'"
+    },
+    {
+      "path": "/style.css",
+      "status": 200,
+      "bytes": 1040,
+      "csp": "default-src 'none'; style-src 'self'; script-src 'none'; base-uri 'none'; object-src 'none'"
+    },
+    {
+      "path": "/plain.css",
+      "status": 200,
+      "bytes": 645,
+      "csp": "default-src 'none'; style-src 'self'; script-src 'none'; base-uri 'none'; object-src 'none'"
+    },
+    {
+      "path": "/missing",
+      "status": 404,
+      "bytes": 9,
+      "csp": "default-src 'none'; style-src 'self'; script-src 'none'; base-uri 'none'; object-src 'none'"
+    }
+  ]
+}
