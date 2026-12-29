@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateIdentity, requireGreenCI, verifyRegistry, verifyDigest } from '../scripts/release-gate.mjs';
+import { verifyDispatch, validateIdentity, requireGreenCI, verifyRegistry, verifyDigest } from '../scripts/release-gate.mjs';
 
 const sha = 'a'.repeat(40);
 const other = 'b'.repeat(40);
@@ -48,4 +48,27 @@ test('publication requires exact archive digest; dry run can show digest first',
     assert.throws(() => verifyDigest(digest, '', true));
     assert.throws(() => verifyDigest(digest, 'b'.repeat(64), false));
     assert.throws(() => verifyDigest('bad', '', false));
+});
+
+test('manual release checks live main even when checkout reset origin/main to the dispatch SHA', async () => {
+    const env = {
+        GITHUB_EVENT_NAME: 'workflow_dispatch', GITHUB_REPOSITORY: good.repo, GITHUB_REF: good.ref,
+        GITHUB_SHA: sha, RELEASE_TAG: good.tag, REVIEWED_SHA: sha, GH_TOKEN: 'fixture'
+    };
+    // HEAD, the local tracking ref and the reviewed tag all agree.
+    const git = () => sha;
+    const run = { id: 42, run_number: 1, head_sha: sha, head_branch: 'main', event: 'push',
+        status: 'completed', conclusion: 'success' };
+    const check = ref => verifyDispatch(env, manifest, git, async (url, headers) => {
+        assert.equal(headers.authorization, 'Bearer fixture');
+        if (url === 'https://api.github.com/repos/sathvikc/lume-ssr/git/ref/heads/main') return ref;
+        assert.match(url, /\/actions\/workflows\/ci.yml\/runs\?/);
+        return { workflow_runs: [run] };
+    });
+    const live = { ref: good.ref, object: { type: 'commit', sha } };
+    await assert.rejects(check({ ...live, object: { type: 'commit', sha: other } }), /Remote main advanced/);
+    await assert.rejects(check({ ...live, ref: 'refs/heads/other' }));
+    await assert.rejects(check({ ...live, object: { type: 'tag', sha } }));
+    await assert.rejects(check({}));
+    assert.equal(await check(live), 42);
 });

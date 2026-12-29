@@ -67,27 +67,36 @@ async function main() {
         verifyDigest(process.argv[3], process.env.EXPECTED_HASH ?? '', process.env.PUBLISH === 'true');
         return;
     }
-    const env = process.env;
+    const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+    console.log('Verified reviewed tag, main SHA and CI run', await verifyDispatch(process.env, manifest, git));
+}
+
+/** Check the reviewed dispatch against Git and read-only GitHub metadata. */
+export async function verifyDispatch(env, manifest, git, request = json) {
     assert.equal(env.GITHUB_EVENT_NAME, 'workflow_dispatch', 'Only manual dispatch is allowed');
     assert.equal(env.GITHUB_REPOSITORY, repository);
     assert.equal(env.GITHUB_REF, 'refs/heads/main');
     assert.match(env.RELEASE_TAG ?? '', tagPattern);
     assert.match(env.REVIEWED_SHA ?? '', shaPattern);
-    const git = (...args) => execFileSync('git', args, { encoding: 'utf8' }).trim();
+    assert.ok(env.GH_TOKEN, 'Read-only GitHub metadata token required');
+    const headers = { authorization: 'Bearer ' + env.GH_TOKEN, accept: 'application/vnd.github+json' };
+    const api = 'https://api.github.com/repos/' + repository;
+    // actions/checkout can reset origin/main to the dispatch SHA after main moves.
+    const main = await request(api + '/git/ref/heads/main', headers);
+    assert.equal(main.ref, 'refs/heads/main');
+    assert.equal(main.object?.type, 'commit');
     validateIdentity({
         repo: env.GITHUB_REPOSITORY, ref: env.GITHUB_REF, sha: env.GITHUB_SHA,
         expectedSha: env.REVIEWED_SHA, tag: env.RELEASE_TAG,
-        checkout: git('rev-parse', 'HEAD'), main: git('rev-parse', 'refs/remotes/origin/main'),
+        checkout: git('rev-parse', 'HEAD'), main: main.object.sha,
         tagCommit: git('rev-parse', 'refs/tags/' + env.RELEASE_TAG + '^{commit}'), manifest
     });
-    assert.ok(env.GH_TOKEN, 'Read-only CI metadata token required');
     const query = new URLSearchParams({ branch: 'main', event: 'push',
         head_sha: env.GITHUB_SHA, per_page: '100' });
-    const { workflow_runs: runs } = await json(
-        'https://api.github.com/repos/' + repository + '/actions/workflows/ci.yml/runs?' + query,
-        { authorization: 'Bearer ' + env.GH_TOKEN, accept: 'application/vnd.github+json' }
+    const { workflow_runs: runs } = await request(
+        api + '/actions/workflows/ci.yml/runs?' + query, headers
     );
-    console.log('Verified reviewed tag, main SHA and CI run', requireGreenCI(runs, env.GITHUB_SHA));
+    return requireGreenCI(runs, env.GITHUB_SHA);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
     await main();
