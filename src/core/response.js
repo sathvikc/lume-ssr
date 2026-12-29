@@ -4,7 +4,10 @@ export function validateHtmlResponse(responseInit, name) {
     if (!headers.has('content-type')) headers.set('content-type', 'text/html; charset=utf-8');
     // Normalize once, then enforce the Fetch status and reason-phrase
     // rules even on hosts whose native constructor is more permissive.
-    const validated = new Response(null, { ...responseInit, headers });
+    // Fetch dictionary fields may be inherited or non-enumerable, as on Response.
+    const validated = new Response(null, {
+        headers, status: responseInit.status, statusText: responseInit.statusText
+    });
     if (validated.status < 200 || validated.status > 599) {
         throw new RangeError(name + ' status must be between 200 and 599');
     }

@@ -22,7 +22,7 @@ Progressive swaps require scripts and supported HTML placement; pass an unevalua
 
 ## Where is the package on npm?
 
-Standalone 0.x releases use the npm `next` channel. The historic npm 1.0.0 is different. Check whether 0.13.1 is published, or use the [local installation instructions](quickstart.md).
+Standalone 0.x releases use the npm `next` channel. The historic npm 1.0.0 is different. Check whether 0.13.2 is published, or use the [local installation instructions](quickstart.md).
 
 ## Which runtimes are supported?
 

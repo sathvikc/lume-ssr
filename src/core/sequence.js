@@ -174,8 +174,8 @@ export function renderSequence(open, { signal, before, render, after } = {}) {
 /** Render an ordered sequence as a native HTML Response. Applications own status
  * decisions, request methods, CSP and any transport-level error handling. */
 export function sequenceResponse(open, init = {}) {
-    const { signal, before, render, after, ...responseInit } = init;
-    const validated = validateHtmlResponse(responseInit, 'sequenceResponse');
+    const { signal, before, render, after } = init;
+    const validated = validateHtmlResponse(init, 'sequenceResponse');
     const body = renderSequence(open, { signal, before, render, after });
     return responseWithBody(body, validated);
 }

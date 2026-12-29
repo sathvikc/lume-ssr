@@ -15,7 +15,7 @@ Output: `<p>Hello A &amp; B</p>`. Text children are escaped; no browser JavaScri
 
 ## Install and try
 
-The standalone line uses 0.x versions. npm's historical 1.0.0 release is different. Once the maintainer publishes 0.13.1, install it explicitly with `npm install lume-ssr@0.13.1`. Check availability with `npm view lume-ssr@0.13.1 version`. The standalone release channel is `next`, not the historical `latest`.
+The standalone line uses 0.x versions. npm's historical 1.0.0 release is different. Once the maintainer publishes 0.13.2, install it explicitly with `npm install lume-ssr@0.13.2`. Check availability with `npm view lume-ssr@0.13.2 version`. The standalone release channel is `next`, not the historical `latest`.
 
 To try the development checkout before publication, use Node.js 18+:
 

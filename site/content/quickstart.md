@@ -4,13 +4,13 @@ Build an HTML greeting. You need Node.js 18+; no compiler is required unless you
 
 ## Install the development package
 
-The standalone line uses 0.x releases; npm's historical 1.0.0 is different. Once 0.13.1 is published, install it explicitly:
+The standalone line uses 0.x releases; npm's historical 1.0.0 is different. Once 0.13.2 is published, install it explicitly:
 
 ```sh
-npm install lume-ssr@0.13.1
+npm install lume-ssr@0.13.2
 ```
 
-Check availability with `npm view lume-ssr@0.13.1 version`. New standalone releases use the `next` channel; do not install historical `latest` by accident.
+Check availability with `npm view lume-ssr@0.13.2 version`. New standalone releases use the `next` channel; do not install historical `latest` by accident.
 
 Before publication, install the local development package (Git and npm required):
 

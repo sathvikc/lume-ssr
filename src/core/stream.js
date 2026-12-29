@@ -105,9 +105,8 @@ const SWAP_SCRIPT =
 export function htmlResponse(component, init = {}) {
     let props, signal, progressive, nonce, validated;
     try {
-        const { props: p, signal: s, progressive: g, nonce: n, ...responseInit } = init;
-        props = p; signal = s; progressive = g; nonce = n;
-        validated = validateHtmlResponse(responseInit, 'htmlResponse');
+        ({ props, signal, progressive, nonce } = init);
+        validated = validateHtmlResponse(init, 'htmlResponse');
     } catch (error) {
         observeDiscardedPromises(component);
         throw error;

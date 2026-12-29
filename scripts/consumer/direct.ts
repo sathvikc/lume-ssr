@@ -1,5 +1,5 @@
 // Actual packed consumers check direct calls, not only TSX syntax.
-import { h, createElement, renderToString, renderToStream, htmlResponse, raw, type Child, type Component } from 'lume-ssr';
+import { h, createElement, renderToString, renderToStream, htmlResponse, sequenceResponse, raw, type Child, type Component } from 'lume-ssr';
 import { h as classic } from 'lume-ssr/jsx';
 import { renderToString as render } from 'lume-ssr/render';
 import { jsx, jsxs } from 'lume-ssr/jsx-runtime';
@@ -135,4 +135,20 @@ if (false) {
     renderToString(Generic, { value: false });
     // @ts-expect-error Component union props fall outside both alternatives.
     h(Union, { value: false });
+}
+
+// Fetch metadata can come from a Response or a reusable class with accessors.
+class Policy {
+    get status() { return 403; }
+    get statusText() { return 'Denied'; }
+    get headers() { return { 'cache-control': 'private, no-store', 'content-security-policy': "script-src 'none'" }; }
+}
+for (const policy of [new Policy(), new Response(null, new Policy())]) {
+    for (const result of [htmlResponse(() => h('p', null, '<user>'), policy),
+        sequenceResponse(() => [h('p', null, '<user>')].values(), policy)]) {
+        if (result.status !== 403 || result.statusText !== 'Denied' ||
+            result.headers.get('cache-control') !== 'private, no-store' ||
+            result.headers.get('content-security-policy') !== "script-src 'none'" ||
+            await result.text() !== '<p>&lt;user&gt;</p>') throw new Error('Fetch metadata or body changed');
+    }
 }

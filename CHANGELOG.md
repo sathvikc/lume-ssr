@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.13.2 · 2026-12-29 · unpublished
+
+- **Fetch responses** now preserve status, status text and headers supplied through inherited or non-enumerable properties in both `htmlResponse` and `sequenceResponse`, including cache and content security policies.
+
 ## 0.13.1 · 2026-12-28 · unpublished
 
 - **Accessibility warnings:** Treat setter-only alt, href, tabindex and onclick attributes as omitted, rather than as unknown getter values. Later emitted spellings are checked normally, with no change to rendered HTML.
