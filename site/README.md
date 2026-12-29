@@ -1,6 +1,6 @@
 # Lume SSR documentation website
 
-This is the actual website source for Lume SSR. It uses Lume Docs as a separate build tool and does not change the renderer's package or runtime. The site is not deployed yet.
+This is the actual website source for Lume SSR. It uses Lume Docs as a separate build tool and does not change the renderer's package or runtime. The site can be built and previewed locally without deploying it.
 
 ## Build locally
 
@@ -57,4 +57,4 @@ See the [0.44.4 adoption proof](ADOPTION-0444.md) for the improved narrow-screen
 The example gallery's [actual capture manifest](../examples/screenshots/native-manifest.json) and [site evidence](gallery-evidence.json) record the three native preview images and JS-off root/subpath browser checks. After building either base, run `node verify-gallery.mjs "$generator" / /absolute/path/playwright-core/index.mjs /absolute/path/chrome-headless-shell` (use `/lume-ssr/` for that build) for the optional keyboard/image audit. It reads the actual CLI preview.
 
 
-The site describes the current unpublished development branch. When documenting a new version, update the quick start, announcement, landing and FAQ together. Existing runtime test evidence remains version-specific.
+The site describes the standalone version in the checkout. When documenting a new version, update the quick start, announcement, landing and FAQ together. Existing runtime test evidence remains version-specific.

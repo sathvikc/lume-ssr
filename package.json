@@ -106,5 +106,10 @@
     "typescript": "5.9.3",
     "vite": "^5.0.0"
   },
-  "homepage": "https://github.com/sathvikc/lume-ssr/tree/evolution/standalone-ssr#readme"
+  "homepage": "https://github.com/sathvikc/lume-ssr#readme",
+  "publishConfig": {
+    "tag": "next",
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }

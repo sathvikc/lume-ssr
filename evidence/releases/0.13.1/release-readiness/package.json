@@ -1,0 +1,291 @@
+[
+  {
+    "id": "lume-ssr@0.13.1",
+    "name": "lume-ssr",
+    "version": "0.13.1",
+    "size": 83381,
+    "unpackedSize": 265666,
+    "shasum": "78f818bb824d04f39095d977f338424b6ce01702",
+    "integrity": "sha512-sluFsud54CH0FI8z0vMbnGDiPQk2HfH3nxkTmU04IEtPRfLWi/CL57PntpL9mcGpovzlfCnd27rd7yLLYeGEyg==",
+    "filename": "lume-ssr-0.13.1.tgz",
+    "files": [
+      {
+        "path": "CHANGELOG.md",
+        "size": 22117,
+        "mode": 420
+      },
+      {
+        "path": "LICENSE",
+        "size": 1071,
+        "mode": 420
+      },
+      {
+        "path": "README.md",
+        "size": 3959,
+        "mode": 420
+      },
+      {
+        "path": "SECURITY.md",
+        "size": 4962,
+        "mode": 420
+      },
+      {
+        "path": "docs/api-elements.md",
+        "size": 13812,
+        "mode": 420
+      },
+      {
+        "path": "docs/api-reference.md",
+        "size": 4121,
+        "mode": 420
+      },
+      {
+        "path": "docs/api-rendering.md",
+        "size": 10662,
+        "mode": 420
+      },
+      {
+        "path": "docs/api-streams.md",
+        "size": 26910,
+        "mode": 420
+      },
+      {
+        "path": "docs/api-utilities.md",
+        "size": 5238,
+        "mode": 420
+      },
+      {
+        "path": "docs/client-hydration.md",
+        "size": 2230,
+        "mode": 420
+      },
+      {
+        "path": "docs/extending.md",
+        "size": 5431,
+        "mode": 420
+      },
+      {
+        "path": "docs/portability.md",
+        "size": 5680,
+        "mode": 420
+      },
+      {
+        "path": "docs/README.md",
+        "size": 1681,
+        "mode": 420
+      },
+      {
+        "path": "examples/inventory/app.mjs",
+        "size": 10804,
+        "mode": 420
+      },
+      {
+        "path": "examples/inventory/README.md",
+        "size": 4839,
+        "mode": 420
+      },
+      {
+        "path": "examples/inventory/server.mjs",
+        "size": 2134,
+        "mode": 420
+      },
+      {
+        "path": "examples/ordered-report/fixture.mjs",
+        "size": 1586,
+        "mode": 420
+      },
+      {
+        "path": "examples/ordered-report/README.md",
+        "size": 7095,
+        "mode": 420
+      },
+      {
+        "path": "examples/ordered-report/report.mjs",
+        "size": 5298,
+        "mode": 420
+      },
+      {
+        "path": "examples/ordered-report/server.mjs",
+        "size": 4299,
+        "mode": 420
+      },
+      {
+        "path": "examples/selective-enhancement/controller.mjs",
+        "size": 3125,
+        "mode": 420
+      },
+      {
+        "path": "examples/selective-enhancement/fixtures.mjs",
+        "size": 974,
+        "mode": 420
+      },
+      {
+        "path": "examples/selective-enhancement/fragment.mjs",
+        "size": 646,
+        "mode": 420
+      },
+      {
+        "path": "examples/selective-enhancement/json-dom.mjs",
+        "size": 974,
+        "mode": 420
+      },
+      {
+        "path": "examples/selective-enhancement/loader.mjs",
+        "size": 2073,
+        "mode": 420
+      },
+      {
+        "path": "examples/selective-enhancement/lume.mjs",
+        "size": 602,
+        "mode": 420
+      },
+      {
+        "path": "examples/selective-enhancement/README.md",
+        "size": 6179,
+        "mode": 420
+      },
+      {
+        "path": "examples/selective-enhancement/server.mjs",
+        "size": 9508,
+        "mode": 420
+      },
+      {
+        "path": "examples/selective-enhancement/tsconfig.json",
+        "size": 214,
+        "mode": 420
+      },
+      {
+        "path": "examples/selective-enhancement/view.tsx",
+        "size": 626,
+        "mode": 420
+      },
+      {
+        "path": "examples/sqlite-list/README.md",
+        "size": 3135,
+        "mode": 420
+      },
+      {
+        "path": "examples/sqlite-list/server.mjs",
+        "size": 7967,
+        "mode": 420
+      },
+      {
+        "path": "examples/sqlite-list/verify.mjs",
+        "size": 3334,
+        "mode": 420
+      },
+      {
+        "path": "examples/standalone.mjs",
+        "size": 1086,
+        "mode": 420
+      },
+      {
+        "path": "package.json",
+        "size": 3340,
+        "mode": 420
+      },
+      {
+        "path": "src/core/a11y.js",
+        "size": 6195,
+        "mode": 420
+      },
+      {
+        "path": "src/core/async.js",
+        "size": 3134,
+        "mode": 420
+      },
+      {
+        "path": "src/core/jsx.js",
+        "size": 9140,
+        "mode": 420
+      },
+      {
+        "path": "src/core/plugins.js",
+        "size": 2589,
+        "mode": 420
+      },
+      {
+        "path": "src/core/registration.js",
+        "size": 418,
+        "mode": 420
+      },
+      {
+        "path": "src/core/render.js",
+        "size": 5471,
+        "mode": 420
+      },
+      {
+        "path": "src/core/response.js",
+        "size": 1296,
+        "mode": 420
+      },
+      {
+        "path": "src/core/sequence.js",
+        "size": 8156,
+        "mode": 420
+      },
+      {
+        "path": "src/core/stream.js",
+        "size": 12793,
+        "mode": 420
+      },
+      {
+        "path": "src/core/utils.js",
+        "size": 7912,
+        "mode": 420
+      },
+      {
+        "path": "src/index.js",
+        "size": 1067,
+        "mode": 420
+      },
+      {
+        "path": "src/jsx-dev-runtime.js",
+        "size": 270,
+        "mode": 420
+      },
+      {
+        "path": "src/jsx-runtime.js",
+        "size": 809,
+        "mode": 420
+      },
+      {
+        "path": "types/call-args.d.ts",
+        "size": 2363,
+        "mode": 420
+      },
+      {
+        "path": "types/index.d.ts",
+        "size": 14192,
+        "mode": 420
+      },
+      {
+        "path": "types/jsx-dev-runtime.d.ts",
+        "size": 546,
+        "mode": 420
+      },
+      {
+        "path": "types/jsx-runtime.d.ts",
+        "size": 1058,
+        "mode": 420
+      },
+      {
+        "path": "types/jsx.d.ts",
+        "size": 58,
+        "mode": 420
+      },
+      {
+        "path": "types/render.d.ts",
+        "size": 173,
+        "mode": 420
+      },
+      {
+        "path": "types/utils.d.ts",
+        "size": 314,
+        "mode": 420
+      }
+    ],
+    "entryCount": 55,
+    "bundled": []
+  }
+]

@@ -1,8 +1,13 @@
+import { readFileSync } from 'node:fs';
+
 // This site uses the external Lume Docs CLI. No dependency on it at runtime.
 const repo = 'https://github.com/sathvikc/lume-ssr';
 const branch = 'evolution/standalone-ssr';
 // Pin the external examples and design links, not editable local doc content.
-const reference = '02c0cdad13310d28bd1839f35b629c7554a4e038';
+const releaseRef = process.env.LUME_SSR_SOURCE_REF;
+if (releaseRef && !/^[a-f0-9]{40}$/.test(releaseRef)) throw Error('Expected full source commit SHA');
+const reference = releaseRef ?? '02c0cdad13310d28bd1839f35b629c7554a4e038';
+const version = JSON.parse(readFileSync(new URL('../package.json', import.meta.url))).version;
 const base = process.env.LUME_DOCS_BASE ?? '/';
 const siteUrl = process.env.LUME_DOCS_SITE_URL;
 const shared = new Set(['CHANGELOG.md', 'docs/api-reference.md', 'docs/api-elements.md', 'docs/api-rendering.md',
@@ -19,7 +24,7 @@ export default {
     githubSource: {
         repository: 'sathvikc/lume-ssr',
         commit: reference,
-        refs: [branch],
+        refs: [branch, 'main', reference],
         externalFiles: [
             'SECURITY.md', 'bench/README.md', 'bench/mixed/README.md', 'bench/app-adoption/README.md', 'bench/sequence/README.md', 'bench/sequence-unicode/README.md', 'bench/concurrent/README.md', 'docs/design/EVOLUTION.md',
             'examples/standalone.mjs', 'examples/static-docs/README.md',
@@ -37,7 +42,7 @@ export default {
         brand: 'Lume SSR',
         css: 'theme.css',
         sourceLink: false,
-        announcement: 'Development branch · 0.13.1 · Not published to npm',
+        announcement: 'Standalone · ' + version + ' · 0.x line',
         links: [
             { text: 'Quick start', href: '/quickstart/' },
             { text: 'API', href: '/docs/api-reference/' },
@@ -47,7 +52,7 @@ export default {
         footer: 'Lume SSR · MIT licensed · Built with Lume Docs',
         pageLinks({ file }) {
             const source = shared.has(file) ? file : 'site/content/' + file;
-            return [{ text: 'View page source', href: repo + '/blob/' + branch + '/' + source }];
+            return [{ text: 'View page source', href: repo + '/blob/' + (releaseRef ?? branch) + '/' + source }];
         }
     },
     navigation: [

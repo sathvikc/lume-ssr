@@ -10,3 +10,9 @@ A version tag identifies a reviewed commit. It does not merge the branch, publis
 6. Tag only the reviewed SHA. Never move an existing tag. Tagging is not permission to promote: the maintainer chooses whether and when to merge, ship or publish a particular milestone.
 
 Use the [release note outline](RELEASE_TEMPLATE.md) when a version is selected for release.
+
+## Prepare and release by hand
+
+Follow [the release and local verification guide](RELEASE_GUIDE.md). Pushes, tags and GitHub Release events do not publish to npm or deploy Pages. Both workflows run only on manual dispatch, with the write action unchecked by default. They require the reviewed 0.x tag, exact current main SHA and successful CI for that SHA.
+
+The npm workflow publishes only to `next`, with an exact reviewed archive digest and trusted publishing. The historical `latest` tag is not promoted by this process. The Pages workflow builds a project-site artifact and deploys only when the maintainer explicitly selects deployment. The owner must configure and verify npm and Pages permissions before actual use.

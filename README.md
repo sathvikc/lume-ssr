@@ -15,7 +15,9 @@ Output: `<p>Hello A &amp; B</p>`. Text children are escaped; no browser JavaScri
 
 ## Install and try
 
-This development branch is unpublished. npm's historical 1.0.0 release is different. Try the checkout with Node.js 18+:
+The standalone line uses 0.x versions. npm's historical 1.0.0 release is different. Once the maintainer publishes 0.13.1, install it explicitly with `npm install lume-ssr@0.13.1`. Check availability with `npm view lume-ssr@0.13.1 version`. The standalone release channel is `next`, not the historical `latest`.
+
+To try the development checkout before publication, use Node.js 18+:
 
 ```sh
 git clone --branch evolution/standalone-ssr --single-branch https://github.com/sathvikc/lume-ssr.git
@@ -49,11 +51,11 @@ To use the renderer in another project, see [local package installation](https:/
 
 Lume SSR renders HTML; your app owns routing, data, authentication and browser behavior. Root strings are trusted markup. Pass untrusted text as children (or use a Fragment); read the security guide before using raw HTML or interpreted attribute values.
 
-The [documentation site](https://github.com/sathvikc/lume-ssr/tree/evolution/standalone-ssr/site) is built with Lume Docs and is not deployed yet. The installed package includes the matching public reference and selected examples.
+The [documentation site](https://github.com/sathvikc/lume-ssr/tree/evolution/standalone-ssr/site) is built with Lume Docs. Its source and local preview instructions are in the repository. The installed package includes the matching public reference and selected examples.
 
 ## Version status
 
-This branch follows 0.x development versions. The current version is not released to npm.
+Standalone releases use 0.x versions. See the npm release status before installing; the version in this checkout is not itself proof of publication.
 
 ## Contributing
 

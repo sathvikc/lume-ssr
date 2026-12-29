@@ -1,0 +1,121 @@
+name: Prepare or deploy documentation
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Reviewed version tag (v0.x.y)
+        type: string
+        required: true
+      commit:
+        description: Full reviewed main commit SHA
+        type: string
+        required: true
+      deploy:
+        description: Deploy to GitHub Pages (unchecked means build only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ inputs.tag }}
+  REVIEWED_SHA: ${{ inputs.commit }}
+  LUME_SSR_SOURCE_REF: ${{ github.sha }}
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sathvikc/lume-ssr'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.24.0
+      - name: Verify reviewed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-gate.mjs
+      - uses: actions/checkout@v4
+        with:
+          repository: sathvikc/lume-docs
+          ref: fa6f21fd145243938b00dc42a1e9a33649527500
+          path: .docs-generator
+          persist-credentials: false
+      - run: npm ci --prefix .docs-generator --ignore-scripts --no-audit --no-fund
+      - run: node site/prepare.mjs
+      - name: Verify root build and preview
+        working-directory: site
+        env:
+          LUME_DOCS_BASE: /
+        run: |
+          generator="$GITHUB_WORKSPACE/.docs-generator/src/cli.js"
+          node "$generator" check --all-links
+          node "$generator" build
+          python3 verify.py / "$generator"
+      - name: Build and verify project Pages mount
+        working-directory: site
+        env:
+          LUME_DOCS_BASE: /lume-ssr/
+          LUME_DOCS_SITE_URL: https://sathvikc.github.io/lume-ssr/
+        run: |
+          generator="$GITHUB_WORKSPACE/.docs-generator/src/cli.js"
+          node "$generator" check --all-links
+          node "$generator" build
+          python3 verify.py /lume-ssr/ "$generator"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-docs-${{ github.run_attempt }}
+          path: site/dist-docs
+          if-no-files-found: error
+      - uses: actions/upload-pages-artifact@v4
+        if: inputs.deploy
+        with:
+          path: site/dist-docs
+
+  deploy:
+    if: inputs.deploy && github.ref == 'refs/heads/main' && github.repository == 'sathvikc/lume-ssr'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.24.0
+      - name: Recheck reviewed tag and CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-gate.mjs
+      - uses: actions/configure-pages@v5
+        id: pages
+        with:
+          enablement: false
+      - name: Check configured Pages URL
+        env:
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: test "${SITE_URL%/}" = "https://sathvikc.github.io/lume-ssr"
+      - name: Deploy verified artifact
+        id: deployment
+        uses: actions/deploy-pages@v4

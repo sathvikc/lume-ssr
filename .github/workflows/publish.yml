@@ -1,0 +1,117 @@
+name: Prepare or publish npm next
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Reviewed version tag (v0.x.y)
+        type: string
+        required: true
+      commit:
+        description: Full reviewed main commit SHA
+        type: string
+        required: true
+      archive_sha256:
+        description: SHA-256 of the reviewed tarball (required to publish)
+        type: string
+        required: false
+      publish:
+        description: Publish to npm next (unchecked means prepare only)
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: npm-next
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: ${{ inputs.tag }}
+  REVIEWED_SHA: ${{ inputs.commit }}
+  EXPECTED_HASH: ${{ inputs.archive_sha256 }}
+  PUBLISH: ${{ inputs.publish }}
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sathvikc/lume-ssr'
+    runs-on: ubuntu-latest
+    outputs:
+      digest: ${{ steps.pack.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - name: Verify reviewed release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-gate.mjs
+      - run: node scripts/release-gate.mjs --registry
+      - run: npm ci
+      - run: npm run validate
+      - name: Pack reviewed artifact
+        id: pack
+        run: |
+          mkdir release-artifact
+          npm pack --ignore-scripts --json --pack-destination release-artifact > release-artifact/pack.json
+          archive="lume-ssr-${RELEASE_TAG#v}.tgz"
+          cd release-artifact
+          sha256sum "$archive" > SHA256SUMS
+          digest=$(cut -d ' ' -f 1 SHA256SUMS)
+          cd ..
+          node scripts/release-gate.mjs --digest "$digest"
+          echo "digest=$digest" >> "$GITHUB_OUTPUT"
+          cat release-artifact/SHA256SUMS
+          cat release-artifact/SHA256SUMS >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviewed-npm-${{ github.run_attempt }}
+          path: release-artifact
+          if-no-files-found: error
+
+  publish:
+    if: inputs.publish && github.ref == 'refs/heads/main' && github.repository == 'sathvikc/lume-ssr'
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24.24.0
+          registry-url: https://registry.npmjs.org
+      - name: Recheck reviewed tag and CI
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/release-gate.mjs
+      - run: node scripts/release-gate.mjs --registry
+      - uses: actions/download-artifact@v4
+        with:
+          name: reviewed-npm-${{ github.run_attempt }}
+          path: release-artifact
+      - name: Verify exact archive before publishing
+        env:
+          PREPARED_DIGEST: ${{ needs.prepare.outputs.digest }}
+        run: |
+          archive="release-artifact/lume-ssr-${RELEASE_TAG#v}.tgz"
+          digest=$(sha256sum "$archive" | cut -d ' ' -f 1)
+          test "$digest" = "$PREPARED_DIGEST"
+          node scripts/release-gate.mjs --digest "$digest"
+      - name: Publish to next with npm trusted publishing
+        run: npm publish "release-artifact/lume-ssr-${RELEASE_TAG#v}.tgz" --tag next --access public --registry=https://registry.npmjs.org/ --provenance --ignore-scripts
