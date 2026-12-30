@@ -19,6 +19,15 @@ test('drops attribute names that could break out of the tag', () => {
     assert.equal(html(h('div', { '"><script>': 'v' })), '<div></div>');
 });
 
+test('drops attribute names containing >, / or =', () => {
+    // Each of these characters can end an attribute or the tag in the HTML tokenizer.
+    for (const name of ['a>', 'a/b', 'a=b', '>', '/', '=', 'a>b=c']) {
+        assert.equal(html(h('div', { [name]: 'v' })), '<div></div>', name);
+        assert.equal(formatAttributes({ [name]: true }), '', name);
+    }
+    assert.equal(html(h('div', { 'a>': 'v', title: 'kept' })), '<div title="kept"></div>');
+});
+
 test('allows namespaced and dotted attribute names', () => {
     assert.equal(
         html(h('use', { 'xlink:href': '#icon' })),
