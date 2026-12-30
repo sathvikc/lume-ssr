@@ -4,12 +4,14 @@ Import the renderer from `lume-ssr`. Choose the part of the API you need.
 
 | Page | Functions |
 | --- | --- |
-| [Elements and JSX](api-elements.md) | `h`, `Fragment`, `renderChildren`, JSX setup |
+| [Elements and JSX](api-elements.md) | `h`, `Fragment`, `renderChildren`, `createElement`, JSX setup |
 | [Rendering documents](api-rendering.md) | `renderToString`, `renderArray`, `renderDocument` |
 | [Streams and Fetch](api-streams.md) | `renderToStream`, `renderSequence`, `sequenceResponse`, `Suspense`, `htmlResponse` |
-| [Plugins and utilities](api-utilities.md) | `use`, accessibility warnings, `serializeState`, HTML helpers |
+| [Plugins and utilities](api-utilities.md) | `use`, `unuse`, accessibility warnings, `serializeState`, `raw`, `escapeHtml`, `SafeString`, attribute helpers |
 
 Plain JavaScript needs no compiler. See the [standalone example](../examples/standalone.mjs) and [trust boundaries](../SECURITY.md).
+
+The package root also has a default export, `{ h, Fragment, renderToString }`, for code that prefers `import lume from 'lume-ssr'`.
 
 Existing import paths remain available: `lume-ssr/jsx`, `lume-ssr/render` and `lume-ssr/utils` expose the corresponding typed helpers. `lume-ssr/jsx-runtime` and `lume-ssr/jsx-dev-runtime` support automatic JSX transforms.
 

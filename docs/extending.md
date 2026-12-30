@@ -55,13 +55,15 @@ use({
 Keep process-wide hooks for invariant defaults. For tenant-specific asset paths, theme, locale or other request values, pass the selected context to ordinary components; capture the same values in delayed callbacks. Do not register and unregister a tenant plugin per request, since overlapping streams share the plugin registry.
 
 ```tsx
-function TenantImage({ tenant, asset, alt }) {
+type TenantImageProps = { tenant: { assets: string }; asset: string; alt: string };
+
+function TenantImage({ tenant, asset, alt }: TenantImageProps) {
     // Use approved tenant prefixes and asset names.
     return <img src={tenant.assets + asset} alt={alt} />;
 }
 ```
 
-See the [two-tenant HTTP example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/tenant-composition/README.md) for concurrent progressive, resolved and ordered rendering, including a deliberately unsafe global-hook control. Tenant selection, authorization and URL validation remain application responsibilities.
+See the [two-tenant HTTP example](https://github.com/sathvikc/lume-ssr/blob/main/examples/tenant-composition/README.md) for concurrent progressive, resolved and ordered rendering, including a deliberately unsafe global-hook control. Tenant selection, authorization and URL validation remain application responsibilities.
 
 ## Compose components
 
@@ -106,9 +108,9 @@ app.get('/', async (req, res, next) => {
 });
 ```
 
-For a Fetch framework, see the [Hono integration example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/fetch-hono/README.md) for explicit HEAD responses and native null-body statuses.
+For a Fetch framework, see the [Hono integration example](https://github.com/sathvikc/lume-ssr/blob/main/examples/fetch-hono/README.md) for explicit HEAD responses and native null-body statuses.
 
-For [Express streaming over Node HTTP](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/express-http/README.md), see the runnable buffered and progressive routes, including explicit HEAD, clean errors before the first byte, and cancellation on disconnect. A direct [stream pipeline](api-streams.md#node-http-streaming) can destroy an unsent response on upstream failure; read the first chunk before committing headers when a clean HTTP error matters.
+For [Express streaming over Node HTTP](https://github.com/sathvikc/lume-ssr/blob/main/examples/express-http/README.md), see the runnable buffered and progressive routes, including explicit HEAD, clean errors before the first byte, and cancellation on disconnect. A direct [stream pipeline](api-streams.md#node-http-streaming) can destroy an unsent response on upstream failure; read the first chunk before committing headers when a clean HTTP error matters.
 
 ## Compatibility
 

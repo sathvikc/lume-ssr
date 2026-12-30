@@ -25,6 +25,8 @@ export default {
 };
 ```
 
+`lume-ssr/jsx-runtime` exports `jsx`, `jsxs` and `Fragment`, and `lume-ssr/jsx-dev-runtime` exports `jsxDEV` and `Fragment`. You don't call them yourself; the compiler does.
+
 The automatic runtime treats JSX `key` as compiler metadata, not component data. Lume SSR does not need keys for HTML rendering.
 
 - Some tools call `createElement` instead of `jsx` for an explicit key after a spread, such as `<Row {...fields} key={id} />`. This fallback removes the key before calling `h`.
@@ -129,10 +131,8 @@ Attribute handling:
 - `style` accepts an object (`{ backgroundColor: 'red' }` → `background-color: red`). Both `WebkitLineClamp` and `webkitLineClamp` produce `-webkit-line-clamp`; the CSSOM alias `cssFloat` produces `float`. Prefer `float` in new declarations. You can also write dashed CSS names directly, especially for other browser-specific names. Custom property names such as `--accentColor` keep their original casing. Use strings for values with units (such as `"20px"`); numbers are serialized as plain numbers, without automatic units. Style object values are typed as strings or numbers; omit optional keys rather than passing null or undefined as a value. A style string is escaped as an attribute but otherwise passed through.
 - Boolean props use bare attributes (`disabled`) when true, and are omitted when false, with these HTML and ARIA keyword exceptions:
   - `aria-*`, `draggable`, `spellcheck`, `contenteditable`, `writingsuggestions`: `"true"` / `"false"`.
-  - `translate`: `"yes"` / `"no"`. For example, `h('code', { translate: false }, command)`
-    marks a command as not translatable.
-  - `autocorrect`: `"on"` / `"off"`. Use `false` to override an inherited on state
-    in browsers that support this attribute; it does not turn off autocomplete.
+  - `translate`: `"yes"` / `"no"`. For example, `h('code', { translate: false }, command)` marks a command as not translatable.
+  - `autocorrect`: `"on"` / `"off"`. Use `false` to override an inherited on state in browsers that support this attribute; it does not turn off autocomplete.
   String values remain literal. For example, use `hidden="until-found"` or `contenteditable="plaintext-only"` in typed JSX. Pass `null` or `undefined` to omit a prop and allow the native default or inheritance. Use `writingsuggestions={false}` to opt out of writing suggestions in browsers that implement the attribute. The typed keyword unions list standard lowercase values; code reading these attributes from `HTMLAttributes` may need to check whether a value is a string or boolean.
 - Tag and ordinary attribute case is preserved (SVG `<feGaussianBlur>`, `viewBox` work). HTML event prefixes and boolean ARIA/enumerated attribute names are recognized ASCII case-insensitively.
 - Non-string `on*` props are dropped regardless of ASCII letter case. String values render as classic lowercase `onclick="..."` attributes; their code must be application-controlled.
@@ -141,7 +141,7 @@ Native forms use ordinary HTML: input value, checked, selected on option, and te
 
 ### Inline SVG and MathML
 
-Use native markup names such as `stroke-width`, `viewBox` and `linearGradient`. The HTML parser assigns namespaces. This renderer does not infer attribute value types from the surrounding namespace or map React-specific SVG names. For keyword attributes such as MathML `displaystyle` and SVG `preserveAlpha`, pass literal strings (`"true"` or `"false"`), not JSX booleans. Do not treat escaped SVG markup as sanitized SVG; names, URLs and interpreted values remain application-controlled. See the [inline report example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/foreign-content/README.md).
+Use native markup names such as `stroke-width`, `viewBox` and `linearGradient`. The HTML parser assigns namespaces. This renderer does not infer attribute value types from the surrounding namespace or map React-specific SVG names. For keyword attributes such as MathML `displaystyle` and SVG `preserveAlpha`, pass literal strings (`"true"` or `"false"`), not JSX booleans. Do not treat escaped SVG markup as sanitized SVG; names, URLs and interpreted values remain application-controlled. See the [inline report example](https://github.com/sathvikc/lume-ssr/blob/main/examples/foreign-content/README.md).
 
 ### Text in special HTML elements
 

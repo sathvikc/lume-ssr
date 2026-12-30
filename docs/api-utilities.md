@@ -17,9 +17,11 @@ use({
 
 Use trusted plugins only. They run globally before validation and escaping. Pass request-specific values through component props.
 
+Give each plugin a unique `name`. `unuse(name)` and the function returned by `use()` both remove the first registered plugin with that name, so two plugins sharing a name can't be removed independently. The name `a11y` is used by `enableA11yWarnings()`.
+
 ## `enableA11yWarnings(handler?)` / `disableA11yWarnings()`
 
-Enable optional accessibility warnings during rendering. Checks include: `<img>` without `alt`, `<iframe>` without a non-empty `title`, `<html>` with missing or empty `lang`, `<a>` without `href`, positive `tabindex`, and click handlers on non-interactive `<div>`/`<span>`. For image and anchor attributes, plain props containing null, undefined or false count as absent, just as in the output. HTML tag and attribute case does not affect these checks. An empty alt is intentional for decorative images. The checks do not evaluate attribute getters; their eventual values are unknown. Ordinary setter-only properties have no getter and are omitted by serialization, so they do not hide a missing attribute or a later emitted spelling.
+Enable optional accessibility warnings during rendering. Without a `handler`, each warning goes to `console.warn` with the prefix `[lume-ssr a11y]`; pass a function to collect them yourself. Checks include: `<img>` without `alt`, `<iframe>` without a non-empty `title`, `<html>` with missing or empty `lang`, `<a>` without `href`, positive `tabindex`, and click handlers on non-interactive `<div>`/`<span>`. For image and anchor attributes, plain props containing null, undefined or false count as absent, just as in the output. HTML tag and attribute case does not affect these checks. An empty alt is intentional for decorative images. The checks do not evaluate attribute getters; their eventual values are unknown. Ordinary setter-only properties have no getter and are omitted by serialization, so they do not hide a missing attribute or a later emitted spelling.
 
 The iframe warning recommends a descriptive title as in [WCAG technique H64](https://www.w3.org/WAI/WCAG22/Techniques/html/H64). It checks the first potentially emitted title regardless of casing. A missing or bare title, an empty string, or a string containing only JavaScript whitespace counts as empty; null, undefined and false are omitted. It does not read getters or coerce objects. Other naming attributes can affect the browser’s accessible name, but this recommendation still applies to the title attribute. It does not compute the accessible name, resolve aria-labelledby or determine whether nonempty text describes the content.
 
@@ -67,4 +69,8 @@ Escapes `&`, `<`, `>`, `"`, `'`. `SafeString` values pass through unescaped. Non
 
 ## `SafeString`
 
-A wrapper for HTML that is already rendered or explicitly trusted.
+A wrapper for HTML that is already rendered or explicitly trusted. `new SafeString(html)` wraps a string, and `toString()` returns it unchanged. Prefer `raw(html)`, which returns an existing `SafeString` as is.
+
+## `isSelfClosing(tag)` and `camelToKebab(name)`
+
+Available from `lume-ssr/utils`. `isSelfClosing` reports whether a tag is one of the HTML void elements the renderer writes without a closing tag, in any letter case. `camelToKebab` converts a camel-case CSS property name such as `backgroundColor` to `background-color`; `formatStyle` uses it.

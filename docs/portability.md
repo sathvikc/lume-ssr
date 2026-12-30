@@ -44,7 +44,7 @@ For TSX, set `jsx: "react-jsx"` and `jsxImportSource: "lume-ssr"` in `tsconfig.j
 
 ## Reproduce the checks
 
-The 0.3.1 package was tested on Linux x64 with Node 18/20/22/24, Bun 1.5.0 and Deno 2.9.10. The Bun and Deno checks use an installed copy of the same package, including all six public export paths, and a real loopback HTTP server. Deno also checks the fixtures with its TypeScript 6.0.3 compiler. This is version-specific evidence, not a claim that every runtime, edge host, older version or network adapter has been tested.
+The 0.13.2 package was tested on Linux x64 with Node 18.20.8, 20.20.2, 22.24.0 and 24.24.0, Bun 1.5.0 and Deno 2.9.10. The Bun and Deno checks use an installed copy of the same package, including all six public export paths, and a real loopback HTTP server. Deno also checks the fixtures with its TypeScript 6.0.3 compiler. This is version-specific evidence, not a claim that every runtime, edge host, older version or network adapter has been tested.
 
 From the checkout with Node, npm, Bun and Deno installed:
 
@@ -63,6 +63,6 @@ The existing browser fixture checks the actual progressive DOM behavior. The nat
 
 ## Local Workers
 
-A separate [edge Worker example](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/edge-worker/README.md) tests the installed 0.3.4 package in local workerd 2026-12-17 via Miniflare 5.20261217.1. Its bundled typed handler runs with both Node compatibility flags disabled. It checks script-free responses, concurrent progressive responses and controlled stream abort and cancellation inside the Worker. A loopback HTTP client also canceled a response, but the server-side request abort event was not observed in the local logs. That is not evidence of server-side cleanup after a disconnect. The example links the runtime's documented request signal behavior and shows how to pass it separately to application work.
+A separate [edge Worker example](https://github.com/sathvikc/lume-ssr/blob/main/examples/edge-worker/README.md) tests the installed 0.13.2 package in local workerd 2026-12-17 via Miniflare 5.20261217.1. Its bundled typed handler runs with both Node compatibility flags disabled. It checks script-free responses, concurrent progressive responses and controlled stream abort and cancellation inside the Worker. A loopback HTTP client also canceled a response, but the server-side request abort event was not observed in the local logs. That is not evidence of server-side cleanup after a disconnect. The example links the runtime's documented request signal behavior and shows how to pass it separately to application work.
 
 The example uses only loopback, no remote bindings or Cloudflare account. The native Bun/Deno check above does not run this example. Neither check establishes managed edge deployment, browser execution, or a hosted service performance result.
