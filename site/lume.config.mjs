@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 // This site uses the external Lume Docs CLI. No dependency on it at runtime.
 const repo = 'https://github.com/sathvikc/lume-ssr';
-const branch = 'evolution/standalone-ssr';
+const branch = 'main';
 // Pin the external examples and design links, not editable local doc content.
 const releaseRef = process.env.LUME_SSR_SOURCE_REF;
 if (releaseRef && !/^[a-f0-9]{40}$/.test(releaseRef)) throw Error('Expected full source commit SHA');
@@ -24,7 +24,7 @@ export default {
     githubSource: {
         repository: 'sathvikc/lume-ssr',
         commit: reference,
-        refs: [branch, 'main', reference],
+        refs: [branch, reference],
         externalFiles: [
             'SECURITY.md', 'bench/README.md', 'bench/mixed/README.md', 'bench/app-adoption/README.md', 'bench/sequence/README.md', 'bench/sequence-unicode/README.md', 'bench/concurrent/README.md', 'docs/design/EVOLUTION.md',
             'examples/standalone.mjs', 'examples/static-docs/README.md',

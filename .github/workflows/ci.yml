@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, evolution/standalone-ssr]
+    branches: [main]
   pull_request:
 
 permissions:
@@ -63,7 +63,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: sathvikc/lume-docs
-          ref: fa6f21fd145243938b00dc42a1e9a33649527500
+          ref: e1066373208818f3786265b143df3b694819dfff
           path: .docs-generator
           persist-credentials: false
       - run: npm ci --prefix .docs-generator --ignore-scripts --no-audit --no-fund

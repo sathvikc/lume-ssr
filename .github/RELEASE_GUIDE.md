@@ -4,11 +4,11 @@ Use Node 24.24.0 and npm (the local reference used npm 11.21.3), Git and Python 
 
 ## Review a clean checkout
 
-Clone the release review branch and check the exact commit against the reviewed SHA in the handoff:
+Clone `main` and check that its commit is the reviewed SHA:
 
 ```sh
 umask 022
-git clone --branch review/ssr-final-audit-20261229 --single-branch https://github.com/sathvikc/lume-ssr.git
+git clone --branch main --single-branch https://github.com/sathvikc/lume-ssr.git
 cd lume-ssr
 git rev-parse HEAD
 npm ci
@@ -21,7 +21,7 @@ npm pack --ignore-scripts --pack-destination "$archive_dir"
 shasum -a 256 "$archive_dir"/lume-ssr-0.13.2.tgz
 ```
 
-Compare the actual archive hash and file list with the version's [evidence](../evidence/releases/0.13.2.md). The guide uses the candidate's current review branch; after the maintainer selects a release, use its exact merged main commit instead. For more runnable demos, see [examples](../site/content/examples.md); native page transitions use the installed package, while the standalone demo needs no dependencies.
+Compare the actual archive hash and file list with the version's [evidence](../evidence/releases/0.13.2.md). For more runnable demos, see [examples](../site/content/examples.md); native page transitions use the installed package, while the standalone demo needs no dependencies.
 
 To verify Bun and Deno integrations on the prepared package, use the [portability instructions](../docs/portability.md) with the tested runtimes. CI runs core tests across Node 18, 20, 22 and 24, coverage, package, portability and the site.
 
@@ -32,7 +32,7 @@ From the same checkout (no Pages setup is needed):
 ```sh
 tools="$(mktemp -d)"
 git clone https://github.com/sathvikc/lume-docs.git "$tools/generator"
-git -C "$tools/generator" checkout --detach fa6f21fd145243938b00dc42a1e9a33649527500
+git -C "$tools/generator" checkout --detach e1066373208818f3786265b143df3b694819dfff
 npm ci --prefix "$tools/generator" --ignore-scripts --no-audit --no-fund
 generator="$tools/generator/src/cli.js"
 export LUME_SSR_SOURCE_REF="$(git rev-parse HEAD)"

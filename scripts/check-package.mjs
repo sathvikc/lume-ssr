@@ -37,9 +37,9 @@ try {
         assert.ok(types && paths.has(types.slice(2)), 'Missing declaration: ' + types);
         assert.ok(source && paths.has(source.slice(2)), 'Missing source: ' + source);
     }
-    // Registry README links stay on the active prerelease branch. Check all
+    // Absolute links in bundled Markdown point at main on GitHub. Check all
     // relative links within bundled Markdown against the installed contents.
-    const online = 'https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/';
+    const online = 'https://github.com/sathvikc/lume-ssr/blob/main/';
     for (const file of docs.filter(file => file.endsWith('.md'))) {
         const markdown = readFileSync(join(cwd, packageRoot, file), 'utf8');
         for (const [, href] of markdown.matchAll(/\]\(([^)]+)\)/g)) {

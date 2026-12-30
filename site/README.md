@@ -4,12 +4,12 @@ This is the actual website source for Lume SSR. It uses Lume Docs as a separate 
 
 ## Build locally
 
-Use Git, npm and Node.js 20 or later (the library itself supports Node 18). From the Lume SSR repository root, obtain the generator at its exact unpublished 0.44.4 commit:
+Use Git, npm and Node.js 20 or later (the library itself supports Node 18). From the Lume SSR repository root, obtain the generator at its pinned 0.45.0 commit:
 
 ```sh
 tools="$(mktemp -d)"
 git clone https://github.com/sathvikc/lume-docs.git "$tools/generator"
-git -C "$tools/generator" checkout --detach fa6f21fd145243938b00dc42a1e9a33649527500
+git -C "$tools/generator" checkout --detach e1066373208818f3786265b143df3b694819dfff
 npm ci --prefix "$tools/generator" --ignore-scripts --no-audit --no-fund
 generator="$tools/generator/src/cli.js"
 
@@ -20,13 +20,13 @@ node "$generator" build
 node "$generator" preview
 ```
 
-Open http://127.0.0.1:4173/. Changes to the public guides or site pages need another `node prepare.mjs` and build from the site directory (stop the old preview first). The generator's source and dependency lock are pinned to this commit. No registry release of Lume Docs is required. The generator uses its separately vendored Lume SSR 0.8.0 build-time renderer; the site's existing opt-in body search loads its pinned Lume.js 2.8.0 subset. Ordinary reading pages remain script-free. This does not add any dependency to the renderer being documented.
+Open http://127.0.0.1:4173/. Changes to the public guides or site pages need another `node prepare.mjs` and build from the site directory (stop the old preview first). The generator's source and dependency lock are pinned to this commit. No registry release of Lume Docs is required. The generator renders pages with its own vendored copy of Lume SSR's `render.js`, `utils.js`, `async.js` and `registration.js` (recorded from 0.11.2 and byte-identical to those files in 0.13.2); the site's existing opt-in body search loads its pinned Lume.js 2.8.0 subset. Ordinary reading pages remain script-free. This does not add any dependency to the renderer being documented.
 
 To use the packed CLI instead, pack the same generator checkout and install it in a separate temporary consumer:
 
 ```sh
 npm pack "$tools/generator" --ignore-scripts --pack-destination "$tools"
-npm install --prefix "$tools/installed" --ignore-scripts --no-audit --no-fund --save-exact "$tools/lume-docs-0.44.4.tgz"
+npm install --prefix "$tools/installed" --ignore-scripts --no-audit --no-fund --save-exact "$tools/lume-docs-0.45.0.tgz"
 generator="$tools/installed/node_modules/.bin/lume-docs"
 node "$generator" --version
 ```
