@@ -6,8 +6,8 @@ Lume SSR is an independent renderer. It takes a JavaScript value or component an
 
 - [Architecture](../ARCHITECTURE.md): how the current renderer is put together.
 - [Security](../../SECURITY.md): what the renderer escapes and what the application must validate.
-- [Standalone direction and decision log](EVOLUTION.md): what changed, why, and the evidence for each decision.
-- [Version evidence](../../evidence/releases/README.md): review one checkpoint at a time, including decisions and rejected alternatives.
+- [Standalone direction and decision log](EVOLUTION.md): what changed, why, and the evidence for each decision, through 0.13.1.
+- [Version evidence](../../evidence/releases/README.md): review one checkpoint at a time, including decisions and rejected alternatives. Records from 0.11.0 onward, including 0.13.2, live here.
 
 ## Earlier proposals
 
@@ -20,5 +20,4 @@ These files record the discussions that led to the current direction. They are n
 | [Core philosophy](CORE_PHILOSOPHY.md) | HTML and JavaScript as the common interface. |
 | [Architecture](ARCHITECTURE.md) | Early component and rendering patterns. |
 | [Modular architecture](MODULAR_ARCHITECTURE.md) | Proposed optional addons. |
-| [Reframed verdict](REFRAMED_VERDICT.md) | Early evaluation and proposed scope. |
 | [Growth strategy](GROWTH_STRATEGY.md) | Ideas for adoption and demonstrations. |

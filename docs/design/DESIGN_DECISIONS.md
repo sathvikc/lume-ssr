@@ -10,7 +10,6 @@ This document tracks the critical architectural decisions made for Lume-SSR and 
 
 - **Decision:** We do not compete with Astro or Next.js. We provide the raw engine (`renderToString`) that others can build frameworks on top of (or use raw).
 - **Reasoning:** Competing on features (routing, image optimization) is a losing battle. Competing on *simplicity* and *standards* is a defensible niche.
-- **Reference:** `docs/design/REFRAMED_VERDICT.md`
 
 ## 2. Native Async Support
 **Date:** December 13, 2025

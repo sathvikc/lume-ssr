@@ -8,12 +8,12 @@ Lume SSR renders ordinary HTML from JavaScript or typed JSX. It is a rendering p
 
 Before designing a change, read:
 
-1. `docs/design/EVOLUTION.md`: current branch decisions and verification.
-2. `docs/design/VISION.md` and `docs/design/CORE_PHILOSOPHY.md`: direction and constraints.
-3. `docs/ARCHITECTURE.md`: modules and behavior.
-4. `SECURITY.md`: trust boundaries; never weaken them.
+1. `docs/ARCHITECTURE.md`: modules and behavior.
+2. `SECURITY.md`: trust boundaries; never weaken them.
+3. `docs/design/EVOLUTION.md`: the decision and verification log through 0.13.1; later version records are in `evidence/releases/`.
+4. `docs/design/README.md`: which design notes are current and which are historical.
 
-Historical decisions are in `docs/design/DESIGN_DECISIONS.md`. Current verified behavior and newer evolution decisions take precedence.
+`docs/design/VISION.md`, `CORE_PHILOSOPHY.md`, `DESIGN_DECISIONS.md` and the other notes marked historical record early proposals. Read them for background only; current verified behavior and the newer decisions take precedence.
 
 ## Commands
 
@@ -39,7 +39,7 @@ CI runs core tests on Node 18/20/22/24. Node 24 runs the four coverage gates and
 
 ## Don't touch without being asked
 
-- Main, other branches, PRs, publication or deployment. Version tags are separate reviewed milestones, never release triggers; follow [.github/RELEASE_CHECKLIST.md](.github/RELEASE_CHECKLIST.md). Work on `evolution/standalone-ssr`.
+- Pushing to `main`, other people's branches, PRs, publication or deployment. Work on a topic branch from `main` and propose changes through a pull request against `main`. Version tags are separate reviewed milestones, never release triggers; follow [.github/RELEASE_CHECKLIST.md](.github/RELEASE_CHECKLIST.md).
 - Version numbers except for a reviewed 0.x milestone agreed with the maintainer; no 1.0.0. Repository-only research and tooling do not require a new version. Updated guides shipped inside the package can justify a patch.
 - Generated examples or site output, lockfiles without a dependency change, or historical decision entries. Append the reason for a new decision; do not rewrite history.
 
@@ -52,6 +52,9 @@ src/core/stream.js    renderToStream, Suspense, htmlResponse
 src/core/sequence.js  ordered iterator fragments and cleanup
 src/core/utils.js     escaping, attributes, raw, SafeString
 src/core/plugins.js   use/unuse; a11y.js is an opt-in plugin
+src/core/async.js     promise observation and async array cycle checks
+src/core/response.js  Fetch Response validation shared by both helpers
+src/core/registration.js  synchronous Suspense registration window
 src/jsx*-runtime.js   automatic JSX exports
 types/                handwritten declarations
 test/                 node:test
@@ -87,7 +90,7 @@ site/                 Lume Docs inputs and configuration
 - Write for a developer who has not read the source. Use ordinary words and descriptive headings. Do not repeat promises across pages, add marketing copy, or invent performance/security claims.
 - Keep guides focused on one task; API details belong in the reference, implementation and historical measurements in design or benchmark docs.
 - Keep existing heading links stable. Screenshots must come from the actual runnable example, with descriptive alt text and reproducible steps. Label non-browser output accurately.
-- Changelog: one user-facing sentence per entry, a clear bold lead, migration guidance for breaking changes. Put test counts and measurement methods in the verification record, not the changelog. Do not alter old entries just to match the new format.
+- Changelog: follow [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), as lume-js does. Add entries under `## [Unreleased]`; at release, rename it to `## [x.y.z] - YYYY-MM-DD`. Use only the sections that have entries, in this order: Added, Changed, Deprecated, Removed, Fixed, Security, Documentation. One user-facing sentence per entry, a clear bold lead, migration guidance for breaking changes. Put test counts and measurement methods in the verification record, not the changelog. Do not reword old entries.
 
 ## Code and commits
 
