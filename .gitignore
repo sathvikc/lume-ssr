@@ -6,3 +6,4 @@ coverage
 examples/02-todo-lume/public/client.bundle.js
 archive
 examples/selective-enhancement/build/
+*.tgz

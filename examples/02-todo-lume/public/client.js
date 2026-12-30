@@ -1,5 +1,5 @@
 // Import Lume from CDN using ES modules
-import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js/src/index.js';
+import { state, bindDom } from 'https://cdn.jsdelivr.net/npm/lume-js@2.8.0/dist/index.min.mjs';
 
 // Create reactive store from server state (emitted by serializeState())
 const initialState = JSON.parse(document.getElementById('__lume_state__').textContent);

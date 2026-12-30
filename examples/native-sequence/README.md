@@ -48,12 +48,12 @@ From the repository, with Node, Bun, Deno and the verified official Chrome execu
 ```sh
 checkout="$PWD"
 demo="$(mktemp -d)"
-npm pack --ignore-scripts --pack-destination "$demo"
+tarball="$demo/$(npm pack --ignore-scripts --pack-destination "$demo" --silent)"
 cp "$checkout"/examples/native-sequence/{server,verify}.mjs "$demo/"
 cd "$demo"
 npm init -y
 npm pkg set type=module
-npm install ./lume-ssr-0.5.1.tgz
+npm install "$tarball"
 npm install --save-dev playwright@1.64.1
 node --unhandled-rejections=strict verify.mjs /absolute/bun /absolute/deno /absolute/chrome-headless-shell
 ```
@@ -98,12 +98,12 @@ Reproduce separately from the historical 0.5.1 fixture:
 
 ```sh
 demo="$(mktemp -d)"
-npm pack --ignore-scripts --pack-destination "$demo"
+tarball="$demo/$(npm pack --ignore-scripts --pack-destination "$demo" --silent)"
 cp examples/native-sequence/{direct-server,verify-direct}.mjs "$demo/"
 cd "$demo"
 npm init -y
 npm pkg set type=module
-npm install --ignore-scripts --save-exact ./lume-ssr-0.7.0.tgz playwright@1.64.1
+npm install --ignore-scripts --save-exact "$tarball" playwright@1.64.1
 node --unhandled-rejections=strict verify-direct.mjs /absolute/bun /absolute/deno /absolute/chrome-headless-shell
 ```
 

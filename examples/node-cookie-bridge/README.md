@@ -27,12 +27,12 @@ With Node24, npm, Node18 executables and the official Chrome for Testing headles
 
 ```sh
 demo="$(mktemp -d)"
-npm pack --ignore-scripts --pack-destination "$demo"
+tarball="$demo/$(npm pack --ignore-scripts --pack-destination "$demo" --silent)"
 cp examples/node-cookie-bridge/{view.tsx,server.mjs,verify.mjs} "$demo/"
 cd "$demo"
 npm init -y
 npm pkg set type=module
-npm install --ignore-scripts --save-exact ./lume-ssr-0.7.2.tgz typescript@5.9.3 playwright@1.64.1
+npm install --ignore-scripts --save-exact "$tarball" typescript@5.9.3 playwright@1.64.1
 npx tsc --strict --module NodeNext --target ES2022 --jsx react-jsx --jsxImportSource lume-ssr view.tsx
 node --unhandled-rejections=strict verify.mjs /absolute/node18.20.8 /absolute/chrome-headless-shell /absolute/node18.12.1
 ```

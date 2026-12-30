@@ -42,12 +42,12 @@ From the repository:
 ```sh
 checkout="$PWD"
 demo="$(mktemp -d)"
-npm pack --ignore-scripts --pack-destination "$demo"
+tarball="$demo/$(npm pack --ignore-scripts --pack-destination "$demo" --silent)"
 cp "$checkout"/examples/public-cache/{view.tsx,tsconfig.json,app.mjs,server.mjs,verify.mjs} "$demo/"
 cd "$demo"
 npm init -y
 npm pkg set type=module
-npm install ./lume-ssr-0.5.1.tgz
+npm install "$tarball"
 npm install --save-dev typescript@5.9.3 playwright@1.64.1
 npx tsc -p tsconfig.json
 node server.mjs

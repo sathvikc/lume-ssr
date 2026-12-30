@@ -26,7 +26,7 @@ The actual Fetch handler returns:
 | Request 13 units | 422 | Only 12 are available. |
 | Request 2 units | 303 | Redirect to /receipt/1 on a fresh run |
 
-[See actual browser screenshots](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/screenshots/README.md#inventory) of search and a rejected native form.
+[See actual browser screenshots](https://github.com/sathvikc/lume-ssr/blob/main/examples/screenshots/README.md#inventory) of search and a rejected native form.
 
 This is a **local demo with fictional data**, not a deployable stock system. It never reserves inventory or contacts another service. Requests live in an in-memory map until restart. It has no authentication, CSRF protection, durable storage, real stock updates or production request-body limits. Do not deploy it as-is or submit personal information. The small form-size check demonstrates an HTTP error response, not an ingress resource limit.
 
@@ -55,7 +55,7 @@ Only lume-ssr is installed in that consumer. `app.mjs` exports a `createInventor
 
 ## Reproduce verification
 
-From the [source checkout](https://github.com/sathvikc/lume-ssr/tree/evolution/standalone-ssr), the runner packs and offline-installs the renderer in a temporary consumer, then runs HTTP handler assertions and optionally actual loopback browser tests. These tests exercise real native search and POST forms with both JavaScript off and on, keyboard skip and error links, 320px/1024px layout, escaped text, native history and refresh. Direct and raw loopback HTTP assertions also pin HEAD and forbidden-method handling. Supply Playwright Core externally; it isn't a package dependency:
+From the [source checkout](https://github.com/sathvikc/lume-ssr/tree/main), the runner packs and offline-installs the renderer in a temporary consumer, then runs HTTP handler assertions and optionally actual loopback browser tests. These tests exercise real native search and POST forms with both JavaScript off and on, keyboard skip and error links, 320px/1024px layout, escaped text, native history and refresh. Direct and raw loopback HTTP assertions also pin HEAD and forbidden-method handling. Supply Playwright Core externally; it isn't a package dependency:
 
 ```sh
 node scripts/check-inventory.mjs /path/to/playwright-core/index.mjs /path/to/chromium

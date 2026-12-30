@@ -47,12 +47,12 @@ These numbers are not a buffer limit: the server and client libraries, connectio
 ```sh
 checkout="$PWD"
 demo="$(mktemp -d)"
-npm pack --ignore-scripts --pack-destination "$demo"
+tarball="$demo/$(npm pack --ignore-scripts --pack-destination "$demo" --silent)"
 cp "$checkout"/examples/http2/{server,verify}.mjs "$demo/"
 cd "$demo"
 npm init -y
 npm pkg set type=module
-npm install --offline --ignore-scripts ./lume-ssr-0.5.1.tgz
+npm install --offline --ignore-scripts "$tarball"
 node --unhandled-rejections=strict verify.mjs
 ```
 

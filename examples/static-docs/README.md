@@ -10,7 +10,7 @@ From the repository root (Node 18 or later):
 tarball="$(pwd)/$(npm pack --silent)"
 cd examples/static-docs
 npm ci --ignore-scripts
-npm install --no-save --package-lock=false --ignore-scripts --offline "$tarball"
+npm install --no-save --ignore-scripts --offline "$tarball"
 npm run build
 ```
 

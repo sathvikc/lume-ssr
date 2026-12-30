@@ -6,7 +6,7 @@ This example renders an accessible search form and a report using typed JSX. The
 
 ## Try it locally
 
-From the repository checkout, pack the unpublished package and copy the example to a separate npm consumer:
+From the repository checkout, pack the package and copy the example to a separate npm consumer:
 
 ```sh
 tarball="$(pwd)/$(npm pack --silent)"

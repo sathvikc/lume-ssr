@@ -29,12 +29,12 @@ With Node 18+ and the repository checked out:
 ```sh
 checkout="$PWD"
 demo="$(mktemp -d)"
-npm pack --pack-destination "$demo"
+tarball="$demo/$(npm pack --pack-destination "$demo" --silent)"
 cp "$checkout"/examples/shadow-dom/{view.tsx,tsconfig.json,server.mjs,verify.mjs,page.css,card.css,upgrade.js} "$demo/"
 cd "$demo"
 npm init -y
 npm pkg set type=module
-npm install ./lume-ssr-0.5.1.tgz
+npm install "$tarball"
 npm install --save-dev typescript@5.9.3 playwright@1.64.1
 npx tsc -p tsconfig.json
 node server.mjs

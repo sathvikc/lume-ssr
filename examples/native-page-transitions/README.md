@@ -21,12 +21,12 @@ The media query leaves reduced-motion users with ordinary navigation. Browsers w
 
 ## Try it
 
-The package is not published. In a temporary ESM project, install an archive made from the exact 0.13.1 development commit and copy [server.mjs](server.mjs) into that directory.
+In a temporary ESM project, install Lume SSR 0.13.1 or later and copy [server.mjs](server.mjs) into that directory. To test a checkout instead, install the tarball that `npm pack` creates there.
 
 ```sh
 npm init -y
 npm pkg set type=module
-npm install /path/to/lume-ssr-0.13.1.tgz
+npm install lume-ssr@next
 node server.mjs
 ```
 

@@ -29,12 +29,12 @@ The fixture uses only fictional public tenant names, a synthetic image and gated
 
 ```sh
 demo="$(mktemp -d)"
-npm pack --ignore-scripts --pack-destination "$demo"
+tarball="$demo/$(npm pack --ignore-scripts --pack-destination "$demo" --silent)"
 cp examples/tenant-composition/{view.tsx,server.mjs,verify.mjs} "$demo/"
 cd "$demo"
 npm init -y
 npm pkg set type=module
-npm install --ignore-scripts --save-exact ./lume-ssr-0.7.1.tgz typescript@5.9.3 playwright@1.64.1
+npm install --ignore-scripts --save-exact "$tarball" typescript@5.9.3 playwright@1.64.1
 npx tsc --strict --module NodeNext --target ES2022 --jsx react-jsx --jsxImportSource lume-ssr view.tsx
 node --unhandled-rejections=strict verify.mjs /absolute/path/to/chrome-headless-shell
 ```

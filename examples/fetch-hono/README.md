@@ -8,7 +8,7 @@ From the repository root, run:
 tarball="$(npm pack --silent)"
 cd examples/fetch-hono
 npm ci --ignore-scripts
-npm install --no-save --package-lock=false --offline --ignore-scripts "../../$tarball"
+npm install --no-save --offline --ignore-scripts "../../$tarball"
 node verify.mjs
 ```
 

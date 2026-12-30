@@ -21,11 +21,11 @@ From the repository root, create an isolated ESM consumer of the exact installed
 ```sh
 checkout="$PWD"
 demo="$(mktemp -d)"
-npm pack --ignore-scripts --pack-destination "$demo"
+tarball="$demo/$(npm pack --ignore-scripts --pack-destination "$demo" --silent)"
 cd "$demo"
 npm init -y
 npm pkg set type=module
-npm install ./lume-ssr-0.9.3.tgz
+npm install "$tarball"
 cp "$checkout"/examples/machine-form-values/{view.tsx,server.mjs} .
 npx --yes --package typescript@5.9.3 tsc --strict --target ES2022 \
   --module NodeNext --moduleResolution NodeNext --jsx react-jsx \

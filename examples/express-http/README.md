@@ -1,6 +1,6 @@
 # Serve a report with Express
 
-[See actual browser screenshots](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/screenshots/README.md#native-form).
+[See actual browser screenshots](https://github.com/sathvikc/lume-ssr/blob/main/examples/screenshots/README.md#native-form).
 
 Keep your Express routes and middleware. Use Lume SSR for typed HTML, either buffered or streamed. This example uses fictional support-ticket counts and the same JSX components for both routes.
 

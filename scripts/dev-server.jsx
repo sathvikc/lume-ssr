@@ -257,7 +257,7 @@ app.get('/03-todo-alpine', async (req, res) => {
     <html>
       <head>
         <title>Todo App (Alpine.js)</title>
-        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+        <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.17.6/dist/cdn.min.js" integrity="sha384-xIMl+lkjsDN8G/RIDBscY4bn6EwDgUiYfxXAt02gtaARqjJCvekwd9j1fMnY6n5x" crossorigin="anonymous"></script>
       </head>
       <body>
         ${html}

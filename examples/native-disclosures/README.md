@@ -32,12 +32,12 @@ Tab reaches the summary; Enter or Space toggles it. Keep the summary simple and 
 
 ## Run locally
 
-Install an exact Lume SSR development archive in a temporary ESM project, and copy [view.tsx](view.tsx) and [server.mjs](server.mjs) into it. The package is still unpublished.
+In a temporary ESM project, install Lume SSR 0.12.3 or later and copy [view.tsx](view.tsx) and [server.mjs](server.mjs) into it. To test a checkout instead, install the tarball that `npm pack` creates there.
 
 ```sh
 npm init -y
 npm pkg set type=module
-npm install /path/to/lume-ssr-0.12.3.tgz
+npm install lume-ssr@next
 npm install -D typescript@5.9.3
 
 npx tsc --strict --target ES2022 --module NodeNext --moduleResolution NodeNext \

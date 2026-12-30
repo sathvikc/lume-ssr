@@ -1,6 +1,6 @@
 # A cart with optional client enhancement
 
-[See actual browser screenshots](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/examples/screenshots/README.md#lazy-cart).
+[See actual browser screenshots](https://github.com/sathvikc/lume-ssr/blob/main/examples/screenshots/README.md#lazy-cart).
 
 Render one typed JSX function on the server and, when useful, in the browser. An unopened cart loads only a small external loader. It does not fetch cart data or load the JSX renderer. Without JavaScript, the same disclosure, links and GET form still work.
 
@@ -8,7 +8,7 @@ This is an application example, not a hydration API. It uses fictional cart reco
 
 ## Try the example
 
-Start with the JavaScript project from the package [README](../../README.md#install-and-try). Copy the example's source from the installed package into that consumer:
+Start with the JavaScript project from the package [README](../../README.md#install). Copy the example's source from the installed package into that consumer:
 
 ```sh
 cp -R node_modules/lume-ssr/examples/selective-enhancement ./cart-demo

@@ -61,17 +61,17 @@ Explicit flushing improves incremental delivery in this direct connection. It do
 
 ## Run locally
 
-Use the unpublished 0.6.2 checkout and an empty consumer:
+From a checkout, with an empty consumer:
 
 ```sh
 checkout="$PWD"
 demo="$(mktemp -d)"
-npm pack --ignore-scripts --pack-destination "$demo"
+tarball="$demo/$(npm pack --ignore-scripts --pack-destination "$demo" --silent)"
 cp "$checkout"/examples/ordered-compression/{server,verify}.mjs "$demo/"
 cd "$demo"
 npm init -y
 npm pkg set type=module
-npm install --ignore-scripts ./lume-ssr-0.6.2.tgz
+npm install --ignore-scripts "$tarball"
 node server.mjs
 ```
 
