@@ -2,27 +2,28 @@
 
 Build an HTML greeting. You need Node.js 18+; no compiler is required unless you choose JSX.
 
-## Install the development package
+## Install
 
-The standalone line uses 0.x releases; npm's historical 1.0.0 is different. Once 0.13.2 is published, install it explicitly:
-
-```sh
-npm install lume-ssr@0.13.2
-```
-
-Check availability with `npm view lume-ssr@0.13.2 version`. New standalone releases use the `next` channel; do not install historical `latest` by accident.
-
-Before publication, install the local development package (Git and npm required):
+Create a project and install the package from npm:
 
 ```sh
-git clone --branch evolution/standalone-ssr --single-branch https://github.com/sathvikc/lume-ssr.git
-cd lume-ssr
-tarball="$(pwd)/$(npm pack --silent)"
-cd ..
 mkdir lume-demo && cd lume-demo
 npm init -y
 npm pkg set type=module
-npm install --offline --ignore-scripts --no-audit --no-fund "$tarball"
+npm install lume-ssr@next
+```
+
+The standalone 0.x line is published under the `next` tag. A plain `npm install lume-ssr` still resolves to the older 1.0.0 release, which is a different codebase.
+
+To try the current source instead, pack a checkout of `main` and install the tarball (Git and npm required):
+
+```sh
+git clone https://github.com/sathvikc/lume-ssr.git
+tarball="$(cd lume-ssr && pwd)/$(cd lume-ssr && npm pack --silent)"
+mkdir lume-demo && cd lume-demo
+npm init -y
+npm pkg set type=module
+npm install --ignore-scripts --no-audit --no-fund "$tarball"
 ```
 
 ## Render an element
@@ -70,4 +71,4 @@ console.log(await renderToString(<Greeting name="A & B" />));
 
 Run `npx tsc`, then `node page.js`. It prints the same HTML.
 
-Next: [render a full page](rendering.md) or [see the JSX options](https://github.com/sathvikc/lume-ssr/blob/evolution/standalone-ssr/docs/api-elements.md#jsx-setup).
+Next: [render a full page](rendering.md) or [see the JSX options](https://github.com/sathvikc/lume-ssr/blob/main/docs/api-elements.md#jsx-setup).
